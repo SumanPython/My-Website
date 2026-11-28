@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Color Picker Online Free — Extract HEX, RGB &amp; HSL from Photo | OnlineToolCollection</title>
+    <meta name="description" content="Pick any color from an image online for free. Click anywhere on a JPG, PNG, or WebP photo to get exact HEX, RGB, and HSL color codes instantly—100% client-side with zero uploads.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I pick a color code from an image online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload or drag any JPG, PNG, or WebP image into the tool, then click or tap anywhere on the picture. The exact HEX, RGB, and HSL color codes appear immediately with one-click Copy buttons."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What color formats does the Image Color Picker provide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every sampled pixel is displayed simultaneously in HEX (#RRGGBB), RGB (rgb(r, g, b)), and HSL (hsl(h, s%, l%)) formats ready for CSS, Figma, or graphic design."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my images uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All pixel color sampling runs 100% locally inside your web browser using HTML5 Canvas with zero server uploads."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: #0a0f1c;
+            border-bottom: 1px solid #1e293b;
+            padding: 1.1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .header-left { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .brand-otc {
+            color: #f97316;
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+        }
+        .tagline { color: #60a5fa; font-size: 0.88rem; }
+        .nav-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover { color: #ffffff; }
+        .container { max-width: 1100px; width: 92%; margin: 2.25rem auto; }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .drop-zone {
+            border: 1.5px dashed #475569;
+            border-radius: 12px;
+            padding: 2.35rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            background: #0f172a;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #3b82f6;
+            background: #16223b;
+        }
+        .drop-icon { font-size: 2.5rem; margin-bottom: 0.6rem; }
+        .drop-zone h2 { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
+        .hidden { display: none !important; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.72rem 1.35rem;
+            border-radius: 8px;
+            font-size: 0.93rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .picker-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        .canvas-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .canvas-box canvas {
+            max-width: 100%;
+            max-height: 480px;
+            width: auto;
+            height: auto;
+            cursor: crosshair;
+            border-radius: 6px;
+        }
+        .color-panel {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .swatch-preview {
+            width: 100%;
+            height: 76px;
+            border-radius: 10px;
+            border: 2px solid #334155;
+            background: #2563eb;
+        }
+        .code-row {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 0.65rem 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .code-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+        .code-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .copy-btn {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copy-btn:hover { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+        .status-msg {
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(220, 38, 38, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 768px) {
+            .picker-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            header { padding: 0.85rem 1.1rem; }
+            .tagline { display: none; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+            .drop-zone { padding: 1.75rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <a href="/" class="brand"><span class="brand-otc">OTC</span> OnlineToolCollection</a>
+            <span class="tagline">Tools for every task. All in one place.</span>
+        </div>
+        <a href="/#categories" class="nav-link">Categories</a>
+    </header>
+
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>Image Color Picker</h1>
+                <p class="hero-sub">Click or tap any pixel in your <strong>JPG, PNG, or WebP</strong> image to extract exact <strong>HEX, RGB, and HSL</strong> color codes instantly.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">🎨</div>
+                <h2>Drag &amp; Drop an image here to pick colors</h2>
+                <p>Supports JPG, PNG, and WebP files. Instant pixel-accurate color sampling.</p>
+                <button type="button" class="btn" style="margin-top: 1.2rem;">Choose Image File</button>
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden">
+            </div>
+
+            <div id="statusMsg" class="status-msg hidden"></div>
+
+            <div id="editorSection" class="hidden">
+                <p style="text-align: center; color: #93c5fd; font-weight: 600; margin-bottom: 1rem;">Click or tap anywhere on the image to sample its exact color code.</p>
+                <div class="picker-layout">
+                    <div class="canvas-box">
+                        <canvas id="pickerCanvas"></canvas>
+                    </div>
+                    <div class="color-panel">
+                        <div class="swatch-preview" id="swatchBox"></div>
+
+                        <div class="code-row">
+                            <div>
+                                <div class="code-label">HEX</div>
+                                <div class="code-value" id="hexVal">#2563EB</div>
+                            </div>
+                            <button type="button" class="copy-btn" data-target="hexVal">Copy</button>
+                        </div>
+
+                        <div class="code-row">
+                            <div>
+                                <div class="code-label">RGB</div>
+                                <div class="code-value" id="rgbVal">rgb(37, 99, 235)</div>
+                            </div>
+                            <button type="button" class="copy-btn" data-target="rgbVal">Copy</button>
+                        </div>
+
+                        <div class="code-row">
+                            <div>
+                                <div class="code-label">HSL</div>
+                                <div class="code-value" id="hslVal">hsl(221, 83%, 53%)</div>
+                            </div>
+                            <button type="button" class="copy-btn" data-target="hslVal">Copy</button>
+                        </div>
+
+                        <button type="button" id="resetBtn" class="btn btn-secondary" style="width: 100%; margin-top: 0.35rem;">Change Image</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>Pick Colors from Any Image Online — Free HEX, RGB &amp; HSL Eyedropper</h2>
+            <p>Need to match an exact brand shade from a logo, grab a background color from a website screenshot, or build a color palette from a photograph? Our <strong>Image Color Picker</strong> reads exact pixel values from any image and gives you ready-to-paste HEX, RGB, and HSL codes in one click.</p>
+            <p>Unlike server-based color extractors that upload your private graphics or client mockups to remote servers, this tool runs <strong>100% client-side inside your web browser</strong> using HTML5 Canvas pixel sampling. Your images never leave your device.</p>
+
+            <h3>Key Features for Designers &amp; Web Developers</h3>
+            <ul>
+                <li><strong>Pixel-Accurate Eyedropper:</strong> Click or tap anywhere on your photo with precision crosshair targeting—automatically scaled to the image's full native resolution.</li>
+                <li><strong>Simultaneous HEX, RGB &amp; HSL Output:</strong> View a live color swatch alongside formatted CSS-ready <code>#HEX</code>, <code>rgb()</code>, and <code>hsl()</code> values with dedicated one-click Copy buttons.</li>
+                <li><strong>Desktop &amp; Mobile Touch Support:</strong> Works smoothly with both mouse clicks on desktop and touch taps on iPhone, iPad, and Android browsers.</li>
+            </ul>
+
+            <h3>How to Sample a Color Code from an Image</h3>
+            <p>Drag and drop any JPG, PNG, or WebP file into the box above. Click or tap on the exact spot you want to sample, then click <strong>Copy</strong> next to the HEX, RGB, or HSL code.</p>
+        </section>
+
+        <section class="info-card">
+            <h2>Related PDF &amp; Image Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/image-tools/image-cropper.html" class="related-item">
+                    <strong>Image Cropper &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Crop JPG, PNG, and WebP photos to custom dimensions or aspect ratios.</p>
+                </a>
+                <a href="/Tools/image-tools/png-jpg-converter.html" class="related-item">
+                    <strong>PNG ↔ JPG Converter &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Automatically convert PNG images to JPG or JPG photos to PNG locally.</p>
+                </a>
+                <a href="/Tools/pdf-tools/extract-images.html" class="related-item">
+                    <strong>Extract Images from PDF &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Pull embedded photos out of any PDF document and sample their colors.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>1. How do I pick a color code from an image online?</h3>
+            <p>Upload any JPG, PNG, or WebP photo above and click or tap anywhere on the image to display its exact HEX, RGB, and HSL codes.</p>
+
+            <h3>2. What color formats does the Image Color Picker provide?</h3>
+            <p>Every sampled pixel is shown in <code>HEX</code>, <code>RGB</code>, and <code>HSL</code> formats with one-click Copy buttons.</p>
+
+            <h3>3. Are my images uploaded to a server?</h3>
+            <p>No. All color sampling happens 100% locally inside your web browser with zero server uploads.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; OnlineToolCollection — Fast, secure browser tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+       <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const statusMsg = document.getElementById('statusMsg');
+        const editorSection = document.getElementById('editorSection');
+        const pickerCanvas = document.getElementById('pickerCanvas');
+        const ctx = pickerCanvas.getContext('2d', { willReadFrequently: true });
+        const swatchBox = document.getElementById('swatchBox');
+        const hexVal = document.getElementById('hexVal');
+        const rgbVal = document.getElementById('rgbVal');
+        const hslVal = document.getElementById('hslVal');
+        const resetBtn = document.getElementById('resetBtn');
+
+        function showError(msg) {
+            statusMsg.textContent = msg;
+            statusMsg.classList.remove('hidden');
+        }
+
+        function hideError() {
+            statusMsg.classList.add('hidden');
+        }
+
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h = 0, s = 0, l = (max + min) / 2;
+            if (max !== min) {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+                else if (max === g) h = ((b - r) / d + 2) / 6;
+                else h = ((r - g) / d + 4) / 6;
+            }
+            return `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+        }
+
+        function updateColorUI(r, g, b) {
+            const hex = rgbToHex(r, g, b);
+            const rgb = `rgb(${r}, ${g}, ${b})`;
+            const hsl = rgbToHsl(r, g, b);
+            swatchBox.style.background = hex;
+            hexVal.textContent = hex;
+            rgbVal.textContent = rgb;
+            hslVal.textContent = hsl;
+        }
+
+        function samplePixel(clientX, clientY) {
+            const rect = pickerCanvas.getBoundingClientRect();
+            const scaleX = pickerCanvas.width / rect.width;
+            const scaleY = pickerCanvas.height / rect.height;
+            const x = Math.max(0, Math.min(pickerCanvas.width - 1, Math.floor((clientX - rect.left) * scaleX)));
+            const y = Math.max(0, Math.min(pickerCanvas.height - 1, Math.floor((clientY - rect.top) * scaleY)));
+            const [r, g, b] = ctx.getImageData(x, y, 1, 1).data;
+            updateColorUI(r, g, b);
+        }
+
+        function loadFile(fileList) {
+            hideError();
+            const file = Array.from(fileList || []).shift();
+            if (!file) return;
+            if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+                showError('Please select a valid JPG, PNG, or WebP image file.');
+                return;
+            }
+
+            const objUrl = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                pickerCanvas.width = img.naturalWidth;
+                pickerCanvas.height = img.naturalHeight;
+                ctx.drawImage(img, 0, 0);
+                URL.revokeObjectURL(objUrl);
+
+                dropZone.classList.add('hidden');
+                editorSection.classList.remove('hidden');
+
+                const [r, g, b] = ctx.getImageData(Math.floor(img.naturalWidth / 2), Math.floor(img.naturalHeight / 2), 1, 1).data;
+                updateColorUI(r, g, b);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(objUrl);
+                showError('Could not read that image file.');
+            };
+            img.src = objUrl;
+        }
+
+        pickerCanvas.addEventListener('click', e => samplePixel(e.clientX, e.clientY));
+        pickerCanvas.addEventListener('pointerdown', e => samplePixel(e.clientX, e.clientY));
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetEl = document.getElementById(btn.dataset.target);
+                if (!targetEl) return;
+                navigator.clipboard.writeText(targetEl.textContent).then(() => {
+                    const orig = btn.textContent;
+                    btn.textContent = 'Copied!';
+                    setTimeout(() => { btn.textContent = orig; }, 1200);
+                });
+            });
+        });
+
+        resetBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            pickerCanvas.width = 0;
+            pickerCanvas.height = 0;
+            editorSection.classList.add('hidden');
+            dropZone.classList.remove('hidden');
+            hideError();
+        });
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => loadFile(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => loadFile(e.dataTransfer.files));
+    </script>
+
+</body>
+</html>

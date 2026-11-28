@@ -1331,6 +1331,25 @@ const upload = multer({ dest: uploadDir });
 //     next();
 // });
 
+// app.use((req, res, next) => {
+//     if (req.method === 'GET' && (req.path === '/' || req.path.endsWith('.html'))) {
+//         const relPath = req.path === '/' ? 'index.html' : req.path.replace(/^\/+/, '');
+//         const filePath = path.join(__dirname, relPath);
+
+//         if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+//             let html = fs.readFileSync(filePath, 'utf8');
+//             if (html.includes('</head>') && !html.includes('/wide-layout.css')) {
+//                 html = html.replace('</head>', '    <link rel="stylesheet" href="/wide-layout.css">\n</head>');
+//             }
+//             if (relPath !== 'index.html' && html.includes('</body>') && !html.includes('/stars-bg.js')) {
+//                 html = html.replace('</body>', '    <script src="/stars-bg.js" defer></script>\n</body>');
+//             }
+//             return res.type('html').send(html);
+//         }
+//     }
+//     next();
+// });
+
 app.use((req, res, next) => {
     if (req.method === 'GET' && (req.path === '/' || req.path.endsWith('.html'))) {
         const relPath = req.path === '/' ? 'index.html' : req.path.replace(/^\/+/, '');
@@ -1341,6 +1360,9 @@ app.use((req, res, next) => {
             if (html.includes('</head>') && !html.includes('/wide-layout.css')) {
                 html = html.replace('</head>', '    <link rel="stylesheet" href="/wide-layout.css">\n</head>');
             }
+            if (html.includes('</body>') && !html.includes('/shared/header.js')) {
+                html = html.replace('</body>', '    <script src="/shared/header.js" defer></script>\n</body>');
+            }
             if (relPath !== 'index.html' && html.includes('</body>') && !html.includes('/stars-bg.js')) {
                 html = html.replace('</body>', '    <script src="/stars-bg.js" defer></script>\n</body>');
             }
@@ -1349,6 +1371,7 @@ app.use((req, res, next) => {
     }
     next();
 });
+
 
 
 app.get('/favicon.ico', (req, res) => res.status(204).end());
