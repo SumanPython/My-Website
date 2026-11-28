@@ -94,38 +94,40 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
     animation-delay: var(--delay, 0s);
 }
 
-/* Full-Screen Edge-to-Edge Scrolling Marquee Banner */
+/* Green side-by-side scrolling announcement banner */
 .welcome-banner-wrap {
     width: 100%;
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), rgba(102, 162, 255, 0.12));
-    border-bottom: 1px solid rgba(52, 211, 153, 0.25);
-    padding: 10px 0;
-    overflow: hidden;
-    position: relative;
-    white-space: nowrap;
+    background: #0d1729;
+    border-bottom: 1px solid #263a5c;
+    padding: 7px 0;
     margin-bottom: 25px;
+    position: relative;
     z-index: 3;
-}
-
-@keyframes marqueeScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
-.welcome-marquee {
-    display: inline-block;
-    white-space: nowrap;
-    animation: marqueeScroll 25s linear infinite;
+    overflow: hidden;
+    color: #34d399;
     font-size: 13px;
-    color: #e6edf7;
+    line-height: 1.45;
 }
-
-.welcome-banner-wrap:hover .welcome-marquee {
-    animation-play-state: paused;
+.banner-scroll-track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    will-change: transform;
+    animation: banner-scroll 36s linear infinite;
 }
-
-.welcome-banner-wrap strong { color: #34d399; font-weight: 700; }
-.welcome-sep { color: #5a6e8e; margin: 0 24px; }
+.banner-scroll-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 4rem;
+    padding-right: 4rem;
+}
+.banner-scroll-group span { color: #34d399; white-space: nowrap; }
+.welcome-banner-wrap strong { color: #4ade80; font-weight: 700; }
+@keyframes banner-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.welcome-banner-wrap:hover .banner-scroll-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .banner-scroll-track { animation: none; } }
+@media(max-width:480px){ .welcome-banner-wrap { padding: 6px 0; font-size: 12px; } .banner-scroll-group { gap: 2rem; padding-right: 2rem; } .banner-scroll-track { animation-duration: 30s; } }
 
 .hero {
     text-align: center;
@@ -655,18 +657,20 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <a class="brand" href="index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">Online Tool Collection</span></a>
 </div>
 </header>
-<!-- Full-Width Edge-to-Edge Scrolling Marquee Banner -->
-<div class="welcome-banner-wrap" role="note">
-<div class="welcome-marquee">
-<span>👋 Welcome! We're new — share your feedback in the comments</span>
-<span class="welcome-sep">•</span>
-<span>🔒 <strong>Privacy-Conscious Processing</strong> (Processing method clearly labeled for each tool)</span>
-<span class="welcome-sep">•</span>
-<span>👋 Welcome! We're new — share your feedback in the comments</span>
-<span class="welcome-sep">•</span>
-<span>🔒 <strong>Privacy-Conscious Processing</strong> (Processing method clearly labeled for each tool)</span>
+<!-- Single-row, continuous green scrolling welcome and privacy messages -->
+<div class="welcome-banner-wrap" role="note" aria-label="Welcome and privacy messages">
+  <div class="banner-scroll-track">
+    <div class="banner-scroll-group">
+      <span>👋 <strong>We're New Here!</strong> New tools are added regularly. Have suggestions or feedback? Leave us a comment!</span>
+      <span>🔒 <strong>Your Privacy Matters</strong> — Your files are not saved on our server. Processing methods are indicated for each tool.</span>
+    </div>
+    <div class="banner-scroll-group" aria-hidden="true">
+      <span>👋 <strong>We're New Here!</strong> New tools are added regularly. Have suggestions or feedback? Leave us a comment!</span>
+      <span>🔒 <strong>Your Privacy Matters</strong> — Your files are not saved on our server. Processing methods are indicated for each tool.</span>
+    </div>
+  </div>
 </div>
-</div>
+
 <main class="container">
 <section class="hero">
 <h1>Online Tool Collection</h1>
