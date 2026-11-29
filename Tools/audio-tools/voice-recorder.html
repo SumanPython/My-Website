@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Online Voice Recorder — Record Microphone Audio Free | OnlineToolCollection</title>
+<meta name="description" content="Record audio directly from your microphone with real-time waveform feedback and save as audio files instantly in your browser. 100% free, private, and secure with zero server uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://allinone-utilities.com/Tools/audio-tools/voice-recorder.html">
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Online Voice Recorder — Record Microphone Audio Free | Online Tool Collection">
+<meta property="og:description" content="Record voice memos, podcasts, and microphone audio with live waveform visualization 100% locally in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/audio-tools/voice-recorder.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my voice recordings uploaded to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All microphone capture, waveform rendering, and audio encoding happen 100% client-side inside your browser memory using standard Web Audio and MediaRecorder APIs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pause and resume while recording?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! You can pause your recording at any time and resume seamlessly without creating multiple fragmented audio clips."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What audio format can I download my recording in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once you stop recording, you can preview your audio track immediately and download it directly to your device as a standard WAV or WebM audio file."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(192, 132, 252, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(168, 85, 247, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(192, 132, 252, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav { display: flex; gap: 24px; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #c084fc; }
+
+/* Main Container matching jwt-decoder.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #c084fc;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Recorder Studio Box */
+.recorder-box {
+    background: #0c162b;
+    border: 2px dashed #c084fc;
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 18px;
+    transition: 0.2s;
+}
+.recorder-box.recording {
+    border-style: solid;
+    border-color: #f87171;
+    background: #141830;
+}
+
+.timer-display {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 42px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #9aabc4;
+    margin-bottom: 18px;
+}
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #64748b;
+}
+.status-dot.live {
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444;
+    animation: pulse 1.2s infinite;
+}
+.status-dot.paused {
+    background: #f59e0b;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.25); }
+}
+
+canvas#waveformCanvas {
+    width: 100%;
+    max-width: 780px;
+    height: 120px;
+    background: #080d1b;
+    border: 1px solid #1d2940;
+    border-radius: 14px;
+    display: block;
+    margin: 0 auto 20px auto;
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+}
+
+button {
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: bold;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #304968;
+    background: #18253c;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 44px;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+button:hover:not(:disabled) {
+    border-color: #c084fc;
+    background: #233554;
+    color: #fff;
+}
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.record-btn {
+    background: #7c3aed;
+    color: white;
+    border: none;
+}
+.record-btn:hover:not(:disabled) {
+    background: #9333ea;
+}
+.stop-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+}
+.stop-btn:hover:not(:disabled) {
+    background: #ef4444;
+}
+
+/* Playback & Saved Recordings Pane */
+.recordings-pane {
+    display: none;
+    background: #0c162b;
+    border: 1px solid #263a5c;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 18px;
+}
+.recordings-pane.active {
+    display: block;
+}
+.recordings-pane h3 {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.clip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.clip-card {
+    background: #131c31;
+    border: 1px solid #263a5c;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.clip-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.clip-title {
+    font-weight: bold;
+    color: #c084fc;
+    font-size: 14.5px;
+}
+.clip-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+audio {
+    width: 100%;
+    height: 38px;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* Status / Result Box */
+.result-box {
+    margin-top: 18px;
+    padding: 15px 18px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    display: none;
+}
+.result-valid {
+    display: block;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #34d399;
+}
+.result-invalid {
+    display: block;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    color: #f87171;
+}
+.result-title {
+    font-weight: bold;
+    font-size: 15.5px;
+    margin-bottom: 4px;
+}
+.result-meta {
+    font-size: 13.5px;
+    opacity: 0.92;
+}
+
+/* Informational SEO & Card Sections */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #c084fc; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #c084fc; }
+
+@media(min-width: 640px) {
+    .header-inner { padding: 24px 35px; }
+    .brand { font-size: 28px; }
+    .tool-header h1 { font-size: 38px; }
+    .btn-group { width: auto; }
+    button { flex: unset; min-width: 145px; }
+}
+@media(max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+    .timer-display { font-size: 34px; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#audio-tools">Audio Tools</a>
+        <span>/</span>
+        <span>Online Voice Recorder</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Online Voice Recorder</h1>
+        <p>Record audio directly from your microphone with waveform feedback and save as audio files.</p>
+    </div>
+
+    <div class="recorder-box" id="recorderBox">
+        <div class="timer-display" id="timerDisplay">00:00</div>
+        <div class="status-indicator">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Ready to record</span>
+        </div>
+
+        <canvas id="waveformCanvas" width="780" height="120"></canvas>
+
+        <div class="toolbar">
+            <div class="btn-group">
+                <button class="record-btn" id="startBtn">🎙️ Start Recording</button>
+                <button id="pauseBtn" disabled>⏸️ Pause</button>
+                <button class="stop-btn" id="stopBtn" disabled>⏹️ Stop &amp; Save</button>
+                <button id="clearBtn">🗑️ Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultBox" class="result-box"></div>
+
+    <div class="recordings-pane" id="recordingsPane">
+        <h3>Recorded Audio Clips (<span id="clipCount">0</span>)</h3>
+        <div class="clip-list" id="clipList"></div>
+    </div>
+
+    <!-- Informational SEO Section (350+ words) -->
+    <div class="info-block">
+        <h2>Why Use an Online Voice Recorder?</h2>
+        <p>
+            Capturing spoken thoughts, lecture notes, podcast segments, or quick vocal melodies shouldn't require installing bloated desktop recording suites or creating online accounts. Online Tool Collection's free <strong>Online Voice Recorder</strong> turns any modern desktop or mobile web browser into an instant, zero-latency recording studio with live acoustic waveform visualization.
+        </p>
+        <p>
+            Powered by native HTML5 <code>MediaRecorder</code> and Web Audio APIs, our recorder captures crystal-clear microphone input directly inside your local browser memory. You can pause and resume sessions seamlessly, monitor input levels on the real-time oscilloscope waveform, play back recordings immediately, and save high-quality WAV audio files directly to your device. Because zero audio data is ever transmitted over the internet, your confidential voice memos, interviews, and personal recordings stay 100% private.
+        </p>
+
+        <h3>Key Features of Our Browser Voice Recorder</h3>
+        <ul>
+            <li><strong>Real-Time Waveform Feedback:</strong> Visualizes microphone frequency and volume dynamics live as you speak or sing.</li>
+            <li><strong>Pause &amp; Resume Support:</strong> Pause mid-session to collect your thoughts and resume into a single continuous track.</li>
+            <li><strong>Instant Playback &amp; Export:</strong> Review recorded clips with built-in audio controls and download clean WAV files with one click.</li>
+            <li><strong>100% Client-Side Privacy:</strong> Zero server uploads guarantee complete confidentiality for sensitive notes and meetings.</li>
+        </ul>
+
+        <h3>Common Use Cases for Microphone Recording</h3>
+        <p>
+            Students and researchers use browser voice recorders to capture study summaries and language pronunciation drills. Content creators and podcasters record voiceovers, script drafts, and quick audio intros without launching heavy digital audio workstations. Musicians also rely on instant browser recording to capture song ideas and acoustic riffs before they slip away.
+        </p>
+    </div>
+
+    <!-- Related Audio & Document Utilities -->
+    <div class="info-block">
+        <h2>Related Audio &amp; Document Utilities</h2>
+        <div class="related-tools">
+            <a href="mp4-to-mp3.html" class="related-link">
+                <strong>MP4 to MP3 Converter &rarr;</strong>
+                <span>Extract high-quality MP3 audio tracks from MP4 video files.</span>
+            </a>
+            <a href="audio-speed-changer.html" class="related-link">
+                <strong>Audio Speed Changer &rarr;</strong>
+                <span>Speed up or slow down audio playback rate and tempo.</span>
+            </a>
+            <a href="../pdf-tools/merge-pdf.html" class="related-link">
+                <strong>Merge PDF Files &rarr;</strong>
+                <span>Combine multiple PDF documents into one file in your browser.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are my voice recordings uploaded to any server?</h3>
+            <p>No. All microphone capture, waveform rendering, and audio encoding happen 100% client-side inside your browser memory using standard Web Audio and MediaRecorder APIs.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I pause and resume while recording?</h3>
+            <p>Yes! You can pause your recording at any time and resume seamlessly without creating multiple fragmented audio clips.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>What audio format can I download my recording in?</h3>
+            <p>Once you stop recording, you can preview your audio track immediately and download it directly to your device as a standard WAV audio file.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure audio &amp; document tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field (matching jwt-decoder.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Client-Side Voice Recorder & Waveform Logic
+    const recorderBox = document.getElementById("recorderBox");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const canvas = document.getElementById("waveformCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const startBtn = document.getElementById("startBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    const resultBox = document.getElementById("resultBox");
+    const recordingsPane = document.getElementById("recordingsPane");
+    const clipCount = document.getElementById("clipCount");
+    const clipList = document.getElementById("clipList");
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioContext = null;
+    let analyser = null;
+    let micStream = null;
+    let animationId = null;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let isPaused = false;
+    let clips = [];
+
+    function showResult(isValid, title, meta = "") {
+        resultBox.className = `result-box ${isValid ? "result-valid" : "result-invalid"}`;
+        resultBox.innerHTML = `
+            <div class="result-title">${title}</div>
+            ${meta ? `<div class="result-meta">${meta}</div>` : ""}
+        `;
+    }
+
+    function drawIdleWave() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#263a5c";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height / 2);
+        ctx.lineTo(canvas.width, canvas.height / 2);
+        ctx.stroke();
+    }
+    drawIdleWave();
+
+    function drawLiveWave() {
+        if (!analyser) return;
+        animationId = requestAnimationFrame(drawLiveWave);
+        const bufferLength = analyser.frequencyBinCount;
+        const dataArray = new Uint8Array(bufferLength);
+        analyser.getByteTimeDomainData(dataArray);
+
+        ctx.fillStyle = "#080d1b";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = isPaused ? "#f59e0b" : "#c084fc";
+        ctx.beginPath();
+
+        const sliceWidth = canvas.width / bufferLength;
+        let x = 0;
+
+        for (let i = 0; i < bufferLength; i++) {
+            const v = dataArray[i] / 128.0;
+            const y = (v * canvas.height) / 2;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+            x += sliceWidth;
+        }
+        ctx.lineTo(canvas.width, canvas.height / 2);
+        ctx.stroke();
+    }
+
+    function formatTime(sec) {
+        const mins = Math.floor(sec / 60).toString().padStart(2, "0");
+        const secs = (sec % 60).toString().padStart(2, "0");
+        return `${mins}:${secs}`;
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!isPaused) {
+                elapsedSeconds++;
+                timerDisplay.textContent = formatTime(elapsedSeconds);
+            }
+        }, 1000);
+    }
+
+    // Encode AudioBuffer to standard PCM WAV Blob
+    function audioBufferToWav(buffer) {
+        const numOfChan = buffer.numberOfChannels;
+        const length = buffer.length * numOfChan * 2 + 44;
+        const outBuffer = new ArrayBuffer(length);
+        const view = new DataView(outBuffer);
+        const channels = [];
+        let sample = 0;
+        let offset = 0;
+        let pos = 0;
+
+        function setUint16(data) { view.setUint16(pos, data, true); pos += 2; }
+        function setUint32(data) { view.setUint32(pos, data, true); pos += 4; }
+
+        setUint32(0x46464952); // "RIFF"
+        setUint32(length - 8);
+        setUint32(0x45564157); // "WAVE"
+        setUint32(0x20746d66); // "fmt "
+        setUint32(16);
+        setUint16(1); // PCM
+        setUint16(numOfChan);
+        setUint32(buffer.sampleRate);
+        setUint32(buffer.sampleRate * 2 * numOfChan);
+        setUint16(numOfChan * 2);
+        setUint16(16);
+        setUint32(0x61746164); // "data"
+        setUint32(length - pos - 4);
+
+        for (let i = 0; i < numOfChan; i++) channels.push(buffer.getChannelData(i));
+
+        while (pos < length) {
+            for (let i = 0; i < numOfChan; i++) {
+                sample = Math.max(-1, Math.min(1, channels[i][offset]));
+                sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0;
+                view.setInt16(pos, sample, true);
+                pos += 2;
+            }
+            offset++;
+        }
+        return new Blob([outBuffer], { type: "audio/wav" });
+    }
+
+    startBtn.addEventListener("click", async () => {
+        try {
+            resultBox.className = "result-box";
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const source = audioContext.createMediaStreamSource(micStream);
+            analyser = audioContext.createAnalyser();
+            analyser.fftSize = 2048;
+            source.connect(analyser);
+
+            audioChunks = [];
+            mediaRecorder = new MediaRecorder(micStream);
+
+            mediaRecorder.ondataavailable = (e) => {
+                if (e.data.size > 0) audioChunks.push(e.data);
+            };
+
+            mediaRecorder.onstop = async () => {
+                const rawBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType });
+                const durationLabel = formatTime(elapsedSeconds);
+                let finalBlob = rawBlob;
+                let ext = "webm";
+
+                try {
+                    const arrayBuf = await rawBlob.arrayBuffer();
+                    const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const audioBuf = await decodeCtx.decodeAudioData(arrayBuf);
+                    finalBlob = audioBufferToWav(audioBuf);
+                    ext = "wav";
+                    decodeCtx.close();
+                } catch (_) {
+                    // Fallback to native browser recording format if WAV conversion is unavailable
+                }
+
+                const url = URL.createObjectURL(finalBlob);
+                const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                clips.unshift({
+                    title: `Voice Recording (${timestamp}) — ${durationLabel}`,
+                    filename: `voice-recording-${Date.now()}.${ext}`,
+                    url
+                });
+                renderClips();
+                showResult(true, "✅ Recording Saved Locally", `Duration: ${durationLabel} • Ready to preview or download as .${ext.toUpperCase()}`);
+            };
+
+            mediaRecorder.start();
+            elapsedSeconds = 0;
+            isPaused = false;
+            timerDisplay.textContent = "00:00";
+            startTimer();
+            drawLiveWave();
+
+            recorderBox.classList.add("recording");
+            statusDot.className = "status-dot live";
+            statusText.textContent = "Recording live from microphone...";
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            pauseBtn.textContent = "⏸️ Pause";
+            stopBtn.disabled = false;
+        } catch (err) {
+            showResult(false, "❌ Microphone Access Denied", "Please allow microphone permission in your browser settings to record audio.");
+        }
+    });
+
+    pauseBtn.addEventListener("click", () => {
+        if (!mediaRecorder) return;
+        if (!isPaused) {
+            mediaRecorder.pause();
+            isPaused = true;
+            statusDot.className = "status-dot paused";
+            statusText.textContent = "Recording paused";
+            pauseBtn.textContent = "▶️ Resume";
+        } else {
+            mediaRecorder.resume();
+            isPaused = false;
+            statusDot.className = "status-dot live";
+            statusText.textContent = "Recording live from microphone...";
+            pauseBtn.textContent = "⏸️ Pause";
+        }
+    });
+
+    stopBtn.addEventListener("click", () => {
+        if (!mediaRecorder) return;
+        mediaRecorder.stop();
+        clearInterval(timerInterval);
+        cancelAnimationFrame(animationId);
+
+        if (micStream) micStream.getTracks().forEach(t => t.stop());
+        if (audioContext) audioContext.close();
+        analyser = null;
+
+        recorderBox.classList.remove("recording");
+        statusDot.className = "status-dot";
+        statusText.textContent = "Ready to record";
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+        pauseBtn.textContent = "⏸️ Pause";
+        stopBtn.disabled = true;
+        drawIdleWave();
+    });
+
+    function renderClips() {
+        if (clips.length === 0) {
+            recordingsPane.classList.remove("active");
+            return;
+        }
+        recordingsPane.classList.add("active");
+        clipCount.textContent = clips.length;
+        clipList.innerHTML = clips.map((clip, idx) => `
+            <div class="clip-card">
+                <div class="clip-top">
+                    <span class="clip-title">🎙️ ${clip.title}</span>
+                    <div class="clip-actions">
+                        <a href="${clip.url}" download="${clip.filename}" style="padding: 6px 14px; font-size: 13px; font-weight: bold; border-radius: 10px; background: #7c3aed; color: #fff; text-decoration: none;">📥 Download</a>
+                        <button onclick="deleteClip(${idx})" style="padding: 6px 10px; font-size: 13px; min-height: unset; flex: unset; color: #f87171; border-color: rgba(248,113,113,0.3);">✕</button>
+                    </div>
+                </div>
+                <audio controls src="${clip.url}"></audio>
+            </div>
+        `).join("");
+    }
+
+    window.deleteClip = function(idx) {
+        URL.revokeObjectURL(clips[idx].url);
+        clips.splice(idx, 1);
+        renderClips();
+    };
+
+    clearBtn.addEventListener("click", () => {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+            stopBtn.click();
+        }
+        clips.forEach(c => URL.revokeObjectURL(c.url));
+        clips = [];
+        renderClips();
+        elapsedSeconds = 0;
+        timerDisplay.textContent = "00:00";
+        resultBox.className = "result-box";
+        resultBox.innerHTML = "";
+        drawIdleWave();
+    });
+</script>
+
+</body>
+</html>

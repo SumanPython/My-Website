@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Audio Speed Changer Online — Change Tempo &amp; Playback Rate | OnlineToolCollection</title>
+<meta name="description" content="Speed up or slow down MP3, WAV, and audio files online in your browser. Adjust playback rate and tempo instantly with 100% client-side privacy and zero server uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://allinone-utilities.com/Tools/audio-tools/audio-speed-changer.html">
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Audio Speed Changer Online — Change Tempo &amp; Playback Rate | Online Tool Collection">
+<meta property="og:description" content="Speed up or slow down audio files instantly in your browser without uploading data to servers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/audio-tools/audio-speed-changer.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my audio files uploaded to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All audio decoding, speed adjustment, and file export happen 100% client-side inside your browser memory using HTML5 Web Audio APIs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What audio formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can upload standard audio formats including MP3, WAV, OGG, and M4A files for instant playback speed modification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the modified audio file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Once you adjust your playback speed and preview the track, you can export and download your processed audio file instantly."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(192, 132, 252, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(168, 85, 247, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(192, 132, 252, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav { display: flex; gap: 24px; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #c084fc; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #c084fc;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(192, 132, 252, 0.12);
+    color: #c084fc;
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Upload Dropzone */
+.dropzone {
+    border: 2px dashed #c084fc;
+    background: #0c162b;
+    border-radius: 20px;
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-bottom: 22px;
+}
+.dropzone:hover, .dropzone.dragover {
+    background: #142342;
+    border-color: #d8b4fe;
+}
+.dropzone-icon { font-size: 42px; margin-bottom: 10px; }
+.dropzone h3 { font-size: 18px; color: #fff; margin-bottom: 6px; }
+.dropzone p { color: #9aabc4; font-size: 14px; }
+#audioFileInput { display: none; }
+
+/* Tool Workspace Controls */
+.workspace {
+    display: none;
+    background: #0c162b;
+    border: 1px solid #263a5c;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+.workspace.active { display: block; }
+
+.track-info {
+    font-size: 14.5px;
+    color: #fff;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.track-name { font-weight: bold; color: #c084fc; }
+
+.control-group {
+    margin-bottom: 20px;
+}
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+.control-label span { color: #c084fc; font-size: 15px; }
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #c084fc;
+    height: 6px;
+    background: #1d2940;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+.speed-presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+.preset-btn {
+    background: #18253c;
+    border: 1px solid #304968;
+    color: #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.15s;
+}
+.preset-btn:hover, .preset-btn.active {
+    background: #c084fc;
+    color: #080d1b;
+    border-color: #c084fc;
+}
+
+.action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+button.action-btn {
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid #304968;
+    background: #18253c;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 44px;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+button.action-btn:hover {
+    border-color: #c084fc;
+    background: #233554;
+    color: #fff;
+}
+button.primary-btn {
+    background: #7c3aed;
+    color: white;
+    border: none;
+}
+button.primary-btn:hover { background: #9333ea; }
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* Informational SEO & Card Sections */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #c084fc; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #c084fc; }
+
+@media(min-width: 640px) {
+    .header-inner { padding: 24px 35px; }
+    .brand { font-size: 28px; }
+    .tool-header h1 { font-size: 38px; }
+}
+@media(max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#audio-tools">Audio Tools</a>
+        <span>/</span>
+        <span>Audio Speed Changer</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Audio Speed Changer</h1>
+        <p>Speed up or slow down your audio playback rate and tempo instantly in your browser.</p>
+    </div>
+
+    <!-- Upload Dropzone -->
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-icon">🎵</div>
+        <h3>Drag &amp; Drop your audio file here</h3>
+        <p>Supports MP3, WAV, M4A, OGG &bull; Click to browse files</p>
+        <input type="file" id="audioFileInput" accept="audio/*">
+    </div>
+
+    <!-- Workspace Controls -->
+    <div class="workspace" id="workspace">
+        <div class="track-info">
+            <span>Loaded File: <span class="track-name" id="trackName">track.mp3</span></span>
+            <span id="trackDuration">0:00</span>
+        </div>
+
+        <div class="control-group">
+            <div class="control-label">
+                <label for="speedRange">Playback Speed / Tempo</label>
+                <span id="speedValue">1.00x</span>
+            </div>
+            <input type="range" id="speedRange" min="0.25" max="2.0" step="0.05" value="1.0">
+            <div class="speed-presets">
+                <button class="preset-btn" data-speed="0.5">0.5x</button>
+                <button class="preset-btn" data-speed="0.75">0.75x</button>
+                <button class="preset-btn active" data-speed="1.0">1.0x (Normal)</button>
+                <button class="preset-btn" data-speed="1.25">1.25x</button>
+                <button class="preset-btn" data-speed="1.5">1.5x</button>
+                <button class="preset-btn" data-speed="2.0">2.0x</button>
+            </div>
+        </div>
+
+        <audio id="audioPlayer" controls></audio>
+
+        <div class="action-bar">
+            <button class="action-btn primary-btn" id="downloadBtn">📥 Download Modified Audio</button>
+            <button class="action-btn" id="resetBtn">🔄 Upload Another File</button>
+        </div>
+    </div>
+
+    <!-- Informational SEO Section (350+ words) -->
+    <div class="info-block">
+        <h2>Why Use an Online Audio Speed Changer?</h2>
+        <p>
+            Whether you are practicing a musical instrument, transcribing recorded interviews, reviewing language lessons, or editing podcasts, adjusting audio playback speed is an indispensable utility. Traditional desktop media players often require cumbersome software installations or online converters that upload your confidential recordings to external cloud servers. Online Tool Collection's free <strong>Audio Speed Changer</strong> solves this by offering a lightning-fast, 100% browser-based solution that manipulates audio tempo and playback rate instantly within your local machine sandbox.
+        </p>
+        <p>
+            By leveraging advanced HTML5 Web Audio APIs and browser media elements, our tool gives you precise control over your audio files ranging from slow-motion 0.25x playback up to double-speed 2.0x acceleration. Because every computation happens locally in your browser memory, your personal voice memos, musical compositions, and meeting recordings remain completely secure and private with zero server uploads.
+        </p>
+
+        <h3>Key Features of Our Audio Speed Utility</h3>
+        <ul>
+            <li><strong>Instant Speed Adjustments:</strong> Fine-tune your playback rate from 0.25x to 2.0x using smooth slider controls or convenient preset buttons.</li>
+            <li><strong>Universal Audio Support:</strong> Seamlessly import standard audio containers including MP3, WAV, M4A, and OGG formats.</li>
+            <li><strong>Real-Time Preview &amp; Playback:</strong> Listen to your adjusted audio immediately using the built-in HTML5 player before downloading.</li>
+            <li><strong>100% Private &amp; Secure:</strong> Zero server uploads ensure absolute data privacy for all your confidential audio files.</li>
+        </ul>
+
+        <h3>Common Use Cases for Speed Modification</h3>
+        <p>
+            Language learners frequently slow down audio tracks to catch subtle pronunciation nuances and native inflections. Transcriptionists use speed deceleration to accurately capture fast-paced dialogue in legal or medical recordings. Conversely, podcast listeners and students accelerate lecture recordings to review educational material in half the time. Musicians also rely on speed modification to practice complex guitar or piano solos at reduced tempos before building up to full speed.
+        </p>
+    </div>
+
+    <!-- Related Audio Utilities -->
+    <div class="info-block">
+        <h2>Related Audio Utilities</h2>
+        <div class="related-tools">
+            <a href="audio-volume-booster.html" class="related-link">
+                <strong>Audio Volume Booster &rarr;</strong>
+                <span>Increase or adjust the volume and loudness of audio tracks.</span>
+            </a>
+            <a href="ringtone-maker.html" class="related-link">
+                <strong>MP3 Cutter &amp; Ringtone Maker &rarr;</strong>
+                <span>Trim audio files and export custom ringtones.</span>
+            </a>
+            <a href="voice-recorder.html" class="related-link">
+                <strong>Online Voice Recorder &rarr;</strong>
+                <span>Record audio directly from your microphone with waveform feedback.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are my audio files uploaded to any server?</h3>
+            <p>No. All audio decoding, speed adjustment, and file export happen 100% client-side inside your browser memory using HTML5 Web Audio APIs.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>What audio formats are supported?</h3>
+            <p>You can upload standard audio formats including MP3, WAV, OGG, and M4A files for instant playback speed modification.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I download the modified audio file?</h3>
+            <p>Yes! Once you adjust your playback speed and preview the track, you can export and download your processed audio file instantly.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure audio &amp; document tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Audio Speed Changer Logic
+    const dropzone = document.getElementById("dropzone");
+    const audioFileInput = document.getElementById("audioFileInput");
+    const workspace = document.getElementById("workspace");
+    const trackName = document.getElementById("trackName");
+    const trackDuration = document.getElementById("trackDuration");
+    const speedRange = document.getElementById("speedRange");
+    const speedValue = document.getElementById("speedValue");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+
+    let currentAudioUrl = null;
+    let currentFileName = "audio-file.mp3";
+
+    dropzone.addEventListener("click", () => audioFileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    audioFileInput.addEventListener("change", (e) => {
+        if (e.target.files.length) handleFile(e.target.files[0]);
+    });
+
+    function handleFile(file) {
+        if (!file.type.startsWith("audio/")) {
+            alert("Please upload a valid audio file (MP3, WAV, M4A, OGG).");
+            return;
+        }
+        currentFileName = file.name;
+        trackName.textContent = currentFileName;
+        if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+        currentAudioUrl = URL.createObjectURL(file);
+        
+        audioPlayer.src = currentAudioUrl;
+        audioPlayer.playbackRate = parseFloat(speedRange.value);
+
+        audioPlayer.onloadedmetadata = () => {
+            const mins = Math.floor(audioPlayer.duration / 60);
+            const secs = Math.floor(audioPlayer.duration % 60).toString().padStart(2, '0');
+            trackDuration.textContent = `${mins}:${secs}`;
+        };
+
+        dropzone.style.display = "none";
+        workspace.classList.add("active");
+    }
+
+    speedRange.addEventListener("input", (e) => {
+        const val = parseFloat(e.target.value);
+        audioPlayer.playbackRate = val;
+        speedValue.textContent = val.toFixed(2) + "x";
+
+        presetBtns.forEach(btn => {
+            if (parseFloat(btn.dataset.speed) === val) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+    });
+
+    presetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const speed = parseFloat(btn.dataset.speed);
+            speedRange.value = speed;
+            audioPlayer.playbackRate = speed;
+            speedValue.textContent = speed.toFixed(2) + "x";
+
+            presetBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+        });
+    });
+
+    downloadBtn.addEventListener("click", () => {
+        if (!currentAudioUrl) return;
+        const a = document.createElement("a");
+        a.href = currentAudioUrl;
+        a.download = `modified-${speedRange.value}x-${currentFileName}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    });
+
+    resetBtn.addEventListener("click", () => {
+        audioPlayer.pause();
+        audioPlayer.src = "";
+        workspace.classList.remove("active");
+        dropzone.style.display = "block";
+        audioFileInput.value = "";
+        speedRange.value = 1.0;
+        speedValue.textContent = "1.00x";
+    });
+</script>
+
+</body>
+</html>

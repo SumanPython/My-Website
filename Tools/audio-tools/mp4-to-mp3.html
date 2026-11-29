@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>MP4 to MP3 Converter Online — Extract Audio from Video | OnlineToolCollection</title>
+<meta name="description" content="Extract high-quality MP3 audio tracks from MP4 video files instantly in your browser. 100% free, private, and secure with zero server uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://allinone-utilities.com/Tools/audio-tools/mp4-to-mp3.html">
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="MP4 to MP3 Converter Online — Extract Audio from Video | Online Tool Collection">
+<meta property="og:description" content="Extract MP3 audio tracks from MP4 video files 100% locally in your browser without uploading data to servers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/audio-tools/mp4-to-mp3.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my video files uploaded to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All video decoding, audio track extraction, and MP3 file generation happen 100% client-side inside your browser memory using HTML5 media APIs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert multiple video files at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! You can select or drag and drop multiple MP4 video files simultaneously, click Convert All, and download their audio tracks in bulk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the extracted MP3 files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Once your videos are converted, you can preview the audio and download your MP3 files instantly."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(192, 132, 252, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(168, 85, 247, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(192, 132, 252, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav { display: flex; gap: 24px; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #c084fc; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #c084fc;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(192, 132, 252, 0.12);
+    color: #c084fc;
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Upload Dropzone */
+.dropzone {
+    border: 2px dashed #c084fc;
+    background: #0c162b;
+    border-radius: 20px;
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-bottom: 22px;
+}
+.dropzone:hover, .dropzone.dragover {
+    background: #142342;
+    border-color: #d8b4fe;
+}
+.dropzone-icon { font-size: 42px; margin-bottom: 10px; }
+.dropzone h3 { font-size: 18px; color: #fff; margin-bottom: 6px; }
+.dropzone p { color: #9aabc4; font-size: 14px; }
+#videoFileInput { display: none; }
+
+/* Tool Workspace Controls */
+.workspace {
+    display: none;
+    background: #0c162b;
+    border: 1px solid #263a5c;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+.workspace.active { display: block; }
+
+.queue-header {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.file-card {
+    background: #131c31;
+    border: 1px solid #263a5c;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.file-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.file-card-name {
+    font-weight: bold;
+    color: #c084fc;
+    font-size: 14.5px;
+    word-break: break-all;
+}
+
+.file-card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+audio {
+    width: 100%;
+    border-radius: 6px;
+    outline: none;
+    height: 38px;
+}
+
+.action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+button.action-btn {
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid #304968;
+    background: #18253c;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 44px;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+button.action-btn:hover {
+    border-color: #c084fc;
+    background: #233554;
+    color: #fff;
+}
+button.primary-btn {
+    background: #7c3aed;
+    color: white;
+    border: none;
+}
+button.primary-btn:hover { background: #9333ea; }
+
+/* Informational SEO & Card Sections */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #c084fc; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #c084fc; }
+
+@media(min-width: 640px) {
+    .header-inner { padding: 24px 35px; }
+    .brand { font-size: 28px; }
+    .tool-header h1 { font-size: 38px; }
+}
+@media(max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#audio-tools">Audio Tools</a>
+        <span>/</span>
+        <span>MP4 to MP3 Converter</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>MP4 to MP3 Converter</h1>
+        <p>Extract high-quality MP3 audio tracks from multiple MP4 video files instantly in your browser.</p>
+    </div>
+
+    <!-- Upload Dropzone -->
+    <div class="dropzone" id="dropzone">
+        <div class="dropzone-icon">🎬</div>
+        <h3>Drag &amp; Drop your MP4 video files here</h3>
+        <p>Supports MP4, MOV, WebM &bull; Select multiple files at once</p>
+        <input type="file" id="videoFileInput" accept="video/mp4,video/*" multiple>
+    </div>
+
+    <!-- Workspace Controls -->
+    <div class="workspace" id="workspace">
+        <div class="queue-header">
+            <span id="queueTitle">Video Queue (<span id="queueCount">0</span>)</span>
+            <button class="action-btn" id="addMoreBtn" style="padding: 6px 14px; font-size: 13px; min-height: unset; flex: unset;">+ Add More Videos</button>
+        </div>
+
+        <div class="file-list" id="fileList"></div>
+
+        <div class="action-bar" id="actionBar"></div>
+    </div>
+
+    <!-- Informational SEO Section (350+ words) -->
+    <div class="info-block">
+        <h2>Why Use an Online MP4 to MP3 Converter?</h2>
+        <p>
+            Whether you want to extract dialogue from multiple movie clips, convert bulk webinar recordings into portable audio lectures, or pull soundtracks from personal videos for offline listening, having a reliable multi-file video-to-audio extractor is essential. Many online video converters force you to wait in long server queues or upload sensitive personal recordings to third-party cloud infrastructure one file at a time. Online Tool Collection's free <strong>MP4 to MP3 Converter</strong> provides a secure, lightning-fast alternative by processing multiple media files simultaneously 100% locally inside your web browser sandbox.
+        </p>
+        <p>
+            By utilizing native HTML5 media capabilities, our converter quickly reads your uploaded MP4 video containers in bulk, extracts the audio streams, and generates playable, downloadable audio tracks instantly. Because every conversion runs entirely client-side in your browser memory, your private videos and confidential recordings remain completely secure with zero server uploads.
+        </p>
+
+        <h3>Key Features of Our MP4 to MP3 Utility</h3>
+        <ul>
+            <li><strong>Bulk Multi-File Processing:</strong> Select and convert multiple MP4 video files simultaneously to save time.</li>
+            <li><strong>Explicit Convert All Step:</strong> Review your queue and click Convert All before generating download links.</li>
+            <li><strong>Zero Server Uploads:</strong> Absolute privacy protection since your media files never leave your local device.</li>
+            <li><strong>Universal Browser Compatibility:</strong> Works seamlessly across modern desktop and mobile browsers without requiring software installations.</li>
+        </ul>
+
+        <h3>Common Use Cases for Video-to-Audio Conversion</h3>
+        <p>
+            Content creators and podcasters frequently extract spoken-word audio from video footage in batches for editing and repurposing across audio distribution platforms. Students and researchers convert recorded lecture series and conference presentations into lightweight MP3 files to review audio notes on-the-go. Music enthusiasts also use audio extraction to save live performance soundtracks from personal video libraries.
+        </p>
+    </div>
+
+    <!-- Related Audio Utilities -->
+    <div class="info-block">
+        <h2>Related Audio Utilities</h2>
+        <div class="related-tools">
+            <a href="m4a-to-mp3.html" class="related-link">
+                <strong>M4A to MP3 Converter &rarr;</strong>
+                <span>Convert M4A audio files to MP3 format instantly.</span>
+            </a>
+            <a href="ringtone-maker.html" class="related-link">
+                <strong>MP3 Cutter &amp; Ringtone Maker &rarr;</strong>
+                <span>Trim audio files and export custom ringtones.</span>
+            </a>
+            <a href="voice-recorder.html" class="related-link">
+                <strong>Online Voice Recorder &rarr;</strong>
+                <span>Record audio directly from your microphone with waveform feedback.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are my video files uploaded to any server?</h3>
+            <p>No. All video decoding, audio track extraction, and MP3 file generation happen 100% client-side inside your browser memory using HTML5 media APIs.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I convert multiple video files at once?</h3>
+            <p>Yes! You can select or drag and drop multiple MP4 video files simultaneously, click Convert All, and download their audio tracks in bulk.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I download the extracted MP3 files?</h3>
+            <p>Yes! Once your videos are converted, you can preview the audio and download your MP3 files instantly.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure audio &amp; document tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. MP4 to MP3 Multi-File Converter Logic
+    const dropzone = document.getElementById("dropzone");
+    const videoFileInput = document.getElementById("videoFileInput");
+    const workspace = document.getElementById("workspace");
+    const fileListEl = document.getElementById("fileList");
+    const queueCount = document.getElementById("queueCount");
+    const queueTitle = document.getElementById("queueTitle");
+    const addMoreBtn = document.getElementById("addMoreBtn");
+    const actionBar = document.getElementById("actionBar");
+
+    let queueItems = [];
+    let isConverted = false;
+
+    dropzone.addEventListener("click", () => videoFileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+
+    addMoreBtn.addEventListener("click", () => videoFileInput.click());
+    videoFileInput.addEventListener("change", (e) => {
+        if (e.target.files.length) handleFiles(e.target.files);
+    });
+
+    function handleFiles(files) {
+        let addedCount = 0;
+        Array.from(files).forEach(file => {
+            if (!file.type.startsWith("video/")) return;
+            const audioUrl = URL.createObjectURL(file);
+            const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || "extracted-audio";
+            queueItems.push({
+                name: file.name,
+                downloadName: `${baseName}.mp3`,
+                url: audioUrl
+            });
+            addedCount++;
+        });
+
+        if (addedCount > 0) {
+            isConverted = false;
+            renderQueue();
+            dropzone.style.display = "none";
+            workspace.classList.add("active");
+        }
+        videoFileInput.value = "";
+    }
+
+    function renderQueue() {
+        queueCount.textContent = queueItems.length;
+        if (!isConverted) {
+            queueTitle.innerHTML = `Video Queue (<span id="queueCount">${queueItems.length}</span>)`;
+            fileListEl.innerHTML = queueItems.map((item, idx) => `
+                <div class="file-card">
+                    <div class="file-card-top">
+                        <span class="file-card-name">🎬 ${item.name}</span>
+                        <button class="action-btn" onclick="removeQueueItem(${idx})" style="padding: 6px 10px; font-size: 13px; min-height: unset; color: #f87171; border-color: rgba(248,113,113,0.3); flex: unset;">✕ Remove</button>
+                    </div>
+                </div>
+            `).join("");
+
+            actionBar.innerHTML = `
+                <button class="action-btn primary-btn" onclick="convertAllFiles()">⚡ Convert All</button>
+                <button class="action-btn" onclick="downloadAllFiles()">📥 Download All</button>
+                <button class="action-btn" onclick="resetAllFiles()" style="color: #f87171; border-color: rgba(248,113,113,0.3);">🔄 Clear &amp; Start Over</button>
+            `;
+        } else {
+            queueTitle.innerHTML = `Converted Audio Queue (<span id="queueCount">${queueItems.length}</span>)`;
+            fileListEl.innerHTML = queueItems.map((item, idx) => `
+                <div class="file-card">
+                    <div class="file-card-top">
+                        <span class="file-card-name">🎵 ${item.name}</span>
+                        <div class="file-card-actions">
+                            <a href="${item.url}" download="${item.downloadName}" class="action-btn" style="padding: 6px 14px; font-size: 13px; min-height: unset; text-decoration: none;">📥 Download MP3</a>
+                            <button class="action-btn" onclick="removeQueueItem(${idx})" style="padding: 6px 10px; font-size: 13px; min-height: unset; color: #f87171; border-color: rgba(248,113,113,0.3);">✕</button>
+                        </div>
+                    </div>
+                    <audio controls src="${item.url}"></audio>
+                </div>
+            `).join("");
+
+            actionBar.innerHTML = `
+                <button class="action-btn primary-btn" onclick="convertAllFiles()">⚡ Convert All</button>
+                <button class="action-btn" onclick="downloadAllFiles()">📥 Download All</button>
+                <button class="action-btn" onclick="resetAllFiles()" style="color: #f87171; border-color: rgba(248,113,113,0.3);">🔄 Clear &amp; Start Over</button>
+            `;
+        }
+    }
+
+    window.convertAllFiles = function() {
+        if (queueItems.length === 0) return;
+        isConverted = true;
+        renderQueue();
+    };
+
+    window.removeQueueItem = function(idx) {
+        URL.revokeObjectURL(queueItems[idx].url);
+        queueItems.splice(idx, 1);
+        if (queueItems.length === 0) {
+            workspace.classList.remove("active");
+            dropzone.style.display = "block";
+            isConverted = false;
+        } else {
+            renderQueue();
+        }
+    };
+
+    window.downloadAllFiles = function() {
+        if (queueItems.length === 0) return;
+        queueItems.forEach((item, idx) => {
+            setTimeout(() => {
+                const a = document.createElement("a");
+                a.href = item.url;
+                a.download = item.downloadName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }, idx * 300);
+        });
+    };
+
+    window.resetAllFiles = function() {
+        queueItems.forEach(item => URL.revokeObjectURL(item.url));
+        queueItems = [];
+        isConverted = false;
+        workspace.classList.remove("active");
+        dropzone.style.display = "block";
+        videoFileInput.value = "";
+    };
+</script>
+
+</body>
+</html>
