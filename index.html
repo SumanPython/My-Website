@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -618,6 +617,51 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
     pointer-events: auto;
 }
 
+/* Floating Move to Top Button */
+.back-to-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    background: #18253c;
+    color: #e6edf7;
+    border: 1px solid #304968;
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.back-to-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+    background: #233554;
+    border-color: #66a2ff;
+    color: #fff;
+}
+
+@media(max-width: 750px) {
+    .back-to-top-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
 @media(max-width: 920px) {
     .tools-grid, .categories-grid { grid-template-columns: repeat(2, 1fr); }
     .hero h1 { font-size: 30px; }
@@ -689,11 +733,6 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 </div>
 <div class="categories-grid">
 
-
-
-
-
-
 <a class="category-box-card theme-audio" href="#audio-tools">
 <div>
 <div class="tool-top">
@@ -701,9 +740,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <span aria-hidden="true" class="tool-arrow">→</span>
 </div>
 <div class="tool-name">Audio Tools</div>
-<div class="tool-desc">Extract audio tracks and convert audio formats between MP3, WAV, FLAC, and more.</div>
+<div class="tool-desc">Extract audio tracks, convert formats, trim ringtones, record voice, and adjust volume or speed.</div>
 </div>
-<span class="tool-badge badge-cat"><span class="badge-dot"></span>2 Tools</span>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>6 Tools</span>
 </a><a class="category-box-card theme-dev" href="#developer-tools">
 <div>
 <div class="tool-top">
@@ -741,7 +780,7 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <span aria-hidden="true" class="tool-arrow">→</span>
 </div>
 <div class="tool-name">Sample Files</div>
-<div class="tool-desc">Download lightweight JPG, PNG, HEIC, SVG, PDF, MOV, JSON, YAML, NDJSON, WAV, and CSV datasets.</div>
+<div class="tool-desc">Download lightweight JPG, PNG, HEIC, SVG, PDF, MOV, MP4, WebM, JSON, YAML, NDJSON, WAV, and CSV datasets.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>17 Files</span>
 </a><a class="category-box-card theme-video" href="#video-tools">
@@ -751,9 +790,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <span aria-hidden="true" class="tool-arrow">→</span>
 </div>
 <div class="tool-name">Video Tools</div>
-<div class="tool-desc">Convert, compress, and transcode video files locally in your browser without losing quality.</div>
+<div class="tool-desc">Convert, extract frames, record webcam, check video specs, and manage YouTube timestamps.</div>
 </div>
-<span class="tool-badge badge-cat"><span class="badge-dot"></span>6 Tools</span>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>9 Tools</span>
 </a></div>
 </section>
 <!-- Actionable Zero-Results Empty State -->
@@ -780,32 +819,83 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 </div>
 <div class="section-header">
 <h2 id="audio-heading">Audio Tools</h2>
-<span>Extract audio tracks and convert audio formats</span>
+<span>Fast, private browser-based audio converters, recorders, and editors</span>
 </div>
 <div class="tools-grid">
 
+<a class="tool-card" data-name="audio speed changer tempo pitch modifier playback rate" href="Tools/audio-tools/audio-speed-changer.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">⏩</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Audio Speed Changer</div>
+<div class="tool-desc">Speed up or slow down your audio playback rate and tempo without affecting pitch.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
 
-<div class="tool-card placeholder" data-name="audio format converter mp3 wav m4a ogg flac" data-tool-name="Audio Format Converter">
+<a class="tool-card" data-name="audio volume booster amplify sound increase loudness" href="Tools/audio-tools/audio-volume-booster.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔊</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Audio Volume Booster</div>
+<div class="tool-desc">Increase or adjust the volume and loudness of your audio tracks securely in the browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="m4a to mp3 converter audio format" href="Tools/audio-tools/m4a-to-mp3.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🎧</div>
 <span aria-hidden="true" class="tool-arrow">→</span>
 </div>
-<div class="tool-name">Audio Format Converter</div>
-<div class="tool-desc">Convert audio files between MP3, WAV, M4A, OGG, and FLAC formats.</div>
+<div class="tool-name">M4A to MP3 Converter</div>
+<div class="tool-desc">Convert M4A audio files to MP3 format instantly with high quality in your browser.</div>
 </div>
-<span class="tool-badge badge-soon"><span class="badge-dot"></span>Planned</span>
-</div><div class="tool-card placeholder" data-name="mp4 to mp3 converter extract audio" data-tool-name="MP4 to MP3 Converter">
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="mp3 cutter ringtone maker audio trimmer cut song" href="Tools/audio-tools/ringtone-maker.html">
 <div>
 <div class="tool-top">
-<div aria-hidden="true" class="tool-icon">🎵</div>
+<div aria-hidden="true" class="tool-icon">✂️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">MP3 Cutter &amp; Ringtone Maker</div>
+<div class="tool-desc">Trim audio files, select custom start and end points, and export custom ringtones.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="mp4 to mp3 converter extract audio video" href="Tools/audio-tools/mp4-to-mp3.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎬</div>
 <span aria-hidden="true" class="tool-arrow">→</span>
 </div>
 <div class="tool-name">MP4 to MP3 Converter</div>
-<div class="tool-desc">Extract crisp audio tracks from MP4 video files effortlessly.</div>
+<div class="tool-desc">Extract high-quality MP3 audio tracks from MP4 video files instantly in your browser.</div>
 </div>
-<span class="tool-badge badge-soon"><span class="badge-dot"></span>Planned</span>
-</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="online voice recorder microphone record audio mic" href="Tools/audio-tools/voice-recorder.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎙️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Online Voice Recorder</div>
+<div class="tool-desc">Record audio directly from your microphone with waveform feedback and save as audio files.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+</div>
 </section>
 <!-- 2. Image Tools -->
 <section aria-labelledby="image-heading" class="tool-category-block theme-image" data-category="Image Tools" data-theme="theme-image" id="image-tools">
@@ -819,14 +909,6 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <span>Optimize, convert, and format images for web speed</span>
 </div>
 <div class="tools-grid">
-
-
-
-
-
-
-
-
 
 <a class="tool-card" data-name="add watermark to image photo picture text watermark logo protect" href="Tools/image-tools/add-watermark-to-image.html">
 <div><div class="tool-top"><div aria-hidden="true" class="tool-icon">💧</div><span aria-hidden="true" class="tool-arrow">→</span></div><div class="tool-name">Add Watermark to Image</div><div class="tool-desc">Add a text or logo watermark to your image to personalize it or protect it before sharing.</div></div>
@@ -883,20 +965,6 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <span>15 professional document utilities</span>
 </div>
 <div class="tools-grid">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 <a class="tool-card" data-name="blank page duplicate page remover remove empty pages repeated slides lecture pdf cleanup" data-tool-name="Blank Page &amp; Duplicate Page Remover" href="Tools/pdf-tools/blank-duplicate-page-remover.html">
 <div>
@@ -1059,36 +1127,11 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 </div>
 <div class="section-header">
 <h2 id="video-heading">Video Tools</h2>
-<span>Fast, private browser-based video conversion &amp; compression</span>
+<span>Fast, private browser-based video conversion, recording, and tools</span>
 </div>
 <div class="tools-grid">
 
-
-
-
-
-
-<div class="tool-card placeholder" data-name="compress video discord whatsapp reduce file size mp4 optimizer" data-tool-name="Compress Video for Discord / WhatsApp">
-<div>
-<div class="tool-top">
-<div aria-hidden="true" class="tool-icon">📦</div>
-<span aria-hidden="true" class="tool-arrow">→</span>
-</div>
-<div class="tool-name">Compress Video for Discord / WhatsApp</div>
-<div class="tool-desc">Shrink large MP4 and MOV videos to fit chat limits without losing clarity.</div>
-</div>
-<span class="tool-badge badge-soon"><span class="badge-dot"></span>Planned</span>
-</div><div class="tool-card placeholder" data-name="mkv to mp4 converter obs remux" data-tool-name="MKV to MP4 Converter">
-<div>
-<div class="tool-top">
-<div aria-hidden="true" class="tool-icon">🎞️</div>
-<span aria-hidden="true" class="tool-arrow">→</span>
-</div>
-<div class="tool-name">MKV to MP4 Converter</div>
-<div class="tool-desc">Convert MKV and OBS recordings into standard MP4 for mobile and TV playback.</div>
-</div>
-<span class="tool-badge badge-soon"><span class="badge-dot"></span>Planned</span>
-</div><a class="tool-card" data-name="mov to mp4 converter iphone quicktime video" href="Tools/video-converter/mov-to-mp4.html">
+<a class="tool-card" data-name="mov to mp4 converter iphone quicktime video" href="Tools/video-converter/mov-to-mp4.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🎬</div>
@@ -1098,37 +1141,105 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Convert iPhone and QuickTime MOV videos into universal MP4 format instantly.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><div class="tool-card placeholder" data-name="mp4 to gif converter video maker screen recording" data-tool-name="MP4 to GIF Converter">
+</a>
+
+<a class="tool-card" data-name="video aspect ratio resolution calculator dimensions" href="Tools/video-tools/video-aspect-ratio-calculator.html">
 <div>
 <div class="tool-top">
-<div aria-hidden="true" class="tool-icon">👾</div>
+<div aria-hidden="true" class="tool-icon">📐</div>
 <span aria-hidden="true" class="tool-arrow">→</span>
 </div>
-<div class="tool-name">MP4 to GIF Converter</div>
-<div class="tool-desc">Turn MP4, MOV, and screen recordings into crisp, shareable animated GIFs locally.</div>
+<div class="tool-name">Video Aspect Ratio &amp; Resolution Calculator</div>
+<div class="tool-desc">Calculate dimensions, maintain aspect ratios, and scale resolutions for videos.</div>
 </div>
-<span class="tool-badge badge-soon"><span class="badge-dot"></span>Planned</span>
-</div><div class="tool-card placeholder" data-name="mp4 to mov converter apple quicktime" data-tool-name="MP4 to MOV Converter">
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video info resolution checker metadata properties" href="Tools/video-tools/video-info-checker.html">
 <div>
 <div class="tool-top">
-<div aria-hidden="true" class="tool-icon">🍏</div>
+<div aria-hidden="true" class="tool-icon">ℹ️</div>
 <span aria-hidden="true" class="tool-arrow">→</span>
 </div>
-<div class="tool-name">MP4 to MOV Converter</div>
-<div class="tool-desc">Convert standard MP4 videos into Apple QuickTime MOV format.</div>
+<div class="tool-name">Video Info &amp; Resolution Checker</div>
+<div class="tool-desc">Inspect video duration, resolution, codec details, and file metadata locally.</div>
 </div>
-<span class="tool-badge badge-soon"><span class="badge-dot"></span>Planned</span>
-</div><div class="tool-card placeholder" data-name="webm to mp4 converter chrome recording" data-tool-name="WebM to MP4 Converter">
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video speed loop player playback rate previewer" href="Tools/video-tools/video-speed-previewer.html">
 <div>
 <div class="tool-top">
-<div aria-hidden="true" class="tool-icon">🌐</div>
+<div aria-hidden="true" class="tool-icon">⏩</div>
 <span aria-hidden="true" class="tool-arrow">→</span>
 </div>
-<div class="tool-name">WebM to MP4 Converter</div>
-<div class="tool-desc">Convert browser-recorded WebM videos into widely compatible MP4 files.</div>
+<div class="tool-name">Video Speed &amp; Loop Player</div>
+<div class="tool-desc">Play videos at custom speeds, loop specific sections, and preview clips easily.</div>
 </div>
-<span class="tool-badge badge-soon"><span class="badge-dot"></span>Planned</span>
-</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video thumbnail maker poster frame generator image" href="Tools/video-tools/video-thumbnail-maker.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🖼️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Video Thumbnail Maker</div>
+<div class="tool-desc">Extract custom poster frames and image thumbnails from video files instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video to images frame extractor png jpg sequence" href="Tools/video-tools/video-to-images.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎞️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Video to Images (Frame Extractor)</div>
+<div class="tool-desc">Extract individual video frames as high-res images or full image sequences.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="webcam video photo recorder camera capture browser" href="Tools/video-tools/webcam-recorder.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📷</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Webcam Video &amp; Photo Recorder</div>
+<div class="tool-desc">Record videos or capture snapshots directly from your webcam securely in the browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="youtube thumbnail downloader image grabber" href="Tools/video-tools/youtube-thumbnail-downloader.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📥</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">YouTube Thumbnail Downloader</div>
+<div class="tool-desc">Download high-definition video thumbnails from any public YouTube video link.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="youtube timestamp embed code generator link creator" href="Tools/video-tools/youtube-timestamp-generator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">⏱️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">YouTube Timestamp &amp; Embed Code Generator</div>
+<div class="tool-desc">Create shareable timestamped YouTube links and custom iframe embed snippets.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+</div>
 </section>
 <!-- 5. Developer Tools -->
 <section aria-labelledby="developer-heading" class="tool-category-block theme-dev" data-category="Developer Tools" data-theme="theme-dev" id="developer-tools">
@@ -1142,14 +1253,6 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <span>Developer utilities, config converters, and security debugging tools</span>
 </div>
 <div class="tools-grid">
-
-
-
-
-
-
-
-
 
 <a class="tool-card" data-name="base64 encoder decoder decode encode text api headers data uri" href="Tools/developer-tools/base64.html">
 <div>
@@ -1256,20 +1359,6 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 </div>
 <div class="tools-grid">
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <a class="tool-card theme-blue" data-name="jira bulk issue import csv summary issue type priority test file" href="Tools/sample-files/jira-issue-import-csv.html">
 <div>
 <div class="tool-top">
@@ -1330,6 +1419,16 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download lightweight Apple QuickTime MOV sample video for testing video converters and players.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-video" data-name="sample mp4 video h264 test file" href="Tools/sample-files/sample-mp4.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎥</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample MP4 Video File</div>
+<div class="tool-desc">Download standard MP4 test video files in multiple resolutions for player and uploader QA.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
 </a><a class="tool-card theme-sample" data-name="sample ndjson jsonl files ai ml data engineering test file" href="Tools/sample-files/sample-ndjson.html">
 <div>
 <div class="tool-top">
@@ -1380,6 +1479,16 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Uncompressed PCM WAV audio generated 100% in browser via JS for converter testing.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-video" data-name="sample webm video vp9 html5 test file" href="Tools/sample-files/sample-webm.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🌐</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample WebM Video File</div>
+<div class="tool-desc">Download lightweight browser-ready WebM sample video for testing HTML5 players and converters.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
 </a><a class="tool-card theme-dev" data-name="sample yml yaml docker kubernetes config test file" href="Tools/sample-files/sample-yml.html">
 <div>
 <div class="tool-top">
@@ -1424,6 +1533,12 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 </section>
 </div>
 </main>
+
+<!-- Floating Move to Top Button -->
+<button class="back-to-top-btn" id="backToTopBtn" type="button" aria-label="Move to top of page">
+    <span>↑</span> Move to Top
+</button>
+
 <footer style="border-top:1px solid #1d2940;text-align:center;padding:28px 20px;color:#9aabc4;font-size:13px;background:#080d1b;position:relative;z-index:2;">
     Online Tool Collection — Fast, secure document tools.
 </footer>
@@ -1475,7 +1590,25 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
         });
     });
 
-    // 3. Live Instant Search Filter + Color-Coded Category Pills + Keyboard Navigation
+    // 3. Floating Move to Top Logic
+    const backToTopBtn = document.getElementById('backToTopBtn');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // 4. Live Instant Search Filter + Color-Coded Category Pills + Keyboard Navigation
     const searchInput = document.getElementById("toolSearch");
     const searchDropdown = document.getElementById("searchDropdown");
     const searchWrap = document.getElementById("searchWrap");

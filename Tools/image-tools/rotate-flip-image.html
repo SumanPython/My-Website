@@ -1,548 +1,734 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rotate &amp; Flip Image Online Free — Turn 90°, 180° or Mirror Photos | OnlineToolCollection</title>
-    <meta name="description" content="Rotate images 90° left, 90° right, 180°, or flip photos horizontally and vertically online for free. Fast, mobile-responsive, 100% client-side with zero server uploads.">
-    <script type="application/ld+json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Rotate &amp; Flip Image Online Free — Turn 90°, 180° or Mirror Photos | OnlineToolCollection</title>
+<meta name="description" content="Rotate images 90° left, 90° right, 180°, or flip photos horizontally and vertically online for free. Fast, mobile-responsive, 100% client-side with zero server uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://allinone-utilities.com/Tools/image-tools/rotate-flip-image.html">
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Rotate &amp; Flip Image Online Free — Turn 90°, 180° or Mirror Photos | OnlineToolCollection">
+<meta property="og:description" content="Rotate images 90° left, 90° right, 180°, or flip photos horizontally and vertically online for free without server uploads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/image-tools/rotate-flip-image.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I rotate or flip an image online for free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Upload any JPG, PNG, or WebP photo, click Rotate 90° Left, Rotate 90° Right, Rotate 180°, Flip Horizontal, or Flip Vertical to preview the change, and click Download Image."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does rotating or flipping reduce image resolution?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Your image is rotated or mirrored at its full native pixel dimensions using HTML5 Canvas without shrinking or cropping."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are my photos uploaded to a server?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. All image rotations and flips happen 100% locally inside your web browser with zero server uploads."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "How do I rotate or flip an image online for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload any JPG, PNG, or WebP photo, click Rotate 90° Left, Rotate 90° Right, Rotate 180°, Flip Horizontal, or Flip Vertical to preview the change, and click Download Image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does rotating or flipping reduce image resolution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your image is rotated or mirrored at its full native pixel dimensions using HTML5 Canvas without shrinking or cropping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my photos uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All image rotations and flips happen 100% locally inside your web browser with zero server uploads."
+      }
     }
-    </script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0f1c;
-            color: #f1f5f9;
-            line-height: 1.65;
-            padding-top: 72px;
-        }
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            width: 100%;
-            z-index: 9999;
-            background: #0a0f1c;
-            border-bottom: 1px solid #1e293b;
-            padding: 1.05rem 2.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-        .header-left { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-        .brand {
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: #ffffff;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
-        .brand-otc {
-            color: #f97316;
-            font-weight: 900;
-            font-size: 1.25rem;
-            letter-spacing: 2px;
-        }
-        .tagline { color: #60a5fa; font-size: 0.88rem; }
-        .nav-link {
-            color: #e2e8f0;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-        .nav-link:hover { color: #ffffff; }
-        .container { max-width: 1100px; width: 92%; margin: 2.25rem auto; }
-        .tool-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.25rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-            margin-bottom: 2rem;
-        }
-        .hero { text-align: center; margin-bottom: 1.75rem; }
-        .otc-private-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            color: #e2e8f0;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.38rem 1rem;
-            border-radius: 999px;
-            margin-bottom: 1rem;
-        }
-        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
-        .hero-sub {
-            color: #cbd5e1;
-            font-size: 1.02rem;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        .drop-zone {
-            border: 1.5px dashed #475569;
-            border-radius: 12px;
-            padding: 2.35rem 1.5rem;
-            text-align: center;
-            cursor: pointer;
-            background: #0f172a;
-            transition: all 0.2s ease;
-        }
-        .drop-zone:hover, .drop-zone.dragover {
-            border-color: #3b82f6;
-            background: #16223b;
-        }
-        .drop-icon { font-size: 2.5rem; margin-bottom: 0.6rem; }
-        .drop-zone h2 { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
-        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
-        .hidden { display: none !important; }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            background: #2563eb;
-            color: #ffffff;
-            border: none;
-            padding: 0.72rem 1.35rem;
-            border-radius: 8px;
-            font-size: 0.93rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-        .btn:hover { background: #1d4ed8; }
-        .btn-secondary {
-            background: #1e293b;
-            color: #e2e8f0;
-            border: 1px solid #334155;
-        }
-        .btn-secondary:hover { background: #334155; color: #ffffff; }
-        .transform-bar {
-            display: flex;
-            justify-content: center;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.25rem;
-        }
-        .preview-stage {
-            background: #020617;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 260px;
-        }
-        .preview-stage canvas {
-            max-width: 100%;
-            max-height: 460px;
-            width: auto;
-            height: auto;
-            border-radius: 6px;
-        }
-        .controls-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.85rem;
-            margin-top: 1.25rem;
-            padding-top: 1.15rem;
-            border-top: 1px solid #1e293b;
-        }
-        .state-badge {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #93c5fd;
-            background: rgba(37, 99, 235, 0.16);
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            padding: 0.42rem 0.9rem;
-            border-radius: 8px;
-        }
-        .action-group {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            flex-wrap: wrap;
-        }
-        select.format-select {
-            background: #0f172a;
-            color: #f1f5f9;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 0.68rem 0.9rem;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .status-msg {
-            margin-top: 1rem;
-            padding: 0.8rem 1rem;
-            border-radius: 8px;
-            font-weight: 600;
-            text-align: center;
-            background: rgba(220, 38, 38, 0.15);
-            color: #fca5a5;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
-        .info-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.15rem;
-            margin-bottom: 1.75rem;
-        }
-        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
-        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
-        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
-        .info-card ul { padding-left: 1.35rem; }
-        .info-card li { margin-bottom: 0.45rem; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
-            display: block;
-            transition: border-color 0.2s;
-        }
-        .related-item:hover { border-color: #3b82f6; }
-        footer {
-            border-top: 1px solid #1e293b;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: #cbd5e1;
-            font-size: 0.9rem;
-        }
-        .footer-links {
-            margin-top: 0.65rem;
-            display: flex;
-            justify-content: center;
-            gap: 1.25rem;
-            flex-wrap: wrap;
-        }
-        .footer-links a { color: #94a3b8; text-decoration: none; }
-        .footer-links a:hover { color: #ffffff; }
-        @media (max-width: 640px) {
-            body { padding-top: 84px; }
-            header { padding: 0.85rem 1.1rem; }
-            .tagline { display: none; }
-            .tool-card, .info-card { padding: 1.35rem; }
-            h1 { font-size: 1.65rem; }
-            .drop-zone { padding: 1.75rem 1rem; }
-            .action-group, .action-group .btn { width: 100%; }
-        }
-    </style>
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav { display: flex; gap: 24px; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.drop-zone {
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #0c162b;
+    transition: all 0.2s ease;
+}
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: #66a2ff;
+    background: #142342;
+}
+.drop-icon { font-size: 40px; margin-bottom: 12px; }
+.drop-zone h2 { font-size: 18px; font-weight: bold; color: #ffffff; margin-bottom: 6px; }
+.drop-zone p { color: #9aabc4; font-size: 14.5px; }
+.hidden { display: none !important; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #2864eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    min-height: 44px;
+}
+.btn:hover { background: #3977ff; }
+.btn-secondary {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+}
+.btn-secondary:hover { background: #233554; color: #ffffff; border-color: #66a2ff; }
+
+.transform-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.preview-stage {
+    background: #080d1b;
+    border: 1px solid #1d2940;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+}
+.preview-stage canvas {
+    max-width: 100%;
+    max-height: 460px;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    object-fit: contain;
+}
+.controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #1d2940;
+}
+.state-badge {
+    font-size: 14px;
+    font-weight: bold;
+    color: #66a2ff;
+    background: rgba(40, 100, 235, 0.16);
+    border: 1px solid rgba(102, 162, 255, 0.35);
+    padding: 8px 14px;
+    border-radius: 10px;
+}
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+select.format-select {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+}
+.status-msg {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(239, 68, 68, 0.14);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { padding-left: 18px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+    .action-group, .action-group .btn, .action-group select { width: 100%; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
 </head>
+
 <body>
-    <header>
-        <div class="header-left">
-            <a href="/" class="brand"><span class="brand-otc">O T C</span> OnlineToolCollection</a>
-            <span class="tagline">Tools for every task. All in one place.</span>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#image-tools">Image Tools</a>
+        <span>/</span>
+        <span>Rotate &amp; Flip Image</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Rotate &amp; Flip Image</h1>
+        <p>Rotate <strong>JPG, PNG, or WebP</strong> photos by <strong>90° or 180°</strong>, or mirror horizontally and vertically in one click[cite: 21].</p>
+    </div>
+
+    <div id="dropZone" class="drop-zone">
+        <div class="drop-icon">🔄</div>
+        <h2>Drag &amp; Drop an image here to rotate or flip</h2>
+        <p>Supports JPG, PNG, and WebP files. Instant full-resolution browser orientation fix[cite: 21].</p>
+        <button type="button" class="btn" style="margin-top: 16px;">Choose Image File</button>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden">
+    </div>
+
+    <div id="statusMsg" class="status-msg hidden"></div>
+
+    <div id="editorSection" class="hidden">
+        <div class="transform-bar">
+            <button type="button" id="rotLeftBtn" class="btn btn-secondary">↺ Rotate 90° Left</button>
+            <button type="button" id="rotRightBtn" class="btn btn-secondary">↻ Rotate 90° Right</button>
+            <button type="button" id="rot180Btn" class="btn btn-secondary">🔄 Rotate 180°</button>
+            <button type="button" id="flipHBtn" class="btn btn-secondary">↔ Flip Horizontal</button>
+            <button type="button" id="flipVBtn" class="btn btn-secondary">↕ Flip Vertical</button>
         </div>
-        <a href="/#categories" class="nav-link">Categories</a>
-    </header>
 
-    <main class="container">
-        <div class="tool-card">
-            <div class="hero">
-                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
-                <h1>Rotate &amp; Flip Image</h1>
-                <p class="hero-sub">Rotate <strong>JPG, PNG, or WebP</strong> photos by <strong>90° or 180°</strong>, or mirror horizontally and vertically in one click.</p>
-            </div>
+        <div class="preview-stage">
+            <canvas id="previewCanvas"></canvas>
+        </div>
 
-            <div id="dropZone" class="drop-zone">
-                <div class="drop-icon">🔄</div>
-                <h2>Drag &amp; Drop an image here to rotate or flip</h2>
-                <p>Supports JPG, PNG, and WebP files. Instant full-resolution browser orientation fix.</p>
-                <button type="button" class="btn" style="margin-top: 1.2rem;">Choose Image File</button>
-                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden">
-            </div>
-
-            <div id="statusMsg" class="status-msg hidden"></div>
-
-            <div id="editorSection" class="hidden">
-                <div class="transform-bar">
-                    <button type="button" id="rotLeftBtn" class="btn btn-secondary">↺ Rotate 90° Left</button>
-                    <button type="button" id="rotRightBtn" class="btn btn-secondary">↻ Rotate 90° Right</button>
-                    <button type="button" id="rot180Btn" class="btn btn-secondary">🔄 Rotate 180°</button>
-                    <button type="button" id="flipHBtn" class="btn btn-secondary">↔ Flip Horizontal</button>
-                    <button type="button" id="flipVBtn" class="btn btn-secondary">↕ Flip Vertical</button>
-                </div>
-
-                <div class="preview-stage">
-                    <canvas id="previewCanvas"></canvas>
-                </div>
-
-                <div class="controls-bar">
-                    <div id="stateBadge" class="state-badge">Rotation: 0° • 0 × 0 px</div>
-                    <div class="action-group">
-                        <select id="formatSelect" class="format-select" aria-label="Output format">
-                            <option value="image/png">Save as PNG</option>
-                            <option value="image/jpeg">Save as JPG</option>
-                            <option value="image/webp">Save as WebP</option>
-                        </select>
-                        <button type="button" id="downloadBtn" class="btn">⬇ Download Image</button>
-                        <button type="button" id="resetBtn" class="btn btn-secondary">Change Image</button>
-                    </div>
-                </div>
+        <div class="controls-bar">
+            <div id="stateBadge" class="state-badge">Rotation: 0° &bull; 0 × 0 px</div>
+            <div class="action-group">
+                <select id="formatSelect" class="format-select" aria-label="Output format">
+                    <option value="image/png">Save as PNG</option>
+                    <option value="image/jpeg">Save as JPG</option>
+                    <option value="image/webp">Save as WebP</option>
+                </select>
+                <button type="button" id="downloadBtn" class="btn">⬇ Download Image</button>
+                <button type="button" id="resetBtn" class="btn btn-secondary">Change Image</button>
             </div>
         </div>
-        <section class="info-card">
-            <h2>Rotate &amp; Flip Images Online Free — Fix Sideways or Upside-Down Photos</h2>
-            <p>Took a photo on your phone or camera that came out sideways or upside-down, or need to mirror a selfie or logo horizontally? Our <strong>Rotate &amp; Flip Image</strong> tool fixes photo orientation and creates clean horizontal or vertical mirror reflections in seconds.</p>
-            <p>Unlike cloud editors that upload your personal pictures to external servers, this utility runs <strong>100% client-side inside your web browser</strong> using native HTML5 Canvas matrix transformations. Your images never leave your device.</p>
+    </div>
 
-            <h3>Key Features for Instant Image Orientation</h3>
-            <ul>
-                <li><strong>90° Left, 90° Right &amp; 180° Rotation:</strong> Turn portrait and landscape shots in exact 90-degree increments with real-time live canvas preview.</li>
-                <li><strong>Horizontal &amp; Vertical Mirror Flip:</strong> Flip selfies, product shots, or design graphics left-to-right or top-to-bottom in a single click.</li>
-                <li><strong>Full-Resolution Export:</strong> Preserves your photo's complete native pixel dimensions and lets you save as lossless <strong>PNG</strong>, compact <strong>JPG</strong>, or modern <strong>WebP</strong>.</li>
-            </ul>
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Rotate &amp; Flip Images Online Free — Fix Sideways or Upside-Down Photos</h2>
+        <p>Took a photo on your phone or camera that came out sideways or upside-down, or need to mirror a selfie or logo horizontally? Our <strong>Rotate &amp; Flip Image</strong> tool fixes photo orientation and creates clean horizontal or vertical mirror reflections in seconds[cite: 21].</p>
+        <p>Unlike cloud editors that upload your personal pictures to external servers, this utility runs <strong>100% client-side inside your web browser</strong> using native HTML5 Canvas matrix transformations. Your images never leave your device[cite: 21].</p>
 
-            <h3>How to Rotate or Flip an Image</h3>
-            <p>Drop or select any JPG, PNG, or WebP file above. Click any of the rotation or flip buttons until the orientation looks right, pick your output format, and click <strong>Download Image</strong>.</p>
-        </section>
+        <h3>Key Features for Instant Image Orientation</h3>
+        <ul>
+            <li><strong>90° Left, 90° Right &amp; 180° Rotation:</strong> Turn portrait and landscape shots in exact 90-degree increments with real-time live canvas preview[cite: 21].</li>
+            <li><strong>Horizontal &amp; Vertical Mirror Flip:</strong> Flip selfies, product shots, or design graphics left-to-right or top-to-bottom in a single click[cite: 21].</li>
+            <li><strong>Full-Resolution Export:</strong> Preserves your photo's complete native pixel dimensions and lets you save as lossless <strong>PNG</strong>, compact <strong>JPG</strong>, or modern <strong>WebP</strong>[cite: 21].</li>
+        </ul>
 
-        <section class="info-card">
-            <h2>Related PDF &amp; Image Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/image-tools/image-cropper.html" class="related-item">
-                    <strong>Image Cropper &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Crop photos to custom dimensions or 1:1, 16:9, and 4:3 aspect ratios.</p>
-                </a>
-                <a href="/Tools/image-tools/image-resizer.html" class="related-item">
-                    <strong>Image Resizer &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Resize images to exact pixel dimensions with automatic aspect-ratio lock.</p>
-                </a>
-                <a href="/Tools/pdf-tools/rotate-pdf.html" class="related-item">
-                    <strong>Rotate PDF &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Fix sideways or upside-down pages inside any PDF document.</p>
-                </a>
-            </div>
-        </section>
+        <h3>How to Rotate or Flip an Image</h3>
+        <p>Drop or select any JPG, PNG, or WebP file above. Click any of the rotation or flip buttons until the orientation looks right, pick your output format, and click <strong>Download Image</strong>[cite: 21].</p>
+    </div>
 
-        <section class="info-card" style="width: 100% !important;">
-            <h2>Frequently Asked Questions</h2>
+    <!-- Related Tools -->
+    <div class="info-block">
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="related-tools">
+            <a href="image-cropper.html" class="related-link">
+                <strong>Image Cropper &rarr;</strong>
+                <span>Crop photos to custom dimensions or 1:1, 16:9, and 4:3 aspect ratios[cite: 21].</span>
+            </a>
+            <a href="image-resizer.html" class="related-link">
+                <strong>Image Resizer &rarr;</strong>
+                <span>Resize images to exact pixel dimensions with automatic aspect-ratio lock[cite: 21].</span>
+            </a>
+            <a href="../pdf-tools/rotate-pdf.html" class="related-link">
+                <strong>Rotate PDF &rarr;</strong>
+                <span>Fix sideways or upside-down pages inside any PDF document[cite: 21].</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
             <h3>1. How do I rotate or flip an image online for free?</h3>
-            <p>Upload any JPG, PNG, or WebP photo above, click the rotate or flip buttons to preview your change, and click <strong>Download Image</strong>.</p>
-
-            <h3>2. Does rotating or flipping reduce image resolution?</h3>
-            <p>No. Every rotation and mirror flip is rendered at your image's full native pixel resolution without cropping or downscaling.</p>
-
-            <h3>3. Are my photos uploaded to a server?</h3>
-            <p>No. All image transformations happen 100% locally inside your web browser with zero server uploads.</p>
-        </section>
-    </main>
-
-    <footer>
-        <div>&copy; OnlineToolCollection — Fast, secure browser tools.</div>
-        <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms</a>
+            <p>Upload any JPG, PNG, or WebP photo above, click the rotate or flip buttons to preview your change, and click <strong>Download Image</strong>[cite: 21].</p>
         </div>
-    </footer>
-    <script>
-        const dropZone = document.getElementById('dropZone');
-        const fileInput = document.getElementById('fileInput');
-        const statusMsg = document.getElementById('statusMsg');
-        const editorSection = document.getElementById('editorSection');
-        const previewCanvas = document.getElementById('previewCanvas');
-        const ctx = previewCanvas.getContext('2d');
-        const stateBadge = document.getElementById('stateBadge');
-        const formatSelect = document.getElementById('formatSelect');
-        const downloadBtn = document.getElementById('downloadBtn');
-        const resetBtn = document.getElementById('resetBtn');
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>2. Does rotating or flipping reduce image resolution?</h3>
+            <p>No. Every rotation and mirror flip is rendered at your image's full native pixel resolution without cropping or downscaling[cite: 21].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>3. Are my photos uploaded to a server?</h3>
+            <p>No. All image transformations happen 100% locally inside your web browser with zero server uploads[cite: 21].</p>
+        </div>
+    </div>
+</main>
 
-        let loadedImg = null;
-        let currentBaseName = 'rotated-image';
-        let angle = 0;
-        let flipH = 1;
-        let flipV = 1;
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure browser tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
 
-        function showError(msg) {
-            statusMsg.textContent = msg;
-            statusMsg.classList.remove('hidden');
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original Rotate & Flip Image Logic[cite: 21]
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const statusMsg = document.getElementById('statusMsg');
+    const editorSection = document.getElementById('editorSection');
+    const previewCanvas = document.getElementById('previewCanvas');
+    const ctx = previewCanvas.getContext('2d');
+    const stateBadge = document.getElementById('stateBadge');
+    const formatSelect = document.getElementById('formatSelect');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let loadedImg = null;
+    let currentBaseName = 'rotated-image';
+    let angle = 0;
+    let flipH = 1;
+    let flipV = 1;
+
+    function showError(msg) {
+        statusMsg.textContent = msg;
+        statusMsg.classList.remove('hidden');
+    }
+
+    function hideError() {
+        statusMsg.classList.add('hidden');
+    }
+
+    function renderCanvas() {
+        if (!loadedImg) return;
+        const swapped = angle === 90 || angle === 270;
+        const outW = swapped ? loadedImg.naturalHeight : loadedImg.naturalWidth;
+        const outH = swapped ? loadedImg.naturalWidth : loadedImg.naturalHeight;
+
+        previewCanvas.width = outW;
+        previewCanvas.height = outH;
+
+        ctx.save();
+        ctx.clearRect(0, 0, outW, outH);
+        ctx.translate(outW / 2, outH / 2);
+        ctx.rotate((angle * Math.PI) / 180);
+        ctx.scale(flipH, flipV);
+        ctx.drawImage(loadedImg, -loadedImg.naturalWidth / 2, -loadedImg.naturalHeight / 2);
+        ctx.restore();
+
+        const flips = [];
+        if (flipH === -1) flips.push('Flipped H');
+        if (flipV === -1) flips.push('Flipped V');
+        const flipText = flips.length ? ` &bull; ${flips.join(', ')}` : '';
+        stateBadge.textContent = `Rotation: ${angle}°${flipText} &bull; ${outW} × ${outH} px`;
+    }
+
+    function loadFile(fileList) {
+        hideError();
+        const file = Array.from(fileList || []).shift();
+        if (!file) return;
+        if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+            showError('Please select a valid JPG, PNG, or WebP image file.');
+            return;
         }
 
-        function hideError() {
-            statusMsg.classList.add('hidden');
+        currentBaseName = file.name.replace(/\.[^.]+$/, '') || 'rotated-image';
+        if (file.type === 'image/jpeg') formatSelect.value = 'image/jpeg';
+        else if (file.type === 'image/webp') formatSelect.value = 'image/webp';
+        else formatSelect.value = 'image/png';
+
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+            URL.revokeObjectURL(objUrl);
+            loadedImg = img;
+            angle = 0;
+            flipH = 1;
+            flipV = 1;
+            dropZone.classList.add('hidden');
+            editorSection.classList.remove('hidden');
+            renderCanvas();
+        };
+        img.onerror = () => {
+            URL.revokeObjectURL(objUrl);
+            showError('Could not read that image file.');
+        };
+        img.src = objUrl;
+    }
+
+    document.getElementById('rotLeftBtn').addEventListener('click', () => {
+        angle = (angle + 270) % 360;
+        renderCanvas();
+    });
+    document.getElementById('rotRightBtn').addEventListener('click', () => {
+        angle = (angle + 90) % 360;
+        renderCanvas();
+    });
+    document.getElementById('rot180Btn').addEventListener('click', () => {
+        angle = (angle + 180) % 360;
+        renderCanvas();
+    });
+    document.getElementById('flipHBtn').addEventListener('click', () => {
+        flipH *= -1;
+        renderCanvas();
+    });
+    document.getElementById('flipVBtn').addEventListener('click', () => {
+        flipV *= -1;
+        renderCanvas();
+    });
+
+    downloadBtn.addEventListener('click', () => {
+        if (!loadedImg) return;
+        const mime = formatSelect.value;
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = previewCanvas.width;
+        exportCanvas.height = previewCanvas.height;
+        const eCtx = exportCanvas.getContext('2d');
+
+        if (mime === 'image/jpeg') {
+            eCtx.fillStyle = '#ffffff';
+            eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
         }
+        eCtx.drawImage(previewCanvas, 0, 0);
 
-        function renderCanvas() {
-            if (!loadedImg) return;
-            const swapped = angle === 90 || angle === 270;
-            const outW = swapped ? loadedImg.naturalHeight : loadedImg.naturalWidth;
-            const outH = swapped ? loadedImg.naturalWidth : loadedImg.naturalHeight;
+        exportCanvas.toBlob(blob => {
+            exportCanvas.width = 0;
+            exportCanvas.height = 0;
+            if (!blob) return showError('Could not export image.');
+            const ext = mime === 'image/jpeg' ? 'jpg' : (mime === 'image/webp' ? 'webp' : 'png');
+            const dlUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = dlUrl;
+            a.download = `${currentBaseName}-rotated.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(dlUrl), 4000);
+        }, mime, 0.92);
+    });
 
-            previewCanvas.width = outW;
-            previewCanvas.height = outH;
+    resetBtn.addEventListener('click', () => {
+        loadedImg = null;
+        fileInput.value = '';
+        previewCanvas.width = 0;
+        previewCanvas.height = 0;
+        editorSection.classList.add('hidden');
+        dropZone.classList.remove('hidden');
+        hideError();
+    });
 
-            ctx.save();
-            ctx.clearRect(0, 0, outW, outH);
-            ctx.translate(outW / 2, outH / 2);
-            ctx.rotate((angle * Math.PI) / 180);
-            ctx.scale(flipH, flipV);
-            ctx.drawImage(loadedImg, -loadedImg.naturalWidth / 2, -loadedImg.naturalHeight / 2);
-            ctx.restore();
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => loadFile(fileInput.files));
+    ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    }));
+    ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+    }));
+    dropZone.addEventListener('drop', e => loadFile(e.dataTransfer.files));
+</script>
 
-            const flips = [];
-            if (flipH === -1) flips.push('Flipped H');
-            if (flipV === -1) flips.push('Flipped V');
-            const flipText = flips.length ? ` • ${flips.join(', ')}` : '';
-            stateBadge.textContent = `Rotation: ${angle}°${flipText} • ${outW} × ${outH} px`;
-        }
-
-        function loadFile(fileList) {
-            hideError();
-            const file = Array.from(fileList || []).shift();
-            if (!file) return;
-            if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
-                showError('Please select a valid JPG, PNG, or WebP image file.');
-                return;
-            }
-
-            currentBaseName = file.name.replace(/\.[^.]+$/, '') || 'rotated-image';
-            if (file.type === 'image/jpeg') formatSelect.value = 'image/jpeg';
-            else if (file.type === 'image/webp') formatSelect.value = 'image/webp';
-            else formatSelect.value = 'image/png';
-
-            const objUrl = URL.createObjectURL(file);
-            const img = new Image();
-            img.onload = () => {
-                URL.revokeObjectURL(objUrl);
-                loadedImg = img;
-                angle = 0;
-                flipH = 1;
-                flipV = 1;
-                dropZone.classList.add('hidden');
-                editorSection.classList.remove('hidden');
-                renderCanvas();
-            };
-            img.onerror = () => {
-                URL.revokeObjectURL(objUrl);
-                showError('Could not read that image file.');
-            };
-            img.src = objUrl;
-        }
-
-        document.getElementById('rotLeftBtn').addEventListener('click', () => {
-            angle = (angle + 270) % 360;
-            renderCanvas();
-        });
-        document.getElementById('rotRightBtn').addEventListener('click', () => {
-            angle = (angle + 90) % 360;
-            renderCanvas();
-        });
-        document.getElementById('rot180Btn').addEventListener('click', () => {
-            angle = (angle + 180) % 360;
-            renderCanvas();
-        });
-        document.getElementById('flipHBtn').addEventListener('click', () => {
-            flipH *= -1;
-            renderCanvas();
-        });
-        document.getElementById('flipVBtn').addEventListener('click', () => {
-            flipV *= -1;
-            renderCanvas();
-        });
-
-        downloadBtn.addEventListener('click', () => {
-            if (!loadedImg) return;
-            const mime = formatSelect.value;
-            const exportCanvas = document.createElement('canvas');
-            exportCanvas.width = previewCanvas.width;
-            exportCanvas.height = previewCanvas.height;
-            const eCtx = exportCanvas.getContext('2d');
-
-            if (mime === 'image/jpeg') {
-                eCtx.fillStyle = '#ffffff';
-                eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-            }
-            eCtx.drawImage(previewCanvas, 0, 0);
-
-            exportCanvas.toBlob(blob => {
-                exportCanvas.width = 0;
-                exportCanvas.height = 0;
-                if (!blob) return showError('Could not export image.');
-                const ext = mime === 'image/jpeg' ? 'jpg' : (mime === 'image/webp' ? 'webp' : 'png');
-                const dlUrl = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = dlUrl;
-                a.download = `${currentBaseName}-rotated.${ext}`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(dlUrl), 4000);
-            }, mime, 0.92);
-        });
-
-        resetBtn.addEventListener('click', () => {
-            loadedImg = null;
-            fileInput.value = '';
-            previewCanvas.width = 0;
-            previewCanvas.height = 0;
-            editorSection.classList.add('hidden');
-            dropZone.classList.remove('hidden');
-            hideError();
-        });
-
-        dropZone.addEventListener('click', () => fileInput.click());
-        fileInput.addEventListener('change', () => loadFile(fileInput.files));
-        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
-            e.preventDefault();
-            dropZone.classList.add('dragover');
-        }));
-        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
-            e.preventDefault();
-            dropZone.classList.remove('dragover');
-        }));
-        dropZone.addEventListener('drop', e => loadFile(e.dataTransfer.files));
-    </script>
 </body>
 </html>
+```[cite: 21]

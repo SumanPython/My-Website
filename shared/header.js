@@ -17,7 +17,13 @@
         };
     }
 
-    const isHome = window.location.pathname === '/' || window.location.pathname.endsWith('/index.html');
+    // Dynamically compute correct relative path to root regardless of subfolder depth or GitHub Pages
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    if (pathParts.length > 0 && pathParts[pathParts.length - 1].endsWith('.html')) {
+        pathParts.pop();
+    }
+    const isHome = pathParts.length === 0;
+    const rootPath = isHome ? './' : '../'.repeat(pathParts.length);
 
     const style = document.createElement('style');
     style.textContent = `
@@ -86,20 +92,65 @@
             line-height: 1 !important;
         }
         .otc-nav-link:hover { color: #66a2ff !important; }
+        
+        /* Expanded selectors to guarantee uniform width and padding across all tool subpages */
+        ${!isHome ? `
+        main,
+        .container,
+        .page-wrap,
+        .wrapper,
+        .content-wrap,
+        .main-container,
+        .main-content,
+        .tool-container,
+        .tool-main,
+        .app-container,
+        .content {
+            max-width: 1150px !important;
+            width: 100% !important;
+            padding-left: 35px !important;
+            padding-right: 35px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            box-sizing: border-box !important;
+        }
+        @media (max-width: 900px) {
+            .samples-grid,
+            .sample-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        ` : ''}
         @media (max-width: 640px) {
             body { padding-top: 62px !important; }
             .otc-site-header { height: 62px !important; }
             .otc-header-inner { padding: 16px 20px !important; }
+            ${!isHome ? `
+            main,
+            .container,
+            .page-wrap,
+            .wrapper,
+            .content-wrap,
+            .main-container,
+            .main-content,
+            .tool-container,
+            .tool-main,
+            .app-container,
+            .content {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            ` : ''}
         }
     `;
-    document.head.appendChild(style);
+    (document.body || document.head).appendChild(style);
 
     const existingHeader = document.querySelector('header, .site-header');
-    const navHtml = isHome ? '' : '<a href="/#categories" class="otc-nav-link">Categories</a>';
+    const navHtml = isHome ? '' : `<a href="${rootPath}index.html#category-boxes-section" class="otc-nav-link">Categories</a>`;
     const headerHtml = `
         <header class="otc-site-header">
             <div class="otc-header-inner">
-                <a href="/" class="otc-brand">
+                <a href="${rootPath}index.html" class="otc-brand">
                     <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
                     <span class="brand-name">Online Tool Collection</span>
                 </a>

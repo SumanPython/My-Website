@@ -53,18 +53,58 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
     background-color: #080d1b;
-    background-image:
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
-        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
     color: #e6edf7;
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
 }
 
 /* Header */
@@ -78,60 +118,81 @@ body {
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 20px 24px; 
+    padding: 24px 35px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
 }
 .brand { 
-    font-size: 26px; 
+    font-size: 28px; 
     font-weight: bold; 
     color: #fff; 
     text-decoration: none; 
     letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
 }
-.brand span { color: #66a2ff; }
-/* OTC brand update: logo/header only */
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand .brand-short{
-    font-size:clamp(22px,3vw,30px);
-    font-weight:900;
-    letter-spacing:-1px;
-    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent!important;
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
 }
-.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
-.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
-.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
-
-.brand .brand-name{
-    color:#ffffff!important;
-    font-size:clamp(14px,2vw,20px);
-    font-weight:700;
-    letter-spacing:-0.35px;
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
 }
 @media(max-width:480px){
-    .brand .brand-name{display:none}
-    .brand .brand-short{font-size:27px}
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
 }
 
-
 nav { display: flex; gap: 24px; }
-.nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.2s; }
-.nav a:hover { color: #60a5fa; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #66a2ff; }
 
-/* Main Container */
+/* Main Container matching index.html exact dimensions */
 .container { 
     max-width: 1150px; 
     width: 100%; 
-    margin: 24px auto; 
-    padding: 24px; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
     background: #101b30; 
     border: 1px solid #263a5c; 
-    border-radius: 20px; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
 }
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
 .privacy-badge {
     display: flex;
     width: fit-content;
@@ -149,13 +210,14 @@ nav { display: flex; gap: 24px; }
 
 .tool-header {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 }
 .tool-header h1 {
-    font-size: 32px;
+    font-size: 38px;
     font-weight: bold;
     color: #fff;
-    margin: 10px 0;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
 }
 .tool-header p {
     color: #9aabc4;
@@ -172,22 +234,22 @@ nav { display: flex; gap: 24px; }
     justify-content: space-between;
     gap: 14px;
     width: 100%;
-    padding: 12px 16px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 12px;
-    margin-bottom: 16px;
+    padding: 14px 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    margin-bottom: 18px;
 }
 .mode-tabs {
     display: flex;
     gap: 8px;
 }
 .tab-btn {
-    padding: 8px 16px;
-    background: #18253c;
+    padding: 9px 18px;
+    background: #0c162b;
     border: 1px solid #304968;
     color: #cbd5e1;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: bold;
     font-size: 14px;
     cursor: pointer;
@@ -223,7 +285,7 @@ button {
     font-size: 14.5px;
     font-weight: bold;
     padding: 12px 18px;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid #304968;
     background: #18253c;
     color: #e2e8f0;
@@ -329,34 +391,30 @@ textarea::placeholder { color: #64748b; }
 }
 
 /* Informational SEO & Card Sections */
-.card-section, .info-section {
-    max-width: 1150px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
 }
-.card-section h2, .info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
-.info-section h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-section p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
-.info-section li { margin-bottom: 6px; }
-.info-section code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
 
 .related-tools {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
     margin-top: 16px;
 }
 .related-link {
     display: block;
     padding: 18px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 12px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
     transition: 0.2s;
@@ -374,181 +432,202 @@ textarea::placeholder { color: #64748b; }
 footer {
     border-top: 1px solid #1d2940;
     text-align: center;
-    padding: 24px 16px;
-    color: #94a3b8;
+    padding: 28px 20px;
+    color: #9aabc4;
     font-size: 13px;
     background: #080d1b;
-    margin-top: auto;
+    position: relative;
+    z-index: 2;
 }
-footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
 footer a:hover { color: #60a5fa; }
 
 @media(min-width: 768px) {
     .dual-editor-grid { grid-template-columns: 1fr 1fr; }
 }
 @media(min-width: 640px) {
-    .container, .card-section, .info-section { margin: 35px auto; padding: 32px; }
-    .tool-header h1 { font-size: 36px; }
+    .header-inner { padding: 24px 35px; }
+    .brand { font-size: 28px; }
+    .tool-header h1 { font-size: 38px; }
     .btn-group { width: auto; }
     button { flex: unset; min-width: 125px; }
-    .related-tools { grid-template-columns: repeat(3, 1fr); gap: 18px; }
     textarea { height: 320px; }
 }
+@media(max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+}
 
-/* OTC brand tagline: header-only styling */
-.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
-@media(max-width:750px){.brand-tagline{display:none}}
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
 </style>
 </head>
 
 <body>
 
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
         <nav class="nav">
             <a href="../../index.html#category-boxes-section">Categories</a>
         </nav>
     </div>
 </header>
 
-<main style="max-width: 1150px; width: 100%; margin: 24px auto; padding: 0 24px;">
-    <div class="container" style="margin: 0 auto; width: 100%;">
-        <div class="privacy-badge">🔒 100% Browser-Based • Zero Server Uploads</div>
-        
-        <div class="tool-header">
-            <h1>Base64 Encoder &amp; Decoder</h1>
-            <p>Encode or decode text and binary payloads instantly for inspecting API headers and data URIs.</p>
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#developer-tools">Developer Tools</a>
+        <span>/</span>
+        <span>Base64 Encoder &amp; Decoder</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Base64 Encoder &amp; Decoder</h1>
+        <p>Encode or decode text and binary payloads instantly for inspecting API headers and data URIs[cite: 19].</p>
+    </div>
+
+    <div class="options-bar">
+        <div class="mode-tabs">
+            <button type="button" class="tab-btn active" id="encodeTabBtn">🔒 Encode to Base64</button>
+            <button type="button" class="tab-btn" id="decodeTabBtn">🔓 Decode from Base64</button>
         </div>
-
-        <div class="options-bar">
-            <div class="mode-tabs">
-                <button type="button" class="tab-btn active" id="encodeTabBtn">🔒 Encode to Base64</button>
-                <button type="button" class="tab-btn" id="decodeTabBtn">🔓 Decode from Base64</button>
-            </div>
-            <div class="btn-group" style="width: auto; margin: 0;">
-                <button id="uploadBtn">📁 Load File</button>
-                <input type="file" id="fileInput">
-                <button id="sampleBtn">Sample</button>
-                <button id="clearBtn">Clear</button>
-            </div>
+        <div class="btn-group" style="width: auto; margin: 0;">
+            <button id="uploadBtn">📁 Load File</button>
+            <input type="file" id="fileInput">
+            <button id="sampleBtn">Sample</button>
+            <button id="clearBtn">Clear</button>
         </div>
+    </div>
 
-        <div class="dual-editor-grid">
-            <div class="pane-group">
-                <div class="pane-label">
-                    <label for="inputData" id="inputLabel">Plain Text Input</label>
-                    <span id="inputStats">0 chars</span>
-                </div>
-                <div class="editor-wrap">
-                    <textarea 
-                        id="inputData" 
-                        spellcheck="false" 
-                        autocomplete="off" 
-                        autocorrect="off" 
-                        autocapitalize="off" 
-                        data-gramm="false" 
-                        data-gramm_editor="false" 
-                        data-enable-grammarly="false"
-                        placeholder="Type or paste text to encode..."
-                    ></textarea>
-                </div>
+    <div class="dual-editor-grid">
+        <div class="pane-group">
+            <div class="pane-label">
+                <label for="inputData" id="inputLabel">Plain Text Input</label>
+                <span id="inputStats">0 chars</span>
             </div>
-
-            <div class="pane-group">
-                <div class="pane-label">
-                    <label for="outputData" id="outputLabel">Base64 Output</label>
-                    <span id="outputStats">0 chars</span>
-                </div>
-                <div class="editor-wrap">
-                    <textarea 
-                        id="outputData" 
-                        spellcheck="false" 
-                        autocomplete="off" 
-                        autocorrect="off" 
-                        autocapitalize="off" 
-                        data-gramm="false" 
-                        data-gramm_editor="false" 
-                        data-enable-grammarly="false"
-                        readonly 
-                        placeholder="Converted result will appear here..."
-                    ></textarea>
-                </div>
+            <div class="editor-wrap">
+                <textarea 
+                    id="inputData" 
+                    spellcheck="false" 
+                    autocomplete="off" 
+                    autocorrect="off" 
+                    autocapitalize="off" 
+                    data-gramm="false" 
+                    data-gramm_editor="false" 
+                    data-enable-grammarly="false"
+                    placeholder="Type or paste text to encode..."
+                ></textarea>
             </div>
         </div>
 
-        <div class="toolbar" style="margin-top: 16px; margin-bottom: 0;">
-            <div class="btn-group">
-                <button class="choose-btn" id="convertBtn">⚡ Convert Now</button>
-                <button id="copyBtn">📋 Copy Output</button>
-                <button id="downloadBtn">⬇ Download Output</button>
+        <div class="pane-group">
+            <div class="pane-label">
+                <label for="outputData" id="outputLabel">Base64 Output</label>
+                <span id="outputStats">0 chars</span>
+            </div>
+            <div class="editor-wrap">
+                <textarea 
+                    id="outputData" 
+                    spellcheck="false" 
+                    autocomplete="off" 
+                    autocorrect="off" 
+                    autocapitalize="off" 
+                    data-gramm="false" 
+                    data-gramm_editor="false" 
+                    data-enable-grammarly="false"
+                    readonly 
+                    placeholder="Converted result will appear here..."
+                ></textarea>
             </div>
         </div>
+    </div>
 
-        <div id="resultBox" class="result-box"></div>
+    <div class="toolbar" style="margin-top: 18px; margin-bottom: 0;">
+        <div class="btn-group">
+            <button class="choose-btn" id="convertBtn">⚡ Convert Now</button>
+            <button id="copyBtn">📋 Copy Output</button>
+            <button id="downloadBtn">⬇ Download Output</button>
+        </div>
+    </div>
+
+    <div id="resultBox" class="result-box"></div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use an Online Base64 Encoder &amp; Decoder?</h2>
+        <p>
+            Base64 is a fundamental binary-to-text encoding scheme used widely across modern web development, API integrations, and authentication protocols. It transforms binary data—such as images, cryptographic keys, authorization credentials, and raw text bytes—into a restricted ASCII character set consisting of letters (A-Z, a-z), numbers (0-9), plus (+), and forward slash (/). This ensures data can be transmitted safely over text-based protocols like HTTP headers, JSON payloads, XML documents, and email MIME attachments without data corruption or parsing failures[cite: 19].
+        </p>
+        <p>
+            Online Tool Collection's free online Base64 Encoder &amp; Decoder lets you convert plain text into Base64 or decode Base64 strings back into readable text instantly. Whether you are debugging Basic Authentication headers, inspecting OAuth tokens, embedding small graphics as Data URIs, or troubleshooting network logs, our tool handles UTF-8 multi-byte characters and special symbols seamlessly. Because all processing runs 100% client-side inside your browser memory, your confidential API keys, passwords, and sensitive payloads remain strictly private and are never uploaded to any external server[cite: 19].
+        </p>
+
+        <h3>Key Features of Our Base64 Utility</h3>
+        <ul>
+            <li><strong>Dual-Mode Conversion:</strong> Switch instantly between encoding plain text into Base64 and decoding Base64 strings back to human-readable text[cite: 19].</li>
+            <li><strong>UTF-8 Unicode Support:</strong> Encodes and decodes international characters, symbols, and emojis safely without corrupting multi-byte UTF-8 sequences[cite: 19].</li>
+            <li><strong>Real-Time Character Counter:</strong> Live statistics track input and output character counts and byte sizes as you type[cite: 19].</li>
+            <li><strong>Local File Import &amp; Export:</strong> Load local files directly into the converter or download your converted output with a single click[cite: 19].</li>
+            <li><strong>100% Client-Side Privacy:</strong> Zero server overhead and zero data transmission—everything executes securely in your browser[cite: 19].</li>
+        </ul>
+
+        <h3>Common Use Cases for Base64 Encoding</h3>
+        <p>
+            Developers frequently rely on Base64 encoding when implementing HTTP Basic Authentication (combining usernames and passwords behind <code>Authorization: Basic</code> headers), embedding tiny icons directly into CSS stylesheets as Data URIs (<code>data:image/png;base64,...</code>), or transmitting binary payloads safely inside JSON and XML API requests where raw binary bytes would break JSON syntax[cite: 19].
+        </p>
+    </div>
+
+    <!-- Related Developer Utilities -->
+    <div class="info-block">
+        <h2>Related Developer Utilities</h2>
+        <div class="related-tools">
+            <a href="jwt-decoder.html" class="related-link">
+                <strong>JWT Decoder &rarr;</strong>
+                <span>Inspect OAuth tokens and session claims locally.</span>
+            </a>
+            <a href="json-formatter.html" class="related-link">
+                <strong>JSON Formatter &rarr;</strong>
+                <span>Beautify, minify, and clean up JSON payloads.</span>
+            </a>
+            <a href="json-validator.html" class="related-link">
+                <strong>JSON Validator &rarr;</strong>
+                <span>Check JSON syntax and spot structural errors.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Is it safe to encode or decode confidential tokens here?</h3>
+            <p>Yes. All Base64 encoding and decoding happens 100% client-side inside your browser memory. Your data is never uploaded to any external server[cite: 19].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Does this tool support Unicode and special characters?</h3>
+            <p>Yes! Our converter uses UTF-8 safe encoding so you can safely encode emojis, international characters, and symbols without throwing malformed character errors[cite: 19].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I upload local files and download the converted output?</h3>
+            <p>Yes. Use the Load File button to import local text or binary files, then copy the output or download it directly as a file[cite: 19].</p>
+        </div>
     </div>
 </main>
-
-<!-- Informational SEO Section (400+ Words) -->
-<section class="info-section">
-    <h2>Why Use an Online Base64 Encoder &amp; Decoder?</h2>
-    <p>
-        Base64 is a fundamental binary-to-text encoding scheme used widely across modern web development, API integrations, and authentication protocols. It transforms binary data—such as images, cryptographic keys, authorization credentials, and raw text bytes—into a restricted ASCII character set consisting of letters (A-Z, a-z), numbers (0-9), plus (+), and forward slash (/). This ensures data can be transmitted safely over text-based protocols like HTTP headers, JSON payloads, XML documents, and email MIME attachments without data corruption or parsing failures.
-    </p>
-    <p>
-        Online Tool Collection's free online Base64 Encoder &amp; Decoder lets you convert plain text into Base64 or decode Base64 strings back into readable text instantly. Whether you are debugging Basic Authentication headers, inspecting OAuth tokens, embedding small graphics as Data URIs, or troubleshooting network logs, our tool handles UTF-8 multi-byte characters and special symbols seamlessly. Because all processing runs 100% client-side inside your browser memory, your confidential API keys, passwords, and sensitive payloads remain strictly private and are never uploaded to any external server.
-    </p>
-
-    <h3>Key Features of Our Base64 Utility</h3>
-    <ul>
-        <li><strong>Dual-Mode Conversion:</strong> Switch instantly between encoding plain text into Base64 and decoding Base64 strings back to human-readable text.</li>
-        <li><strong>UTF-8 Unicode Support:</strong> Encodes and decodes international characters, symbols, and emojis safely without corrupting multi-byte UTF-8 sequences.</li>
-        <li><strong>Real-Time Character Counter:</strong> Live statistics track input and output character counts and byte sizes as you type.</li>
-        <li><strong>Local File Import &amp; Export:</strong> Load local files directly into the converter or download your converted output with a single click.</li>
-        <li><strong>100% Client-Side Privacy:</strong> Zero server overhead and zero data transmission—everything executes securely in your browser.</li>
-    </ul>
-
-    <h3>Common Use Cases for Base64 Encoding</h3>
-    <p>
-        Developers frequently rely on Base64 encoding when implementing HTTP Basic Authentication (combining usernames and passwords behind <code>Authorization: Basic</code> headers), embedding tiny icons directly into CSS stylesheets as Data URIs (<code>data:image/png;base64,...</code>), or transmitting binary payloads safely inside JSON and XML API requests where raw binary bytes would break JSON syntax.
-    </p>
-</section>
-
-<!-- Internal Cross-Linking for SEO -->
-<section class="card-section">
-  <h2>Related Developer Utilities</h2>
-  <div class="related-tools">
-    <a href="jwt-decoder.html" class="related-link">
-      <strong>JWT Decoder &rarr;</strong>
-      <span>Inspect OAuth tokens and session claims locally.</span>
-    </a>
-    <a href="json-formatter.html" class="related-link">
-      <strong>JSON Formatter &rarr;</strong>
-      <span>Beautify, minify, and clean up JSON payloads.</span>
-    </a>
-    <a href="json-validator.html" class="related-link">
-      <strong>JSON Validator &rarr;</strong>
-      <span>Check JSON syntax and spot structural errors.</span>
-    </a>
-  </div>
-</section>
-
-<!-- FAQ Section -->
-<section class="card-section">
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq-item">
-    <h3>Is it safe to encode or decode confidential tokens here?</h3>
-    <p>Yes. All Base64 encoding and decoding happens 100% client-side inside your browser memory. Your data is never uploaded to any external server.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Does this tool support Unicode and special characters?</h3>
-    <p>Yes! Our converter uses UTF-8 safe encoding so you can safely encode emojis, international characters, and symbols without throwing malformed character errors.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Can I upload local files and download the converted output?</h3>
-    <p>Yes. Use the Load File button to import local text or binary files, then copy the output or download it directly as a file.</p>
-  </div>
-</section>
 
 <footer>
     <p>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</p>
@@ -560,175 +639,203 @@ footer a:hover { color: #60a5fa; }
 </footer>
 
 <script>
-const inputData = document.getElementById("inputData");
-const outputData = document.getElementById("outputData");
-const inputLabel = document.getElementById("inputLabel");
-const outputLabel = document.getElementById("outputLabel");
-const inputStats = document.getElementById("inputStats");
-const outputStats = document.getElementById("outputStats");
-const encodeTabBtn = document.getElementById("encodeTabBtn");
-const decodeTabBtn = document.getElementById("decodeTabBtn");
-const convertBtn = document.getElementById("convertBtn");
-const uploadBtn = document.getElementById("uploadBtn");
-const fileInput = document.getElementById("fileInput");
-const copyBtn = document.getElementById("copyBtn");
-const downloadBtn = document.getElementById("downloadBtn");
-const sampleBtn = document.getElementById("sampleBtn");
-const clearBtn = document.getElementById("clearBtn");
-const resultBox = document.getElementById("resultBox");
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
 
-let isEncodeMode = true;
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
 
-function showResult(isValid, title, meta = "") {
-    resultBox.className = `result-box ${isValid ? "result-valid" : "result-invalid"}`;
-    resultBox.innerHTML = `
-        <div class="result-title">${title}</div>
-        ${meta ? `<div class="result-meta">${meta}</div>` : ""}
-    `;
-}
+    // 2. Original Base64 Encoder/Decoder Logic[cite: 19]
+    const inputData = document.getElementById("inputData");
+    const outputData = document.getElementById("outputData");
+    const inputLabel = document.getElementById("inputLabel");
+    const outputLabel = document.getElementById("outputLabel");
+    const inputStats = document.getElementById("inputStats");
+    const outputStats = document.getElementById("outputStats");
+    const encodeTabBtn = document.getElementById("encodeTabBtn");
+    const decodeTabBtn = document.getElementById("decodeTabBtn");
+    const convertBtn = document.getElementById("convertBtn");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const fileInput = document.getElementById("fileInput");
+    const copyBtn = document.getElementById("copyBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const resultBox = document.getElementById("resultBox");
 
-function updateStats() {
-    const inVal = inputData.value;
-    const outVal = outputData.value;
-    inputStats.textContent = `${inVal.length} chars • ${new Blob([inVal]).size} bytes`;
-    outputStats.textContent = `${outVal.length} chars • ${new Blob([outVal]).size} bytes`;
-}
+    let isEncodeMode = true;
 
-function setMode(encode) {
-    if (isEncodeMode === encode) return; // Do nothing if clicking the already active tab
-
-    isEncodeMode = encode;
-    if (encode) {
-        encodeTabBtn.classList.add("active");
-        decodeTabBtn.classList.remove("active");
-        inputLabel.innerHTML = "Plain Text Input";
-        outputLabel.innerHTML = "Base64 Output";
-        inputData.placeholder = "Type or paste text to encode...";
-        outputData.placeholder = "Encoded Base64 result will appear here...";
-        convertBtn.textContent = "🔒 Encode to Base64";
-    } else {
-        decodeTabBtn.classList.add("active");
-        encodeTabBtn.classList.remove("active");
-        inputLabel.innerHTML = "Base64 Input";
-        outputLabel.innerHTML = "Decoded Plain Text";
-        inputData.placeholder = "Type or paste Base64 string to decode...";
-        outputData.placeholder = "Decoded plain text will appear here...";
-        convertBtn.textContent = "🔓 Decode from Base64";
+    function showResult(isValid, title, meta = "") {
+        resultBox.className = `result-box ${isValid ? "result-valid" : "result-invalid"}`;
+        resultBox.innerHTML = `
+            <div class="result-title">${title}</div>
+            ${meta ? `<div class="result-meta">${meta}</div>` : ""}
+        `;
     }
 
-    // Move previous output into input so switching tabs seamlessly reverses the conversion
-    if (outputData.value.trim()) {
-        inputData.value = outputData.value;
-        outputData.value = "";
+    function updateStats() {
+        const inVal = inputData.value;
+        const outVal = outputData.value;
+        inputStats.textContent = `${inVal.length} chars • ${new Blob([inVal]).size} bytes`;
+        outputStats.textContent = `${outVal.length} chars • ${new Blob([outVal]).size} bytes`;
     }
-    runConversion();
-}
 
-// UTF-8 safe btoa and atob
-function utf8_to_btoa(str) {
-    return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
-}
+    function setMode(encode) {
+        if (isEncodeMode === encode) return;
 
-function btoa_to_utf8(str) {
-    return decodeURIComponent(atob(str).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
-}
+        isEncodeMode = encode;
+        if (encode) {
+            encodeTabBtn.classList.add("active");
+            decodeTabBtn.classList.remove("active");
+            inputLabel.innerHTML = "Plain Text Input";
+            outputLabel.innerHTML = "Base64 Output";
+            inputData.placeholder = "Type or paste text to encode...";
+            outputData.placeholder = "Encoded Base64 result will appear here...";
+            convertBtn.textContent = "🔒 Encode to Base64";
+        } else {
+            decodeTabBtn.classList.add("active");
+            encodeTabBtn.classList.remove("active");
+            inputLabel.innerHTML = "Base64 Input";
+            outputLabel.innerHTML = "Decoded Plain Text";
+            inputData.placeholder = "Type or paste Base64 string to decode...";
+            outputData.placeholder = "Decoded plain text will appear here...";
+            convertBtn.textContent = "🔓 Decode from Base64";
+        }
 
-function runConversion() {
-    const val = inputData.value;
-    if (!val) {
+        if (outputData.value.trim()) {
+            inputData.value = outputData.value;
+            outputData.value = "";
+        }
+        runConversion();
+    }
+
+    function utf8_to_btoa(str) {
+        return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
+    }
+
+    function btoa_to_utf8(str) {
+        return decodeURIComponent(atob(str).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    }
+
+    function runConversion() {
+        const val = inputData.value;
+        if (!val) {
+            outputData.value = "";
+            resultBox.className = "result-box";
+            resultBox.innerHTML = "";
+            updateStats();
+            return;
+        }
+
+        try {
+            if (isEncodeMode) {
+                outputData.value = utf8_to_btoa(val);
+                showResult(true, "✅ Encoded Successfully", `${val.length} chars encoded to Base64.`);
+            } else {
+                const cleanVal = val.replace(/\s+/g, '');
+                outputData.value = btoa_to_utf8(cleanVal);
+                showResult(true, "✅ Decoded Successfully", `${cleanVal.length} chars decoded from Base64.`);
+            }
+        } catch (err) {
+            outputData.value = "";
+            showResult(false, "❌ Invalid Base64 Syntax", "The input string contains invalid Base64 characters or malformed padding.");
+        }
+        updateStats();
+    }
+
+    encodeTabBtn.addEventListener("click", () => setMode(true));
+    decodeTabBtn.addEventListener("click", () => setMode(false));
+    convertBtn.addEventListener("click", runConversion);
+    inputData.addEventListener("input", runConversion);
+
+    uploadBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            inputData.value = event.target.result;
+            runConversion();
+        };
+        reader.readAsText(file);
+        fileInput.value = "";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+        const text = outputData.value.trim();
+        if (!text) {
+            showResult(false, "⚠️ Nothing to Copy", "The output box is currently empty.");
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(text);
+            showResult(true, "📋 Copied to Clipboard", `${text.length} chars copied.`);
+        } catch {
+            outputData.select();
+            document.execCommand("copy");
+            showResult(true, "📋 Copied to Clipboard");
+        }
+    });
+
+    downloadBtn.addEventListener("click", () => {
+        const text = outputData.value.trim();
+        if (!text) {
+            showResult(false, "⚠️ Nothing to Download", "Please generate output first.");
+            return;
+        }
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = isEncodeMode ? "encoded-base64.txt" : "decoded-text.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showResult(true, "⬇ Downloaded output file successfully.");
+    });
+
+    sampleBtn.addEventListener("click", () => {
+        if (isEncodeMode) {
+            inputData.value = '{"service":"AllInOne Utilities","access":"granted","token":"eyJhbGciOiJIUzI1NiJ9"}';
+        } else {
+            inputData.value = 'eyJzZXJ2aWNlIjoiQWxsSW5PbmUiLCJhY2Nlc3MiOiJncmFudGVkIn0=';
+        }
+        runConversion();
+    });
+
+    clearBtn.addEventListener("click", () => {
+        inputData.value = "";
         outputData.value = "";
         resultBox.className = "result-box";
         resultBox.innerHTML = "";
         updateStats();
-        return;
-    }
-
-    try {
-        if (isEncodeMode) {
-            outputData.value = utf8_to_btoa(val);
-            showResult(true, "✅ Encoded Successfully", `${val.length} chars encoded to Base64.`);
-        } else {
-            // Automatically strip all whitespaces, tabs, and newlines for robust decoding
-            const cleanVal = val.replace(/\s+/g, '');
-            outputData.value = btoa_to_utf8(cleanVal);
-            showResult(true, "✅ Decoded Successfully", `${cleanVal.length} chars decoded from Base64.`);
-        }
-    } catch (err) {
-        outputData.value = "";
-        showResult(false, "❌ Invalid Base64 Syntax", "The input string contains invalid Base64 characters or malformed padding.");
-    }
-    updateStats();
-}
-
-encodeTabBtn.addEventListener("click", () => setMode(true));
-decodeTabBtn.addEventListener("click", () => setMode(false));
-convertBtn.addEventListener("click", runConversion);
-inputData.addEventListener("input", runConversion);
-
-uploadBtn.addEventListener("click", () => fileInput.click());
-fileInput.addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
-        inputData.value = event.target.result;
-        runConversion();
-    };
-    reader.readAsText(file);
-    fileInput.value = "";
-});
-
-copyBtn.addEventListener("click", async () => {
-    const text = outputData.value.trim();
-    if (!text) {
-        showResult(false, "⚠️ Nothing to Copy", "The output box is currently empty.");
-        return;
-    }
-    try {
-        await navigator.clipboard.writeText(text);
-        showResult(true, "📋 Copied to Clipboard", `${text.length} chars copied.`);
-    } catch {
-        outputData.select();
-        document.execCommand("copy");
-        showResult(true, "📋 Copied to Clipboard");
-    }
-});
-
-downloadBtn.addEventListener("click", () => {
-    const text = outputData.value.trim();
-    if (!text) {
-        showResult(false, "⚠️ Nothing to Download", "Please generate output first.");
-        return;
-    }
-    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = isEncodeMode ? "encoded-base64.txt" : "decoded-text.txt";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showResult(true, "⬇ Downloaded output file successfully.");
-});
-
-sampleBtn.addEventListener("click", () => {
-    if (isEncodeMode) {
-        inputData.value = '{"service":"AllInOne Utilities","access":"granted","token":"eyJhbGciOiJIUzI1NiJ9"}';
-    } else {
-        inputData.value = 'eyJzZXJ2aWNlIjoiQWxsSW5PbmUiLCJhY2Nlc3MiOiJncmFudGVkIn0=';
-    }
-    runConversion();
-});
-
-clearBtn.addEventListener("click", () => {
-    inputData.value = "";
-    outputData.value = "";
-    resultBox.className = "result-box";
-    resultBox.innerHTML = "";
-    updateStats();
-});
+    });
 </script>
 
 </body>
 </html>
+```[cite: 19]

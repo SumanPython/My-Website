@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Joiner &amp; Merger Online Free — Combine MP3 &amp; WAV Files | OnlineToolCollection</title>
+    <meta name="description" content="Combine and merge multiple MP3, WAV, M4A, and OGG audio files into one continuous MP3 track online for free. Mobile-friendly, reorder clips, add optional silence gaps—100% browser-based.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it safe to merge private audio recordings here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All audio decoding, track joining, and MP3 encoding happen 100% client-side inside your browser memory. Your files are never uploaded to any external server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I merge different audio formats like MP3 and WAV together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The joiner automatically resamples MP3, WAV, M4A, AAC, and OGG files to match sample rates and stereo channels before exporting your single merged MP3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool work on mobile phones and tablets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The interface is fully mobile-responsive with touch-friendly Up/Down reordering buttons, built-in audio preview, and instant MP3 download on both Android and iPhone."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container { max-width: 1100px; width: 92%; margin: 2.25rem auto; }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 2.25rem 1.5rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+        .drop-icon { font-size: 2.4rem; margin-bottom: 0.55rem; }
+        .drop-zone h2 { font-size: 1.22rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; text-align: center !important; }
+        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; text-align: center !important; }
+        .hidden { display: none !important; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.4rem;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .work-box {
+            margin-top: 1.35rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+        .track-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.95rem;
+        }
+        .track-header h3 { font-size: 1.05rem; color: #ffffff; }
+        .track-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+        }
+        .track-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.75rem 0.95rem;
+            flex-wrap: wrap;
+        }
+        .track-info {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            min-width: 190px;
+            flex: 1;
+        }
+        .track-num {
+            background: #1e293b;
+            color: #93c5fd;
+            font-weight: 800;
+            font-size: 0.82rem;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .track-name {
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 0.93rem;
+            word-break: break-all;
+        }
+        .track-size { font-size: 0.8rem; color: #94a3b8; }
+        .track-actions { display: flex; gap: 0.4rem; align-items: center; }
+        .icon-btn {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 0.4rem 0.65rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .icon-btn:hover:not(:disabled) { border-color: #3b82f6; color: #ffffff; }
+        .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .icon-btn.danger:hover { border-color: #ef4444; color: #fca5a5; }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 0.9rem;
+            align-items: end;
+        }
+        .field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 0.35rem;
+        }
+        .field-group select {
+            width: 100%;
+            background: #020617;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.7rem 0.85rem;
+            font-size: 0.93rem;
+            font-weight: 600;
+        }
+        .field-group select:focus { outline: none; border-color: #3b82f6; }
+        .progress-wrap {
+            margin-top: 1.15rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 999px;
+            height: 12px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            transition: width 0.15s ease;
+        }
+        .progress-text {
+            margin-top: 0.55rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #93c5fd;
+            text-align: center;
+        }
+        .result-panel {
+            margin-top: 1.35rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        audio { width: 100%; border-radius: 8px; }
+        .status-msg {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(220, 38, 38, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .options-grid .btn { width: 100%; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+            .drop-zone { padding: 1.75rem 1rem !important; }
+            .result-actions .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+                <h1>Audio Joiner / Merger</h1>
+                <p class="hero-sub">Combine multiple MP3, WAV, M4A, or OGG audio clips into one continuous MP3 track 100% locally in your browser.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">🔗</div>
+                <h2>Drag &amp; Drop 2 or more audio files here</h2>
+                <p>Supports MP3, WAV, M4A, AAC, and OGG files. Reorder tracks &amp; merge locally.</p>
+                <button type="button" class="btn" style="margin-top: 1.15rem;">Select Audio Files</button>
+                <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" multiple class="hidden">
+            </div>
+
+            <div id="statusMsg" class="status-msg hidden"></div>
+
+            <div id="workBox" class="work-box hidden">
+                <div class="track-header">
+                    <h3 id="trackCountTitle">Audio Tracks (0)</h3>
+                    <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+                        <button type="button" id="addMoreBtn" class="btn btn-secondary" style="padding: 0.5rem 0.95rem; font-size: 0.86rem;">+ Add More Files</button>
+                        <button type="button" id="clearAllBtn" class="btn btn-secondary" style="padding: 0.5rem 0.95rem; font-size: 0.86rem;">Clear All</button>
+                    </div>
+                </div>
+
+                <div id="trackList" class="track-list"></div>
+
+                <div class="options-grid">
+                    <div class="field-group">
+                        <label for="gapSelect">Silence Gap Between Clips</label>
+                        <select id="gapSelect">
+                            <option value="0" selected>0s (Seamless Join)</option>
+                            <option value="0.5">0.5 Seconds</option>
+                            <option value="1">1 Second</option>
+                            <option value="2">2 Seconds</option>
+                            <option value="3">3 Seconds</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="bitrateSelect">Output MP3 Quality</label>
+                        <select id="bitrateSelect">
+                            <option value="128" selected>128 kbps (Fast &amp; Compact — Recommended)</option>
+                            <option value="192">192 kbps (High Quality)</option>
+                            <option value="320">320 kbps (Studio Quality)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="mergeBtn" class="btn">🔗 Merge Audio Files</button>
+                </div>
+
+                <div id="progressArea" class="hidden">
+                    <div class="progress-wrap">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                    <div id="progressText" class="progress-text">Decoding audio tracks...</div>
+                </div>
+
+                <div id="resultPanel" class="result-panel hidden">
+                    <audio id="audioPreview" controls></audio>
+                    <div class="result-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                        <span id="mergedInfo" style="color: #6ee7b7; font-weight: 700; font-size: 0.92rem;">Merged MP3 Ready</span>
+                        <a id="downloadBtn" href="#" download="merged-audio.mp3" class="btn">⬇ Download Merged MP3</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>Why Use an Online Audio Joiner &amp; Merger?</h2>
+            <p>Combining separate audio recordings—such as voice memos, lecture parts, podcast intros and outros, or favorite song clips—into one continuous file is essential for clean playback and easy sharing. Traditional desktop audio editors require heavy software installations and complicated multi-track timelines, while server-based websites force you to upload personal recordings to remote clouds.</p>
+            <p>Online Tool Collection's free <strong>Audio Joiner / Merger</strong> lets you stitch multiple <strong>MP3, WAV, M4A, AAC, and OGG</strong> files together right inside your web browser. Whether you are merging call recordings on your phone or assembling podcast segments on your laptop, our tool aligns sample rates automatically and exports a single crisp MP3 track in seconds. Because all decoding and encoding execute 100% client-side in your browser memory, your private audio files never leave your device.</p>
+
+            <h3>Key Features of Our Audio Merger</h3>
+            <ul>
+                <li><strong>Instant Multi-Track Reordering:</strong> Arrange your uploaded clips in the exact playback sequence using one-tap Move Up and Move Down controls on desktop or mobile.</li>
+                <li><strong>Automatic Format &amp; Sample-Rate Matching:</strong> Mix different file formats like MP3, WAV, M4A, and OGG in one batch—the browser resamples every track to a unified stereo stream automatically.</li>
+                <li><strong>Custom Silence Gaps &amp; MP3 Bitrates:</strong> Join clips back-to-back with a seamless 0-second cut or insert a 0.5s to 3s pause between tracks, then export at 128, 192, or 320 kbps.</li>
+                <li><strong>100% Client-Side Security:</strong> Zero server uploads guarantee that your confidential voice notes and recordings remain completely private.</li>
+            </ul>
+
+            <h3>How Audio Merging Works in Your Browser</h3>
+            <p>Select or drag and drop two or more audio files into the upload zone above. Arrange the track sequence, choose your preferred silence gap and MP3 quality, and click <strong>Merge Audio Files</strong>. Your browser decodes each clip using the native Web Audio API, concatenates the stereo buffers seamlessly, and encodes a ready-to-download MP3 file.</p>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Audio &amp; Document Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/audio-tools/mp4-to-mp3.html" class="related-item">
+                    <strong>MP4 to MP3 Converter &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Extract crisp MP3 audio tracks from MP4, MOV, and WebM videos locally.</p>
+                </a>
+                <a href="/Tools/audio-tools/ringtone-maker.html" class="related-item">
+                    <strong>MP3 Cutter &amp; Ringtone Maker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Trim audio clips with smooth fade-in and fade-out for custom ringtones.</p>
+                </a>
+                <a href="/Tools/pdf-tools/merge.html" class="related-item">
+                    <strong>Merge PDF &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Combine multiple PDF documents into one organized file locally.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>Is it safe to merge private audio recordings here?</h3>
+            <p>Yes. All audio decoding, track joining, and MP3 encoding happen 100% client-side inside your browser memory. Your files are never uploaded to any external server.</p>
+
+            <h3>Can I merge different audio formats like MP3 and WAV together?</h3>
+            <p>Yes! The joiner automatically resamples MP3, WAV, M4A, AAC, and OGG files to match sample rates and stereo channels before exporting your single merged MP3.</p>
+
+            <h3>Does this tool work on mobile phones and tablets?</h3>
+            <p>Yes. The interface is fully mobile-responsive with touch-friendly Up/Down reordering buttons, built-in audio preview, and instant MP3 download on both Android and iPhone.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script src="/shared/lame.min.js"></script>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const statusMsg = document.getElementById('statusMsg');
+        const workBox = document.getElementById('workBox');
+        const trackCountTitle = document.getElementById('trackCountTitle');
+        const trackListEl = document.getElementById('trackList');
+        const addMoreBtn = document.getElementById('addMoreBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const gapSelect = document.getElementById('gapSelect');
+        const bitrateSelect = document.getElementById('bitrateSelect');
+        const mergeBtn = document.getElementById('mergeBtn');
+        const progressArea = document.getElementById('progressArea');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const resultPanel = document.getElementById('resultPanel');
+        const audioPreview = document.getElementById('audioPreview');
+        const mergedInfo = document.getElementById('mergedInfo');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let tracks = [];
+        let currentMergedUrl = null;
+
+        function showError(msg) {
+            statusMsg.textContent = msg;
+            statusMsg.classList.remove('hidden');
+        }
+
+        function hideError() {
+            statusMsg.classList.add('hidden');
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function renderTrackList() {
+            trackCountTitle.textContent = `Audio Tracks (${tracks.length})`;
+            trackListEl.innerHTML = '';
+
+            if (tracks.length === 0) {
+                workBox.classList.add('hidden');
+                dropZone.classList.remove('hidden');
+                resultPanel.classList.add('hidden');
+                return;
+            }
+
+            dropZone.classList.add('hidden');
+            workBox.classList.remove('hidden');
+
+            tracks.forEach((file, idx) => {
+                const row = document.createElement('div');
+                row.className = 'track-item';
+                row.innerHTML = `
+                    <div class="track-info">
+                        <span class="track-num">${idx + 1}</span>
+                        <div>
+                            <div class="track-name">${file.name.replace(/</g, '&lt;')}</div>
+                            <div class="track-size">${formatBytes(file.size)}</div>
+                        </div>
+                    </div>
+                    <div class="track-actions">
+                        <button type="button" class="icon-btn" data-action="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up">↑</button>
+                        <button type="button" class="icon-btn" data-action="down" data-idx="${idx}" ${idx === tracks.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
+                        <button type="button" class="icon-btn danger" data-action="remove" data-idx="${idx}" title="Remove">✕</button>
+                    </div>
+                `;
+                trackListEl.appendChild(row);
+            });
+        }
+
+        function addFiles(fileList) {
+            hideError();
+            const incoming = Array.from(fileList || []).filter(f =>
+                f.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|flac|webm)$/i.test(f.name)
+            );
+            if (incoming.length === 0) {
+                showError('Please select valid audio files (MP3, WAV, M4A, OGG, or AAC).');
+                return;
+            }
+            tracks = tracks.concat(incoming);
+            resultPanel.classList.add('hidden');
+            renderTrackList();
+        }
+
+        trackListEl.addEventListener('click', e => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const idx = parseInt(btn.dataset.idx, 10);
+            const action = btn.dataset.action;
+
+            if (action === 'up' && idx > 0) {
+                [tracks[idx - 1], tracks[idx]] = [tracks[idx], tracks[idx - 1]];
+            } else if (action === 'down' && idx < tracks.length - 1) {
+                [tracks[idx + 1], tracks[idx]] = [tracks[idx], tracks[idx + 1]];
+            } else if (action === 'remove') {
+                tracks.splice(idx, 1);
+            }
+            resultPanel.classList.add('hidden');
+            renderTrackList();
+        });
+
+        function resampleChannel(input, inRate, outRate) {
+            if (inRate === outRate) return input;
+            const ratio = inRate / outRate;
+            const outLen = Math.ceil(input.length / ratio);
+            const output = new Float32Array(outLen);
+            for (let i = 0; i < outLen; i++) {
+                const pos = i * ratio;
+                const idx = Math.floor(pos);
+                const frac = pos - idx;
+                const s0 = input[idx] || 0;
+                const s1 = input[idx + 1] !== undefined ? input[idx + 1] : s0;
+                output[i] = s0 + (s1 - s0) * frac;
+            }
+            return output;
+        }
+
+        function floatTo16BitPCM(float32Array) {
+            const out = new Int16Array(float32Array.length);
+            for (let i = 0; i < float32Array.length; i++) {
+                const s = Math.max(-1, Math.min(1, float32Array[i]));
+                out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+            }
+            return out;
+        }
+        mergeBtn.addEventListener('click', async () => {
+            hideError();
+            if (tracks.length < 2) {
+                showError('Please add at least 2 audio files to merge.');
+                return;
+            }
+            if (typeof lamejs === 'undefined') {
+                showError('MP3 encoder library is still loading. Please wait a second and try again.');
+                return;
+            }
+
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            const audioCtx = new AudioContextClass();
+            if (audioCtx.state === 'suspended') {
+                await audioCtx.resume();
+            }
+
+            mergeBtn.disabled = true;
+            resultPanel.classList.add('hidden');
+            progressArea.classList.remove('hidden');
+            progressBar.style.width = '10%';
+            progressText.textContent = 'Decoding audio tracks...';
+
+            try {
+                const kbps = parseInt(bitrateSelect.value, 10);
+                const targetRate = kbps === 128 ? 22050 : 44100;
+                const resampledTracks = [];
+
+                for (let i = 0; i < tracks.length; i++) {
+                    progressText.textContent = `Decoding track ${i + 1} of ${tracks.length}...`;
+                    await new Promise(r => setTimeout(r, 30));
+                    const arrBuf = await tracks[i].arrayBuffer();
+                    const rawBuf = await audioCtx.decodeAudioData(arrBuf.slice(0));
+                    const left = resampleChannel(rawBuf.getChannelData(0), rawBuf.sampleRate, targetRate);
+                    const right = rawBuf.numberOfChannels > 1
+                        ? resampleChannel(rawBuf.getChannelData(1), rawBuf.sampleRate, targetRate)
+                        : left;
+                    resampledTracks.push({ left, right });
+                    progressBar.style.width = `${10 + Math.round(((i + 1) / tracks.length) * 35)}%`;
+                }
+
+                const gapSamples = Math.round(parseFloat(gapSelect.value) * targetRate);
+                let totalLength = 0;
+                resampledTracks.forEach((t, idx) => {
+                    totalLength += t.left.length + (idx < resampledTracks.length - 1 ? gapSamples : 0);
+                });
+
+                const leftMerged = new Float32Array(totalLength);
+                const rightMerged = new Float32Array(totalLength);
+                let offset = 0;
+
+                resampledTracks.forEach((t, idx) => {
+                    leftMerged.set(t.left, offset);
+                    rightMerged.set(t.right, offset);
+                    offset += t.left.length + (idx < resampledTracks.length - 1 ? gapSamples : 0);
+                });
+
+                const leftPCM = floatTo16BitPCM(leftMerged);
+                const rightPCM = floatTo16BitPCM(rightMerged);
+                const mp3encoder = new lamejs.Mp3Encoder(2, targetRate, kbps);
+                const mp3Chunks = [];
+                const blockSize = 1152;
+
+                progressText.textContent = `Encoding merged MP3 (${kbps} kbps)...`;
+                await new Promise(r => setTimeout(r, 30));
+
+                for (let i = 0; i < leftPCM.length; i += blockSize) {
+                    const mp3buf = mp3encoder.encodeBuffer(
+                        leftPCM.subarray(i, i + blockSize),
+                        rightPCM.subarray(i, i + blockSize)
+                    );
+                    if (mp3buf.length > 0) mp3Chunks.push(mp3buf);
+
+                    if (i % (blockSize * 2000) === 0) {
+                        const pct = 45 + Math.round((i / leftPCM.length) * 52);
+                        progressBar.style.width = `${pct}%`;
+                        await new Promise(r => setTimeout(r, 0));
+                    }
+                }
+
+                const endBuf = mp3encoder.flush();
+                if (endBuf.length > 0) mp3Chunks.push(endBuf);
+
+                progressBar.style.width = '100%';
+                progressText.textContent = 'Audio merge complete!';
+
+                const mp3Blob = new Blob(mp3Chunks, { type: 'audio/mp3' });
+                if (currentMergedUrl) URL.revokeObjectURL(currentMergedUrl);
+                currentMergedUrl = URL.createObjectURL(mp3Blob);
+
+                const totalSec = (totalLength / targetRate).toFixed(1);
+                audioPreview.src = currentMergedUrl;
+                downloadBtn.href = currentMergedUrl;
+                mergedInfo.textContent = `merged-audio.mp3 • ${totalSec}s • ${formatBytes(mp3Blob.size)} (${kbps} kbps)`;
+                resultPanel.classList.remove('hidden');
+            } catch (err) {
+                showError('Could not merge one of the audio files. Please ensure all files are valid audio tracks.');
+                progressArea.classList.add('hidden');
+            } finally {
+                audioCtx.close().catch(() => {});
+                mergeBtn.disabled = false;
+            }
+        });
+
+        clearAllBtn.addEventListener('click', () => {
+            tracks = [];
+            fileInput.value = '';
+            if (currentMergedUrl) URL.revokeObjectURL(currentMergedUrl);
+            currentMergedUrl = null;
+            audioPreview.removeAttribute('src');
+            progressArea.classList.add('hidden');
+            hideError();
+            renderTrackList();
+        });
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        addMoreBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => {
+            addFiles(fileInput.files);
+            fileInput.value = '';
+        });
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+    </script>
+</body>
+</html>

@@ -1,632 +1,818 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Watermark to Image Online Free — Photo &amp; ID Document Protection | OnlineToolCollection</title>
-    <meta name="description" content="Add custom text or diagonal tiled watermarks to JPG, PNG, and WebP images online for free. Protect ID documents, KYC photos, and social media graphics—100% client-side with zero uploads.">
-    <script type="application/ld+json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Add Watermark to Image Online Free — Photo &amp; ID Document Protection | OnlineToolCollection</title>
+<meta name="description" content="Add custom text or diagonal tiled watermarks to JPG, PNG, and WebP images online for free. Protect ID documents, KYC photos, and social media graphics—100% client-side with zero uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://allinone-utilities.com/Tools/image-tools/add-watermark.html">
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Add Watermark to Image Online Free — Photo &amp; ID Document Protection | OnlineToolCollection">
+<meta property="og:description" content="Add custom text or diagonal tiled watermarks to JPG, PNG, and WebP images online for free without uploading files to a server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/image-tools/add-watermark.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I add a text watermark to an image online?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Upload any JPG, PNG, or WebP image, type your watermark text, choose a layout such as Bottom-Right, Center, or Diagonal Tiled, adjust opacity and size, and click Download Watermarked Image."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is it safe to watermark ID cards or sensitive documents here?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. All watermarking runs 100% locally inside your web browser using HTML5 Canvas. Your photos and documents are never uploaded to any server."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I repeat a diagonal watermark across the entire photo?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Select Diagonal Tiled from the Position menu to repeat semi-transparent watermark text across the full image for copyright or document verification protection."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "How do I add a text watermark to an image online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload any JPG, PNG, or WebP image, type your watermark text, choose a layout such as Bottom-Right, Center, or Diagonal Tiled, adjust opacity and size, and click Download Watermarked Image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to watermark ID cards or sensitive documents here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All watermarking runs 100% locally inside your web browser using HTML5 Canvas. Your photos and documents are never uploaded to any server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I repeat a diagonal watermark across the entire photo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Select Diagonal Tiled from the Position menu to repeat semi-transparent watermark text across the full image for copyright or document verification protection."
+      }
     }
-    </script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0f1c;
-            color: #f1f5f9;
-            line-height: 1.65;
-            padding-top: 72px;
-        }
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            width: 100%;
-            z-index: 9999;
-            background: #0a0f1c;
-            border-bottom: 1px solid #1e293b;
-            padding: 1.05rem 2.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-        .header-left { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-        .brand {
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: #ffffff;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
-        .brand-otc {
-            color: #f97316;
-            font-weight: 900;
-            font-size: 1.25rem;
-            letter-spacing: 2px;
-        }
-        .tagline { color: #60a5fa; font-size: 0.88rem; }
-        .nav-link {
-            color: #e2e8f0;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-        .nav-link:hover { color: #ffffff; }
-        .container { max-width: 1100px; width: 92%; margin: 2.25rem auto; }
-        .tool-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.25rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-            margin-bottom: 2rem;
-        }
-        .hero { text-align: center; margin-bottom: 1.75rem; }
-        .otc-private-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            color: #e2e8f0;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.38rem 1rem;
-            border-radius: 999px;
-            margin-bottom: 1rem;
-        }
-        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
-        .hero-sub {
-            color: #cbd5e1;
-            font-size: 1.02rem;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        .drop-zone {
-            border: 1.5px dashed #475569;
-            border-radius: 12px;
-            padding: 2.35rem 1.5rem;
-            text-align: center;
-            cursor: pointer;
-            background: #0f172a;
-            transition: all 0.2s ease;
-        }
-        .drop-zone:hover, .drop-zone.dragover {
-            border-color: #3b82f6;
-            background: #16223b;
-        }
-        .drop-icon { font-size: 2.5rem; margin-bottom: 0.6rem; }
-        .drop-zone h2 { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
-        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
-        .hidden { display: none !important; }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            background: #2563eb;
-            color: #ffffff;
-            border: none;
-            padding: 0.75rem 1.35rem;
-            border-radius: 8px;
-            font-size: 0.94rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-        .btn:hover { background: #1d4ed8; }
-        .btn-secondary {
-            background: #1e293b;
-            color: #e2e8f0;
-            border: 1px solid #334155;
-        }
-        .btn-secondary:hover { background: #334155; color: #ffffff; }
-        .wm-layout {
-            display: grid;
-            grid-template-columns: 1.35fr 1fr;
-            gap: 1.5rem;
-            align-items: start;
-        }
-        .preview-box {
-            background: #020617;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            padding: 1rem;
-            text-align: center;
-        }
-        .preview-box canvas {
-            max-width: 100%;
-            max-height: 470px;
-            width: auto;
-            height: auto;
-            border-radius: 6px;
-        }
-        .controls-panel {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            padding: 1.3rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.95rem;
-        }
-        .field-group label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #94a3b8;
-            margin-bottom: 0.35rem;
-        }
-        .field-group input[type="text"], .field-group select {
-            width: 100%;
-            background: #020617;
-            color: #ffffff;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 0.65rem 0.8rem;
-            font-size: 0.94rem;
-            font-weight: 600;
-        }
-        .field-group input[type="text"]:focus, .field-group select:focus {
-            outline: none;
-            border-color: #3b82f6;
-        }
-        .field-group input[type="range"] {
-            width: 100%;
-            accent-color: #2563eb;
-            cursor: pointer;
-        }
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-        }
-        .status-msg {
-            margin-top: 1rem;
-            padding: 0.8rem 1rem;
-            border-radius: 8px;
-            font-weight: 600;
-            text-align: center;
-            background: rgba(220, 38, 38, 0.15);
-            color: #fca5a5;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
-        .info-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.15rem;
-            margin-bottom: 1.75rem;
-        }
-        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
-        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
-        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
-        .info-card ul { padding-left: 1.35rem; }
-        .info-card li { margin-bottom: 0.45rem; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
-            display: block;
-            transition: border-color 0.2s;
-        }
-        .related-item:hover { border-color: #3b82f6; }
-        footer {
-            border-top: 1px solid #1e293b;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: #cbd5e1;
-            font-size: 0.9rem;
-        }
-        .footer-links {
-            margin-top: 0.65rem;
-            display: flex;
-            justify-content: center;
-            gap: 1.25rem;
-            flex-wrap: wrap;
-        }
-        .footer-links a { color: #94a3b8; text-decoration: none; }
-        .footer-links a:hover { color: #ffffff; }
-        @media (max-width: 768px) {
-            .wm-layout { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 640px) {
-            body { padding-top: 84px; }
-            header { padding: 0.85rem 1.1rem; }
-            .tagline { display: none; }
-            .tool-card, .info-card { padding: 1.35rem; }
-            h1 { font-size: 1.65rem; }
-            .drop-zone { padding: 1.75rem 1rem; }
-        }
-    </style>
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav { display: flex; gap: 24px; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.drop-zone {
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #0c162b;
+    transition: all 0.2s ease;
+}
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: #66a2ff;
+    background: #142342;
+}
+.drop-icon { font-size: 40px; margin-bottom: 12px; }
+.drop-zone h2 { font-size: 18px; font-weight: bold; color: #ffffff; margin-bottom: 6px; }
+.drop-zone p { color: #9aabc4; font-size: 14.5px; }
+.hidden { display: none !important; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #2864eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    min-height: 44px;
+}
+.btn:hover { background: #3977ff; }
+.btn-secondary {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+}
+.btn-secondary:hover { background: #233554; color: #ffffff; border-color: #66a2ff; }
+
+.wm-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+.preview-box {
+    background: #080d1b;
+    border: 1px solid #1d2940;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+}
+.preview-box canvas {
+    max-width: 100%;
+    max-height: 470px;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+}
+
+.controls-panel {
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.field-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+.field-group input[type="text"], .field-group select {
+    width: 100%;
+    background: #0c162b;
+    color: #ffffff;
+    border: 1px solid #304968;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    font-family: inherit;
+}
+.field-group input[type="text"]:focus, .field-group select:focus {
+    border-color: #66a2ff;
+}
+.field-group input[type="range"] {
+    width: 100%;
+    accent-color: #2864eb;
+    cursor: pointer;
+}
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.status-msg {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(239, 68, 68, 0.14);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { padding-left: 18px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media (max-width: 768px) {
+    .wm-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
 </head>
+
 <body>
-    <header>
-        <div class="header-left">
-            <a href="/" class="brand"><span class="brand-otc">O T C</span> OnlineToolCollection</a>
-            <span class="tagline">Tools for every task. All in one place.</span>
-        </div>
-        <a href="/#categories" class="nav-link">Categories</a>
-    </header>
 
-    <main class="container">
-        <div class="tool-card">
-            <div class="hero">
-                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
-                <h1>Add Watermark to Image</h1>
-                <p class="hero-sub">Stamp custom text or a <strong>diagonal tiled watermark</strong> onto JPG, PNG, and WebP images for copyright or ID document protection.</p>
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#image-tools">Image Tools</a>
+        <span>/</span>
+        <span>Add Watermark to Image</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Add Watermark to Image</h1>
+        <p>Stamp custom text or a <strong>diagonal tiled watermark</strong> onto JPG, PNG, and WebP images for copyright or ID document protection[cite: 23].</p>
+    </div>
+
+    <div id="dropZone" class="drop-zone">
+        <div class="drop-icon">💧</div>
+        <h2>Drag &amp; Drop an image here to add a watermark</h2>
+        <p>Supports JPG, PNG, and WebP files. Instant private browser preview—never uploaded[cite: 23].</p>
+        <button type="button" class="btn choose-btn" style="margin-top: 16px;">Choose Image File</button>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden">
+    </div>
+
+    <div id="statusMsg" class="status-msg hidden"></div>
+
+    <div id="editorSection" class="hidden">
+        <div class="wm-layout">
+            <div class="preview-box">
+                <canvas id="wmCanvas"></canvas>
             </div>
 
-            <div id="dropZone" class="drop-zone">
-                <div class="drop-icon">💧</div>
-                <h2>Drag &amp; Drop an image here to add a watermark</h2>
-                <p>Supports JPG, PNG, and WebP files. Instant private browser preview—never uploaded.</p>
-                <button type="button" class="btn" style="margin-top: 1.2rem;">Choose Image File</button>
-                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden">
-            </div>
+            <div class="controls-panel">
+                <div class="field-group">
+                    <label for="wmText">Watermark Text</label>
+                    <input type="text" id="wmText" value="&copy; OnlineToolCollection" maxlength="80" placeholder="Enter watermark text...">
+                </div>
 
-            <div id="statusMsg" class="status-msg hidden"></div>
+                <div class="field-group">
+                    <label for="wmPosition">Layout &amp; Position</label>
+                    <select id="wmPosition" aria-label="Layout and Position">
+                        <option value="bottom-right">Bottom-Right Corner</option>
+                        <option value="tiled">Diagonal Tiled (ID / Document Protection)</option>
+                        <option value="center">Center Stamp</option>
+                        <option value="bottom-left">Bottom-Left Corner</option>
+                        <option value="top-right">Top-Right Corner</option>
+                        <option value="top-left">Top-Left Corner</option>
+                    </select>
+                </div>
 
-            <div id="editorSection" class="hidden">
-                <div class="wm-layout">
-                    <div class="preview-box">
-                        <canvas id="wmCanvas"></canvas>
+                <div class="field-group">
+                    <label for="wmSize"><span>Text Size</span><span id="sizeLabel">32 px</span></label>
+                    <input type="range" id="wmSize" min="12" max="120" value="32">
+                </div>
+
+                <div class="field-group">
+                    <label for="wmOpacity"><span>Opacity</span><span id="opacityLabel">55%</span></label>
+                    <input type="range" id="wmOpacity" min="10" max="100" value="55">
+                </div>
+
+                <div class="two-col">
+                    <div class="field-group">
+                        <label for="wmColor">Text Color</label>
+                        <select id="wmColor" aria-label="Text Color">
+                            <option value="#ffffff">White</option>
+                            <option value="#0f172a">Black</option>
+                            <option value="#ef4444">Red (ID Stamp)</option>
+                            <option value="#2563eb">Blue</option>
+                        </select>
                     </div>
-
-                    <div class="controls-panel">
-                        <div class="field-group">
-                            <label for="wmText">Watermark Text</label>
-                            <input type="text" id="wmText" value="© OnlineToolCollection" maxlength="80" placeholder="Enter watermark text...">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="wmPosition">Layout &amp; Position</label>
-                            <select id="wmPosition">
-                                <option value="bottom-right">Bottom-Right Corner</option>
-                                <option value="tiled">Diagonal Tiled (ID / Document Protection)</option>
-                                <option value="center">Center Stamp</option>
-                                <option value="bottom-left">Bottom-Left Corner</option>
-                                <option value="top-right">Top-Right Corner</option>
-                                <option value="top-left">Top-Left Corner</option>
-                            </select>
-                        </div>
-
-                        <div class="field-group">
-                            <label for="wmSize"><span>Text Size</span><span id="sizeLabel">32 px</span></label>
-                            <input type="range" id="wmSize" min="12" max="120" value="32">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="wmOpacity"><span>Opacity</span><span id="opacityLabel">55%</span></label>
-                            <input type="range" id="wmOpacity" min="10" max="100" value="55">
-                        </div>
-
-                        <div class="two-col">
-                            <div class="field-group">
-                                <label for="wmColor">Text Color</label>
-                                <select id="wmColor">
-                                    <option value="#ffffff">White</option>
-                                    <option value="#0f172a">Black</option>
-                                    <option value="#ef4444">Red (ID Stamp)</option>
-                                    <option value="#2563eb">Blue</option>
-                                </select>
-                            </div>
-                            <div class="field-group">
-                                <label for="formatSelect">Output Format</label>
-                                <select id="formatSelect">
-                                    <option value="image/jpeg">JPG</option>
-                                    <option value="image/png">PNG</option>
-                                    <option value="image/webp">WebP</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <button type="button" id="downloadBtn" class="btn" style="width: 100%; margin-top: 0.25rem;">⬇ Download Watermarked Image</button>
-                        <button type="button" id="resetBtn" class="btn btn-secondary" style="width: 100%;">Change Image</button>
+                    <div class="field-group">
+                        <label for="formatSelect">Output Format</label>
+                        <select id="formatSelect" aria-label="Output Format">
+                            <option value="image/jpeg">JPG</option>
+                            <option value="image/png">PNG</option>
+                            <option value="image/webp">WebP</option>
+                        </select>
                     </div>
                 </div>
+
+                <button type="button" id="downloadBtn" class="btn" style="width: 100%;">⬇ Download Watermarked Image</button>
+                <button type="button" id="resetBtn" class="btn btn-secondary" style="width: 100%;">Change Image</button>
             </div>
         </div>
-        <section class="info-card">
-            <h2>Add Watermark to Image Online Free — Protect Photos &amp; ID Documents</h2>
-            <p>Want to protect your original photography and product listings with a clean brand stamp, or add a dated verification note across an ID card or KYC document before sharing it online? Our <strong>Add Watermark to Image</strong> tool lets you customize and preview text watermarks in real time.</p>
-            <p>Unlike cloud watermark websites that upload your sensitive ID cards or personal photos to external servers, this tool runs <strong>100% client-side inside your web browser</strong> using HTML5 Canvas. Your images never leave your device.</p>
+    </div>
 
-            <h3>Key Features for Creators, Sellers &amp; Document Safety</h3>
-            <ul>
-                <li><strong>Diagonal Tiled Document Mode:</strong> Repeat semi-transparent text diagonally across the entire image—ideal for marking KYC documents, Aadhaar/PAN scans, or sample previews so they cannot be cropped out.</li>
-                <li><strong>Corner &amp; Center Placement:</strong> Place crisp copyright or social handle watermarks in the <strong>Bottom-Right</strong>, <strong>Bottom-Left</strong>, <strong>Top-Right</strong>, <strong>Top-Left</strong>, or <strong>Center</strong> with subtle contrast shadow for readability on any background.</li>
-                <li><strong>Full Customization &amp; Native Quality:</strong> Adjust font size, transparency opacity, text color, and export at full resolution as <strong>JPG</strong>, <strong>PNG</strong>, or <strong>WebP</strong>.</li>
-            </ul>
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Add Watermark to Image Online Free — Protect Photos &amp; ID Documents</h2>
+        <p>Want to protect your original photography and product listings with a clean brand stamp, or add a dated verification note across an ID card or KYC document before sharing it online? Our <strong>Add Watermark to Image</strong> tool lets you customize and preview text watermarks in real time[cite: 23].</p>
+        <p>Unlike cloud watermark websites that upload your sensitive ID cards or personal photos to external servers, this tool runs <strong>100% client-side inside your web browser</strong> using HTML5 Canvas. Your images never leave your device[cite: 23].</p>
 
-            <h3>How to Watermark an Image in Your Browser</h3>
-            <p>Drag and drop or select any JPG, PNG, or WebP file above. Type your watermark text, choose a position (such as <strong>Bottom-Right Corner</strong> or <strong>Diagonal Tiled</strong>), adjust size and opacity, and click <strong>Download Watermarked Image</strong>.</p>
-        </section>
+        <h3>Key Features for Creators, Sellers &amp; Document Safety</h3>
+        <ul>
+            <li><strong>Diagonal Tiled Document Mode:</strong> Repeat semi-transparent text diagonally across the entire image—ideal for marking KYC documents, Aadhaar/PAN scans, or sample previews so they cannot be cropped out[cite: 23].</li>
+            <li><strong>Corner &amp; Center Placement:</strong> Place crisp copyright or social handle watermarks in the <strong>Bottom-Right</strong>, <strong>Bottom-Left</strong>, <strong>Top-Right</strong>, <strong>Top-Left</strong>, or <strong>Center</strong> with subtle contrast shadow for readability on any background[cite: 23].</li>
+            <li><strong>Full Customization &amp; Native Quality:</strong> Adjust font size, transparency opacity, text color, and export at full resolution as <strong>JPG</strong>, <strong>PNG</strong>, or <strong>WebP</strong>[cite: 23].</li>
+        </ul>
 
-        <section class="info-card">
-            <h2>Related PDF &amp; Image Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/image-tools/image-cropper.html" class="related-item">
-                    <strong>Image Cropper &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Crop photos to custom dimensions or 1:1, 16:9, and 4:3 aspect ratios.</p>
-                </a>
-                <a href="/Tools/image-tools/image-resizer.html" class="related-item">
-                    <strong>Image Resizer &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Resize images to exact pixel dimensions with automatic aspect-ratio lock.</p>
-                </a>
-                <a href="/Tools/pdf-tools/watermark-pdf.html" class="related-item">
-                    <strong>Watermark PDF &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Stamp diagonal text watermarks onto multi-page PDF documents locally.</p>
-                </a>
-            </div>
-        </section>
+        <h3>How to Watermark an Image in Your Browser</h3>
+        <p>Drag and drop or select any JPG, PNG, or WebP file above. Type your watermark text, choose a position (such as <strong>Bottom-Right Corner</strong> or <strong>Diagonal Tiled</strong>), adjust size and opacity, and click <strong>Download Watermarked Image</strong>[cite: 23].</p>
+    </div>
 
-        <section class="info-card" style="width: 100% !important;">
-            <h2>Frequently Asked Questions</h2>
+    <!-- Related Tools -->
+    <div class="info-block">
+        <h2>Related Image &amp; Document Utilities</h2>
+        <div class="related-tools">
+            <a href="image-cropper.html" class="related-link">
+                <strong>Image Cropper &rarr;</strong>
+                <span>Crop photos to custom dimensions or standard aspect ratios.</span>
+            </a>
+            <a href="image-resizer.html" class="related-link">
+                <strong>Image Resizer &rarr;</strong>
+                <span>Resize images to exact pixel dimensions locally.</span>
+            </a>
+            <a href="../pdf-tools/watermark-pdf.html" class="related-link">
+                <strong>Watermark PDF &rarr;</strong>
+                <span>Stamp diagonal text watermarks onto PDF documents.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
             <h3>1. How do I add a text watermark to an image online?</h3>
-            <p>Upload any JPG, PNG, or WebP image above, type your watermark text, pick a layout and opacity, and click <strong>Download Watermarked Image</strong>.</p>
-
-            <h3>2. Is it safe to watermark ID cards or sensitive documents here?</h3>
-            <p>Yes. Every watermark is rendered 100% locally inside your web browser using HTML5 Canvas with zero server uploads.</p>
-
-            <h3>3. Can I repeat a diagonal watermark across the entire photo?</h3>
-            <p>Yes. Choose <strong>Diagonal Tiled (ID / Document Protection)</strong> from the Layout &amp; Position dropdown to tile your text across the entire image.</p>
-        </section>
-    </main>
-
-    <footer>
-        <div>&copy; OnlineToolCollection — Fast, secure browser tools.</div>
-        <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms</a>
+            <p>Upload any JPG, PNG, or WebP image above, type your watermark text, pick a layout and opacity, and click <strong>Download Watermarked Image</strong>[cite: 23].</p>
         </div>
-    </footer>
-    <script>
-        const dropZone = document.getElementById('dropZone');
-        const fileInput = document.getElementById('fileInput');
-        const statusMsg = document.getElementById('statusMsg');
-        const editorSection = document.getElementById('editorSection');
-        const wmCanvas = document.getElementById('wmCanvas');
-        const ctx = wmCanvas.getContext('2d');
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>2. Is it safe to watermark ID cards or sensitive documents here?</h3>
+            <p>Yes. Every watermark is rendered 100% locally inside your web browser using HTML5 Canvas with zero server uploads[cite: 23].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>3. Can I repeat a diagonal watermark across the entire photo?</h3>
+            <p>Yes. Choose <strong>Diagonal Tiled (ID / Document Protection)</strong> from the Layout &amp; Position dropdown to tile your text across the entire image[cite: 23].</p>
+        </div>
+    </div>
+</main>
 
-        const wmText = document.getElementById('wmText');
-        const wmPosition = document.getElementById('wmPosition');
-        const wmSize = document.getElementById('wmSize');
-        const sizeLabel = document.getElementById('sizeLabel');
-        const wmOpacity = document.getElementById('wmOpacity');
-        const opacityLabel = document.getElementById('opacityLabel');
-        const wmColor = document.getElementById('wmColor');
-        const formatSelect = document.getElementById('formatSelect');
-        const downloadBtn = document.getElementById('downloadBtn');
-        const resetBtn = document.getElementById('resetBtn');
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure browser tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
 
-        let loadedImg = null;
-        let currentBaseName = 'watermarked-image';
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
 
-        function showError(msg) {
-            statusMsg.textContent = msg;
-            statusMsg.classList.remove('hidden');
-        }
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
 
-        function hideError() {
-            statusMsg.classList.add('hidden');
-        }
+    // 2. Original Watermark Logic[cite: 23]
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const statusMsg = document.getElementById('statusMsg');
+    const editorSection = document.getElementById('editorSection');
+    const wmCanvas = document.getElementById('wmCanvas');
+    const ctx = wmCanvas.getContext('2d');
 
-        function renderWatermark() {
-            if (!loadedImg) return;
-            const w = loadedImg.naturalWidth;
-            const h = loadedImg.naturalHeight;
-            wmCanvas.width = w;
-            wmCanvas.height = h;
+    const wmText = document.getElementById('wmText');
+    const wmPosition = document.getElementById('wmPosition');
+    const wmSize = document.getElementById('wmSize');
+    const sizeLabel = document.getElementById('sizeLabel');
+    const wmOpacity = document.getElementById('wmOpacity');
+    const opacityLabel = document.getElementById('opacityLabel');
+    const wmColor = document.getElementById('wmColor');
+    const formatSelect = document.getElementById('formatSelect');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
 
-            ctx.clearRect(0, 0, w, h);
-            ctx.drawImage(loadedImg, 0, 0, w, h);
+    let loadedImg = null;
+    let currentBaseName = 'watermarked-image';
 
-            const text = wmText.value.trim();
-            if (!text) return;
+    function showError(msg) {
+        statusMsg.textContent = msg;
+        statusMsg.classList.remove('hidden');
+    }
 
-            const scaleFactor = Math.max(0.6, w / 900);
-            const fontSize = Math.round(parseInt(wmSize.value, 10) * scaleFactor);
-            const alpha = parseInt(wmOpacity.value, 10) / 100;
-            const color = wmColor.value;
-            const pos = wmPosition.value;
+    function hideError() {
+        statusMsg.classList.add('hidden');
+    }
 
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.font = `700 ${fontSize}px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
-            ctx.fillStyle = color;
-            ctx.shadowColor = color === '#0f172a' ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.65)';
-            ctx.shadowBlur = Math.max(3, Math.round(fontSize * 0.14));
-            ctx.shadowOffsetX = 1;
-            ctx.shadowOffsetY = 1;
+    function renderWatermark() {
+        if (!loadedImg) return;
+        const w = loadedImg.naturalWidth;
+        const h = loadedImg.naturalHeight;
+        wmCanvas.width = w;
+        wmCanvas.height = h;
 
-            if (pos === 'tiled') {
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(loadedImg, 0, 0, w, h);
+
+        const text = wmText.value.trim();
+        if (!text) return;
+
+        const scaleFactor = Math.max(0.6, w / 900);
+        const fontSize = Math.round(parseInt(wmSize.value, 10) * scaleFactor);
+        const alpha = parseInt(wmOpacity.value, 10) / 100;
+        const color = wmColor.value;
+        const pos = wmPosition.value;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = `700 ${fontSize}px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color === '#0f172a' ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.65)';
+        ctx.shadowBlur = Math.max(3, Math.round(fontSize * 0.14));
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 1;
+
+        if (pos === 'tiled') {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const textW = ctx.measureText(text).width;
+            const stepX = Math.max(textW + fontSize * 2.2, w / 3);
+            const stepY = Math.max(fontSize * 3.8, h / 4);
+            const diag = Math.hypot(w, h);
+
+            ctx.translate(w / 2, h / 2);
+            ctx.rotate((-30 * Math.PI) / 180);
+
+            for (let y = -diag; y <= diag; y += stepY) {
+                for (let x = -diag; x <= diag; x += stepX) {
+                    ctx.fillText(text, x, y);
+                }
+            }
+        } else {
+            const pad = Math.max(18, Math.round(fontSize * 0.85));
+            let x = w - pad;
+            let y = h - pad;
+
+            if (pos === 'bottom-right') {
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'bottom';
+                x = w - pad;
+                y = h - pad;
+            } else if (pos === 'bottom-left') {
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'bottom';
+                x = pad;
+                y = h - pad;
+            } else if (pos === 'top-right') {
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'top';
+                x = w - pad;
+                y = pad;
+            } else if (pos === 'top-left') {
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+                x = pad;
+                y = pad;
+            } else if (pos === 'center') {
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                const textW = ctx.measureText(text).width;
-                const stepX = Math.max(textW + fontSize * 2.2, w / 3);
-                const stepY = Math.max(fontSize * 3.8, h / 4);
-                const diag = Math.hypot(w, h);
-
-                ctx.translate(w / 2, h / 2);
-                ctx.rotate((-30 * Math.PI) / 180);
-
-                for (let y = -diag; y <= diag; y += stepY) {
-                    for (let x = -diag; x <= diag; x += stepX) {
-                        ctx.fillText(text, x, y);
-                    }
-                }
-            } else {
-                const pad = Math.max(18, Math.round(fontSize * 0.85));
-                let x = w - pad;
-                let y = h - pad;
-
-                if (pos === 'bottom-right') {
-                    ctx.textAlign = 'right';
-                    ctx.textBaseline = 'bottom';
-                    x = w - pad;
-                    y = h - pad;
-                } else if (pos === 'bottom-left') {
-                    ctx.textAlign = 'left';
-                    ctx.textBaseline = 'bottom';
-                    x = pad;
-                    y = h - pad;
-                } else if (pos === 'top-right') {
-                    ctx.textAlign = 'right';
-                    ctx.textBaseline = 'top';
-                    x = w - pad;
-                    y = pad;
-                } else if (pos === 'top-left') {
-                    ctx.textAlign = 'left';
-                    ctx.textBaseline = 'top';
-                    x = pad;
-                    y = pad;
-                } else if (pos === 'center') {
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    x = w / 2;
-                    y = h / 2;
-                }
-                ctx.fillText(text, x, y);
+                x = w / 2;
+                y = h / 2;
             }
-            ctx.restore();
+            ctx.fillText(text, x, y);
+        }
+        ctx.restore();
+    }
+
+    function loadFile(fileList) {
+        hideError();
+        const file = Array.from(fileList || []).shift();
+        if (!file) return;
+        if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+            showError('Please select a valid JPG, PNG, or WebP image file.');
+            return;
         }
 
-        function loadFile(fileList) {
-            hideError();
-            const file = Array.from(fileList || []).shift();
-            if (!file) return;
-            if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
-                showError('Please select a valid JPG, PNG, or WebP image file.');
-                return;
-            }
+        currentBaseName = file.name.replace(/\.[^.]+$/, '') || 'watermarked-image';
+        if (file.type === 'image/png') formatSelect.value = 'image/png';
+        else if (file.type === 'image/webp') formatSelect.value = 'image/webp';
+        else formatSelect.value = 'image/jpeg';
 
-            currentBaseName = file.name.replace(/\.[^.]+$/, '') || 'watermarked-image';
-            if (file.type === 'image/png') formatSelect.value = 'image/png';
-            else if (file.type === 'image/webp') formatSelect.value = 'image/webp';
-            else formatSelect.value = 'image/jpeg';
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+            URL.revokeObjectURL(objUrl);
+            loadedImg = img;
+            dropZone.classList.add('hidden');
+            editorSection.classList.remove('hidden');
+            renderWatermark();
+        };
+        img.onerror = () => {
+            URL.revokeObjectURL(objUrl);
+            showError('Could not read that image file.');
+        };
+        img.src = objUrl;
+    }
 
-            const objUrl = URL.createObjectURL(file);
-            const img = new Image();
-            img.onload = () => {
-                URL.revokeObjectURL(objUrl);
-                loadedImg = img;
-                dropZone.classList.add('hidden');
-                editorSection.classList.remove('hidden');
-                renderWatermark();
-            };
-            img.onerror = () => {
-                URL.revokeObjectURL(objUrl);
-                showError('Could not read that image file.');
-            };
-            img.src = objUrl;
+    wmText.addEventListener('input', renderWatermark);
+    wmPosition.addEventListener('change', renderWatermark);
+    wmColor.addEventListener('change', renderWatermark);
+    wmSize.addEventListener('input', () => {
+        sizeLabel.textContent = `${wmSize.value} px`;
+        renderWatermark();
+    });
+    wmOpacity.addEventListener('input', () => {
+        opacityLabel.textContent = `${wmOpacity.value}%`;
+        renderWatermark();
+    });
+
+    downloadBtn.addEventListener('click', () => {
+        if (!loadedImg) return;
+        const mime = formatSelect.value;
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = wmCanvas.width;
+        exportCanvas.height = wmCanvas.height;
+        const eCtx = exportCanvas.getContext('2d');
+
+        if (mime === 'image/jpeg') {
+            eCtx.fillStyle = '#ffffff';
+            eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
         }
+        eCtx.drawImage(wmCanvas, 0, 0);
 
-        wmText.addEventListener('input', renderWatermark);
-        wmPosition.addEventListener('change', renderWatermark);
-        wmColor.addEventListener('change', renderWatermark);
-        wmSize.addEventListener('input', () => {
-            sizeLabel.textContent = `${wmSize.value} px`;
-            renderWatermark();
-        });
-        wmOpacity.addEventListener('input', () => {
-            opacityLabel.textContent = `${wmOpacity.value}%`;
-            renderWatermark();
-        });
+        exportCanvas.toBlob(blob => {
+            exportCanvas.width = 0;
+            exportCanvas.height = 0;
+            if (!blob) return showError('Could not export watermarked image.');
+            const ext = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
+            const dlUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = dlUrl;
+            a.download = `${currentBaseName}-watermarked.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(dlUrl), 4000);
+        }, mime, 0.92);
+    });
 
-        downloadBtn.addEventListener('click', () => {
-            if (!loadedImg) return;
-            const mime = formatSelect.value;
-            const exportCanvas = document.createElement('canvas');
-            exportCanvas.width = wmCanvas.width;
-            exportCanvas.height = wmCanvas.height;
-            const eCtx = exportCanvas.getContext('2d');
+    resetBtn.addEventListener('click', () => {
+        loadedImg = null;
+        fileInput.value = '';
+        wmCanvas.width = 0;
+        wmCanvas.height = 0;
+        editorSection.classList.add('hidden');
+        dropZone.classList.remove('hidden');
+        hideError();
+    });
 
-            if (mime === 'image/jpeg') {
-                eCtx.fillStyle = '#ffffff';
-                eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-            }
-            eCtx.drawImage(wmCanvas, 0, 0);
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => loadFile(fileInput.files));
+    ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    }));
+    ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+    }));
+    dropZone.addEventListener('drop', e => loadFile(e.dataTransfer.files));
+</script>
 
-            exportCanvas.toBlob(blob => {
-                exportCanvas.width = 0;
-                exportCanvas.height = 0;
-                if (!blob) return showError('Could not export watermarked image.');
-                const ext = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
-                const dlUrl = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = dlUrl;
-                a.download = `${currentBaseName}-watermarked.${ext}`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(dlUrl), 4000);
-            }, mime, 0.92);
-        });
-
-        resetBtn.addEventListener('click', () => {
-            loadedImg = null;
-            fileInput.value = '';
-            wmCanvas.width = 0;
-            wmCanvas.height = 0;
-            editorSection.classList.add('hidden');
-            dropZone.classList.remove('hidden');
-            hideError();
-        });
-
-        dropZone.addEventListener('click', () => fileInput.click());
-        fileInput.addEventListener('change', () => loadFile(fileInput.files));
-        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
-            e.preventDefault();
-            dropZone.classList.add('dragover');
-        }));
-        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
-            e.preventDefault();
-            dropZone.classList.remove('dragover');
-        }));
-        dropZone.addEventListener('drop', e => loadFile(e.dataTransfer.files));
-    </script>
 </body>
 </html>

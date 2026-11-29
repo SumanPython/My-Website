@@ -61,21 +61,9 @@
 </script>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
     background-color: #080d1b;
-    background-image:
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
-        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
     color: #e6edf7;
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
@@ -84,105 +72,126 @@ body {
     overflow-x: hidden;
 }
 
-/* Header */
+/* Ambient Background Glow Layer (matching index.html) */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
 
-.site-header {
-    border-bottom: 1px solid #1d2940;
-    background: #080d1b;
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header matching exact layout */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
     position: sticky;
     top: 0;
     z-index: 100;
 }
-
-.header-inner {
-    max-width: 1150px;
-    margin: auto;
-    padding: 20px 24px;
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 9px;
+    white-space: nowrap;
 }
-
-.brand {
-    font-size: 26px;
-    font-weight: bold;
-    color: #fff;
-    text-decoration: none;
-    letter-spacing: -0.5px;
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
 }
-
-.brand span {
-    color: #66a2ff;
-}
-/* OTC brand update: logo/header only */
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand .brand-short{
-    font-size:clamp(22px,3vw,30px);
-    font-weight:900;
-    letter-spacing:-1px;
-    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent!important;
-}
-.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
-.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
-.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
-
-.brand .brand-name{
-    color:#ffffff!important;
-    font-size:clamp(14px,2vw,20px);
-    font-weight:700;
-    letter-spacing:-0.35px;
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
 }
 @media(max-width:480px){
-    .brand .brand-name{display:none}
-    .brand .brand-short{font-size:27px}
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
 }
 
-
-.nav {
+nav {
     display: flex;
     gap: 24px;
 }
-
-.nav a {
-    color: #cbd5e1;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    transition: 0.2s;
+nav a { 
+    color: #e6edf7; 
+    text-decoration: none; 
+    font-size: 15px; 
+    font-weight: 600;
+    transition: 0.2s; 
 }
+nav a:hover { color: #66a2ff; }
 
-.nav a:hover {
-    color: #60a5fa;
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
 }
-
-/* Main Container */
-
-main {
-    max-width: 1150px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 0 24px;
-    flex: 1;
-}
-
-.container {
-    width: 100%;
-    margin: 0 auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
-}
-
-/* Privacy Badge */
 
 .privacy-badge {
     display: flex;
     width: fit-content;
-    margin: 0 auto 16px;
+    margin: 0 auto 16px auto;
     align-items: center;
     gap: 6px;
     background: rgba(52, 211, 153, 0.12);
@@ -194,8 +203,26 @@ main {
     font-weight: 600;
 }
 
-/* Breadcrumb */
+/* Tool Header */
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
 
+/* Breadcrumb */
 .breadcrumb {
     display: flex;
     align-items: center;
@@ -205,75 +232,49 @@ main {
     margin-bottom: 20px;
     flex-wrap: wrap;
 }
-
 .breadcrumb a {
     color: #9aabc4;
     text-decoration: none;
     transition: color 0.15s;
 }
-
 .breadcrumb a:hover {
     color: #66a2ff;
 }
 
-/* Page Heading */
-
-.tool-header {
-    text-align: center;
-    margin-bottom: 28px;
-}
-
-.tool-header h1 {
-    font-size: 32px;
-    font-weight: bold;
-    color: #fff;
-    margin: 10px 0;
-}
-
-.tool-header p {
-    color: #9aabc4;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 0;
-}
-
 /* Samples Grid */
-
 .samples-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
 }
 
 /* Sample Card */
-
 .sample-card {
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 16px;
-    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 18px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     min-width: 0;
 }
-
 .sample-card:hover {
-    border-color: #3978c9;
-    transform: translateY(-2px);
+    border-color: #ef4444;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
 /* PDF Preview */
-
 .sample-preview {
     width: 100%;
     height: 160px;
-    border-radius: 10px;
+    border-radius: 12px;
     margin-bottom: 14px;
-    background: #1e293b;
-    border: 1px solid rgba(255,255,255,0.08);
+    background: #0c162b;
+    border: 1px solid #2a3d5b;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -308,17 +309,9 @@ main {
     border-radius: 2px;
 }
 
-.pdf-paper .line.short {
-    width: 60%;
-}
-
-.pdf-paper .line.medium {
-    width: 80%;
-}
-
-.pdf-paper .line.long {
-    width: 100%;
-}
+.pdf-paper .line.short { width: 60%; }
+.pdf-paper .line.medium { width: 80%; }
+.pdf-paper .line.long { width: 100%; }
 
 .pdf-paper .mini-block {
     height: 28px;
@@ -336,10 +329,8 @@ main {
     right: 10px;
 }
 
-/* Card Text */
-
 .sample-title {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
     color: #ffffff;
     margin-bottom: 6px;
@@ -352,225 +343,94 @@ main {
     line-height: 1.6;
 }
 
-.size-small {
-    color: #38bdf8;
-    font-weight: 600;
-}
-
-.size-medium {
-    color: #818cf8;
-    font-weight: 600;
-}
-
-.size-large {
-    color: #34d399;
-    font-weight: 600;
-}
+.size-small { color: #38bdf8; font-weight: 600; }
+.size-medium { color: #818cf8; font-weight: 600; }
+.size-large { color: #34d399; font-weight: 600; }
 
 /* Download Button */
-
 .download-btn {
     width: 100%;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 15px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: bold;
     background: #2864eb;
     color: white;
-    border: none;
+    border: 1px solid #3978c9;
     cursor: pointer;
     text-decoration: none;
     text-align: center;
-    min-height: 48px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     transition: background 0.15s, transform 0.15s;
 }
+.download-btn:hover { background: #3977ff; }
+.download-btn:active { transform: scale(0.99); }
+.download-btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
 
-.download-btn:hover {
-    background: #3977ff;
+/* Info and SEO Content Blocks */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
 }
-
-.download-btn:active {
-    transform: scale(0.98);
-}
-
-.download-btn:focus-visible {
-    outline: 2px solid #93c5fd;
-    outline-offset: 3px;
-}
-
-/* Additional SEO Sections */
-
-.card-section, .info-section {
-    max-width: 1150px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
-}
-
-.card-section h2, .info-section h2 {
-    font-size: 22px;
-    color: #fff;
-    margin-bottom: 14px;
-}
-
-.info-section h3 {
-    font-size: 17px;
-    color: #fff;
-    margin-top: 20px;
-    margin-bottom: 8px;
-}
-
-.info-section p {
-    color: #9aabc4;
-    font-size: 14.5px;
-    line-height: 1.65;
-    margin-bottom: 12px;
-}
-
-.info-section ul {
-    color: #9aabc4;
-    font-size: 14.5px;
-    line-height: 1.65;
-    padding-left: 18px;
-    margin-bottom: 12px;
-}
-
-.info-section li {
-    margin-bottom: 6px;
-}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
 
 .related-tools {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
     margin-top: 16px;
 }
-
 .related-link {
     display: block;
     padding: 18px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 12px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
     transition: 0.2s;
 }
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
-.related-link:hover {
-    border-color: #60a5fa;
-    transform: translateY(-2px);
-}
-
-.related-link strong {
-    font-size: 16px;
-    color: #fff;
-}
-
-.related-link span {
-    display: block;
-    font-size: 13.5px;
-    color: #9aabc4;
-    margin-top: 4px;
-}
-
-/* FAQ */
-
-.faq-item {
-    margin-bottom: 16px;
-}
-
-.faq-item:last-child {
-    margin-bottom: 0;
-}
-
-.faq-item h3 {
-    font-size: 17px;
-    margin-bottom: 6px;
-    color: #ffffff;
-}
-
-.faq-item p {
-    font-size: 14.5px;
-    color: #9aabc4;
-    line-height: 1.6;
-}
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
 
 /* Footer */
-
 footer {
     border-top: 1px solid #1d2940;
     text-align: center;
-    padding: 24px 16px;
-    color: #94a3b8;
+    padding: 28px 20px;
+    color: #9aabc4;
     font-size: 13px;
     background: #080d1b;
-    margin-top: auto;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media(max-width: 920px) {
+    .samples-grid, .related-tools { grid-template-columns: 1fr; }
 }
 
-footer a {
-    color: #94a3b8;
-    text-decoration: none;
-    margin: 0 10px;
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .brand { font-size: 25px; }
+    .tool-header h1 { font-size: 26px; }
 }
 
-footer a:hover {
-    color: #60a5fa;
-}
-
-/* Tablet & Desktop */
-
-@media(min-width: 640px) {
-    .header-inner {
-        padding: 20px 24px;
-    }
-
-    main {
-        margin: 35px auto;
-        padding: 0 24px;
-    }
-
-    .container,
-    .card-section,
-    .info-section {
-        padding: 32px;
-        margin: 35px auto;
-    }
-
-    .tool-header h1 {
-        font-size: 36px;
-    }
-
-    .tool-header p {
-        font-size: 16px;
-    }
-
-    .samples-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-    }
-
-    .sample-card {
-        padding: 22px;
-    }
-
-    .sample-preview {
-        height: 180px;
-    }
-
-    .related-tools {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-    }
-}
-
-/* OTC brand tagline: header-only styling */
 .brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
 @media(max-width:750px){.brand-tagline{display:none}}
 </style>
@@ -578,256 +438,192 @@ footer a:hover {
 
 <body>
 
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
-
-        <nav class="nav">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav>
             <a href="../../index.html#category-boxes-section">Categories</a>
         </nav>
     </div>
 </header>
 
-<main>
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#sample-files">Sample Files</a>
+        <span>/</span>
+        <span>Sample PDF Documents</span>
+    </div>
 
-    <div class="container">
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Sample PDF Documents</h1>
+        <p>Download free sample PDF files for testing PDF readers, compressors, converters, document processing, upload validation, and QA testing.</p>
+    </div>
 
-        <!-- Breadcrumb -->
-        <div class="breadcrumb">
-            <a href="../../index.html">Home</a>
-            <span>/</span>
-            <a href="../../index.html#sample-files">Sample Files</a>
-            <span>/</span>
-            <span>Sample PDF Documents</span>
-        </div>
-
-        <!-- Privacy Badge -->
-        <div class="privacy-badge">
-            🔒 100% Browser-Based &bull; Zero Server Uploads
-        </div>
-
-        <!-- Heading -->
-        <div class="tool-header">
-            <h1>Sample PDF Documents</h1>
-            <p>
-                Download free sample PDF files for testing PDF readers, compressors,
-                converters, document processing, upload validation, and QA testing.
-            </p>
-        </div>
-
-        <!-- Sample Cards -->
-        <div class="samples-grid">
-
-            <!-- Small PDF -->
-            <div class="sample-card">
-
-                <div>
-                    <div class="sample-preview">
-                        <div class="pdf-paper">
-                            <div class="line long"></div>
-                            <div class="line medium"></div>
-                            <div class="line short"></div>
-                            <div class="mini-block"></div>
-                            <div class="line long"></div>
-                            <div class="line medium"></div>
-                            <div class="line short"></div>
-                            <span class="pdf-icon">PDF</span>
-                        </div>
-                    </div>
-
-                    <div class="sample-title">Small Test PDF</div>
-
-                    <div class="sample-meta">
-                        Pages: 1 page<br>
-                        Format: application/pdf<br>
-                        <span class="size-small">Approx. Size: ~10 KB</span>
+    <div class="samples-grid">
+        <!-- Small PDF -->
+        <div class="sample-card">
+            <div>
+                <div class="sample-preview">
+                    <div class="pdf-paper">
+                        <div class="line long"></div>
+                        <div class="line medium"></div>
+                        <div class="line short"></div>
+                        <div class="mini-block"></div>
+                        <div class="line long"></div>
+                        <div class="line medium"></div>
+                        <div class="line short"></div>
+                        <span class="pdf-icon">PDF</span>
                     </div>
                 </div>
-
-                <button class="download-btn" type="button" onclick="downloadPDF('small')">
-                    &#11015; Download Small PDF
-                </button>
-
+                <div class="sample-title">Small Test PDF</div>
+                <div class="sample-meta">
+                    Pages: 1 page<br>
+                    Format: application/pdf<br>
+                    <span class="size-small">Approx. Size: ~10 KB</span>
+                </div>
             </div>
+            <button class="download-btn" type="button" onclick="downloadPDF('small')">&#11015; Download Small PDF</button>
+        </div>
 
-            <!-- Medium PDF -->
-            <div class="sample-card">
-
-                <div>
-                    <div class="sample-preview">
-                        <div class="pdf-paper">
-                            <div class="line long"></div>
-                            <div class="line medium"></div>
-                            <div class="line short"></div>
-                            <div class="mini-block"></div>
-                            <div class="line long"></div>
-                            <div class="line medium"></div>
-                            <div class="line short"></div>
-                            <span class="pdf-icon">PDF</span>
-                        </div>
-                    </div>
-
-                    <div class="sample-title">Medium Test PDF</div>
-
-                    <div class="sample-meta">
-                        Pages: 5 pages<br>
-                        Format: application/pdf<br>
-                        <span class="size-medium">Approx. Size: ~100 KB</span>
+        <!-- Medium PDF -->
+        <div class="sample-card">
+            <div>
+                <div class="sample-preview">
+                    <div class="pdf-paper">
+                        <div class="line long"></div>
+                        <div class="line medium"></div>
+                        <div class="line short"></div>
+                        <div class="mini-block"></div>
+                        <div class="line long"></div>
+                        <div class="line medium"></div>
+                        <div class="line short"></div>
+                        <span class="pdf-icon">PDF</span>
                     </div>
                 </div>
-
-                <button class="download-btn" type="button" onclick="downloadPDF('medium')">
-                    &#11015; Download Medium PDF
-                </button>
-
+                <div class="sample-title">Medium Test PDF</div>
+                <div class="sample-meta">
+                    Pages: 5 pages<br>
+                    Format: application/pdf<br>
+                    <span class="size-medium">Approx. Size: ~100 KB</span>
+                </div>
             </div>
+            <button class="download-btn" type="button" onclick="downloadPDF('medium')">&#11015; Download Medium PDF</button>
+        </div>
 
-            <!-- Large PDF -->
-            <div class="sample-card">
-
-                <div>
-                    <div class="sample-preview">
-                        <div class="pdf-paper">
-                            <div class="line long"></div>
-                            <div class="line medium"></div>
-                            <div class="line short"></div>
-                            <div class="mini-block"></div>
-                            <div class="line long"></div>
-                            <div class="line medium"></div>
-                            <div class="line short"></div>
-                            <span class="pdf-icon">PDF</span>
-                        </div>
-                    </div>
-
-                    <div class="sample-title">Large Test PDF</div>
-
-                    <div class="sample-meta">
-                        Pages: 20 pages<br>
-                        Format: application/pdf<br>
-                        <span class="size-large">Approx. Size: ~500 KB</span>
+        <!-- Large PDF -->
+        <div class="sample-card">
+            <div>
+                <div class="sample-preview">
+                    <div class="pdf-paper">
+                        <div class="line long"></div>
+                        <div class="line medium"></div>
+                        <div class="line short"></div>
+                        <div class="mini-block"></div>
+                        <div class="line long"></div>
+                        <div class="line medium"></div>
+                        <div class="line short"></div>
+                        <span class="pdf-icon">PDF</span>
                     </div>
                 </div>
-
-                <button class="download-btn" type="button" onclick="downloadPDF('large')">
-                    &#11015; Download Large PDF
-                </button>
-
+                <div class="sample-title">Large Test PDF</div>
+                <div class="sample-meta">
+                    Pages: 20 pages<br>
+                    Format: application/pdf<br>
+                    <span class="size-large">Approx. Size: ~500 KB</span>
+                </div>
             </div>
-
+            <button class="download-btn" type="button" onclick="downloadPDF('large')">&#11015; Download Large PDF</button>
         </div>
     </div>
 
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use Sample PDF Documents for Software Testing?</h2>
+        <p>
+            Portable Document Format (PDF) files are the universal standard for sharing professional reports, official forms, digital invoices, and multi-page documentation across different operating systems. Whether you are developing document viewing software, building file upload forms, testing compression algorithms, or validating server-side PDF parsers, having reliable and predictable test documents is an absolute necessity for quality assurance.
+        </p>
+        <p>
+            Hunting across the web for clean, lightweight sample files can be tedious and prone to security risks. Our free sample PDF repository provides developers, QA testers, and product managers with instant access to properly structured test files across multiple length tiers (Small 1-page, Medium 5-page, and Large 20-page documents)[cite: 13]. Best of all, because all files are generated dynamically right inside your browser memory using client-side scripts, your testing operations remain entirely private with zero external server dependencies.
+        </p>
+
+        <h3>Key Benefits of Our Sample PDF Test Files</h3>
+        <ul>
+            <li><strong>Standardized Document Structure:</strong> Every generated file conforms strictly to standard PDF specifications, ensuring compatibility with all major PDF viewers and processing libraries.</li>
+            <li><strong>Flexible Page Lengths:</strong> Test single-page layout handling, multi-page scrolling performance, and bulk pagination logic using Small, Medium, and Large document tiers[cite: 13].</li>
+            <li><strong>Optimized File Sizes:</strong> Keep test execution lightweight with file sizes precisely tailored from ~10 KB up to ~500 KB for rapid network and upload verification.</li>
+            <li><strong>100% Client-Side Generation:</strong> Instantaneous file compilation directly within your browser environment with zero server latency or waiting queues.</li>
+        </ul>
+
+        <h3>How to Use These Sample PDFs in Your Testing Workflow</h3>
+        <p>
+            <strong>1. Choose Your Document Size:</strong> Select the small 1-page sample, medium 5-page report, or large 20-page document depending on your testing scenario.<br>
+            <strong>2. Download Instantly:</strong> Click the download button to save the sample <code>.pdf</code> file directly to your local computer or mobile device.<br>
+            <strong>3. Test &amp; Debug:</strong> Drag your downloaded sample into your web application upload dropzone, PDF compression tool, or document processing pipeline.
+        </p>
+    </div>
+
+    <!-- Related Tools Section -->
+    <div class="info-block">
+        <h2>Related Sample Files &amp; Tools</h2>
+        <div class="related-tools">
+            <a href="sample-jpg.html" class="related-link">
+                <strong>Sample JPG Images &rarr;</strong>
+                <span>Download JPEG test images in different resolutions.</span>
+            </a>
+            <a href="sample-png.html" class="related-link">
+                <strong>Sample PNG Images &rarr;</strong>
+                <span>Download PNG test files for image testing.</span>
+            </a>
+            <a href="sample-mov.html" class="related-link">
+                <strong>Sample MOV Videos &rarr;</strong>
+                <span>Download QuickTime test videos.</span>
+            </a>
+            <a href="../pdf-tools/compress.html" class="related-link">
+                <strong>Compress PDF &rarr;</strong>
+                <span>Reduce PDF file size online.</span>
+            </a>
+            <a href="../pdf-tools/merge.html" class="related-link">
+                <strong>Merge PDF &rarr;</strong>
+                <span>Combine PDF documents into one file.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are these sample PDF files free to download?</h3>
+            <p>Yes. These sample PDF documents are free to download and use for testing PDF tools, document processing, and software development[cite: 13].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are these PDFs generated on the server?</h3>
+            <p>No. The sample PDFs are generated directly inside your browser. Files are not uploaded to our server during generation[cite: 13].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>What PDF sizes can I download?</h3>
+            <p>Choose between a small one-page PDF, a medium five-page PDF, or a large twenty-page PDF sample[cite: 13].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I use these PDFs to test PDF compression?</h3>
+            <p>Yes. These sample files can be used to test PDF compressors, converters, viewers, upload forms, and document-processing tools[cite: 13].</p>
+        </div>
+    </div>
 </main>
-
-<!-- Informational SEO Section (350+ words) -->
-<section class="info-section">
-    <h2>Why Use Sample PDF Documents for Software Testing?</h2>
-    <p>
-        Portable Document Format (PDF) files are the universal standard for sharing professional reports, official forms, digital invoices, and multi-page documentation across different operating systems. Whether you are developing document viewing software, building file upload forms, testing compression algorithms, or validating server-side PDF parsers, having reliable and predictable test documents is an absolute necessity for quality assurance.
-    </p>
-    <p>
-        Hunting across the web for clean, lightweight sample files can be tedious and prone to security risks. Our free sample PDF repository provides developers, QA testers, and product managers with instant access to properly structured test files across multiple length tiers (Small 1-page, Medium 5-page, and Large 20-page documents). Best of all, because all files are generated dynamically right inside your browser memory using client-side scripts, your testing operations remain entirely private with zero external server dependencies.
-    </p>
-
-    <h3>Key Benefits of Our Sample PDF Test Files</h3>
-    <ul>
-        <li><strong>Standardized Document Structure:</strong> Every generated file conforms strictly to standard PDF specifications, ensuring compatibility with all major PDF viewers and processing libraries.</li>
-        <li><strong>Flexible Page Lengths:</strong> Test single-page layout handling, multi-page scrolling performance, and bulk pagination logic using Small, Medium, and Large document tiers.</li>
-        <li><strong>Optimized File Sizes:</strong> Keep test execution lightweight with file sizes precisely tailored from ~10 KB up to ~500 KB for rapid network and upload verification.</li>
-        <li><strong>100% Client-Side Generation:</strong> Instantaneous file compilation directly within your browser environment with zero server latency or waiting queues.</li>
-    </ul>
-
-    <h3>How to Use These Sample PDFs in Your Testing Workflow</h3>
-    <p>
-        <strong>1. Choose Your Document Size:</strong> Select the small 1-page sample, medium 5-page report, or large 20-page document depending on your testing scenario.<br>
-        <strong>2. Download Instantly:</strong> Click the download button to save the sample <code>.pdf</code> file directly to your local computer or mobile device.<br>
-        <strong>3. Test &amp; Debug:</strong> Drag your downloaded sample into your web application upload dropzone, PDF compression tool, or document processing pipeline.
-    </p>
-</section>
-
-<!-- Related Tools -->
-<section class="card-section">
-
-    <h2>Related Sample Files &amp; Tools</h2>
-
-    <div class="related-tools">
-
-        <a href="sample-jpg.html" class="related-link">
-            <strong>Sample JPG Images &rarr;</strong>
-            <span>Download JPEG test images in different resolutions.</span>
-        </a>
-
-        <a href="sample-png.html" class="related-link">
-            <strong>Sample PNG Images &rarr;</strong>
-            <span>Download PNG test files for image testing.</span>
-        </a>
-
-        <a href="sample-mov.html" class="related-link">
-            <strong>Sample MOV Videos &rarr;</strong>
-            <span>Download QuickTime test videos.</span>
-        </a>
-
-        <a href="sample-wav.html" class="related-link">
-            <strong>Sample WAV Audio &rarr;</strong>
-            <span>Download uncompressed WAV audio test files.</span>
-        </a>
-
-        <a href="../pdf-tools/compress.html" class="related-link">
-            <strong>Compress PDF &rarr;</strong>
-            <span>Reduce PDF file size online.</span>
-        </a>
-
-        <a href="../pdf-tools/merge.html" class="related-link">
-            <strong>Merge PDF &rarr;</strong>
-            <span>Combine PDF documents into one file.</span>
-        </a>
-
-    </div>
-
-</section>
-
-<!-- FAQ -->
-<section class="card-section">
-
-    <h2>Frequently Asked Questions</h2>
-
-    <div class="faq-item">
-        <h3>Are these sample PDF files free to download?</h3>
-        <p>
-            Yes. These sample PDF documents are free to download and use for
-            testing PDF tools, document processing, and software development.
-        </p>
-    </div>
-
-    <div class="faq-item">
-        <h3>Are these PDFs generated on the server?</h3>
-        <p>
-            No. The sample PDFs are generated directly inside your browser.
-            Files are not uploaded to our server during generation.
-        </p>
-    </div>
-
-    <div class="faq-item">
-        <h3>What PDF sizes can I download?</h3>
-        <p>
-            Choose between a small one-page PDF, a medium five-page PDF,
-            or a large twenty-page PDF sample.
-        </p>
-    </div>
-
-    <div class="faq-item">
-        <h3>Can I use these PDFs to test PDF compression?</h3>
-        <p>
-            Yes. These sample files can be used to test PDF compressors,
-            converters, viewers, upload forms, and document-processing tools.
-        </p>
-    </div>
-
-</section>
 
 <footer>
     <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
-
     <p style="margin-top:10px;">
         <a href="../../index.html">Home</a>
         <a href="#">Privacy Policy</a>
@@ -836,174 +632,145 @@ footer a:hover {
 </footer>
 
 <script>
-/* ==========================================
-   PDF GENERATOR
-   Generates real downloadable PDF files
-   completely inside the user's browser.
-========================================== */
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
 
-function createPDF(pageCount, targetSize, filename) {
-
-    const encoder = new TextEncoder();
-
-    const objects = [];
-    const pageIds = [];
-
-    // PDF object IDs:
-    // 1 = Catalog
-    // 2 = Pages
-    // 3 = Font
-    // Pages start at object 4.
-
-    objects[1] = `<< /Type /Catalog /Pages 2 0 R >>`;
-
-    for (let i = 0; i < pageCount; i++) {
-        pageIds.push(4 + (i * 2));
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
     }
+    background.appendChild(starFrag);
 
-    objects[2] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageCount} >>`;
+    // 2. Original PDF Generator & Download Functionality[cite: 13]
+    function createPDF(pageCount, targetSize, filename) {
+        const encoder = new TextEncoder();
+        const objects = [];
+        const pageIds = [];
 
-    objects[3] = `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>`;
+        objects[1] = `<< /Type /Catalog /Pages 2 0 R >>`;
 
-    // Build pages
-    for (let i = 0; i < pageCount; i++) {
-
-        const pageObjectId = 4 + (i * 2);
-        const contentObjectId = pageObjectId + 1;
-
-        const pageNumber = i + 1;
-
-        const pageText = [
-            "BT",
-            "/F1 24 Tf",
-            "72 730 Td",
-            "(AllInOne Sample PDF Document) Tj",
-            "0 -45 Td",
-            "/F1 16 Tf",
-            `(Page ${pageNumber} of ${pageCount}) Tj`,
-            "0 -40 Td",
-            "/F1 12 Tf",
-            "(This PDF is provided for testing and development purposes.) Tj",
-            "0 -25 Td",
-            "(Use it to test PDF viewers, compressors, converters and uploads.) Tj",
-            "0 -25 Td",
-            "(Generated locally in your browser.) Tj",
-            "ET"
-        ].join("\n");
-
-        /*
-          Add padding to make files different sizes.
-          The padding is placed inside a PDF stream as comments.
-          This keeps the PDF structure valid while increasing file size.
-        */
-
-        let padding = "";
-
-        if (pageCount === 1) {
-            padding = "% Small PDF sample padding\n".repeat(100);
-        } else if (pageCount === 5) {
-            padding = "% Medium PDF sample padding\n".repeat(250);
-        } else {
-            padding = "% Large PDF sample padding for file processing tests\n".repeat(500);
+        for (let i = 0; i < pageCount; i++) {
+            pageIds.push(4 + (i * 2));
         }
 
-        // Add padding to the first page only
-        const streamContent = pageText + (i === 0 ? "\n" + padding : "");
+        objects[2] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageCount} >>`;
+        objects[3] = `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>`;
 
-        const streamLength = encoder.encode(streamContent).length;
+        for (let i = 0; i < pageCount; i++) {
+            const pageObjectId = 4 + (i * 2);
+            const contentObjectId = pageObjectId + 1;
+            const pageNumber = i + 1;
 
-        objects[pageObjectId] =
-            `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] ` +
-            `/Resources << /Font << /F1 3 0 R >> >> ` +
-            `/Contents ${contentObjectId} 0 R >>`;
+            const pageText = [
+                "BT",
+                "/F1 24 Tf",
+                "72 730 Td",
+                "(OnlineToolCollection Sample PDF Document) Tj",
+                "0 -45 Td",
+                "/F1 16 Tf",
+                `(Page ${pageNumber} of ${pageCount}) Tj`,
+                "0 -40 Td",
+                "/F1 12 Tf",
+                "(This PDF is provided for testing and development purposes.) Tj",
+                "0 -25 Td",
+                "(Use it to test PDF viewers, compressors, converters and uploads.) Tj",
+                "0 -25 Td",
+                "(Generated locally in your browser.) Tj",
+                "ET"
+            ].join("\n");
 
-        objects[contentObjectId] =
-            `<< /Length ${streamLength} >>\nstream\n${streamContent}\nendstream`;
+            let padding = "";
+            if (pageCount === 1) {
+                padding = "% Small PDF sample padding\n".repeat(100);
+            } else if (pageCount === 5) {
+                padding = "% Medium PDF sample padding\n".repeat(250);
+            } else {
+                padding = "% Large PDF sample padding for file processing tests\n".repeat(500);
+            }
+
+            const streamContent = pageText + (i === 0 ? "\n" + padding : "");
+            const streamLength = encoder.encode(streamContent).length;
+
+            objects[pageObjectId] =
+                `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] ` +
+                `/Resources << /Font << /F1 3 0 R >> >> ` +
+                `/Contents ${contentObjectId} 0 R >>`;
+
+            objects[contentObjectId] =
+                `<< /Length ${streamLength} >>\nstream\n${streamContent}\nendstream`;
+        }
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+
+        for (let i = 1; i < objects.length; i++) {
+            offsets[i] = encoder.encode(pdf).length;
+            pdf += `${i} 0 obj\n`;
+            pdf += objects[i];
+            pdf += "\nendobj\n";
+        }
+
+        const xrefOffset = encoder.encode(pdf).length;
+
+        pdf += `xref\n0 ${objects.length}\n`;
+        pdf += `0000000000 65535 f \n`;
+
+        for (let i = 1; i < objects.length; i++) {
+            pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+        }
+
+        pdf += `trailer\n`;
+        pdf += `<< /Size ${objects.length} /Root 1 0 R >>\n`;
+        pdf += `startxref\n`;
+        pdf += `${xrefOffset}\n`;
+        pdf += `%%EOF`;
+
+        const blob = new Blob([pdf], { type: "application/pdf" });
+        const link = document.createElement("a");
+
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => {
+            URL.revokeObjectURL(link.href);
+        }, 1000);
     }
 
-    // Build PDF file
-    let pdf = "%PDF-1.4\n";
-
-    const offsets = [0];
-
-    for (let i = 1; i < objects.length; i++) {
-
-        offsets[i] = encoder.encode(pdf).length;
-
-        pdf += `${i} 0 obj\n`;
-        pdf += objects[i];
-        pdf += "\nendobj\n";
+    function downloadPDF(type) {
+        if (type === "small") {
+            createPDF(1, 10000, "sample-small-1-page.pdf");
+        } else if (type === "medium") {
+            createPDF(5, 100000, "sample-medium-5-pages.pdf");
+        } else if (type === "large") {
+            createPDF(20, 500000, "sample-large-20-pages.pdf");
+        }
     }
-
-    const xrefOffset = encoder.encode(pdf).length;
-
-    // Cross-reference table
-    pdf += `xref\n0 ${objects.length}\n`;
-    pdf += `0000000000 65535 f \n`;
-
-    for (let i = 1; i < objects.length; i++) {
-        pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
-    }
-
-    // Trailer
-    pdf += `trailer\n`;
-    pdf += `<< /Size ${objects.length} /Root 1 0 R >>\n`;
-    pdf += `startxref\n`;
-    pdf += `${xrefOffset}\n`;
-    pdf += `%%EOF`;
-
-    // Convert into Blob
-    const blob = new Blob([pdf], {
-        type: "application/pdf"
-    });
-
-    // Download
-    const link = document.createElement("a");
-
-    link.href = URL.createObjectURL(blob);
-    link.download = filename;
-
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    setTimeout(() => {
-        URL.revokeObjectURL(link.href);
-    }, 1000);
-}
-
-
-/* ==========================================
-   DOWNLOAD OPTIONS
-========================================== */
-
-function downloadPDF(type) {
-
-    if (type === "small") {
-        createPDF(
-            1,
-            10000,
-            "sample-small-1-page.pdf"
-        );
-    }
-
-    else if (type === "medium") {
-        createPDF(
-            5,
-            100000,
-            "sample-medium-5-pages.pdf"
-        );
-    }
-
-    else if (type === "large") {
-        createPDF(
-            20,
-            500000,
-            "sample-large-20-pages.pdf"
-        );
-    }
-}
 </script>
 
 </body>
 </html>
+```[cite: 13]

@@ -45,18 +45,52 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
     background-color: #080d1b;
-    background-image:
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
-        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
     color: #e6edf7;
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
+}
+
+/* Ambient Background Glow Layer (matching index.html) */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
 }
 
 /* Header matching exact layout */
@@ -70,69 +104,71 @@ body {
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 20px 24px; 
+    padding: 24px 35px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
 }
 .brand { 
-    font-size: 26px; 
+    font-size: 28px; 
     font-weight: bold; 
     color: #fff; 
     text-decoration: none; 
     letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
 }
-.brand span { color: #66a2ff; }
-/* OTC brand update: logo/header only */
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand .brand-short{
-    font-size:clamp(22px,3vw,30px);
-    font-weight:900;
-    letter-spacing:-1px;
-    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent!important;
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
 }
-.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
-.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
-.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
-
-.brand .brand-name{
-    color:#ffffff!important;
-    font-size:clamp(14px,2vw,20px);
-    font-weight:700;
-    letter-spacing:-0.35px;
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
 }
 @media(max-width:480px){
-    .brand .brand-name{display:none}
-    .brand .brand-short{font-size:27px}
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
 }
-
 
 nav {
     display: flex;
     gap: 24px;
 }
-.nav a { 
-    color: #cbd5e1; 
+nav a { 
+    color: #e6edf7; 
     text-decoration: none; 
     font-size: 15px; 
-    font-weight: 500;
+    font-weight: 600;
     transition: 0.2s; 
 }
-.nav a:hover { color: #60a5fa; }
+nav a:hover { color: #66a2ff; }
 
-/* Main Container */
+/* Main Container matching index.html exact dimensions */
 .container { 
     max-width: 1150px; 
     width: 100%; 
-    margin: 24px auto; 
-    padding: 24px; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
     background: #101b30; 
     border: 1px solid #263a5c; 
-    border-radius: 20px; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
 }
+
 .privacy-badge {
     display: flex;
     width: fit-content;
@@ -154,10 +190,11 @@ nav {
     margin-bottom: 28px;
 }
 .tool-header h1 {
-    font-size: 32px;
+    font-size: 38px;
     font-weight: bold;
     color: #fff;
-    margin: 10px 0;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
 }
 .tool-header p {
     color: #9aabc4;
@@ -166,12 +203,31 @@ nav {
     margin: 0;
 }
 
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
 /* Drop Area */
 .drop-area { 
     position: relative;
     border: 2px dashed #3978c9; 
-    border-radius: 16px; 
-    padding: 40px 16px; 
+    border-radius: 18px; 
+    padding: 35px 20px; 
     text-align: center; 
     background: #0c162b; 
     transition: 0.2s; 
@@ -183,8 +239,8 @@ nav {
 /* Config & Preview Panel */
 .options-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
     margin-bottom: 20px;
 }
 .option-group label {
@@ -199,7 +255,7 @@ nav {
     padding: 12px 16px;
     background: #18253c;
     border: 1px solid #304968;
-    border-radius: 10px;
+    border-radius: 12px;
     color: #e2e8f0;
     font-size: 14.5px;
     outline: none;
@@ -230,49 +286,49 @@ nav {
     background: linear-gradient(100deg, #2864eb, #673de9);
     color: white; 
     border: none; 
-    padding: 18px; 
-    border-radius: 14px; 
-    font-size: 18px; 
+    padding: 16px; 
+    border-radius: 12px; 
+    font-size: 16px; 
     font-weight: bold; 
     cursor: pointer; 
     margin-top: 12px; 
     transition: 0.2s; 
     width: 100%;
-    min-height: 52px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 .choose-btn:hover { opacity: 0.92; }
+.choose-btn:active { transform: scale(0.99); }
 
 .message { display: none; padding: 16px; border-radius: 12px; margin-top: 20px; font-size: 14.5px; line-height: 1.6; }
 .message.success { color: #56d9a9; background: #0e222e; border: 1px solid #14534b; }
 
-/* Informational SEO Section & Card Sections */
-.card-section, .info-section {
-    max-width: 1150px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
+/* Info and SEO Content Blocks */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
 }
-.card-section h2, .info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
-.info-section h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-section p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
-.info-section li { margin-bottom: 6px; }
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
 
 .related-tools {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
     margin-top: 16px;
 }
 .related-link {
     display: block;
     padding: 18px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 12px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
     transition: 0.2s;
@@ -290,26 +346,27 @@ nav {
 footer {
     border-top: 1px solid #1d2940;
     text-align: center;
-    padding: 24px 16px;
-    color: #94a3b8;
+    padding: 28px 20px;
+    color: #9aabc4;
     font-size: 13px;
     background: #080d1b;
-    margin-top: auto;
+    position: relative;
+    z-index: 2;
 }
-footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
 footer a:hover { color: #60a5fa; }
 
-@media(min-width: 640px) {
-    .header-inner { padding: 20px 24px; }
-    .container, .card-section, .info-section { margin: 35px auto; padding: 32px; }
-    .brand { font-size: 26px; }
-    .tool-header h1 { font-size: 36px; }
-    .options-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .choose-btn { font-size: 20px; padding: 20px; }
-    .related-tools { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media(max-width: 920px) {
+    .options-grid, .related-tools { grid-template-columns: 1fr; }
 }
 
-/* OTC brand tagline: header-only styling */
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .brand { font-size: 25px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
 .brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
 @media(max-width:750px){.brand-tagline{display:none}}
 </style>
@@ -317,117 +374,130 @@ footer a:hover { color: #60a5fa; }
 
 <body>
 
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
-        <nav class="nav">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav>
             <a href="../../index.html#category-boxes-section">Categories</a>
         </nav>
     </div>
 </header>
 
-<main style="max-width: 1150px; width: 100%; margin: 24px auto; padding: 0 24px;">
-    <div class="container" style="margin: 0 auto; width: 100%;">
-        <div class="privacy-badge">🔒 100% Browser-Based &bull; Instant Download</div>
-        
-        <div class="tool-header">
-            <h1>Jira Bulk Issue Import CSV</h1>
-            <p>Valid Summary, Issue Type, Priority, and Description CSV datasets for PMs and QA testers.</p>
-        </div>
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#sample-files">Sample Files</a>
+        <span>/</span>
+        <span>Jira Bulk Issue Import CSV</span>
+    </div>
 
-        <div class="drop-area">
-            <div class="file-icon">📋</div>
-            <h2>Configure Jira Issue CSV Dataset</h2>
-            <p>Select dataset size and priority profile below, then preview or download instantly</p>
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Instant Download</div>
+    
+    <div class="tool-header">
+        <h1>Jira Bulk Issue Import CSV</h1>
+        <p>Valid Summary, Issue Type, Priority, and Description CSV datasets for PMs and QA testers.</p>
+    </div>
 
-            <div style="max-width: 650px; margin: 25px auto 0 auto; text-align: left;">
-                <div class="options-grid">
-                    <div class="option-group">
-                        <label for="datasetSize">Dataset Size</label>
-                        <select id="datasetSize">
-                            <option value="10">10 Issues (Quick Test)</option>
-                            <option value="25" selected>25 Issues (Standard)</option>
-                            <option value="50">50 Issues (Large Sprint)</option>
-                            <option value="100">100 Issues (Backlog Stress Test)</option>
-                        </select>
-                    </div>
-                    <div class="option-group">
-                        <label for="priorityProfile">Priority Distribution</label>
-                        <select id="priorityProfile">
-                            <option value="Mixed">Mixed (Standard Agile)</option>
-                            <option value="High">High / Critical Focus</option>
-                        </select>
-                    </div>
+    <div class="drop-area">
+        <div class="file-icon">📋</div>
+        <h2>Configure Jira Issue CSV Dataset</h2>
+        <p>Select dataset size and priority profile below, then preview or download instantly</p>
+
+        <div style="max-width: 650px; margin: 25px auto 0 auto; text-align: left;">
+            <div class="options-grid">
+                <div class="option-group">
+                    <label for="datasetSize">Dataset Size</label>
+                    <select id="datasetSize">
+                        <option value="10">10 Issues (Quick Test)</option>
+                        <option value="25" selected>25 Issues (Standard)</option>
+                        <option value="50">50 Issues (Large Sprint)</option>
+                        <option value="100">100 Issues (Backlog Stress Test)</option>
+                    </select>
                 </div>
-
-                <label style="display: block; font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 8px;">CSV Data Preview</label>
-                <div class="preview-box" id="csvPreview">Loading preview...</div>
-
-                <button class="choose-btn" id="downloadBtn" type="button">⬇️ Download Jira Issue CSV</button>
+                <div class="option-group">
+                    <label for="priorityProfile">Priority Distribution</label>
+                    <select id="priorityProfile">
+                        <option value="Mixed">Mixed (Standard Agile)</option>
+                        <option value="High">High / Critical Focus</option>
+                    </select>
+                </div>
             </div>
-        </div>
 
-        <div class="message success" id="successMessage">Jira Issue CSV dataset successfully generated and downloaded!</div>
+            <label style="display: block; font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 8px;">CSV Data Preview</label>
+            <div class="preview-box" id="csvPreview">Loading preview...</div>
+
+            <button class="choose-btn" id="downloadBtn" type="button">⬇️ Download Jira Issue CSV</button>
+        </div>
+    </div>
+
+    <div class="message success" id="successMessage">Jira Issue CSV dataset successfully generated and downloaded!</div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use a Jira Bulk Issue Import CSV Generator?</h2>
+        <p>
+            Migrating projects, setting up new Scrum teams, or testing automated CI/CD integrations often requires populating Jira software instances with realistic backlog items. Creating dozens or hundreds of test tickets manually through the user interface is tedious and time-consuming. Utilizing a standardized CSV template specifically formatted for Jira’s External System Import tool allows project managers, product owners, and QA engineers to seed sprints, epics, and bug backlogs in seconds[cite: 8].
+        </p>
+        <p>
+            Our free online Jira Bulk Issue Import CSV generator creates clean, fully compliant comma-separated datasets tailored for Jira Cloud and Jira Data Center instances. Each generated record includes professional agile task descriptions, standard issue types (such as Bug, Task, Story, and Epic), and properly formatted priority levels. Best of all, because dataset generation executes <strong>100% client-side</strong> in your browser, your proprietary project nomenclature and backlog criteria never leave your device[cite: 8].
+        </p>
+
+        <h3>Key Benefits of Our Jira CSV Generator</h3>
+        <ul>
+            <li><strong>Jira-Ready Field Mapping:</strong> Automatically structures data around core external import headers: Summary, Issue Type, Priority, and Description[cite: 8].</li>
+            <li><strong>Configurable Dataset Sizes:</strong> Generate anywhere from 10 quick test items up to 100 backlog tickets for comprehensive performance and search stress testing[cite: 8].</li>
+            <li><strong>Customizable Priority Profiles:</strong> Tailor ticket urgency distribution between standard mixed agile workflows and high/critical focus distributions[cite: 8].</li>
+            <li><strong>Instant Client-Side Downloads:</strong> Instantaneous file compilation directly in your browser with zero server latency or waiting queues[cite: 8].</li>
+        </ul>
+
+        <h3>How to Import Generated CSV Files Into Jira</h3>
+        <p>
+            <strong>1. Configure &amp; Download:</strong> Select your desired dataset size and priority distribution above, then click the download button to save your <code>.csv</code> file[cite: 8].<br>
+            <strong>2. Open Jira Importer:</strong> Navigate to your Jira project settings or system administration menu and select <strong>External System Import &gt; CSV</strong>[cite: 8].<br>
+            <strong>3. Upload &amp; Map Fields:</strong> Upload your downloaded CSV file, map your project key, and verify field mappings for Summary, Issue Type, Priority, and Description to complete your bulk import[cite: 8].
+        </p>
+    </div>
+
+    <!-- Related Tools Section -->
+    <div class="info-block">
+        <h2>Related Sample Test Files</h2>
+        <div class="related-tools">
+            <a href="salesforce-lead-csv.html" class="related-link">
+                <strong>Salesforce Lead CSV &rarr;</strong>
+                <span>Valid CRM lead and contact sample datasets.</span>
+            </a>
+            <a href="servicenow-incident-csv.html" class="related-link">
+                <strong>ServiceNow Incident CSV &rarr;</strong>
+                <span>ITSM incident table mock records.</span>
+            </a>
+            <a href="sample-json.html" class="related-link">
+                <strong>Sample JSON Payloads &rarr;</strong>
+                <span>Structured mock JSON data files.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are these CSV files compatible with Jira Cloud and Jira Data Center Bulk Importer?</h3>
+            <p>Yes! The generated CSV files contain standard Jira External System Import fields: Summary, Issue Type, Priority, and Description[cite: 8].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Do I need to install any software to generate these datasets?</h3>
+            <p>No installation required. All file generation runs 100% client-side inside your web browser[cite: 8].</p>
+        </div>
     </div>
 </main>
-
-<!-- Informational SEO Section (350+ words) -->
-<section class="info-section">
-    <h2>Why Use a Jira Bulk Issue Import CSV Generator?</h2>
-    <p>
-        Migrating projects, setting up new Scrum teams, or testing automated CI/CD integrations often requires populating Jira software instances with realistic backlog items. Creating dozens or hundreds of test tickets manually through the user interface is tedious and time-consuming. Utilizing a standardized CSV template specifically formatted for Jira’s External System Import tool allows project managers, product owners, and QA engineers to seed sprints, epics, and bug backlogs in seconds.
-    </p>
-    <p>
-        Our free online Jira Bulk Issue Import CSV generator creates clean, fully compliant comma-separated datasets tailored for Jira Cloud and Jira Data Center instances. Each generated record includes professional agile task descriptions, standard issue types (such as Bug, Task, Story, and Epic), and properly formatted priority levels. Best of all, because dataset generation executes <strong>100% client-side</strong> in your browser, your proprietary project nomenclature and backlog criteria never leave your device.
-    </p>
-
-    <h3>Key Benefits of Our Jira CSV Generator</h3>
-    <ul>
-        <li><strong>Jira-Ready Field Mapping:</strong> Automatically structures data around core external import headers: Summary, Issue Type, Priority, and Description.</li>
-        <li><strong>Configurable Dataset Sizes:</strong> Generate anywhere from 10 quick test items up to 100 backlog tickets for comprehensive performance and search stress testing.</li>
-        <li><strong>Customizable Priority Profiles:</strong> Tailor ticket urgency distribution between standard mixed agile workflows and high/critical focus distributions.</li>
-        <li><strong>Instant Client-Side Downloads:</strong> Instantaneous file compilation directly in your browser with zero server latency or waiting queues.</li>
-    </ul>
-
-    <h3>How to Import Generated CSV Files Into Jira</h3>
-    <p>
-        <strong>1. Configure &amp; Download:</strong> Select your desired dataset size and priority distribution above, then click the download button to save your <code>.csv</code> file.<br>
-        <strong>2. Open Jira Importer:</strong> Navigate to your Jira project settings or system administration menu and select <strong>External System Import &gt; CSV</strong>.<br>
-        <strong>3. Upload &amp; Map Fields:</strong> Upload your downloaded CSV file, map your project key, and verify field mappings for Summary, Issue Type, Priority, and Description to complete your bulk import.
-    </p>
-</section>
-
-<!-- Internal Cross-Linking for SEO -->
-<section class="card-section">
-  <h2>Related Sample Test Files</h2>
-  <div class="related-tools">
-    <a href="salesforce-lead-csv.html" class="related-link">
-      <strong>Salesforce Lead CSV &rarr;</strong>
-      <span>Valid CRM lead and contact sample datasets.</span>
-    </a>
-    <a href="servicenow-incident-csv.html" class="related-link">
-      <strong>ServiceNow Incident CSV &rarr;</strong>
-      <span>ITSM incident table mock records.</span>
-    </a>
-    <a href="sample-json.html" class="related-link">
-      <strong>Sample JSON Payloads &rarr;</strong>
-      <span>Structured mock JSON data files.</span>
-    </a>
-  </div>
-</section>
-
-<!-- SEO & FAQ Content -->
-<section class="card-section">
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq-item">
-    <h3>Are these CSV files compatible with Jira Cloud and Jira Data Center Bulk Importer?</h3>
-    <p>Yes! The generated CSV files contain standard Jira External System Import fields: Summary, Issue Type, Priority, and Description.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Do I need to install any software to generate these datasets?</h3>
-    <p>No installation required. All file generation runs 100% client-side inside your web browser.</p>
-  </div>
-</section>
 
 <footer>
     <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
@@ -439,99 +509,129 @@ footer a:hover { color: #60a5fa; }
 </footer>
 
 <script>
-const datasetSizeSelect = document.getElementById("datasetSize");
-const priorityProfileSelect = document.getElementById("priorityProfile");
-const csvPreview = document.getElementById("csvPreview");
-const downloadBtn = document.getElementById("downloadBtn");
-const successMessage = document.getElementById("successMessage");
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
 
-const issueTypes = ["Bug", "Task", "Story", "Epic", "Improvement"];
-const prioritiesMixed = ["Highest", "High", "Medium", "Low", "Lowest"];
-const prioritiesHigh = ["Highest", "Highest", "High", "High", "Medium"];
-
-const taskTemplates = [
-    { action: "Implement OAuth2 authentication flow for SSO login", module: "Authentication", desc: "Configure secure token exchange, state validation, and session callback endpoints for enterprise identity providers." },
-    { action: "Resolve memory leak in backend WebSocket connection handler", module: "Realtime Gateway", desc: "Inspect event listener cleanup routines, ping/pong heartbeats, and unmounted connection pool references." },
-    { action: "Update user profile settings UI to match Figma design specs", module: "User Settings", desc: "Refactor avatar upload dropzone component, form validation states, and typography scale across responsive breakpoints." },
-    { action: "Optimize PostgreSQL database index for faster search queries", module: "Database Core", desc: "Analyze slow query execution plans and add composite B-tree index on frequently filtered tenant columns." },
-    { action: "Write automated integration tests for payment gateway webhook", module: "Billing API", desc: "Mock stripe signature verification headers and verify order fulfillment status transitions on charge.succeeded events." },
-    { action: "Fix modal dialog closing bug on mobile Safari touch events", module: "Design System", desc: "Prevent background body scrolling propagation and handle touchstart listener cleanup during transition animations." },
-    { action: "Refactor legacy service layer into modular Spring Boot beans", module: "Backend Architecture", desc: "Extract business logic from monolithic controllers into dedicated service classes with constructor-based dependency injection." },
-    { action: "Add rate limiting middleware to prevent API brute-force attacks", module: "Security Core", desc: "Implement sliding window counter cache in Redis for sensitive authentication and password reset routes." },
-    { action: "Upgrade React dependency tree to latest stable release", module: "Frontend Core", desc: "Resolve peer dependency conflicts in package.json and audit deprecated lifecycle hooks across shared UI packages." },
-    { action: "Configure AWS S3 bucket CORS policy for avatar image uploads", module: "Cloud Storage", desc: "Allow authorized cross-origin PUT requests from staging and production domains with strict content-type headers." },
-    { action: "Resolve pagination offset bug on large transaction reports", module: "Reporting Engine", desc: "Fix SQL LIMIT/OFFSET calculation error when navigating past page 10 on filtered date ranges." },
-    { action: "Implement dark mode color variables in global CSS stylesheet", module: "UI Theme", desc: "Define semantic CSS custom properties for background, border, and text contrast adhering to WCAG AAA standards." },
-    { action: "Add error boundary component to prevent full-app crashes", module: "Frontend Resilience", desc: "Catch unhandled component rendering exceptions in widget trees and display graceful fallback UI with retry action." },
-    { action: "Optimize Docker multi-stage build image size for CI/CD pipeline", module: "DevOps Pipeline", desc: "Exclude unnecessary build dependencies, cache npm module layers, and use Alpine base image for production runner." },
-    { action: "Verify JWT token expiration handling in API interceptor", module: "Authentication", desc: "Implement automatic refresh token rotation queue on 401 unauthorized responses without dropping active form state." },
-    { action: "Add multi-language localization dictionary for Spanish and Japanese", module: "Internationalization", desc: "Extract hardcoded UI strings into translation resource bundles and format date/currency fields by locale." },
-    { action: "Implement audit logging interceptor for sensitive data modifications", module: "Compliance & Security", desc: "Capture user ID, timestamp, IP address, and payload diff for all administrative record updates." },
-    { action: "Resolve CSS flexbox wrapping overflow on small tablet viewports", module: "Responsive Layout", desc: "Adjust min-width constraints and gap properties on dashboard summary cards to prevent horizontal scrolling." },
-    { action: "Add bulk export button for customer transaction history CSV", module: "Data Export", desc: "Stream large dataset generation asynchronously in background worker thread to prevent HTTP gateway timeouts." },
-    { action: "Fix intermittent timeout during bulk email notification dispatch", module: "Notification Service", desc: "Implement exponential backoff retry logic and connection pooling for SMTP mail server relay." },
-    { action: "Update password complexity validation rules in registration form", module: "User Management", desc: "Require minimum 12 characters including uppercase, numbers, and special symbols with real-time strength meter." },
-    { action: "Resolve session timeout redirect loop on expired auth cookies", module: "Session Manager", desc: "Clear stale local storage tokens and redirect cleanly to login screen with return URL parameter." },
-    { action: "Implement drag-and-drop file reordering in document manager", module: "File Management", desc: "Integrate HTML5 drag events and update sort index persistence via REST API batch endpoint." },
-    { action: "Add automated health check endpoint for Kubernetes liveness probe", module: "Infrastructure", desc: "Monitor database connectivity and Redis cache responsiveness returning standard JSON status codes." },
-    { action: "Fix tooltip positioning offset bug near right viewport edge", module: "UI Components", desc: "Calculate bounding client rect dynamically and flip tooltip alignment when space is restricted." }
-];
-
-function generateCSVData() {
-    const count = parseInt(datasetSizeSelect.value, 10);
-    const profile = priorityProfileSelect.value;
-    
-    let csv = "Summary,Issue Type,Priority,Description\n";
-    
-    for (let i = 1; i <= count; i++) {
-        const template = taskTemplates[(i - 1) % taskTemplates.length];
-        const summary = template.action;
-        const issueType = issueTypes[(i - 1) % issueTypes.length];
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
         
-        let priority;
-        if (profile === "High") {
-            priority = prioritiesHigh[(i - 1) % prioritiesHigh.length];
-        } else {
-            priority = prioritiesMixed[(i - 1) % prioritiesMixed.length];
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original Jira CSV Generator Functionality
+    const datasetSizeSelect = document.getElementById("datasetSize");
+    const priorityProfileSelect = document.getElementById("priorityProfile");
+    const csvPreview = document.getElementById("csvPreview");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const successMessage = document.getElementById("successMessage");
+
+    const issueTypes = ["Bug", "Task", "Story", "Epic", "Improvement"];
+    const prioritiesMixed = ["Highest", "High", "Medium", "Low", "Lowest"];
+    const prioritiesHigh = ["Highest", "Highest", "High", "High", "Medium"];
+
+    const taskTemplates = [
+        { action: "Implement OAuth2 authentication flow for SSO login", module: "Authentication", desc: "Configure secure token exchange, state validation, and session callback endpoints for enterprise identity providers." },
+        { action: "Resolve memory leak in backend WebSocket connection handler", module: "Realtime Gateway", desc: "Inspect event listener cleanup routines, ping/pong heartbeats, and unmounted connection pool references." },
+        { action: "Update user profile settings UI to match Figma design specs", module: "User Settings", desc: "Refactor avatar upload dropzone component, form validation states, and typography scale across responsive breakpoints." },
+        { action: "Optimize PostgreSQL database index for faster search queries", module: "Database Core", desc: "Analyze slow query execution plans and add composite B-tree index on frequently filtered tenant columns." },
+        { action: "Write automated integration tests for payment gateway webhook", module: "Billing API", desc: "Mock stripe signature verification headers and verify order fulfillment status transitions on charge.succeeded events." },
+        { action: "Fix modal dialog closing bug on mobile Safari touch events", module: "Design System", desc: "Prevent background body scrolling propagation and handle touchstart listener cleanup during transition animations." },
+        { action: "Refactor legacy service layer into modular Spring Boot beans", module: "Backend Architecture", desc: "Extract business logic from monolithic controllers into dedicated service classes with constructor-based dependency injection." },
+        { action: "Add rate limiting middleware to prevent API brute-force attacks", module: "Security Core", desc: "Implement sliding window counter cache in Redis for sensitive authentication and password reset routes." },
+        { action: "Upgrade React dependency tree to latest stable release", module: "Frontend Core", desc: "Resolve peer dependency conflicts in package.json and audit deprecated lifecycle hooks across shared UI packages." },
+        { action: "Configure AWS S3 bucket CORS policy for avatar image uploads", module: "Cloud Storage", desc: "Allow authorized cross-origin PUT requests from staging and production domains with strict content-type headers." },
+        { action: "Resolve pagination offset bug on large transaction reports", module: "Reporting Engine", desc: "Fix SQL LIMIT/OFFSET calculation error when navigating past page 10 on filtered date ranges." },
+        { action: "Implement dark mode color variables in global CSS stylesheet", module: "UI Theme", desc: "Define semantic CSS custom properties for background, border, and text contrast adhering to WCAG AAA standards." },
+        { action: "Add error boundary component to prevent full-app crashes", module: "Frontend Resilience", desc: "Catch unhandled component rendering exceptions in widget trees and display graceful fallback UI with retry action." },
+        { action: "Optimize Docker multi-stage build image size for CI/CD pipeline", module: "DevOps Pipeline", desc: "Exclude unnecessary build dependencies, cache npm module layers, and use Alpine base image for production runner." },
+        { action: "Verify JWT token expiration handling in API interceptor", module: "Authentication", desc: "Implement automatic refresh token rotation queue on 401 unauthorized responses without dropping active form state." },
+        { action: "Add multi-language localization dictionary for Spanish and Japanese", module: "Internationalization", desc: "Extract hardcoded UI strings into translation resource bundles and format date/currency fields by locale." },
+        { action: "Implement audit logging interceptor for sensitive data modifications", module: "Compliance & Security", desc: "Capture user ID, timestamp, IP address, and payload diff for all administrative record updates." },
+        { action: "Resolve CSS flexbox wrapping overflow on small tablet viewports", module: "Responsive Layout", desc: "Adjust min-width constraints and gap properties on dashboard summary cards to prevent horizontal scrolling." },
+        { action: "Add bulk export button for customer transaction history CSV", module: "Data Export", desc: "Stream large dataset generation asynchronously in background worker thread to prevent HTTP gateway timeouts." },
+        { action: "Fix intermittent timeout during bulk email notification dispatch", module: "Notification Service", desc: "Implement exponential backoff retry logic and connection pooling for SMTP mail server relay." },
+        { action: "Update password complexity validation rules in registration form", module: "User Management", desc: "Require minimum 12 characters including uppercase, numbers, and special symbols with real-time strength meter." },
+        { action: "Resolve session timeout redirect loop on expired auth cookies", module: "Session Manager", desc: "Clear stale local storage tokens and redirect cleanly to login screen with return URL parameter." },
+        { action: "Implement drag-and-drop file reordering in document manager", module: "File Management", desc: "Integrate HTML5 drag events and update sort index persistence via REST API batch endpoint." },
+        { action: "Add automated health check endpoint for Kubernetes liveness probe", module: "Infrastructure", desc: "Monitor database connectivity and Redis cache responsiveness returning standard JSON status codes." },
+        { action: "Fix tooltip positioning offset bug near right viewport edge", module: "UI Components", desc: "Calculate bounding client rect dynamically and flip tooltip alignment when space is restricted." }
+    ];
+
+    function generateCSVData() {
+        const count = parseInt(datasetSizeSelect.value, 10);
+        const profile = priorityProfileSelect.value;
+        
+        let csv = "Summary,Issue Type,Priority,Description\n";
+        
+        for (let i = 1; i <= count; i++) {
+            const template = taskTemplates[(i - 1) % taskTemplates.length];
+            const summary = template.action;
+            const issueType = issueTypes[(i - 1) % issueTypes.length];
+            
+            let priority;
+            if (profile === "High") {
+                priority = prioritiesHigh[(i - 1) % prioritiesHigh.length];
+            } else {
+                priority = prioritiesMixed[(i - 1) % prioritiesMixed.length];
+            }
+            
+            const description = `${template.desc} Module: ${template.module}.`;
+            
+            csv += `"${summary}","${issueType}","${priority}","${description}"\n`;
         }
         
-        const description = `${template.desc} Module: ${template.module}.`;
-        
-        csv += `"${summary}","${issueType}","${priority}","${description}"\n`;
+        return csv;
     }
-    
-    return csv;
-}
 
-function updatePreview() {
-    const csv = generateCSVData();
-    const lines = csv.split("\n");
-    const previewLines = lines.slice(0, 6).join("\n") + (lines.length > 6 ? "\n... (truncated for preview)" : "");
-    csvPreview.textContent = previewLines;
-}
+    function updatePreview() {
+        const csv = generateCSVData();
+        const lines = csv.split("\n");
+        const previewLines = lines.slice(0, 6).join("\n") + (lines.length > 6 ? "\n... (truncated for preview)" : "");
+        csvPreview.textContent = previewLines;
+    }
 
-datasetSizeSelect.addEventListener("change", updatePreview);
-priorityProfileSelect.addEventListener("change", updatePreview);
+    datasetSizeSelect.addEventListener("change", updatePreview);
+    priorityProfileSelect.addEventListener("change", updatePreview);
 
-downloadBtn.addEventListener("click", () => {
-    const csvContent = generateCSVData();
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `jira-issues-${datasetSizeSelect.value}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    
-    successMessage.style.display = "block";
-    setTimeout(() => { successMessage.style.display = "none"; }, 4000);
-});
+    downloadBtn.addEventListener("click", () => {
+        const csvContent = generateCSVData();
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `jira-issues-${datasetSizeSelect.value}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        successMessage.style.display = "block";
+        setTimeout(() => { successMessage.style.display = "none"; }, 4000);
+    });
 
-// Initialize preview immediately
-updatePreview();
+    // Initialize preview immediately
+    updatePreview();
 </script>
 
 </body>

@@ -63,22 +63,50 @@
             overflow-x: hidden;
         }
 
-        /* Background */
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #080d1b; }
+        ::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+        /* Ambient Background Glow Layer */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+                radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+                radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+        }
+
         .background {
             position: fixed;
             inset: 0;
-            overflow: hidden;
             pointer-events: none;
-            z-index: -1;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+            50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-18px) translateX(6px); }
         }
 
         .star {
             position: absolute;
-            width: 2px;
-            height: 2px;
             background: #ffffff;
-            opacity: 0.35;
+            box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
             border-radius: 50%;
+            animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
         }
 
         /* Header matching exact layout */
@@ -93,49 +121,54 @@
         .header-inner {
             max-width: 1150px;
             margin: auto;
-            padding: 20px 24px;
+            padding: 24px 35px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .brand {
-            font-size: 26px;
-            font-weight: bold;
-            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
             text-decoration: none;
-            letter-spacing: -0.5px;
         }
 
-        .brand span {
-            color: #66a2ff;
+        .brand .brand-short {
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
         }
-/* OTC brand update: logo/header only */
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand .brand-short{
-    font-size:clamp(22px,3vw,30px);
-    font-weight:900;
-    letter-spacing:-1px;
-    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent!important;
-}
-.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
-.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
-.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
+        .brand .brand-o { color: #ff8c24 !important; background: none !important; -webkit-text-fill-color: #ff8c24; }
+        .brand .brand-t { color: #ffffff !important; background: none !important; -webkit-text-fill-color: #ffffff; }
+        .brand .brand-c { color: #22c55e !important; background: none !important; -webkit-text-fill-color: #22c55e; }
 
-.brand .brand-name{
-    color:#ffffff!important;
-    font-size:clamp(14px,2vw,20px);
-    font-weight:700;
-    letter-spacing:-0.35px;
-}
-@media(max-width:480px){
-    .brand .brand-name{display:none}
-    .brand .brand-short{font-size:27px}
-}
+        .brand .brand-name {
+            color: #ffffff !important;
+            font-size: clamp(14px, 2vw, 20px);
+            font-weight: 700;
+            letter-spacing: -0.35px;
+        }
+        @media(max-width:480px){
+            .brand .brand-name { display: none; }
+            .brand .brand-short { font-size: 27px; }
+        }
 
+        .brand-tagline {
+            display: inline-block;
+            color: #a9b7cf;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .1px;
+            margin-left: 5px;
+            white-space: nowrap;
+        }
+        @media(max-width:750px){ .brand-tagline { display: none; } }
 
         nav {
             display: flex;
@@ -143,32 +176,47 @@
         }
 
         nav a {
-            color: #cbd5e1;
+            color: #e6edf7;
             text-decoration: none;
             font-size: 15px;
-            font-weight: 500;
+            font-weight: 600;
             transition: 0.2s;
         }
 
         nav a:hover {
-            color: #60a5fa;
+            color: #66a2ff;
         }
 
-        /* Main Container */
-        main {
-            width: 100%;
+        /* Main Container matching index.html exact dimensions */
+        .container {
             max-width: 1150px;
-            margin: 24px auto;
-            padding: 0 24px;
-        }
-
-        /* Outer Converter Card Box */
-        .converter-card {
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
             background: #101b30;
             border: 1px solid #263a5c;
-            border-radius: 20px;
-            padding: 24px;
-            margin-bottom: 24px;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Breadcrumb Bar */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: #9aabc4;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb a {
+            color: #9aabc4;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .breadcrumb a:hover {
+            color: #66a2ff;
         }
 
         .tool-header {
@@ -177,10 +225,11 @@
         }
 
         .tool-header h1 {
-            font-size: 32px;
-            margin: 10px 0;
+            font-size: 38px;
+            margin: 10px 0 15px;
             color: #ffffff;
             font-weight: bold;
+            letter-spacing: -0.5px;
         }
 
         .tool-header p {
@@ -223,31 +272,31 @@
         }
 
         .upload-area h3 {
-            font-size: 22px;
+            font-size: 18px;
             margin: 8px 0;
             color: #fff;
+            font-weight: bold;
         }
 
         .upload-area p {
-            color: #98a9c1;
-            font-size: 15px;
+            color: #9aabc4;
+            font-size: 14.5px;
             margin: 8px 0;
         }
 
-        /* Uniform Standardized Button Size & Style */
         .choose-btn {
             background: #2864eb;
             color: white;
             border: none;
-            padding: 14px 28px;
-            border-radius: 10px;
-            font-size: 16px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14.5px;
             font-weight: bold;
             cursor: pointer;
             margin-top: 12px;
             width: 100%;
             max-width: 280px;
-            min-height: 48px;
+            min-height: 44px;
             transition: 0.2s;
         }
 
@@ -296,7 +345,7 @@
         }
 
         .file-size {
-            color: #94a3b8;
+            color: #9aabc4;
             font-size: 13.5px;
         }
 
@@ -432,22 +481,22 @@
         }
 
         .message.error {
-            color: #ff9b9b;
-            background: #261b2b;
-            border: 1px solid #63344b;
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.35);
         }
 
         .message.success {
-            color: #56d9a9;
-            background: #0e222e;
-            border: 1px solid #14534b;
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.35);
         }
 
-        /* Preview inside container */
+        /* Preview Section */
         .preview-section {
             display: none;
             margin-top: 28px;
-            border-top: 1px solid #263a5c;
+            border-top: 1px solid #1d2940;
             padding-top: 24px;
         }
 
@@ -535,61 +584,31 @@
             cursor: not-allowed;
         }
 
-        /* Card Sections for SEO and FAQs */
-        .card-section, .info-section {
-            max-width: 1150px;
-            margin: 24px auto;
-            padding: 24px;
-            background: #101b30;
-            border: 1px solid #263a5c;
-            border-radius: 20px;
+        /* Info Sections matching site style */
+        .info-block {
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 1px solid #1d2940;
         }
-
-        .card-section h2, .info-section h2 {
-            font-size: 22px;
-            color: #fff;
-            margin-bottom: 14px;
-        }
-
-        .info-section h3 {
-            font-size: 17px;
-            color: #fff;
-            margin-top: 20px;
-            margin-bottom: 8px;
-        }
-
-        .info-section p {
-            color: #9aabc4;
-            font-size: 14.5px;
-            line-height: 1.65;
-            margin-bottom: 12px;
-        }
-
-        .info-section ul {
-            color: #9aabc4;
-            font-size: 14.5px;
-            line-height: 1.65;
-            padding-left: 18px;
-            margin-bottom: 12px;
-        }
-
-        .info-section li {
-            margin-bottom: 6px;
-        }
+        .info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+        .info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+        .info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+        .info-block ul { padding-left: 18px; }
+        .info-block li { margin-bottom: 6px; }
 
         .related-tools {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
             margin-top: 16px;
         }
 
         .related-link {
             display: block;
             padding: 18px;
-            background: #0c162b;
-            border: 1px solid #263a5c;
-            border-radius: 12px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
             color: #e6edf7;
             text-decoration: none;
             transition: 0.2s;
@@ -636,15 +655,16 @@
         footer {
             border-top: 1px solid #1d2940;
             text-align: center;
-            padding: 24px 16px;
-            color: #94a3b8;
+            padding: 28px 20px;
+            color: #9aabc4;
             font-size: 13px;
             background: #080d1b;
-            margin-top: 40px;
+            position: relative;
+            z-index: 2;
         }
 
         footer a {
-            color: #94a3b8;
+            color: #9aabc4;
             text-decoration: none;
             margin: 0 10px;
         }
@@ -653,189 +673,174 @@
             color: #60a5fa;
         }
 
-        /* Responsive */
-        @media (min-width: 640px) {
-            .header-inner {
-                padding: 20px 24px;
-            }
-            main, .card-section, .info-section {
-                margin: 35px auto;
-                padding: 32px;
-            }
-            .converter-card {
-                padding: 32px;
-            }
-            .brand {
-                font-size: 26px;
-            }
-            .tool-header h1 {
-                font-size: 36px;
-            }
-            .convert-button {
-                font-size: 20px;
-                padding: 20px;
-            }
-            .related-tools {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 18px;
-            }
+        @media (max-width: 920px) {
+            .related-tools { grid-template-columns: 1fr; }
         }
-    
-/* OTC brand tagline: header-only styling */
-.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
-@media(max-width:750px){.brand-tagline{display:none}}
-</style>
+
+        @media (max-width: 750px) {
+            .container { margin: 15px; padding: 16px 20px 20px 20px; }
+            .header-inner { padding: 20px; }
+            .tool-header h1 { font-size: 26px; }
+            .results-actions, .results-actions .btn { width: 100%; }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="background" id="background"></div>
+    <div aria-hidden="true" class="ambient-glow"></div>
+    <div aria-hidden="true" class="background" id="background"></div>
 
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
+            <a class="brand" href="../../index.html">
+                <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+                <span class="brand-name">Online Tool Collection</span>
+                <span class="brand-tagline">Tools for every task. All in one place.</span>
+            </a>
             <nav class="nav">
                 <a href="../../index.html#category-boxes-section">Categories</a>
             </nav>
         </div>
     </header>
 
-    <main>
-        <section class="converter-card">
-            <div class="tool-header">
-                <div class="badge">🔒 100% Private &bull; Secure Conversion</div>
-                <h1>PDF to JPG Converter Online</h1>
-                <p>Convert PDF pages into high-quality JPG images quickly and easily.<br>Preview your pages and download them individually or together.</p>
-            </div>
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="../../index.html">← Home</a>
+            <span>/</span>
+            <a href="../../index.html#pdf-tools">PDF Tools</a>
+            <span>/</span>
+            <span>PDF to JPG Converter</span>
+        </div>
 
-            <div class="upload-area" id="uploadArea">
-                <div style="font-size:48px;margin-bottom:12px">📄</div>
-                <h3>Drop your PDF file here</h3>
-                <p>or tap below to browse your files</p>
-                <button type="button" class="choose-btn" id="browseButton">
-                    Choose PDF File
-                </button>
-                <input type="file" id="fileInput" accept=".pdf,application/pdf">
-            </div>
+        <div class="tool-header">
+            <div class="badge">🔒 100% Private &bull; Secure Conversion</div>
+            <h1>PDF to JPG Converter Online</h1>
+            <p>Convert PDF pages into high-quality JPG images quickly and easily.<br>Preview your pages and download them individually or together.</p>
+        </div>
 
-            <div class="file-info" id="fileInfo">
-                <div class="file-icon">📘</div>
-                <div class="file-details">
-                    <div class="file-name" id="fileName"></div>
-                    <div class="file-size" id="fileSize"></div>
-                </div>
-                <button type="button" class="remove-file" id="removeFile" title="Remove file">Remove</button>
-            </div>
-
-            <div class="settings">
-                <div class="setting-box">
-                    <label for="qualitySelect">JPG Quality</label>
-                    <select id="qualitySelect">
-                        <option value="0.6">Low - Smaller file size</option>
-                        <option value="0.8" selected>Medium - Balanced</option>
-                        <option value="0.95">High - Better quality</option>
-                    </select>
-                </div>
-
-                <div class="setting-box">
-                    <label for="scaleSelect">Image Resolution</label>
-                    <select id="scaleSelect">
-                        <option value="1">Standard</option>
-                        <option value="1.5">High</option>
-                        <option value="2" selected>Very High</option>
-                    </select>
-                </div>
-            </div>
-
-            <button type="button" class="convert-button" id="convertButton" disabled>
-                Convert PDF to JPG
+        <div class="upload-area" id="uploadArea">
+            <div style="font-size:48px;margin-bottom:12px">📄</div>
+            <h3>Drop your PDF file here</h3>
+            <p>or tap below to browse your files</p>
+            <button type="button" class="choose-btn" id="browseButton">
+                Choose PDF File
             </button>
+            <input type="file" id="fileInput" accept=".pdf,application/pdf">
+        </div>
 
-            <div class="progress-section" id="progressSection">
-                <div class="progress-text">
-                    <span id="progressLabel">Converting pages...</span>
-                    <span id="progressPercent">0%</span>
-                </div>
+        <div class="file-info" id="fileInfo">
+            <div class="file-icon">📘</div>
+            <div class="file-details">
+                <div class="file-name" id="fileName"></div>
+                <div class="file-size" id="fileSize"></div>
+            </div>
+            <button type="button" class="remove-file" id="removeFile" title="Remove file">Remove</button>
+        </div>
 
-                <div class="progress-track">
-                    <div class="progress-bar" id="progressBar"></div>
-                </div>
+        <div class="settings">
+            <div class="setting-box">
+                <label for="qualitySelect">JPG Quality</label>
+                <select id="qualitySelect">
+                    <option value="0.6">Low - Smaller file size</option>
+                    <option value="0.8" selected>Medium - Balanced</option>
+                    <option value="0.95">High - Better quality</option>
+                </select>
             </div>
 
-            <div class="message error" id="errorMessage"></div>
-            <div class="message success" id="successMessage"></div>
+            <div class="setting-box">
+                <label for="scaleSelect">Image Resolution</label>
+                <select id="scaleSelect">
+                    <option value="1">Standard</option>
+                    <option value="1.5">High</option>
+                    <option value="2" selected>Very High</option>
+                </select>
+            </div>
+        </div>
 
-            <!-- Preview Section inside the outer container -->
-            <div class="preview-section" id="previewSection">
-                <div class="preview-heading">
-                    <h2>Converted Pages</h2>
-                    <button class="download-all-button" id="downloadAllButton" disabled>
-                        Download All as ZIP
-                    </button>
-                </div>
-                <div class="preview-grid" id="previewGrid"></div>
+        <button type="button" class="convert-button" id="convertButton" disabled>
+            Convert PDF to JPG
+        </button>
+
+        <div class="progress-section" id="progressSection">
+            <div class="progress-text">
+                <span id="progressLabel">Converting pages...</span>
+                <span id="progressPercent">0%</span>
             </div>
 
-        </section>
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="message error" id="errorMessage"></div>
+        <div class="message success" id="successMessage"></div>
+
+        <!-- Preview Section inside the container -->
+        <div class="preview-section" id="previewSection">
+            <div class="preview-heading">
+                <h2>Converted Pages</h2>
+                <button class="download-all-button" id="downloadAllButton" disabled>
+                    Download All as ZIP
+                </button>
+            </div>
+            <div class="preview-grid" id="previewGrid"></div>
+        </div>
+
+        <!-- Informational SEO Section -->
+        <div class="info-block">
+            <h2>Why Convert PDF Pages to JPG Images Online?</h2>
+            <p>PDF documents are ideal for preserving final layouts, text formatting, and multi-page reports across different platforms. However, there are many instances where you need individual pages rendered as standalone image files—such as embedding presentation slides into web galleries, posting document snippets on social media, or uploading specific pages to portals that only accept JPG or PNG formats. Converting PDF pages into crisp JPG images provides the ultimate visual flexibility.</p>
+            <p>Our free online PDF to JPG converter lets you extract every page of your document into high-resolution image files within seconds. Designed for absolute convenience and security, our platform runs <strong>100% client-side</strong> right inside your browser memory using advanced PDF rendering engines. Your confidential documents, financial statements, and personal paperwork never get uploaded or stored on external cloud servers.</p>
+
+            <h3>Key Benefits of Our PDF to JPG Tool</h3>
+            <ul>
+                <li><strong>Complete Data Privacy:</strong> All document processing and image rendering occur locally within your browser sandbox, eliminating any risk of data exposure.</li>
+                <li><strong>Flexible Resolution &amp; Quality Controls:</strong> Customize your output settings by choosing between standard, high, or very high resolutions alongside adjustable JPG compression rates.</li>
+                <li><strong>Individual &amp; Bulk Downloads:</strong> Preview every converted page in real-time and download specific images separately, or bundle the entire set into a clean ZIP archive with one click.</li>
+                <li><strong>Mobile-First Usability:</strong> Fully responsive interface optimized with touch-friendly controls for seamless document conversion on smartphones and tablets.</li>
+            </ul>
+
+            <h3>How to Convert PDF to JPG in 3 Simple Steps</h3>
+            <p>
+                <strong>1. Upload Your PDF:</strong> Drag and drop your target document into the drop zone or tap the choose button to select a file from your device.<br>
+                <strong>2. Configure Settings &amp; Convert:</strong> Select your preferred image quality and resolution scaling, then tap the convert button to begin instantaneous browser processing.<br>
+                <strong>3. Preview &amp; Download:</strong> Review your rendered page thumbnails and download individual JPGs or grab the complete ZIP archive instantly.
+            </p>
+        </div>
+
+        <!-- Related Tools -->
+        <div class="info-block">
+            <h2>Related PDF Utilities</h2>
+            <div class="related-tools">
+                <a href="pdf-to-text.html" class="related-link">
+                    <strong>PDF to Text &rarr;</strong>
+                    <span>Extract selectable text from documents.</span>
+                </a>
+                <a href="jpg-to-pdf.html" class="related-link">
+                    <strong>JPG to PDF &rarr;</strong>
+                    <span>Convert images into individual PDFs.</span>
+                </a>
+                <a href="split.html" class="related-link">
+                    <strong>Split PDF &rarr;</strong>
+                    <span>Divide documents into separate page files.</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="info-block">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>Is it safe to convert confidential PDFs to JPG here?</h3>
+                <p>Yes. All processing happens securely to provide fast, private downloads without risking your data privacy.</p>
+            </div>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>Can I download individual pages as images?</h3>
+                <p>Yes! You can preview every converted page and choose to download specific pages individually or download all pages together inside a convenient ZIP archive.</p>
+            </div>
+        </div>
     </main>
-
-    <!-- Informational SEO Section (350+ words) -->
-    <section class="info-section">
-        <h2>Why Convert PDF Pages to JPG Images Online?</h2>
-        <p>
-            PDF documents are ideal for preserving final layouts, text formatting, and multi-page reports across different platforms. However, there are many instances where you need individual pages rendered as standalone image files—such as embedding presentation slides into web galleries, posting document snippets on social media, or uploading specific pages to portals that only accept JPG or PNG formats. Converting PDF pages into crisp JPG images provides the ultimate visual flexibility.
-        </p>
-        <p>
-            Our free online PDF to JPG converter lets you extract every page of your document into high-resolution image files within seconds. Designed for absolute convenience and security, our platform runs <strong>100% client-side</strong> right inside your browser memory using advanced PDF rendering engines. Your confidential documents, financial statements, and personal paperwork never get uploaded or stored on external cloud servers.
-        </p>
-
-        <h3>Key Benefits of Our PDF to JPG Tool</h3>
-        <ul>
-            <li><strong>Complete Data Privacy:</strong> All document processing and image rendering occur locally within your browser sandbox, eliminating any risk of data exposure.</li>
-            <li><strong>Flexible Resolution &amp; Quality Controls:</strong> Customize your output settings by choosing between standard, high, or very high resolutions alongside adjustable JPG compression rates.</li>
-            <li><strong>Individual &amp; Bulk Downloads:</strong> Preview every converted page in real-time and download specific images separately, or bundle the entire set into a clean ZIP archive with one click.</li>
-            <li><strong>Mobile-First Usability:</strong> Fully responsive interface optimized with touch-friendly controls for seamless document conversion on smartphones and tablets.</li>
-        </ul>
-
-        <h3>How to Convert PDF to JPG in 3 Simple Steps</h3>
-        <p>
-            <strong>1. Upload Your PDF:</strong> Drag and drop your target document into the drop zone or tap the choose button to select a file from your device.<br>
-            <strong>2. Configure Settings &amp; Convert:</strong> Select your preferred image quality and resolution scaling, then tap the convert button to begin instantaneous browser processing.<br>
-            <strong>3. Preview &amp; Download:</strong> Review your rendered page thumbnails and download individual JPGs or grab the complete ZIP archive instantly.
-        </p>
-    </section>
-
-    <!-- Internal Cross-Linking for SEO -->
-    <section class="card-section">
-      <h2>Related PDF Utilities</h2>
-      <div class="related-tools">
-        <a href="pdf-to-text.html" class="related-link">
-          <strong>PDF to Text &rarr;</strong>
-          <span>Extract selectable text from documents.</span>
-        </a>
-        <a href="jpg-to-pdf.html" class="related-link">
-          <strong>JPG to PDF &rarr;</strong>
-          <span>Convert images into individual PDFs.</span>
-        </a>
-        <a href="split.html" class="related-link">
-          <strong>Split PDF &rarr;</strong>
-          <span>Divide documents into separate page files.</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- SEO & FAQ Content -->
-    <section class="card-section">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3>Is it safe to convert confidential PDFs to JPG here?</h3>
-        <p>Yes. All processing happens securely to provide fast, private downloads without risking your data privacy.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I download individual pages as images?</h3>
-        <p>Yes! You can preview every converted page and choose to download specific pages individually or download all pages together inside a convenient ZIP archive.</p>
-      </div>
-    </section>
 
     <footer>
         <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
@@ -847,33 +852,40 @@
     </footer>
 
     <script>
-        // ==========================================
-        // PDF.js Setup
-        // ==========================================
+        // 1. Ambient Star Field
+        const background = document.getElementById("background");
+        const starCount = window.innerWidth < 600 ? 90 : 185;
+        const starFrag = document.createDocumentFragment();
 
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement("div");
+            star.className = "star";
+            
+            const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            
+            const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+            const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+            star.style.setProperty("--min-op", minOp);
+            star.style.setProperty("--max-op", maxOp);
+            
+            star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+            star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+            star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+            
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            
+            starFrag.appendChild(star);
+        }
+        background.appendChild(starFrag);
+
+        // 2. PDF.js Setup
         pdfjsLib.GlobalWorkerOptions.workerSrc =
             "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-
-        // ==========================================
-        // Background Stars
-        // ==========================================
-
-        const background = document.getElementById("background");
-
-        for (let i = 0; i < 70; i++) {
-            const star = document.createElement("div");
-            star.className = "star";
-            star.style.left = Math.random() * 100 + "%";
-            star.style.top = Math.random() * 100 + "%";
-            background.appendChild(star);
-        }
-
-
-        // ==========================================
         // Elements
-        // ==========================================
-
         const uploadArea = document.getElementById("uploadArea");
         const fileInput = document.getElementById("fileInput");
         const browseButton = document.getElementById("browseButton");
@@ -902,11 +914,6 @@
         let selectedFile = null;
         let convertedImages = [];
         let converting = false;
-
-
-        // ==========================================
-        // Helper Functions
-        // ==========================================
 
         function formatFileSize(bytes) {
             if (bytes < 1024) return bytes + " bytes";
@@ -945,11 +952,6 @@
             previewSection.classList.remove("visible");
             downloadAllButton.disabled = true;
         }
-
-
-        // ==========================================
-        // File Selection
-        // ==========================================
 
         function selectFile(file) {
             if (!file) return;
@@ -1013,11 +1015,6 @@
             clearMessages();
         });
 
-
-        // ==========================================
-        // Drag and Drop
-        // ==========================================
-
         ["dragenter", "dragover"].forEach(eventName => {
             uploadArea.addEventListener(eventName, event => {
                 event.preventDefault();
@@ -1041,14 +1038,6 @@
             const file = event.dataTransfer.files[0];
             selectFile(file);
         });
-
-        document.addEventListener("dragover", event => event.preventDefault());
-        document.addEventListener("drop", event => event.preventDefault());
-
-
-        // ==========================================
-        // Convert PDF Pages to JPG
-        // ==========================================
 
         convertButton.addEventListener("click", async () => {
             if (!selectedFile || converting) return;
@@ -1150,11 +1139,6 @@
             }
         });
 
-
-        // ==========================================
-        // Create Page Preview
-        // ==========================================
-
         function createPreview(blob, pageNumber, imageName) {
             const card = document.createElement("div");
             card.className = "preview-card";
@@ -1185,11 +1169,6 @@
             previewGrid.appendChild(card);
         }
 
-
-        // ==========================================
-        // Download Individual JPG
-        // ==========================================
-
         function downloadBlob(blob, filename) {
             const url = URL.createObjectURL(blob);
 
@@ -1203,11 +1182,6 @@
 
             setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-
-
-        // ==========================================
-        // Download All JPGs as ZIP
-        // ==========================================
 
         downloadAllButton.addEventListener("click", async () => {
             if (convertedImages.length === 0) return;
@@ -1240,7 +1214,6 @@
                 downloadAllButton.disabled = false;
             }
         });
-
     </script>
 
 </body>

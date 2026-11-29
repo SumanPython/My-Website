@@ -46,25 +46,64 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
     background-color: #080d1b;
-    background-image:
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
-        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
     color: #e6edf7;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
 }
 
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
 /* Header */
 .site-header { 
     border-bottom: 1px solid #1d2940; 
-    background: rgba(8, 13, 27, 0.9); 
-    backdrop-filter: blur(8px); 
+    background: #080d1b; 
     position: sticky;
     top: 0;
     z-index: 100;
@@ -72,69 +111,69 @@ body {
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 20px 24px; 
+    padding: 24px 35px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
 }
 .brand { 
-    font-size: 26px; 
+    font-size: 28px; 
     font-weight: bold; 
     color: #fff; 
     text-decoration: none; 
     letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
 }
-.brand span { color: #66a2ff; }
-/* OTC brand update: logo/header only */
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand .brand-short{
-    font-size:clamp(22px,3vw,30px);
-    font-weight:900;
-    letter-spacing:-1px;
-    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent!important;
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
 }
-.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
-.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
-.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
-
-.brand .brand-name{
-    color:#ffffff!important;
-    font-size:clamp(14px,2vw,20px);
-    font-weight:700;
-    letter-spacing:-0.35px;
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
 }
 @media(max-width:480px){
-    .brand .brand-name{display:none}
-    .brand .brand-short{font-size:27px}
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
 }
-
 
 nav {
     display: flex;
     gap: 24px;
 }
 nav a { 
-    color: #cbd5e1; 
+    color: #e6edf7; 
     text-decoration: none; 
     font-size: 15px; 
-    font-weight: 500;
+    font-weight: 600;
     transition: 0.2s; 
 }
-nav a:hover { color: #60a5fa; }
+nav a:hover { color: #66a2ff; }
 
-/* Main Container */
+/* Main Container matching index.html exact dimensions */
 .container { 
     max-width: 1150px; 
     width: 100%; 
-    margin: 24px auto; 
-    padding: 24px; 
-    background: rgba(16, 27, 48, 0.85); 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
     border: 1px solid #263a5c; 
-    border-radius: 20px; 
-    backdrop-filter: blur(10px); 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
 }
 
 /* Breadcrumb */
@@ -164,7 +203,7 @@ nav a:hover { color: #60a5fa; }
     font-weight: 600;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.12);
+    background: rgba(52, 211, 153, 0.12);
     color: #34d399;
     border: 1px solid rgba(52, 211, 153, 0.3);
     margin-bottom: 16px;
@@ -176,10 +215,11 @@ nav a:hover { color: #60a5fa; }
     margin-bottom: 28px;
 }
 .tool-header h1 {
-    font-size: 32px;
+    font-size: 38px;
     font-weight: bold;
     color: #fff;
-    margin: 10px 0;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
 }
 .tool-header p {
     color: #9aabc4;
@@ -190,13 +230,13 @@ nav a:hover { color: #60a5fa; }
 
 /* Controls Card */
 .controls-card {
-    background: rgba(12, 22, 43, 0.8);
-    border: 1px solid #263a5c;
-    border-radius: 16px;
-    padding: 20px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 18px;
+    padding: 22px;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
     align-items: flex-end;
     margin-bottom: 24px;
 }
@@ -210,15 +250,16 @@ nav a:hover { color: #60a5fa; }
 .control-group label {
     font-size: 14px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #9aabc4;
+    text-align: left;
 }
 
 .control-group select, .control-group input {
-    background: #111e33;
+    background: #0c162b;
     border: 1px solid #304968;
     color: #fff;
     padding: 12px 16px;
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 15px;
     outline: none;
     transition: 0.2s;
@@ -233,7 +274,7 @@ nav a:hover { color: #60a5fa; }
     color: white;
     border: none;
     padding: 14px 20px;
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
@@ -255,7 +296,7 @@ nav a:hover { color: #60a5fa; }
 .table-container {
     max-height: 400px;
     overflow-y: auto;
-    border: 1px solid #263a5c;
+    border: 1px solid #2a3d5b;
     border-radius: 14px;
     background: #0c162b;
     margin-bottom: 16px;
@@ -275,7 +316,7 @@ th, td {
 
 th {
     background: #13223b;
-    color: #94a3b8;
+    color: #9aabc4;
     position: sticky;
     top: 0;
     z-index: 10;
@@ -296,33 +337,29 @@ td { color: #cbd5e1; }
 .badge-p4 { background: rgba(107, 114, 128, 0.2); color: #9ca3af; border: 1px solid rgba(107, 114, 128, 0.3); }
 
 /* Informational SEO Section & Card Sections */
-.card-section, .info-section {
-    max-width: 1150px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 24px;
-    background: rgba(16, 27, 48, 0.85);
-    border: 1px solid #263a5c;
-    border-radius: 20px;
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
 }
-.card-section h2, .info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
-.info-section h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-section p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
-.info-section li { margin-bottom: 6px; }
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
 
 .related-tools {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
     margin-top: 16px;
 }
 .related-link {
     display: block;
     padding: 18px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 12px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
     transition: 0.2s;
@@ -340,158 +377,180 @@ td { color: #cbd5e1; }
 footer {
     border-top: 1px solid #1d2940;
     text-align: center;
-    padding: 24px 16px;
-    color: #94a3b8;
+    padding: 28px 20px;
+    color: #9aabc4;
     font-size: 13px;
-    background: rgba(8, 13, 27, 0.9);
-    margin-top: auto;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
 }
-footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
 footer a:hover { color: #60a5fa; }
 
 @media(min-width: 640px) {
-    .header-inner { padding: 20px 24px; }
-    .container, .card-section, .info-section { margin: 35px auto; padding: 32px; }
-    .brand { font-size: 26px; }
-    .tool-header h1 { font-size: 36px; }
+    .header-inner { padding: 24px 35px; }
+    .brand { font-size: 28px; }
+    .tool-header h1 { font-size: 38px; }
     .controls-card { grid-template-columns: 1fr 1fr auto; gap: 20px; padding: 25px; }
     .action-btn { width: auto; padding: 13px 28px; }
-    .related-tools { grid-template-columns: repeat(3, 1fr); gap: 18px; }
 }
 
-/* OTC brand tagline: header-only styling */
-.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
-@media(max-width:750px){.brand-tagline{display:none}}
+@media(max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
 </style>
 </head>
 
 <body>
 
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
         <nav>
             <a href="../../index.html#category-boxes-section">Categories</a>
         </nav>
     </div>
 </header>
 
-<main style="max-width: 1150px; width: 100%; margin: 24px auto; padding: 0 24px;">
-    <div class="container" style="text-align: center;">
-        <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
-        <div class="tool-header">
-            <h1>ServiceNow Incident CSV Generator</h1>
-            <p>Generate and download standard out-of-the-box (OOTB) ServiceNow incident table CSV data (<code>incident</code>) complete with <code>sys_id</code>, states, priorities, and assignment groups.</p>
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#sample-files">Sample Files</a>
+        <span>/</span>
+        <span>ServiceNow Incident CSV</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>ServiceNow Incident CSV Generator</h1>
+        <p>Generate and download standard out-of-the-box (OOTB) ServiceNow incident table CSV data (<code>incident</code>) complete with <code>sys_id</code>, states, priorities, and assignment groups[cite: 19].</p>
+    </div>
+
+    <div class="controls-card">
+        <div class="control-group">
+            <label for="recordCount">Number of Records</label>
+            <select id="recordCount" aria-label="Number of Records">
+                <option value="10">10 Incidents</option>
+                <option value="50" selected>50 Incidents</option>
+                <option value="100">100 Incidents</option>
+                <option value="500">500 Incidents</option>
+            </select>
         </div>
 
-        <div class="controls-card" style="text-align: left;">
-            <div class="control-group">
-                <label for="recordCount">Number of Records</label>
-                <select id="recordCount">
-                    <option value="10">10 Incidents</option>
-                    <option value="50" selected>50 Incidents</option>
-                    <option value="100">100 Incidents</option>
-                    <option value="500">500 Incidents</option>
-                </select>
-            </div>
-
-            <div class="control-group">
-                <label for="priorityFilter">Priority Filter</label>
-                <select id="priorityFilter">
-                    <option value="all">All Priorities</option>
-                    <option value="1">P1 - Critical</option>
-                    <option value="2">P2 - High</option>
-                    <option value="3">P3 - Moderate</option>
-                    <option value="4">P4 - Low</option>
-                </select>
-            </div>
-
-            <button class="action-btn" id="generateBtn" type="button">Generate Data</button>
+        <div class="control-group">
+            <label for="priorityFilter">Priority Filter</label>
+            <select id="priorityFilter" aria-label="Priority Filter">
+                <option value="all">All Priorities</option>
+                <option value="1">P1 - Critical</option>
+                <option value="2">P2 - High</option>
+                <option value="3">P3 - Moderate</option>
+                <option value="4">P4 - Low</option>
+            </select>
         </div>
 
-        <div class="preview-section" id="previewSection" style="text-align: left;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
-                <h3 id="previewTitle" style="margin: 0; color: #fff; font-size: 18px;">Data Preview</h3>
-                <button class="action-btn" id="downloadBtn" style="height: auto; padding: 10px 20px; font-size: 14px;" type="button">&#11015; Download Full CSV</button>
-            </div>
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>sys_id</th>
-                            <th>number</th>
-                            <th>short_description</th>
-                            <th>state</th>
-                            <th>priority</th>
-                            <th>assignment_group</th>
-                            <th>sys_created_on</th>
-                        </tr>
-                    </thead>
-                    <tbody id="previewBody">
-                    </tbody>
-                </table>
-            </div>
+        <button class="action-btn" id="generateBtn" type="button">Generate Data</button>
+    </div>
+
+    <div class="preview-section" id="previewSection">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+            <h3 id="previewTitle" style="margin: 0; color: #fff; font-size: 18px;">Data Preview</h3>
+            <button class="action-btn" id="downloadBtn" style="height: auto; padding: 10px 20px; font-size: 14px;" type="button">&#11015; Download Full CSV</button>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>sys_id</th>
+                        <th>number</th>
+                        <th>short_description</th>
+                        <th>state</th>
+                        <th>priority</th>
+                        <th>assignment_group</th>
+                        <th>sys_created_on</th>
+                    </tr>
+                </thead>
+                <tbody id="previewBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use ServiceNow Incident CSV Generators for Testing and Development?</h2>
+        <p>
+            In enterprise IT Service Management (ITSM) ecosystems, ServiceNow serves as the central hub for tracking, triaging, and resolving critical operational outages. Whether you are developing custom ATF (Automated Test Framework) scripts, configuring inbound REST integrations, building reporting dashboards, or testing data imports and transforms, having realistic out-of-the-box (OOTB) incident table data is essential[cite: 19].
+        </p>
+        <p>
+            Exporting live production records can introduce severe data privacy risks and compliance bottlenecks. Our free online ServiceNow Incident CSV Generator enables administrators, developers, and QA engineers to instantly produce structurally accurate mock datasets mirroring real enterprise IT environments. Best of all, because all data generation occurs dynamically right inside your browser memory, your operations remain completely secure with zero server uploads[cite: 19].
+        </p>
+
+        <h3>Key Benefits of Our ServiceNow Test Data Generator</h3>
+        <ul>
+            <li><strong>Standardized OOTB Schema:</strong> Every generated record includes authentic field attributes such as 32-character hexadecimal <code>sys_id</code> strings, sequential incident numbers (e.g., INC0010001), short descriptions, numeric state codes, priority levels, assignment groups, and timestamps[cite: 19].</li>
+            <li><strong>Configurable Volume &amp; Filtering:</strong> Quickly scale your testing datasets from 10 records for rapid unit tests up to 500 records for bulk import benchmarking, or isolate specific priorities (P1 Critical through P4 Low)[cite: 19].</li>
+            <li><strong>Excel &amp; ServiceNow Compatibility:</strong> Downloaded CSV files use proper comma-delimited formatting and text wrapping, ensuring seamless import into ServiceNow update sets, data loaders, or Excel analysis tools[cite: 19].</li>
+            <li><strong>100% Client-Side Generation:</strong> Instantaneous data compilation directly within your browser environment with zero server latency or waiting queues[cite: 19].</li>
+        </ul>
+
+        <h3>How to Use These ServiceNow CSV Datasets in Your Workflow</h3>
+        <p>
+            <strong>1. Select Record Count &amp; Priority:</strong> Choose how many mock incidents you need and optionally filter by specific priority levels[cite: 19].<br>
+            <strong>2. Inspect the Live Preview:</strong> Review the generated table data directly in your browser before committing to download[cite: 19].<br>
+            <strong>3. Download &amp; Import:</strong> Click the download button to save the <code>.csv</code> file for use in your ServiceNow instance data loaders or testing pipelines[cite: 19].
+        </p>
+    </div>
+
+    <!-- Related Sample Files & Tools -->
+    <div class="info-block">
+        <h2>Related Sample Files &amp; Tools</h2>
+        <div class="related-tools">
+            <a href="sample-json.html" class="related-link">
+                <strong>Sample JSON Payloads &rarr;</strong>
+                <span>Structured mock JSON data files.</span>
+            </a>
+            <a href="sample-csv.html" class="related-link">
+                <strong>Sample CSV Files &rarr;</strong>
+                <span>Download structured tabular test data.</span>
+            </a>
+            <a href="sample-yml.html" class="related-link">
+                <strong>Sample YAML Files &rarr;</strong>
+                <span>Configuration and pipeline test files.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are these ServiceNow incident CSV records generated locally?</h3>
+            <p>Yes! All sample ServiceNow incident datasets and CSV files are generated 100% client-side inside your browser memory with zero server uploads[cite: 19].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>What fields are included in the generated ServiceNow CSV data?</h3>
+            <p>The CSV output includes standard OOTB incident table fields such as sys_id, number, short_description, state, priority, assignment_group, and sys_created_on[cite: 19].</p>
         </div>
     </div>
 </main>
-
-<!-- Informational SEO Section (350+ words) -->
-<section class="info-section">
-    <h2>Why Use ServiceNow Incident CSV Generators for Testing and Development?</h2>
-    <p>
-        In enterprise IT Service Management (ITSM) ecosystems, ServiceNow serves as the central hub for tracking, triaging, and resolving critical operational outages. Whether you are developing custom ATF (Automated Test Framework) scripts, configuring inbound REST integrations, building reporting dashboards, or testing data imports and transforms, having realistic out-of-the-box (OOTB) incident table data is essential.
-    </p>
-    <p>
-        Exporting live production records can introduce severe data privacy risks and compliance bottlenecks. Our free online ServiceNow Incident CSV Generator enables administrators, developers, and QA engineers to instantly produce structurally accurate mock datasets mirroring real enterprise IT environments. Best of all, because all data generation occurs dynamically right inside your browser memory, your operations remain completely secure with zero server uploads.
-    </p>
-
-    <h3>Key Benefits of Our ServiceNow Test Data Generator</h3>
-    <ul>
-        <li><strong>Standardized OOTB Schema:</strong> Every generated record includes authentic field attributes such as 32-character hexadecimal <code>sys_id</code> strings, sequential incident numbers (e.g., INC0010001), short descriptions, numeric state codes, priority levels, assignment groups, and timestamps.</li>
-        <li><strong>Configurable Volume &amp; Filtering:</strong> Quickly scale your testing datasets from 10 records for rapid unit tests up to 500 records for bulk import benchmarking, or isolate specific priorities (P1 Critical through P4 Low).</li>
-        <li><strong>Excel &amp; ServiceNow Compatibility:</strong> Downloaded CSV files use proper comma-delimited formatting and text wrapping, ensuring seamless import into ServiceNow update sets, data loaders, or Excel analysis tools.</li>
-        <li><strong>100% Client-Side Generation:</strong> Instantaneous data compilation directly within your browser environment with zero server latency or waiting queues.</li>
-    </ul>
-
-    <h3>How to Use These ServiceNow CSV Datasets in Your Workflow</h3>
-    <p>
-        <strong>1. Select Record Count &amp; Priority:</strong> Choose how many mock incidents you need and optionally filter by specific priority levels.<br>
-        <strong>2. Inspect the Live Preview:</strong> Review the generated table data directly in your browser before committing to download.<br>
-        <strong>3. Download &amp; Import:</strong> Click the download button to save the <code>.csv</code> file for use in your ServiceNow instance data loaders or testing pipelines.
-    </p>
-</section>
-
-<!-- Internal Cross-Linking for SEO -->
-<section class="card-section">
-  <h2>Related Sample Files &amp; Tools</h2>
-  <div class="related-tools">
-    <a href="sample-json.html" class="related-link">
-      <strong>Sample JSON Payloads &rarr;</strong>
-      <span>Structured mock JSON data files.</span>
-    </a>
-    <a href="sample-csv.html" class="related-link">
-      <strong>Sample CSV Files &rarr;</strong>
-      <span>Download structured tabular test data.</span>
-    </a>
-    <a href="sample-yml.html" class="related-link">
-      <strong>Sample YAML Files &rarr;</strong>
-      <span>Configuration and pipeline test files.</span>
-    </a>
-  </div>
-</section>
-
-<!-- SEO & FAQ Content -->
-<section class="card-section">
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq-item">
-    <h3>Are these ServiceNow incident CSV records generated locally?</h3>
-    <p>Yes! All sample ServiceNow incident datasets and CSV files are generated 100% client-side inside your browser memory with zero server uploads.</p>
-  </div>
-  <div class="faq-item">
-    <h3>What fields are included in the generated ServiceNow CSV data?</h3>
-    <p>The CSV output includes standard OOTB incident table fields such as sys_id, number, short_description, state, priority, assignment_group, and sys_created_on.</p>
-  </div>
-</section>
 
 <footer>
     <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
@@ -503,153 +562,187 @@ footer a:hover { color: #60a5fa; }
 </footer>
 
 <script>
-const sampleDescriptions = [
-    "Email gateway timeout preventing outbound messages",
-    "VPN connection failing with authentication error 691",
-    "SAP production instance running high CPU utilization",
-    "Password reset request for service account",
-    "New hire laptop setup and asset tagging",
-    "Network switch port flapping in Floor 3 IDF",
-    "ServiceNow ATF test suite execution failure",
-    "Unable to access shared network drive \\nas01",
-    "SSL certificate expiring in 7 days for portal.company.com",
-    "Database deadlock on incident table during data import",
-    "Printer offline on 2nd floor marketing wing",
-    "Single sign-on (SSO) redirect loop in employee center"
-];
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
 
-const assignmentGroups = [
-    "Network Operations", "Database Administration", "Service Desk",
-    "IT Security", "Enterprise Applications", "Cloud Infrastructure", "Windows Administration"
-];
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
 
-const statesMap = {
-    1: "New",
-    2: "In Progress",
-    3: "On Hold",
-    6: "Resolved",
-    7: "Closed"
-};
+    // 2. Original ServiceNow Incident Generator Logic[cite: 19]
+    const sampleDescriptions = [
+        "Email gateway timeout preventing outbound messages",
+        "VPN connection failing with authentication error 691",
+        "SAP production instance running high CPU utilization",
+        "Password reset request for service account",
+        "New hire laptop setup and asset tagging",
+        "Network switch port flapping in Floor 3 IDF",
+        "ServiceNow ATF test suite execution failure",
+        "Unable to access shared network drive \\\\nas01",
+        "SSL certificate expiring in 7 days for portal.company.com",
+        "Database deadlock on incident table during data import",
+        "Printer offline on 2nd floor marketing wing",
+        "Single sign-on (SSO) redirect loop in employee center"
+    ];
 
-const prioritiesMap = {
-    1: "1 - Critical",
-    2: "2 - High",
-    3: "3 - Moderate",
-    4: "4 - Low"
-};
+    const assignmentGroups = [
+        "Network Operations", "Database Administration", "Service Desk",
+        "IT Security", "Enterprise Applications", "Cloud Infrastructure", "Windows Administration"
+    ];
 
-function generateSysId() {
-    return 'xxxxxxxxxxxx4xxxyxxxxxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-        var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-    });
-}
+    const statesMap = {
+        1: "New",
+        2: "In Progress",
+        3: "On Hold",
+        6: "Resolved",
+        7: "Closed"
+    };
 
-function getRandomDate(start, end) {
-    const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
-    return date.toISOString().replace('T', ' ').substring(0, 19);
-}
+    const prioritiesMap = {
+        1: "1 - Critical",
+        2: "2 - High",
+        3: "3 - Moderate",
+        4: "4 - Low"
+    };
 
-let generatedData = [];
-
-function generateIncidents() {
-    const count = parseInt(document.getElementById("recordCount").value);
-    const priorityFilter = document.getElementById("priorityFilter").value;
-    
-    generatedData = [];
-    const startDate = new Date(2026, 0, 1);
-    const endDate = new Date();
-
-    for (let i = 1; i <= count; i++) {
-        const priority = priorityFilter === "all" ? Math.floor(Math.random() * 4) + 1 : parseInt(priorityFilter);
-        const stateKeys = Object.keys(statesMap);
-        const state = parseInt(stateKeys[Math.floor(Math.random() * stateKeys.length)]);
-        const desc = sampleDescriptions[Math.floor(Math.random() * sampleDescriptions.length)];
-        const group = assignmentGroups[Math.floor(Math.random() * assignmentGroups.length)];
-        const incNum = "INC" + String(1000000 + i).substring(1);
-        const sysId = generateSysId();
-        const createdOn = getRandomDate(startDate, endDate);
-
-        generatedData.push({
-            sys_id: sysId,
-            number: incNum,
-            short_description: desc,
-            state: state,
-            priority: priority,
-            assignment_group: group,
-            sys_created_on: createdOn
+    function generateSysId() {
+        return 'xxxxxxxxxxxx4xxxyxxxxxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+            var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
         });
     }
 
-    renderPreview();
-}
-
-function renderPreview() {
-    const tbody = document.getElementById("previewBody");
-    tbody.innerHTML = "";
-
-    const previewLimit = Math.min(generatedData.length, 10);
-    document.getElementById("previewTitle").textContent = `Data Preview (Showing first ${previewLimit} of ${generatedData.length} records)`;
-
-    for (let i = 0; i < previewLimit; i++) {
-        const row = generatedData[i];
-        const tr = document.createElement("tr");
-
-        let pBadgeClass = "badge-p3";
-        if (row.priority === 1) pBadgeClass = "badge-p1";
-        else if (row.priority === 2) pBadgeClass = "badge-p2";
-        else if (row.priority === 4) pBadgeClass = "badge-p4";
-
-        tr.innerHTML = `
-            <td style="font-family: monospace; font-size: 12px; color: #94a3b8;">${row.sys_id}</td>
-            <td style="font-weight: bold; color: #fff;">${row.number}</td>
-            <td>${row.short_description}</td>
-            <td>${statesMap[row.state]}</td>
-            <td><span class="badge ${pBadgeClass}">${prioritiesMap[row.priority]}</span></td>
-            <td>${row.assignment_group}</td>
-            <td style="color: #94a3b8; font-size: 13px;">${row.sys_created_on}</td>
-        `;
-        tbody.appendChild(tr);
+    function getRandomDate(start, end) {
+        const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
+        return date.toISOString().replace('T', ' ').substring(0, 19);
     }
 
-    document.getElementById("previewSection").style.display = "block";
-}
+    let generatedData = [];
 
-function downloadCSV() {
-    if (generatedData.length === 0) return;
+    function generateIncidents() {
+        const count = parseInt(document.getElementById("recordCount").value);
+        const priorityFilter = document.getElementById("priorityFilter").value;
+        
+        generatedData = [];
+        const startDate = new Date(2026, 0, 1);
+        const endDate = new Date();
 
-    const headers = ["sys_id", "number", "short_description", "state", "priority", "assignment_group", "sys_created_on"];
-    let csvContent = headers.join(",") + "\n";
+        for (let i = 1; i <= count; i++) {
+            const priority = priorityFilter === "all" ? Math.floor(Math.random() * 4) + 1 : parseInt(priorityFilter);
+            const stateKeys = Object.keys(statesMap);
+            const state = parseInt(stateKeys[Math.floor(Math.random() * stateKeys.length)]);
+            const desc = sampleDescriptions[Math.floor(Math.random() * sampleDescriptions.length)];
+            const group = assignmentGroups[Math.floor(Math.random() * assignmentGroups.length)];
+            const incNum = "INC" + String(1000000 + i).substring(1);
+            const sysId = generateSysId();
+            const createdOn = getRandomDate(startDate, endDate);
 
-    generatedData.forEach(row => {
-        const values = [
-            row.sys_id,
-            row.number,
-            `"${row.short_description.replace(/"/g, '""')}"`,
-            row.state,
-            row.priority,
-            `"${row.assignment_group}"`,
-            row.sys_created_on
-        ];
-        csvContent += values.join(",") + "\n";
-    });
+            generatedData.push({
+                sys_id: sysId,
+                number: incNum,
+                short_description: desc,
+                state: state,
+                priority: priority,
+                assignment_group: group,
+                sys_created_on: createdOn
+            });
+        }
 
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.setAttribute("href", url);
-    link.setAttribute("download", `servicenow_incidents_${Date.now()}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-}
+        renderPreview();
+    }
 
-document.getElementById("generateBtn").addEventListener("click", generateIncidents);
-document.getElementById("downloadBtn").addEventListener("click", downloadCSV);
+    function renderPreview() {
+        const tbody = document.getElementById("previewBody");
+        tbody.innerHTML = "";
 
-// Auto-generate initial preview on load
-generateIncidents();
+        const previewLimit = Math.min(generatedData.length, 10);
+        document.getElementById("previewTitle").textContent = `Data Preview (Showing first ${previewLimit} of ${generatedData.length} records)`;
+
+        for (let i = 0; i < previewLimit; i++) {
+            const row = generatedData[i];
+            const tr = document.createElement("tr");
+
+            let pBadgeClass = "badge-p3";
+            if (row.priority === 1) pBadgeClass = "badge-p1";
+            else if (row.priority === 2) pBadgeClass = "badge-p2";
+            else if (row.priority === 4) pBadgeClass = "badge-p4";
+
+            tr.innerHTML = `
+                <td style="font-family: monospace; font-size: 12px; color: #94a3b8;">${row.sys_id}</td>
+                <td style="font-weight: bold; color: #fff;">${row.number}</td>
+                <td>${row.short_description}</td>
+                <td>${statesMap[row.state]}</td>
+                <td><span class="badge ${pBadgeClass}">${prioritiesMap[row.priority]}</span></td>
+                <td>${row.assignment_group}</td>
+                <td style="color: #94a3b8; font-size: 13px;">${row.sys_created_on}</td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        document.getElementById("previewSection").style.display = "block";
+    }
+
+    function downloadCSV() {
+        if (generatedData.length === 0) return;
+
+        const headers = ["sys_id", "number", "short_description", "state", "priority", "assignment_group", "sys_created_on"];
+        let csvContent = headers.join(",") + "\n";
+
+        generatedData.forEach(row => {
+            const values = [
+                row.sys_id,
+                row.number,
+                `"${row.short_description.replace(/"/g, '""')}"`,
+                row.state,
+                row.priority,
+                `"${row.assignment_group}"`,
+                row.sys_created_on
+            ];
+            csvContent += values.join(",") + "\n";
+        });
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `servicenow_incidents_${Date.now()}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generateIncidents);
+    document.getElementById("downloadBtn").addEventListener("click", downloadCSV);
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", generateIncidents);
+    } else {
+        generateIncidents();
+    }
 </script>
 
 </body>
 </html>
+```[cite: 18, 19]

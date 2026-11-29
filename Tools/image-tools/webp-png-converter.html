@@ -40,70 +40,68 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0f1c;
-            color: #f1f5f9;
-            line-height: 1.65;
-        }
-        header.site-header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            width: 100%;
+            font-family: Arial, Helvetica, sans-serif;
             background: #080d1b;
-            border-bottom: 1px solid #1d2940;
+            color: #e6edf7;
+            line-height: 1.65;
+            overflow-x: hidden;
         }
-        .header-inner {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 18px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 22px;
+        .site-header { 
+            border-bottom: 1px solid #1d2940; 
+            background: #080d1b; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
         }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            min-width: 0;
+        .header-inner { 
+            max-width: 1150px; 
+            margin: auto; 
+            padding: 24px 35px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            white-space: nowrap;
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: #ffffff;
-            text-decoration: none;
+        .brand { 
+            display: flex; 
+            align-items: center; 
+            gap: 9px; 
+            white-space: nowrap; 
+            text-decoration: none; 
+            color: #fff; 
         }
         .brand-short {
             font-size: clamp(22px, 3vw, 30px);
             font-weight: 900;
             letter-spacing: -1px;
-            line-height: 1;
-            white-space: nowrap;
+            background: linear-gradient(110deg, #22d3ee, #4f66ff, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-        .brand-o { color: #ff8c24; }
-        .brand-t { color: #ffffff; }
-        .brand-c { color: #22c55e; }
-        .brand-name { color: #ffffff; font-weight: 800; }
-        .tagline { color: #dbe5f5; font-size: 0.88rem; white-space: nowrap; }
-        .nav-link {
-            color: #dbe5f5;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            white-space: nowrap;
+        .brand-o { color: #ff8c24 !important; -webkit-text-fill-color: #ff8c24; }
+        .brand-t { color: #fff !important; -webkit-text-fill-color: #fff; }
+        .brand-c { color: #22c55e !important; -webkit-text-fill-color: #22c55e; }
+        .brand-name { font-size: clamp(14px, 2vw, 20px); font-weight: 700; letter-spacing: -.35px; color: #fff !important; }
+        .tagline { color: #9aabc4; font-size: 13px; margin-left: 4px; white-space: nowrap; }
+        nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; }
+        nav a:hover { color: #66a2ff; }
+
+        .container { 
+            max-width: 1150px; 
+            margin: 30px auto; 
+            padding: 16px 35px 35px 35px; 
+            background: #101b30; 
+            border: 1px solid #263a5c; 
+            border-radius: 24px; 
+            position: relative; 
+            z-index: 2; 
         }
-        .nav-link:hover { color: #ffffff; }
-        .container { max-width: 1100px; width: 92%; margin: 2.25rem auto; }
+        
         .tool-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.25rem;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 18px;
+            padding: 24px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
             margin-bottom: 2rem;
         }
@@ -113,18 +111,18 @@
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
-            background: rgba(16, 185, 129, 0.12);
+            background: rgba(52, 211, 153, 0.12);
             border: 1px solid rgba(52, 211, 153, 0.35);
-            color: #e2e8f0;
+            color: #34d399;
             font-size: 0.85rem;
             font-weight: 600;
             padding: 0.38rem 1rem;
             border-radius: 999px;
             margin-bottom: 1rem;
         }
-        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
         .hero-sub {
-            color: #cbd5e1;
+            color: #9aabc4;
             font-size: 1.02rem;
             max-width: 700px;
             margin: 0 auto;
@@ -137,54 +135,54 @@
             margin-bottom: 1.35rem;
         }
         .mode-pill {
-            background: #2563eb;
+            background: #2864eb;
             color: #ffffff;
-            border: 1px solid #2563eb;
+            border: 1px solid #2864eb;
             border-radius: 999px;
             padding: 0.52rem 1.15rem;
             font-size: 0.9rem;
             font-weight: 600;
         }
         .drop-zone {
-            border: 1.5px dashed #475569;
-            border-radius: 12px;
+            border: 2px dashed #3978c9;
+            border-radius: 14px;
             padding: 2.35rem 1.5rem;
             text-align: center;
             cursor: pointer;
-            background: #0f172a;
+            background: #0c162b;
             transition: all 0.2s ease;
         }
         .drop-zone:hover, .drop-zone.dragover {
-            border-color: #3b82f6;
-            background: #16223b;
+            border-color: #66a2ff;
+            background: #142342;
         }
         .drop-icon { font-size: 2.5rem; margin-bottom: 0.6rem; }
         .drop-zone h2 { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
-        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
+        .drop-zone p { color: #9aabc4; font-size: 0.94rem; }
         .hidden { display: none !important; }
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
-            background: #2563eb;
+            background: #2864eb;
             color: #ffffff;
             border: none;
             padding: 0.78rem 1.45rem;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;
             transition: background 0.2s;
         }
-        .btn:hover { background: #1d4ed8; }
+        .btn:hover { background: #3977ff; }
         .btn-secondary {
-            background: #1e293b;
+            background: #18253c;
             color: #e2e8f0;
-            border: 1px solid #334155;
+            border: 1px solid #304968;
         }
-        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .btn-secondary:hover { background: #233554; color: #ffffff; border-color: #66a2ff; }
         .results-header {
             display: flex;
             justify-content: space-between;
@@ -193,7 +191,7 @@
             gap: 0.75rem;
             margin-top: 1.5rem;
             padding-top: 1.25rem;
-            border-top: 1px solid #1e293b;
+            border-top: 1px solid #1d2940;
         }
         .results-count { font-weight: 700; color: #ffffff; font-size: 1rem; }
         .results-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
@@ -204,8 +202,8 @@
             margin-top: 1.15rem;
         }
         .result-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
+            background: #0c162b;
+            border: 1px solid #263a5c;
             border-radius: 12px;
             padding: 0.95rem;
             display: flex;
@@ -217,11 +215,11 @@
             width: 100%;
             height: 150px;
             border-radius: 8px;
-            background-color: #020617;
-            background-image: linear-gradient(45deg, #0f172a 25%, transparent 25%), linear-gradient(-45deg, #0f172a 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #0f172a 75%), linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+            background-color: #080d1b;
+            background-image: linear-gradient(45deg, #0c162b 25%, transparent 25%), linear-gradient(-45deg, #0c162b 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #0c162b 75%), linear-gradient(-45deg, transparent 75%, #0c162b 75%);
             background-size: 16px 16px;
             background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-            border: 1px solid #1e293b;
+            border: 1px solid #1d2940;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -238,8 +236,8 @@
             font-weight: 700;
             padding: 0.18rem 0.55rem;
             border-radius: 999px;
-            background: rgba(37, 99, 235, 0.2);
-            color: #93c5fd;
+            background: rgba(40, 100, 235, 0.2);
+            color: #66a2ff;
             width: fit-content;
         }
         .item-name {
@@ -249,52 +247,53 @@
             word-break: break-all;
             margin-top: 0.35rem;
         }
-        .item-meta { font-size: 0.82rem; color: #cbd5e1; margin-top: 0.15rem; }
+        .item-meta { font-size: 0.82rem; color: #9aabc4; margin-top: 0.15rem; }
         .status-msg {
             margin-top: 1.1rem;
             padding: 0.85rem 1rem;
             border-radius: 8px;
             font-weight: 600;
             text-align: center;
-            background: rgba(16, 185, 129, 0.15);
-            color: #6ee7b7;
+            background: rgba(52, 211, 153, 0.15);
+            color: #34d399;
             border: 1px solid rgba(52, 211, 153, 0.35);
         }
         .status-error {
-            background: rgba(220, 38, 38, 0.15);
-            color: #fca5a5;
-            border: 1px solid rgba(239, 68, 68, 0.35);
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.35);
         }
         .info-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 18px;
             padding: 2.15rem;
             margin-bottom: 1.75rem;
         }
         .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
-        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
-        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #ffffff; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #9aabc4; font-size: 0.96rem; margin-bottom: 0.85rem; }
         .info-card ul { padding-left: 1.35rem; }
         .info-card li { margin-bottom: 0.45rem; }
         .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
         .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
+            background: #0c162b;
+            border: 1px solid #263a5c;
+            border-radius: 12px;
             padding: 1.15rem;
             text-decoration: none;
             color: #f1f5f9;
             display: block;
             transition: border-color 0.2s;
         }
-        .related-item:hover { border-color: #3b82f6; }
+        .related-item:hover { border-color: #66a2ff; }
         footer {
-            border-top: 1px solid #1e293b;
+            border-top: 1px solid #1d2940;
             padding: 2rem 1.5rem;
             text-align: center;
-            color: #cbd5e1;
+            color: #9aabc4;
             font-size: 0.9rem;
+            background: #080d1b;
         }
         .footer-links {
             margin-top: 0.65rem;
@@ -303,38 +302,29 @@
             gap: 1.25rem;
             flex-wrap: wrap;
         }
-        .footer-links a { color: #94a3b8; text-decoration: none; }
-        .footer-links a:hover { color: #ffffff; }
-        @media (max-width: 640px) {
-            .header-inner { padding: 13px 16px; gap: 12px; }
-            .header-left { gap: 12px; }
-            .brand { gap: 7px; font-size: 1rem; }
-            .brand-name { font-size: 1rem; }
-            .tagline { display: none; }
+        .footer-links a { color: #9aabc4; text-decoration: none; }
+        .footer-links a:hover { color: #66a2ff; }
+        @media (max-width: 750px) {
+            .header-inner { padding: 20px; }
+            .container { margin: 15px; padding: 16px 20px 20px 20px; }
+            .brand-name { display: none; }
+            .brand-short { font-size: 27px; }
             .tool-card, .info-card { padding: 1.35rem; }
             h1 { font-size: 1.65rem; }
             .drop-zone { padding: 1.75rem 1rem; }
             .results-actions, .results-actions .btn { width: 100%; }
-        }
-        @media (max-width: 420px) {
-            .header-inner { padding: 12px; }
-            .brand-name { display: none; }
-            .brand-short { font-size: 25px; }
-            .nav-link { font-size: 0.88rem; }
         }
     </style>
 </head>
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <div class="header-left">
-                <a href="/" class="brand" aria-label="OnlineToolCollection home">
-                    <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
-                    <span class="brand-name">OnlineToolCollection</span>
-                </a>
+            <a href="../../index.html" class="brand" aria-label="OnlineToolCollection home">
+                <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+                <span class="brand-name">Online Tool Collection</span>
                 <span class="tagline">Tools for every task. All in one place.</span>
-            </div>
-            <a href="/#categories" class="nav-link">Categories</a>
+            </a>
+            <nav aria-label="Main navigation"><a href="../../index.html#category-boxes-section">Categories</a></nav>
         </div>
     </header>
 
