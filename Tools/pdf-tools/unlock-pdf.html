@@ -1,591 +1,718 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unlock PDF Online — Remove PDF Restrictions | OnlineToolCollection</title>
-    <meta name="description" content="Remove supported PDF security restrictions from a file you are authorized to modify. Upload your document and download an unlocked copy online for free.">
-    <script type="application/ld+json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Unlock PDF Online — Remove PDF Restrictions | OnlineToolCollection</title>
+<meta name="description" content="Unlock a PDF file you are authorized to modify. Remove supported PDF restrictions using a simple online tool. Upload your PDF and download the unlocked copy.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://allinone-utilities.com/Tools/pdf-tools/unlock-pdf.html">
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Unlock PDF Online | OnlineToolCollection">
+<meta property="og:description" content="Remove supported PDF restrictions from a document you are authorized to modify.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/pdf-tools/unlock-pdf.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Do I need an opening password?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Only if the PDF asks for a password to open. Enter the password you already know in the password field."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I unlock a PDF without knowing its password?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Unknown opening passwords are not cracked or bypassed by this tool."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are files processed in my browser?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Unlocking uses server-side processing. Files are temporarily uploaded, so don't submit sensitive documents."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will the unlocked PDF be identical?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The tool aims to preserve the document while removing supported restrictions, but verify the output before use. Not every PDF is compatible."
-          }
-        }
-      ]
-    }
-    </script>
-    <script src="/shared/header.js" defer></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0f1c;
-            color: #f1f5f9;
-            line-height: 1.65;
-            padding-top: 78px;
-        }
-        /* Exact match to index.html container width */
-        .container {
-            max-width: 1150px;
-            width: 100%;
-            padding: 0 35px;
-            margin: 2.25rem auto;
-        }
-        .tool-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.25rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-            margin-bottom: 2rem;
-        }
-        .hero { text-align: center; margin-bottom: 1.75rem; }
-        .otc-server-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            background: rgba(245, 158, 11, 0.14);
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            color: #fde68a;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.38rem 1rem;
-            border-radius: 999px;
-            margin-bottom: 1rem;
-        }
-        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
-        .hero-sub {
-            color: #cbd5e1;
-            font-size: 1.02rem;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unlock PDF Online — Remove PDF Restrictions | OnlineToolCollection</title>
-    <meta name="description" content="Remove supported PDF security restrictions from a file you are authorized to modify. Upload your document and download an unlocked copy online for free.">
-    <script type="application/ld+json">
+      "@type": "Question",
+      "name": "How do I unlock a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Select your PDF file, optionally enter its opening password if you know it, and choose Unlock PDF. If processing succeeds, your unlocked copy will download."
+      }
+    },
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Do I need an opening password?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Only if the PDF asks for a password to open. Enter the password you already know in the password field."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I unlock a PDF without knowing its password?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Unknown opening passwords are not cracked or bypassed by this tool."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are files processed in my browser?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Unlocking uses server-side processing. Files are temporarily uploaded, so don't submit sensitive documents."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will the unlocked PDF be identical?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The tool aims to preserve the document while removing supported restrictions, but verify the output before use. Not every PDF is compatible."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "Can this tool remove an unknown PDF password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. If a PDF requires an opening password, you must know and enter the correct password. This tool does not crack or bypass unknown passwords."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Unlock PDF tool client-side?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Unlocking is processed on the website server. The uploaded and output files are temporary and are deleted after processing or download completes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will every restricted PDF unlock successfully?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not every PDF can be processed. Some files may be damaged, use unsupported encryption, or require a valid password. The tool will show an error when processing fails."
+      }
     }
-    </script>
-    <script src="/shared/header.js" defer></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0f1c;
-            color: #f1f5f9;
-            line-height: 1.65;
-            padding-top: 78px;
-        }
-        /* Exact match to index.html container width */
-        .container {
-            max-width: 1150px;
-            width: 100%;
-            padding: 0 35px;
-            margin: 2.25rem auto;
-        }
-        .tool-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.25rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-            margin-bottom: 2rem;
-        }
-        .hero { text-align: center; margin-bottom: 1.75rem; }
-        .otc-server-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            background: rgba(245, 158, 11, 0.14);
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            color: #fde68a;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.38rem 1rem;
-            border-radius: 999px;
-            margin-bottom: 1rem;
-        }
-        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
-        .hero-sub {
-            color: #cbd5e1;
-            font-size: 1.02rem;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-        .drop-zone {
-            border: 1.5px dashed #475569 !important;
-            border-radius: 12px !important;
-            padding: 2.25rem 1.5rem !important;
-            text-align: center !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-            justify-content: center !important;
-            cursor: pointer;
-            background: #0f172a !important;
-            transition: all 0.2s ease;
-        }
-        .drop-zone:hover, .drop-zone.dragover {
-            border-color: #3b82f6 !important;
-            background: #16223b !important;
-        }
-        .drop-icon { font-size: 2.4rem; margin-bottom: 0.55rem; }
-        .drop-zone h2 { font-size: 1.22rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; text-align: center !important; }
-        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; text-align: center !important; }
-        .hidden { display: none !important; }
-        .work-box {
-            margin-top: 1.35rem;
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            padding: 1.4rem;
-        }
-        .file-badge {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            background: #020617;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 0.85rem 1rem;
-            margin-bottom: 1.15rem;
-        }
-        .file-name { font-weight: 700; color: #ffffff; font-size: 0.98rem; word-break: break-all; }
-        .file-size { color: #94a3b8; font-size: 0.84rem; }
-        .field-group { margin-bottom: 1.15rem; }
-        .field-group label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #e2e8f0;
-            margin-bottom: 0.4rem;
-        }
-        .field-group input[type="password"] {
-            width: 100%;
-            background: #020617;
-            color: #ffffff;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 0.75rem 0.9rem;
-            font-size: 0.95rem;
-        }
-        .field-group input[type="password"]:focus { outline: none; border-color: #3b82f6; }
-        .field-hint { font-size: 0.84rem; color: #94a3b8; margin-top: 0.4rem; }
-        .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            background: #2563eb;
-            color: #ffffff;
-            border: none;
-            padding: 0.78rem 1.45rem;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-        .btn:hover { background: #1d4ed8; }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-secondary {
-            background: #1e293b;
-            color: #e2e8f0;
-            border: 1px solid #334155;
-        }
-        .btn-secondary:hover { background: #334155; color: #ffffff; }
-        .status-msg {
-            margin-top: 1rem;
-            padding: 0.9rem 1rem;
-            border-radius: 8px;
-            font-weight: 600;
-            text-align: center;
-        }
-        .status-msg.error {
-            background: rgba(220, 38, 38, 0.15);
-            color: #fca5a5;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
-        .status-msg.success {
-            background: rgba(16, 185, 129, 0.14);
-            color: #6ee7b7;
-            border: 1px solid rgba(52, 211, 153, 0.35);
-        }
-        .result-bar {
-            margin-top: 1.15rem;
-            padding-top: 1.15rem;
-            border-top: 1px solid #1e293b;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-        .info-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.15rem;
-            margin-bottom: 1.75rem;
-        }
-        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
-        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
-        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
-        .info-card ul { padding-left: 1.35rem; }
-        .info-card li { margin-bottom: 0.45rem; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
-            display: block;
-            transition: border-color 0.2s;
-        }
-        .related-item:hover { border-color: #3b82f6; }
-        footer {
-            border-top: 1px solid #1e293b;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: #cbd5e1;
-            font-size: 0.9rem;
-        }
-        .footer-links {
-            margin-top: 0.65rem;
-            display: flex;
-            justify-content: center;
-            gap: 1.25rem;
-            flex-wrap: wrap;
-        }
-        .footer-links a { color: #94a3b8; text-decoration: none; }
-        .footer-links a:hover { color: #ffffff; }
-        @media (max-width: 640px) {
-            body { padding-top: 62px; }
-            .container { padding: 0 20px; }
-            .tool-card, .info-card { padding: 1.35rem; }
-            h1 { font-size: 1.65rem; }
-            .drop-zone { padding: 1.75rem 1rem !important; }
-            .btn-row .btn, .result-bar .btn { width: 100%; }
-        }
-    </style>
+  ]
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080d1b;
+    color: #e6edf7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+.site-header {
+    border-bottom: 1px solid #1d2940;
+    background: #080d1b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+.header-inner {
+    max-width: 1150px;
+    width: 100%;
+    margin: auto;
+    padding: 24px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand-o { color: #ff8c24 !important; }
+.brand-t { color: #fff !important; }
+.brand-c { color: #22c55e !important; }
+.brand-name {
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    color: #fff !important;
+    letter-spacing: -.35px;
+}
+.brand-tagline {
+    color: #a9b7cf;
+    font-size: 12px;
+    margin-left: 5px;
+    white-space: nowrap;
+}
+
+nav { display: flex; gap: 24px; }
+nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 600; }
+nav a:hover, footer a:hover { color: #60a5fa; }
+
+/* Single Outer Container matching index.html */
+.container {
+    max-width: 1150px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 16px 35px 35px 35px;
+    background: #101b30;
+    border: 1px solid #263a5c;
+    border-radius: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover { color: #66a2ff; }
+
+/* Inner Sections matching index.html card styling */
+.tool-card, .info-section {
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+.info-section:last-child { margin-bottom: 0; }
+
+.badge {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 16px;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153,.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153,.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+    font-size: 38px;
+    margin: 10px 0 15px;
+    color: #fff;
+    letter-spacing: -0.5px;
+    font-weight: bold;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 760px;
+    margin: 0 auto 28px;
+}
+
+.drop-area {
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    background: #0c162b;
+    transition: .2s;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+.drop-area:hover, .drop-area.dragover {
+    border-color: #66a2ff;
+    background: #142342;
+}
+.file-icon { font-size: 48px; margin-bottom: 12px; }
+.drop-area h2 { font-size: 18px; color: #fff; margin-bottom: 6px; font-weight: bold; }
+.drop-area p { color: #9aabc4; font-size: 14.5px; }
+#fileInput { display: none; }
+
+.selected-file {
+    display: none;
+    background: #0c162b;
+    border: 1px solid #263a5c;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+}
+
+.password-wrap { margin: 16px 0; text-align: left; }
+.password-wrap label { display: block; font-size: 14px; color: #cbd5e1; font-weight: 600; margin-bottom: 8px; }
+.password-wrap input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #304968;
+    background: #0c162b;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+}
+.password-wrap input:focus { border-color: #60a5fa; }
+.password-help { font-size: 12.5px; color: #91a7c6; line-height: 1.5; margin-top: 7px; }
+
+.btn-group { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+button.action-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 26px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    min-height: 48px;
+    transition: transform .15s, opacity .2s;
+}
+button.action-btn:hover:not(:disabled) { opacity: .92; transform: translateY(-1px); }
+button.action-btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: linear-gradient(100deg,#2864eb,#673de9); }
+.btn-secondary { background: #0c162b; border: 1px solid #304968 !important; color: #cbd5e1; }
+.btn-secondary:hover { background: #142342; color: #fff; border-color: #66a2ff !important; }
+
+.status {
+    display: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 16px;
+}
+.status.success { display: block; color: #34d399; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); }
+.status.error { display: block; color: #f87171; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.35); }
+.status.info { display: block; background: rgba(75, 140, 255,.1); border: 1px solid rgba(75, 140, 255,.4); color: #9fc2ff; }
+
+.info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-section h3 { font-size: 17px; color: #fff; margin: 20px 0 8px; }
+.info-section p, .info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-section ul { padding-left: 20px; }
+.info-section li { margin-bottom: 6px; }
+
+.faq-item { margin-bottom: 16px; border-top: 1px solid #263a5c; padding-top: 16px; }
+.faq-item:first-of-type { border-top: none; padding-top: 0; }
+.faq-item h3 { font-size: 17px; margin: 0 0 6px; color: #fff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #0c162b;
+    border: 1px solid #263a5c;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+/* Floating Move to Top Button */
+.back-to-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    background: #18253c;
+    color: #e6edf7;
+    border: 1px solid #304968;
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.back-to-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.back-to-top-btn:hover {
+    background: #233554;
+    border-color: #66a2ff;
+    color: #fff;
+}
+
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    margin-top: auto;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media(max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media(max-width: 750px) {
+    .brand-tagline { display: none; }
+    .container { margin: 15px; padding: 16px 20px 20px 20px; width: calc(100% - 30px); }
+    .tool-card, .info-section { padding: 20px; }
+    .header-inner { padding: 20px; }
+    h1 { font-size: 26px; }
+    .back-to-top-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+@media(max-width: 480px) {
+    .brand-name { display: none; }
+    .brand-short { font-size: 27px; }
+    .btn-group button { width: 100%; }
+}
+</style>
 </head>
 <body>
-    <main class="container">
-        <div class="tool-card">
-            <div class="hero">
-                <div class="otc-server-pill">🔒 Server-Side PDF Processing</div>
-                <h1>Unlock PDF</h1>
-                <p class="hero-sub">Remove supported PDF security restrictions from a file you are authorized to modify. Upload your document and download an unlocked copy.</p>
-            </div>
 
-            <div id="dropZone" class="drop-zone">
-                <div class="drop-icon">🔓</div>
-                <h2>Drag &amp; Drop a PDF here</h2>
-                <p>or click to browse from your device</p>
-                <button type="button" class="btn" style="margin-top: 1.15rem;">Select PDF File</button>
-                <input type="file" id="fileInput" accept="application/pdf,.pdf" class="hidden">
-            </div>
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
 
-            <div id="workBox" class="work-box hidden">
-                <div class="file-badge">
-                    <div>
-                        <div class="file-name" id="fileName">document.pdf</div>
-                        <div class="file-size" id="fileSize">0 KB</div>
-                    </div>
-                    <button type="button" id="resetBtn" class="btn btn-secondary" style="padding: 0.5rem 0.95rem; font-size: 0.86rem;">Choose Another File</button>
-                </div>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../index.html">
+    <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+    <span class="brand-name">Online Tool Collection</span>
+    <span class="brand-tagline">Tools for every task. All in one place.</span>
+</a>
+<nav><a href="../../index.html#category-boxes-section">Categories</a></nav>
+</div>
+</header>
 
-                <div class="field-group">
-                    <label for="pdfPassword">PDF opening password (if required)</label>
-                    <input type="password" id="pdfPassword" placeholder="Enter known PDF password (leave blank for permission-only locks)">
-                    <p class="field-hint">If your PDF requires a password to open, you must enter the correct password. This tool does not crack unknown passwords.</p>
-                </div>
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#pdf-tools">PDF Tools</a>
+        <span>/</span>
+        <span>Unlock PDF</span>
+    </div>
 
-                <div class="btn-row">
-                    <button type="button" id="unlockBtn" class="btn">🔓 Unlock PDF</button>
-                </div>
+    <section class="tool-card" aria-labelledby="page-title">
+        <div class="badge">🔒 Server-Side PDF Processing</div>
+        <h1 id="page-title">Unlock PDF</h1>
+        <p class="subtitle">Remove supported PDF security restrictions from a file you are authorized to modify. Upload your document and download an unlocked copy.</p>
 
-                <div id="resultBar" class="result-bar hidden">
-                    <span id="resultLabel" style="color: #6ee7b7; font-weight: 700; font-size: 0.92rem;">Unlocked PDF Ready</span>
-                    <a id="downloadBtn" href="#" download="unlocked.pdf" class="btn">⬇ Download Unlocked PDF</a>
-                </div>
-            </div>
-
-            <div id="statusMsg" class="status-msg hidden"></div>
+        <div class="drop-area" id="dropArea" tabindex="0" role="button" aria-label="Select PDF file">
+            <div class="file-icon">🔓</div>
+            <h2>Drag &amp; Drop a PDF here</h2>
+            <p>or click to browse from your device</p>
+            <input type="file" id="fileInput" accept=".pdf,application/pdf">
         </div>
-        <section class="info-card">
-            <h2>Unlock PDF Files Online</h2>
-            <p>A PDF can contain security settings that limit actions such as printing, copying text, or editing pages. If you have permission to modify the document, Unlock PDF can help create an unlocked copy by removing supported restrictions. The process is designed to be straightforward: choose a PDF, provide its opening password when necessary, and start processing. When the file is processed successfully, your browser receives a new PDF to save.</p>
 
-            <h3>How to unlock a PDF</h3>
-            <ul>
-                <li>Select or drag your PDF into the upload area.</li>
-                <li>If the file requires an opening password, enter the password you already know.</li>
-                <li>Click <strong>Unlock PDF</strong> and wait while the server processes your document.</li>
-                <li>Download the unlocked copy when processing completes.</li>
-            </ul>
+        <div class="selected-file" id="selectedFile"></div>
 
-            <h3>What PDF restrictions can be removed?</h3>
-            <p>Some PDF files include permission settings that control printing, copying, or modification. This tool attempts to remove supported restrictions from files you are authorized to change. PDF encryption varies by file and software, so processing may not succeed for every document. A file that requires an opening password cannot be opened without the correct password. This page is not a password-cracking service and will not guess or bypass unknown passwords.</p>
+        <div class="password-wrap">
+            <label for="passwordInput">PDF opening password (if required)</label>
+            <input type="password" id="passwordInput" autocomplete="off" placeholder="Enter the password you know (optional)">
+            <p class="password-help">If your PDF requires a password to open, you must enter the correct password. This tool does not crack unknown passwords.</p>
+        </div>
 
-            <h3>Server processing and privacy</h3>
-            <p>Unlock PDF is a server-side utility, so the selected document is uploaded temporarily for processing. Avoid uploading confidential, sensitive, or private documents unless you are comfortable using this service. Temporary input and output files are scheduled for deletion after processing or download completes. Do not use this page for documents you do not have permission to modify.</p>
+        <div class="btn-group">
+            <button class="action-btn btn-primary" id="unlockBtn" type="button" disabled>🔓 Unlock PDF</button>
+            <button class="action-btn btn-secondary" id="resetBtn" type="button">Choose Another File</button>
+        </div>
 
-            <h3>Why might unlocking fail?</h3>
-            <p>The PDF may be damaged, use an encryption method that the processing software cannot handle, or require a password that was not supplied or is incorrect. Very large documents may also take longer to process. If a download does not appear, try a valid copy of the PDF and confirm the opening password. A successful result is a new file; your original document is not modified.</p>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
 
-            <h3>Unlock PDF on desktop or mobile</h3>
-            <p>The page layout adapts to different screen sizes. You can select a PDF from a desktop, laptop, tablet, or phone browser. For larger files, a stable internet connection can help because the document is sent to the server and returned after processing. Use the downloaded file to confirm that the permissions you need are available before sharing or relying on it.</p>
+    <section class="info-section">
+        <h2>Unlock PDF Files Online</h2>
+        <p>A PDF can contain security settings that limit actions such as printing, copying text, or editing pages. If you have permission to modify the document, Unlock PDF can help create an unlocked copy by removing supported restrictions. The process is designed to be straightforward: choose a PDF, provide its opening password when necessary, and start processing. When the file is processed successfully, your browser receives a new PDF to save.</p>
+        
+        <h3>How to unlock a PDF</h3>
+        <ul>
+            <li>Select or drag your PDF into the upload area.</li>
+            <li>If the file requires an opening password, enter the password you already know.</li>
+            <li>Click Unlock PDF and wait while the server processes your document.</li>
+            <li>Download the unlocked copy when processing completes.</li>
+        </ul>
 
-            <h3>Use PDFs responsibly</h3>
-            <p>PDF security may protect an author's rights, confidential information, or document integrity. Remove restrictions only when you own the file or have permission from its owner. If you need access to a protected document, asking its creator for an authorized copy is the best option. This tool is intended for legitimate document management and does not guarantee that every protected PDF can be unlocked.</p>
-        </section>
+        <h3>What PDF restrictions can be removed?</h3>
+        <p>Some PDF files include permission settings that control printing, copying, or modification. This tool attempts to remove supported restrictions from files you are authorized to change. PDF encryption varies by file and software, so processing may not succeed for every document. A file that requires an opening password cannot be opened without the correct password. This page is not a password-cracking service and will not guess or bypass unknown passwords.</p>
 
-        <section class="info-card">
-            <h2>Related PDF Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/pdf-tools/split.html" class="related-item">
-                    <strong>Split PDF &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Extract specific pages or split a large PDF into standalone documents.</p>
-                </a>
-                <a href="/Tools/pdf-tools/merge.html" class="related-item">
-                    <strong>Merge PDF &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Combine multiple PDF files into one unified document.</p>
-                </a>
-                <a href="/Tools/pdf-tools/protect-pdf.html" class="related-item">
-                    <strong>Protect PDF &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Add password protection to a PDF document.</p>
-                </a>
-            </div>
-        </section>
+        <h3>Server processing and privacy</h3>
+        <p>Unlock PDF is a server-side utility, so the selected document is uploaded temporarily for processing. Avoid uploading confidential, sensitive, or private documents unless you are comfortable using this service. Temporary input and output files are scheduled for deletion after processing or download completes. Do not use this page for documents you do not have permission to modify.</p>
 
-        <section class="info-card" style="width: 100% !important;">
-            <h2>Frequently Asked Questions</h2>
+        <h3>Why might unlocking fail?</h3>
+        <p>The PDF may be damaged, use an encryption method that the processing software cannot handle, or require a password that was not supplied or is incorrect. Very large documents may also take longer to process. If a download does not appear, try a valid copy of the PDF and confirm the opening password. A successful result is a new file; your original document is not modified.</p>
+
+        <h3>Unlock PDF on desktop or mobile</h3>
+        <p>The page layout adapts to different screen sizes. You can select a PDF from a desktop, laptop, tablet, or phone browser. For larger files, a stable internet connection can help because the document is sent to the server and returned after processing. Use the downloaded file to confirm that the permissions you need are available before sharing or relying on it.</p>
+
+        <h3>Use PDFs responsibly</h3>
+        <p>PDF security may protect an author's rights, confidential information, or document integrity. Remove restrictions only when you own the file or have permission from its owner. If you need access to a protected document, asking its creator for an authorized copy is the best option. This tool is intended for legitimate document management and does not guarantee that every protected PDF can be unlocked.</p>
+    </section>
+
+    <section class="info-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
             <h3>Do I need an opening password?</h3>
             <p>Only if the PDF asks for a password to open. Enter the password you already know in the password field.</p>
-
+        </div>
+        <div class="faq-item">
             <h3>Can I unlock a PDF without knowing its password?</h3>
             <p>No. Unknown opening passwords are not cracked or bypassed by this tool.</p>
-
+        </div>
+        <div class="faq-item">
             <h3>Are files processed in my browser?</h3>
             <p>No. Unlocking uses server-side processing. Files are temporarily uploaded, so don't submit sensitive documents.</p>
-
+        </div>
+        <div class="faq-item">
             <h3>Will the unlocked PDF be identical?</h3>
             <p>The tool aims to preserve the document while removing supported restrictions, but verify the output before use. Not every PDF is compatible.</p>
-        </section>
-    </main>
-
-    <footer>
-        <div>&copy; 2026 Online Tool Collection — Tools for every task. All in one place.</div>
-        <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="/#categories">Categories</a>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms</a>
         </div>
-    </footer>
-    <script>
-        const dropZone = document.getElementById('dropZone');
-        const fileInput = document.getElementById('fileInput');
-        const workBox = document.getElementById('workBox');
-        const fileNameEl = document.getElementById('fileName');
-        const fileSizeEl = document.getElementById('fileSize');
-        const resetBtn = document.getElementById('resetBtn');
-        const pdfPassword = document.getElementById('pdfPassword');
-        const unlockBtn = document.getElementById('unlockBtn');
-        const resultBar = document.getElementById('resultBar');
-        const resultLabel = document.getElementById('resultLabel');
-        const downloadBtn = document.getElementById('downloadBtn');
-        const statusMsg = document.getElementById('statusMsg');
+    </section>
 
-        let selectedFile = null;
-        let currentDownloadUrl = null;
+    <section class="info-section">
+        <h2>Related PDF Tools</h2>
+        <div class="related-tools">
+            <a class="related-link" href="merge.html">
+                <strong>Merge PDF &rarr;</strong>
+                <span>Combine multiple PDF files into one document.</span>
+            </a>
+            <a class="related-link" href="protect-pdf.html">
+                <strong>Protect PDF &rarr;</strong>
+                <span>Add password protection and secure your PDF documents.</span>
+            </a>
+            <a class="related-link" href="split.html">
+                <strong>Split PDF &rarr;</strong>
+                <span>Extract specific pages or split large documents.</span>
+            </a>
+        </div>
+    </section>
+</main>
 
-        function formatBytes(bytes) {
-            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+<!-- Floating Move to Top Button -->
+<button class="back-to-top-btn" id="backToTopBtn" type="button" aria-label="Move to top of page">
+    <span>↑</span> Move to Top
+</button>
+
+<footer>
+    <div>Online Tool Collection — Fast, secure document tools.</div>
+    <p style="margin-top:10px">
+        <a href="../../index.html">Home</a>
+        <a href="../../index.html#category-boxes-section">Categories</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Floating Move to Top Logic
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
         }
+    });
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
-        function showStatus(msg, type) {
-            statusMsg.textContent = msg;
-            statusMsg.className = `status-msg ${type}`;
-            statusMsg.classList.remove('hidden');
+    // 3. Unlock PDF Logic
+    const fileInput = document.getElementById('fileInput');
+    const dropArea = document.getElementById('dropArea');
+    const selectedFile = document.getElementById('selectedFile');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const passwordInput = document.getElementById('passwordInput');
+    const statusEl = document.getElementById('status');
+    let pdfFile = null;
+
+    function setStatus(message, type) {
+        statusEl.className = 'status ' + type;
+        statusEl.textContent = message;
+    }
+
+    function clearStatus() {
+        statusEl.className = 'status';
+        statusEl.textContent = '';
+    }
+
+    function chooseFile(file) {
+        clearStatus();
+        passwordInput.value = '';
+        if (!file) return;
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            setStatus('Please choose a PDF file.', 'error');
+            return;
         }
+        pdfFile = file;
+        selectedFile.style.display = 'block';
+        selectedFile.textContent = 'Selected: ' + file.name + ' • ' + (file.size / 1024 / 1024).toFixed(2) + ' MB';
+        unlockBtn.disabled = false;
+    }
 
-        function hideStatus() {
-            statusMsg.classList.add('hidden');
-        }
-
-        function handleFile(fileList) {
-            hideStatus();
-            const file = Array.from(fileList || []).shift();
-            if (!file) return;
-
-            if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
-                showStatus('Please select a valid PDF document (.pdf).', 'error');
-                return;
-            }
-
-            selectedFile = file;
-            fileNameEl.textContent = file.name;
-            fileSizeEl.textContent = formatBytes(file.size);
-            resultBar.classList.add('hidden');
-            dropZone.classList.add('hidden');
-            workBox.classList.remove('hidden');
-        }
-       
-                unlockBtn.addEventListener('click', async () => {
-            if (!selectedFile) return;
-            hideStatus();
-            resultBar.classList.add('hidden');
-            unlockBtn.disabled = true;
-            unlockBtn.textContent = '⏳ Unlocking PDF...';
-
-            try {
-                const formData = new FormData();
-                formData.append('pdfFile', selectedFile);
-                if (pdfPassword.value) {
-                    formData.append('password', pdfPassword.value);
-                }
-
-                const res = await fetch('/unlock', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (!res.ok) {
-                    let errMsg = 'Could not unlock PDF. Please check your password and ensure the file is valid.';
-                    try {
-                        const errData = await res.json();
-                        if (errData && errData.error) errMsg = errData.error;
-                    } catch (_) {}
-                    throw new Error(errMsg);
-                }
-
-                const blob = await res.blob();
-                if (currentDownloadUrl) URL.revokeObjectURL(currentDownloadUrl);
-                currentDownloadUrl = URL.createObjectURL(blob);
-
-                const baseName = selectedFile.name.replace(/\.pdf$/i, '') || 'document';
-                const outName = `${baseName}-unlocked.pdf`;
-
-                downloadBtn.href = currentDownloadUrl;
-                downloadBtn.download = outName;
-                resultLabel.textContent = `${outName} (${formatBytes(blob.size)})`;
-                resultBar.classList.remove('hidden');
-                showStatus('PDF unlocked successfully!', 'success');
-            } catch (err) {
-                showStatus(err.message || 'Unlock failed. Please verify the PDF and password.', 'error');
-            } finally {
-                unlockBtn.disabled = false;
-                unlockBtn.textContent = '🔓 Unlock PDF';
-            }
-        });
-
-
-        resetBtn.addEventListener('click', () => {
-            selectedFile = null;
-            fileInput.value = '';
-            pdfPassword.value = '';
-            if (currentDownloadUrl) URL.revokeObjectURL(currentDownloadUrl);
-            currentDownloadUrl = null;
-            resultBar.classList.add('hidden');
-            workBox.classList.add('hidden');
-            dropZone.classList.remove('hidden');
-            hideStatus();
-        });
-
-        dropZone.addEventListener('click', () => fileInput.click());
-        fileInput.addEventListener('change', () => handleFile(fileInput.files));
-        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+    dropArea.addEventListener('click', () => fileInput.click());
+    dropArea.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            dropZone.classList.add('dragover');
-        }));
-        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
-            e.preventDefault();
-            dropZone.classList.remove('dragover');
-        }));
-        dropZone.addEventListener('drop', e => handleFile(e.dataTransfer.files));
-    </script>
+            fileInput.click();
+        }
+    });
+
+    fileInput.addEventListener('change', () => chooseFile(fileInput.files[0]));
+
+    ['dragenter', 'dragover'].forEach(evt => dropArea.addEventListener(evt, e => {
+        e.preventDefault();
+        dropArea.classList.add('dragover');
+    }));
+
+    ['dragleave', 'drop'].forEach(evt => dropArea.addEventListener(evt, e => {
+        e.preventDefault();
+        dropArea.classList.remove('dragover');
+    }));
+
+    dropArea.addEventListener('drop', e => chooseFile(e.dataTransfer.files[0]));
+
+    resetBtn.addEventListener('click', () => {
+        pdfFile = null;
+        fileInput.value = '';
+        passwordInput.value = '';
+        selectedFile.style.display = 'none';
+        selectedFile.textContent = '';
+        unlockBtn.disabled = true;
+        clearStatus();
+    });
+
+    unlockBtn.addEventListener('click', async () => {
+        if (!pdfFile) return;
+        unlockBtn.disabled = true;
+        resetBtn.disabled = true;
+        setStatus('Processing your PDF securely. Please wait…', 'info');
+
+        const formData = new FormData();
+        formData.append('pdfFile', pdfFile);
+        formData.append('password', passwordInput.value);
+
+        try {
+            const response = await fetch('/unlock', { method: 'POST', body: formData });
+            if (!response.ok) {
+                let err = 'Could not unlock this PDF.';
+                try {
+                    const data = await response.json();
+                    if (data.error) err = data.error;
+                } catch {}
+                throw new Error(err);
+            }
+            const blob = await response.blob();
+            if (!blob.size) throw new Error('The returned PDF file is empty.');
+            
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'unlocked-document.pdf';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            setStatus('Unlocking completed. Your PDF download has started. Check the downloaded document before using it.', 'success');
+        } catch (err) {
+            setStatus(err.message || 'Unlocking failed. Check the password and try again.', 'error');
+        } finally {
+            unlockBtn.disabled = !pdfFile;
+            resetBtn.disabled = false;
+        }
+    });
+</script>
 </body>
 </html>

@@ -539,23 +539,23 @@ footer a:hover { color: #60a5fa; }
     <div class="info-block">
         <h2>Why Use an Online JWT Decoder &amp; Debugger?</h2>
         <p>
-            JSON Web Tokens (JWT) are the industry standard for secure, stateless user authentication and information exchange in modern web applications, microservices, and OAuth 2.0 / OpenID Connect authorization flows. A standard JWT consists of three parts separated by dots (<code>.</code>): a header defining the signing algorithm, a payload containing user claims and permission scopes, and a cryptographic signature verifying the token's authenticity. Because tokens are base64url-encoded rather than encrypted, inspecting and debugging their contents during API development is crucial[cite: 19].
+            JSON Web Tokens (JWT) are the industry standard for secure, stateless user authentication and information exchange in modern web applications, microservices, and OAuth 2.0 / OpenID Connect authorization flows. A standard JWT consists of three parts separated by dots (<code>.</code>): a header defining the signing algorithm, a payload containing user claims and permission scopes, and a cryptographic signature verifying the token's authenticity. Because tokens are base64url-encoded rather than encrypted, inspecting and debugging their contents during API development is crucial.
         </p>
         <p>
-            Online Tool Collection's free online JWT Decoder &amp; Debugger lets developers instantly unpack, inspect, and verify JSON Web Tokens right inside their web browser. Whether you are troubleshooting login sessions, inspecting permission scopes, or checking token expiration timestamps (<code>exp</code> and <code>nbf</code> claims), our tool parses every claim cleanly and highlights validity status instantly. Because all decoding executes 100% client-side in your browser memory, your confidential access tokens and authentication credentials remain entirely private and are never transmitted to any external server[cite: 19].
+            Online Tool Collection's free online JWT Decoder &amp; Debugger lets developers instantly unpack, inspect, and verify JSON Web Tokens right inside their web browser. Whether you are troubleshooting login sessions, inspecting permission scopes, or checking token expiration timestamps (<code>exp</code> and <code>nbf</code> claims), our tool parses every claim cleanly and highlights validity status instantly. Because all decoding executes 100% client-side in your browser memory, your confidential access tokens and authentication credentials remain entirely private and are never transmitted to any external server.
         </p>
 
         <h3>Key Features of Our JWT Debugger</h3>
         <ul>
-            <li><strong>Instant Claim Parsing:</strong> Instantly decodes both header and payload sections into neatly formatted, color-coded JSON blocks[cite: 19].</li>
-            <li><strong>Expiration &amp; Validity Check:</strong> Automatically evaluates standard claims like <code>exp</code> (expiration time) and <code>nbf</code> (not before) to confirm if a session is active or expired[cite: 19].</li>
-            <li><strong>Local File Import:</strong> Load token strings directly from local text files for rapid QA and inspection without manual copy-pasting[cite: 19].</li>
-            <li><strong>100% Client-Side Security:</strong> Zero server uploads guarantee that your private tokens never leave your local browser sandbox[cite: 19].</li>
+            <li><strong>Instant Claim Parsing:</strong> Instantly decodes both header and payload sections into neatly formatted, color-coded JSON blocks.</li>
+            <li><strong>Expiration &amp; Validity Check:</strong> Automatically evaluates standard claims like <code>exp</code> (expiration time) and <code>nbf</code> (not before) to confirm if a session is active or expired.</li>
+            <li><strong>Local File Import:</strong> Load token strings directly from local text files for rapid QA and inspection without manual copy-pasting.</li>
+            <li><strong>100% Client-Side Security:</strong> Zero server uploads guarantee that your private tokens never leave your local browser sandbox.</li>
         </ul>
 
         <h3>Understanding JWT Structure</h3>
         <p>
-            Every valid JWT follows the <code>Header.Payload.Signature</code> structure. The <strong>Header</strong> specifies the token type and hashing algorithm (e.g., HS256 or RS256). The <strong>Payload</strong> contains claims categorized as registered (<code>iss</code>, <code>sub</code>, <code>aud</code>, <code>exp</code>), public, or private custom data. The <strong>Signature</strong> ensures tamper-proof verification using a secret or public/private key pair on your backend server[cite: 19].
+            Every valid JWT follows the <code>Header.Payload.Signature</code> structure. The <strong>Header</strong> specifies the token type and hashing algorithm (e.g., HS256 or RS256). The <strong>Payload</strong> contains claims categorized as registered (<code>iss</code>, <code>sub</code>, <code>aud</code>, <code>exp</code>), public, or private custom data. The <strong>Signature</strong> ensures tamper-proof verification using a secret or public/private key pair on your backend server.
         </p>
     </div>
 
@@ -583,15 +583,15 @@ footer a:hover { color: #60a5fa; }
         <h2>Frequently Asked Questions</h2>
         <div class="faq-item" style="margin-top: 14px;">
             <h3>Is it safe to paste confidential JWT tokens here?</h3>
-            <p>Yes. All JWT decoding and signature inspection happens 100% client-side inside your browser memory. Your tokens are never uploaded to any external server[cite: 19].</p>
+            <p>Yes. All JWT decoding and signature inspection happens 100% client-side inside your browser memory. Your tokens are never uploaded to any external server.</p>
         </div>
         <div class="faq-item" style="margin-top: 14px;">
             <h3>Does this tool check token expiration and claims?</h3>
-            <p>Yes! The decoder automatically parses standard claims like exp, nbf, iat, sub, and iss, and displays a clear badge indicating whether the session is active or expired[cite: 19].</p>
+            <p>Yes! The decoder automatically parses standard claims like exp, nbf, iat, sub, and iss, and displays a clear badge indicating whether the session is active or expired.</p>
         </div>
         <div class="faq-item" style="margin-top: 14px;">
             <h3>Can I upload local token files and download the decoded JSON?</h3>
-            <p>Yes. Use the Load Token File button to import local files, then copy the formatted header/payload claims or download them directly as JSON files[cite: 19].</p>
+            <p>Yes. Use the Load Token File button to import local files, then copy the formatted header/payload claims or download them directly as JSON files.</p>
         </div>
     </div>
 </main>
@@ -635,7 +635,7 @@ footer a:hover { color: #60a5fa; }
     }
     background.appendChild(starFrag);
 
-    // 2. Original JWT Decoder Logic[cite: 19]
+    // 2. Original JWT Decoder Logic
     const jwtInput = document.getElementById("jwtInput");
     const headerOutput = document.getElementById("headerOutput");
     const payloadOutput = document.getElementById("payloadOutput");
@@ -735,7 +735,7 @@ footer a:hover { color: #60a5fa; }
     });
 
     sampleBtn.addEventListener("click", () => {
-        jwtInput.value = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0setIntNjc4OTAiLCJuYW1lIjoiU3VtYW4gUGFsaXNldHR5IiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjI1NDYzOTM2MDB9.signature_placeholder_hash";
+        jwtInput.value = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlN1bWFuIFBhbGlzZXR0eSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoyNTQ2MzkzNjAwfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
         decodeJWT();
     });
 
@@ -751,4 +751,3 @@ footer a:hover { color: #60a5fa; }
 
 </body>
 </html>
-```[cite: 16, 19]

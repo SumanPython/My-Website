@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video to Images (Frame Extractor) Online Free — Extract JPG &amp; PNG Sequences | OnlineToolCollection</title>
+    <meta name="description" content="Extract individual video frames or full high-resolution JPG and PNG image sequences from MP4, MOV, and WebM videos 100% locally in your browser with instant ZIP download.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I extract frames or an image sequence from a video online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload your MP4, MOV, or WebM video, choose your extraction interval (such as every 1 second or a fixed number of frames), pick JPG or PNG format, and click Extract Frame Sequence. You can download individual frames or all frames together in one ZIP archive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my videos uploaded to a server during frame extraction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Frame seeking, HTML5 canvas rendering, and ZIP packaging run 100% locally inside your browser with zero server uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Video to Images keep the original 1080p or 4K video resolution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every extracted frame is rendered at the video's exact native pixel dimensions (videoWidth x videoHeight) without downscaling."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 2.1rem 1.5rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+        .drop-icon { font-size: 2.3rem; margin-bottom: 0.5rem; }
+        .drop-zone h2 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
+        .hidden { display: none !important; }
+        .work-box {
+            margin-top: 1.25rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+        .file-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.2rem;
+        }
+        .top-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+        .video-panel {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 0.85rem;
+        }
+        .video-panel video {
+            width: 100%;
+            max-height: 290px;
+            border-radius: 8px;
+            background: #000000;
+            display: block;
+        }
+        .controls-panel {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.15rem;
+        }
+        .field-group { margin-bottom: 0.9rem; }
+        .field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 0.35rem;
+        }
+        .field-group select,
+        .field-group input[type="number"] {
+            width: 100%;
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.66rem 0.82rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        .field-group select:focus,
+        .field-group input:focus { outline: none; border-color: #3b82f6; }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+        }
+        .btn-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.4rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.68rem 1.15rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .progress-wrap {
+            margin-top: 1rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 999px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            transition: width 0.15s ease;
+        }
+        .status-text {
+            margin-top: 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #93c5fd;
+            text-align: center;
+        }
+        .gallery-bar {
+            margin-top: 1.35rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .frames-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 0.95rem;
+            margin-top: 1rem;
+        }
+        .frame-card {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.65rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .frame-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #000000;
+            margin-bottom: 0.55rem;
+        }
+        .frame-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 860px) {
+            .top-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+            .two-col { grid-template-columns: 1fr; }
+            .btn-stack .btn, .gallery-bar .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>Video to Images (Frame Extractor)</h1>
+                <p class="hero-sub">Extract individual high-resolution video frames or full image sequences (<strong>JPG</strong> or <strong>PNG</strong>) from MP4, MOV, and WebM videos locally with one-click ZIP download.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">🎞️</div>
+                <h2>Drag &amp; Drop a Video File Here</h2>
+                <p>Supports MP4, MOV, WebM, and M4V — extracts frames at native resolution inside your browser</p>
+                <button type="button" class="btn" style="margin-top: 1.05rem;">Select Video File</button>
+                <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v" class="hidden">
+            </div>
+
+            <div id="workBox" class="work-box hidden">
+                <div class="file-header-bar">
+                    <div>
+                        <strong id="fileNameLabel" style="color: #ffffff; font-size: 1rem;">video.mp4</strong>
+                        <div id="fileMetaLabel" style="font-size: 0.84rem; color: #93c5fd; margin-top: 0.15rem;">1920 &times; 1080 px &bull; Duration: 5.0s</div>
+                    </div>
+                    <button type="button" id="changeVideoBtn" class="btn btn-secondary">Add Another Video</button>
+                </div>
+
+                <div class="top-layout">
+                    <div class="video-panel">
+                        <video id="sourceVideo" controls playsinline preload="metadata"></video>
+                    </div>
+
+                    <div class="controls-panel">
+                        <div class="two-col">
+                            <div class="field-group">
+                                <label for="modeSelect">Extraction Mode</label>
+                                <select id="modeSelect">
+                                    <option value="interval" selected>Every N Seconds (Interval)</option>
+                                    <option value="count">Fixed Number of Frames</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="stepInput" id="stepLabel">Interval (Seconds)</label>
+                                <input type="number" id="stepInput" min="0.1" max="600" step="0.1" value="1">
+                            </div>
+                        </div>
+
+                        <div class="two-col">
+                            <div class="field-group">
+                                <label for="formatSelect">Image Format</label>
+                                <select id="formatSelect">
+                                    <option value="image/jpeg" selected>JPG (Fast &amp; Compact)</option>
+                                    <option value="image/png">PNG (Lossless Quality)</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="maxFramesInput">Safety Cap (Max Frames)</label>
+                                <input type="number" id="maxFramesInput" min="1" max="200" value="40">
+                            </div>
+                        </div>
+
+                        <div class="btn-stack">
+                            <button type="button" id="extractSeqBtn" class="btn">&#9889; Extract Image Sequence</button>
+                            <button type="button" id="grabSingleBtn" class="btn btn-secondary">&#128247; Grab Current Frame</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="progressArea" class="hidden">
+                    <div class="progress-wrap">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                    <div id="statusText" class="status-text">Extracting frames...</div>
+                </div>
+
+                <div id="gallerySection" class="hidden">
+                    <div class="gallery-bar">
+                        <strong id="galleryCountLabel" style="color: #ffffff; font-size: 1rem;">Extracted Frames (0)</strong>
+                        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+                            <button type="button" id="downloadZipBtn" class="btn">&#128230; Download All as ZIP</button>
+                            <button type="button" id="clearFramesBtn" class="btn btn-secondary">Clear Gallery</button>
+                        </div>
+                    </div>
+                    <div id="framesGrid" class="frames-grid"></div>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>How to Extract High-Resolution Frames &amp; Image Sequences from Video</h2>
+            <p>Whether you are pulling key frames for a storyboard, capturing crisp product stills from a 4K recording, building image datasets, or saving an exact frame sequence from an animation, converting video into individual images is much faster when done directly in your browser. Uploading large MP4 or MOV files to cloud converters wastes bandwidth and exposes private footage.</p>
+            <p>Online Tool Collection's free <strong>Video to Images (Frame Extractor)</strong> uses native HTML5 video seeking and full-resolution canvas rendering to export crisp <strong>JPG</strong> or lossless <strong>PNG</strong> frames at your video's exact native dimensions—with zero server uploads and instant one-click ZIP packaging.</p>
+
+            <h3>Two Flexible Frame Extraction Modes</h3>
+            <ul>
+                <li><strong>Interval Mode (Every N Seconds):</strong> Automatically captures a still image every 0.5, 1, 2, or custom seconds across the entire video timeline.</li>
+                <li><strong>Fixed Frame Count Mode:</strong> Evenly divides your video duration into a specific target number of frames (for example, 10 or 24 evenly spaced stills).</li>
+                <li><strong>Instant Single-Frame Capture:</strong> Pause or scrub the video player to any exact moment and click <strong>Grab Current Frame</strong> to add that still to your gallery.</li>
+                <li><strong>One-Click ZIP Archive Download:</strong> Download individual frames one by one or package the entire sequence into a single <code>.zip</code> file locally.</li>
+            </ul>
+
+            <h3>Steps to Convert Video to JPG or PNG Images</h3>
+            <p>Select or drag and drop your <strong>MP4, MOV, or WebM</strong> video into the box above, choose <strong>Every N Seconds</strong> or <strong>Fixed Number of Frames</strong>, pick <strong>JPG</strong> or <strong>PNG</strong>, and click <strong>Extract Image Sequence</strong>.</p>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Video &amp; Document Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/video-tools/video-thumbnail-maker.html" class="related-item">
+                    <strong>Video Thumbnail Maker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Scrub frame-by-frame to capture a single cover thumbnail from any video file.</p>
+                </a>
+                <a href="/Tools/video-tools/video-info-checker.html" class="related-item">
+                    <strong>Video Info &amp; Resolution Checker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Inspect exact pixel dimensions, aspect ratio, duration, and bitrate of any video.</p>
+                </a>
+                <a href="/Tools/pdf-tools/images-to-pdf.html" class="related-item">
+                    <strong>Images to PDF Converter &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Combine extracted JPG or PNG image frames into a single PDF storyboard.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I extract frames or an image sequence from a video online?</h3>
+            <p>Upload your MP4, MOV, or WebM video, choose your extraction interval (such as every 1 second or a fixed number of frames), pick JPG or PNG format, and click <strong>Extract Image Sequence</strong>. You can download individual frames or all frames together in one ZIP archive.</p>
+
+            <h3>Are my videos uploaded to a server during frame extraction?</h3>
+            <p>No. Frame seeking, HTML5 canvas rendering, and ZIP packaging run 100% locally inside your browser with zero server uploads.</p>
+
+            <h3>Does Video to Images keep the original 1080p or 4K video resolution?</h3>
+            <p>Yes. Every extracted frame is rendered at the video's exact native pixel dimensions (<code>videoWidth &times; videoHeight</code>) without downscaling.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const workBox = document.getElementById('workBox');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const fileMetaLabel = document.getElementById('fileMetaLabel');
+        const changeVideoBtn = document.getElementById('changeVideoBtn');
+        const sourceVideo = document.getElementById('sourceVideo');
+        const modeSelect = document.getElementById('modeSelect');
+        const stepLabel = document.getElementById('stepLabel');
+        const stepInput = document.getElementById('stepInput');
+        const formatSelect = document.getElementById('formatSelect');
+        const maxFramesInput = document.getElementById('maxFramesInput');
+        const extractSeqBtn = document.getElementById('extractSeqBtn');
+        const grabSingleBtn = document.getElementById('grabSingleBtn');
+        const progressArea = document.getElementById('progressArea');
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('statusText');
+        const gallerySection = document.getElementById('gallerySection');
+        const galleryCountLabel = document.getElementById('galleryCountLabel');
+        const downloadZipBtn = document.getElementById('downloadZipBtn');
+        const clearFramesBtn = document.getElementById('clearFramesBtn');
+        const framesGrid = document.getElementById('framesGrid');
+
+        let currentVideoUrl = null;
+        let baseFileName = 'video';
+        let extractedFrames = [];
+
+        function clearGalleryData() {
+            extractedFrames.forEach(item => URL.revokeObjectURL(item.url));
+            extractedFrames = [];
+            framesGrid.innerHTML = '';
+            gallerySection.classList.add('hidden');
+        }
+
+        function formatTimestamp(sec) {
+            const m = Math.floor(sec / 60);
+            const s = (sec % 60).toFixed(2).padStart(5, '0');
+            return `${String(m).padStart(2, '0')}:${s}`;
+        }
+
+        function seekToTime(video, targetTime) {
+            return new Promise(resolve => {
+                const clamped = Math.max(0, Math.min(targetTime, Math.max(0, (video.duration || 0) - 0.02)));
+                if (Math.abs(video.currentTime - clamped) < 0.005) {
+                    resolve();
+                    return;
+                }
+                const onSeeked = () => {
+                    video.removeEventListener('seeked', onSeeked);
+                    resolve();
+                };
+                video.addEventListener('seeked', onSeeked);
+                video.currentTime = clamped;
+            });
+        }
+
+        function captureCurrentFrameBlob(mime) {
+            return new Promise(resolve => {
+                const canvas = document.createElement('canvas');
+                canvas.width = sourceVideo.videoWidth;
+                canvas.height = sourceVideo.videoHeight;
+                canvas.getContext('2d').drawImage(sourceVideo, 0, 0, canvas.width, canvas.height);
+                canvas.toBlob(blob => resolve(blob), mime, 0.93);
+            });
+        }
+
+        // Minimal zero-dependency STORE ZIP builder for instant client-side ZIP download
+        function buildZipBlob(files) {
+            const encoder = new TextEncoder();
+            const crcTable = new Uint32Array(256);
+            for (let i = 0; i < 256; i++) {
+                let c = i;
+                for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                crcTable[i] = c;
+            }
+            function crc32(bytes) {
+                let crc = 0xFFFFFFFF;
+                for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+                return (crc ^ 0xFFFFFFFF) >>> 0;
+            }
+
+            const localParts = [];
+            const centralParts = [];
+            let offset = 0;
+
+            for (const f of files) {
+                const nameBytes = encoder.encode(f.name);
+                const crc = crc32(f.data);
+                const size = f.data.length;
+
+                const localHeader = new Uint8Array(30 + nameBytes.length);
+                const lv = new DataView(localHeader.buffer);
+                lv.setUint32(0, 0x04034b50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(8, 0, true);
+                lv.setUint32(14, crc, true);
+                lv.setUint32(18, size, true);
+                lv.setUint32(22, size, true);
+                lv.setUint16(26, nameBytes.length, true);
+                localHeader.set(nameBytes, 30);
+
+                localParts.push(localHeader, f.data);
+
+                const centralHeader = new Uint8Array(46 + nameBytes.length);
+                const cv = new DataView(centralHeader.buffer);
+                cv.setUint32(0, 0x02014b50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint32(16, crc, true);
+                cv.setUint32(20, size, true);
+                cv.setUint32(24, size, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint32(42, offset, true);
+                centralHeader.set(nameBytes, 46);
+
+                centralParts.push(centralHeader);
+                offset += localHeader.length + size;
+            }
+
+            const centralSize = centralParts.reduce((sum, p) => sum + p.length, 0);
+            const eocd = new Uint8Array(22);
+            const ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(8, files.length, true);
+            ev.setUint16(10, files.length, true);
+            ev.setUint32(12, centralSize, true);
+            ev.setUint32(16, offset, true);
+
+            return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+        }
+        function appendFrameCard(blob, timestampSec, indexNum, ext) {
+            const url = URL.createObjectURL(blob);
+            const fileName = `${baseFileName}-frame-${String(indexNum).padStart(3, '0')}.${ext}`;
+            extractedFrames.push({ name: fileName, blob, url });
+
+            const card = document.createElement('div');
+            card.className = 'frame-card';
+            card.innerHTML = `
+                <div>
+                    <img src="${url}" alt="Frame ${indexNum}">
+                    <div class="frame-meta">
+                        <span>#${indexNum}</span>
+                        <span>${formatTimestamp(timestampSec)}</span>
+                    </div>
+                </div>
+                <a href="${url}" download="${fileName}" class="btn" style="padding: 0.45rem 0.7rem; font-size: 0.8rem; width: 100%;">&#11015; Download ${ext.toUpperCase()}</a>
+            `;
+            framesGrid.appendChild(card);
+
+            galleryCountLabel.textContent = `Extracted Frames (${extractedFrames.length})`;
+            gallerySection.classList.remove('hidden');
+        }
+
+        function handleVideoFile(fileList) {
+            const file = Array.from(fileList || []).shift();
+            if (!file) return;
+            if (!file.type.startsWith('video/') && !/\.(mp4|mov|webm|m4v)$/i.test(file.name)) return;
+
+            clearGalleryData();
+            if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+            currentVideoUrl = URL.createObjectURL(file);
+            baseFileName = file.name.replace(/\.[^.]+$/, '') || 'video';
+            fileNameLabel.textContent = file.name;
+
+            sourceVideo.src = currentVideoUrl;
+            sourceVideo.load();
+        }
+
+        sourceVideo.addEventListener('loadedmetadata', () => {
+            fileMetaLabel.textContent = `${sourceVideo.videoWidth} × ${sourceVideo.videoHeight} px • Duration: ${(sourceVideo.duration || 0).toFixed(2)}s`;
+            dropZone.classList.add('hidden');
+            workBox.classList.remove('hidden');
+            progressArea.classList.add('hidden');
+        });
+
+        modeSelect.addEventListener('change', () => {
+            if (modeSelect.value === 'interval') {
+                stepLabel.textContent = 'Interval (Seconds)';
+                stepInput.step = '0.1';
+                stepInput.min = '0.1';
+                stepInput.value = '1';
+            } else {
+                stepLabel.textContent = 'Number of Frames';
+                stepInput.step = '1';
+                stepInput.min = '2';
+                stepInput.value = '10';
+            }
+        });
+
+        grabSingleBtn.addEventListener('click', async () => {
+            if (!sourceVideo.videoWidth) return;
+            const mime = formatSelect.value;
+            const ext = mime === 'image/png' ? 'png' : 'jpg';
+            const blob = await captureCurrentFrameBlob(mime);
+            if (blob) {
+                appendFrameCard(blob, sourceVideo.currentTime, extractedFrames.length + 1, ext);
+            }
+        });
+
+        extractSeqBtn.addEventListener('click', async () => {
+            const dur = sourceVideo.duration || 0;
+            if (!sourceVideo.videoWidth || dur <= 0) return;
+
+            extractSeqBtn.disabled = true;
+            grabSingleBtn.disabled = true;
+            clearGalleryData();
+            progressArea.classList.remove('hidden');
+            progressBar.style.width = '0%';
+
+            const mime = formatSelect.value;
+            const ext = mime === 'image/png' ? 'png' : 'jpg';
+            const maxCap = Math.max(1, Math.min(200, parseInt(maxFramesInput.value, 10) || 40));
+            const timestamps = [];
+
+            if (modeSelect.value === 'interval') {
+                const interval = Math.max(0.1, parseFloat(stepInput.value) || 1);
+                for (let t = 0; t < dur && timestamps.length < maxCap; t += interval) {
+                    timestamps.push(t);
+                }
+            } else {
+                const targetCount = Math.max(2, Math.min(maxCap, parseInt(stepInput.value, 10) || 10));
+                for (let i = 0; i < targetCount; i++) {
+                    timestamps.push((dur * i) / targetCount);
+                }
+            }
+
+            sourceVideo.pause();
+            for (let i = 0; i < timestamps.length; i++) {
+                statusText.textContent = `Extracting frame ${i + 1} of ${timestamps.length}...`;
+                await seekToTime(sourceVideo, timestamps[i]);
+                const blob = await captureCurrentFrameBlob(mime);
+                if (blob) {
+                    appendFrameCard(blob, timestamps[i], i + 1, ext);
+                }
+                progressBar.style.width = `${Math.round(((i + 1) / timestamps.length) * 100)}%`;
+            }
+
+            statusText.textContent = `Completed! Extracted ${extractedFrames.length} frames.`;
+            extractSeqBtn.disabled = false;
+            grabSingleBtn.disabled = false;
+        });
+
+        downloadZipBtn.addEventListener('click', async () => {
+            if (!extractedFrames.length) return;
+            const orig = downloadZipBtn.textContent;
+            downloadZipBtn.textContent = '⏳ Packaging ZIP...';
+            downloadZipBtn.disabled = true;
+
+            try {
+                const zipInputs = [];
+                for (const item of extractedFrames) {
+                    const buf = await item.blob.arrayBuffer();
+                    zipInputs.push({ name: item.name, data: new Uint8Array(buf) });
+                }
+                const zipBlob = buildZipBlob(zipInputs);
+                const zipUrl = URL.createObjectURL(zipBlob);
+                const a = document.createElement('a');
+                a.href = zipUrl;
+                a.download = `${baseFileName}-frames.zip`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(zipUrl), 1500);
+            } finally {
+                downloadZipBtn.textContent = orig;
+                downloadZipBtn.disabled = false;
+            }
+        });
+
+        clearFramesBtn.addEventListener('click', clearGalleryData);
+
+        changeVideoBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+        });
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => handleVideoFile(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => handleVideoFile(e.dataTransfer.files));
+    </script>
+</body>
+</html>

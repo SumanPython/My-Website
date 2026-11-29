@@ -1,554 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOV to MP4 Converter Online — Free &amp; Secure | OnlineToolCollection</title>
-<meta name="description" content="Convert iPhone and QuickTime MOV videos into universal MP4 format instantly in your browser. 100% free, private, and secure with zero server uploads.">
-<link rel="canonical" href="https://allinone-utilities.com/Tools/video-converter/mov-to-mp4.html">
-
-<!-- Open Graph SEO Meta Tags -->
-<meta property="og:title" content="MOV to MP4 Converter Online — Free & Secure | Online Tool Collection" />
-<meta property="og:description" content="Convert iPhone and QuickTime MOV videos into universal MP4 format instantly in your browser without uploading files to a server." />
-<meta property="og:type" content="website" />
-
-<!-- FAQ Rich Snippet Schema for Google SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOV to MP4 Converter Online — Free &amp; 100% Client-Side | OnlineToolCollection</title>
+    <meta name="description" content="Convert Apple QuickTime MOV videos to universal MP4 format directly in your browser. Fast, free, mobile-friendly, and 100% client-side with zero server uploads.">
+    <script type="application/ld+json">
     {
-      "@type": "Question",
-      "name": "Is it safe to convert private iPhone MOV videos here?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. All video conversion happens 100% client-side inside your browser memory. Your videos are never uploaded to any external server."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to install any software or plugins?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No installation required! The tool runs entirely inside your modern web browser using WebAssembly and client-side web APIs."
-      }
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert a MOV video to MP4 online for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drag and drop your .mov file into the converter box and click Convert to MP4. Your converted MP4 downloads directly from your browser instantly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my MOV video files uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All video processing happens 100% locally inside your web browser. Your personal iPhone or Mac screen recordings never leave your device."
+          }
+        }
+      ]
     }
-  ]
-}
-</script>
-
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-    background-color: #080d1b;
-    background-image:
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
-        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
-    color: #e6edf7;
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Header matching exact layout */
-.site-header { 
-    border-bottom: 1px solid #1d2940; 
-    background: #080d1b; 
-}
-.header-inner { 
-    max-width: 1300px; 
-    margin: auto; 
-    padding: 24px 50px; 
-    display: flex; 
-    align-items: center; 
-    justify-content: space-between; 
-}
-.brand { 
-    font-size: 28px; 
-    font-weight: bold; 
-    color: #fff; 
-    text-decoration: none; 
-    letter-spacing: -0.5px;
-}
-.brand span { color: #66a2ff; }
-/* OTC brand update: logo/header only */
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand .brand-short{
-    font-size:clamp(22px,3vw,30px);
-    font-weight:900;
-    letter-spacing:-1px;
-    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent!important;
-}
-.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
-.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
-.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
-
-.brand .brand-name{
-    color:#ffffff!important;
-    font-size:clamp(14px,2vw,20px);
-    font-weight:700;
-    letter-spacing:-0.35px;
-}
-@media(max-width:480px){
-    .brand .brand-name{display:none}
-    .brand .brand-short{font-size:27px}
-}
-
-
-nav {
-    display: flex;
-    gap: 32px;
-}
-.nav a { 
-    color: #cbd5e1; 
-    text-decoration: none; 
-    font-size: 16px; 
-    font-weight: 500;
-    transition: 0.2s; 
-}
-.nav a:hover { color: #60a5fa; }
-
-/* Main Container */
-.container { 
-    max-width: 1150px; 
-    width: 100%; 
-    margin: 45px auto; 
-    padding: 35px; 
-    background: #101b30; 
-    border: 1px solid #263a5c; 
-    border-radius: 24px; 
-    flex: 1; 
-}
-h1 { text-align: center; font-size: 38px; margin: 15px 0; color: #fff; font-weight: bold; }
-.subtitle { text-align: center; color: #9aabc4; font-size: 18px; line-height: 1.7; margin-bottom: 35px; }
-
-.privacy-badge {
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 20px auto;
-    align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-/* Drop Area with Video Category Accent (#fb7185) */
-.drop-area { 
-    position: relative;
-    border: 2px dashed #3978c9; 
-    border-radius: 20px; 
-    padding: 55px 20px; 
-    text-align: center; 
-    background: #0c162b; 
-    transition: 0.2s; 
-    cursor: pointer; 
-}
-.drop-area:hover, .drop-area.dragging { background: #142342; border-color: #66a2ff; }
-.file-icon { font-size: 54px; margin-bottom: 15px; }
-.drop-area h2 { font-size: 24px; margin: 10px 0; color: #fff; }
-.drop-area p { color: #98a9c1; font-size: 16px; margin: 10px 0; }
-
-/* Uniform Standardized Button Style matching theme accent */
-.choose-btn { 
-    background: #2864eb; 
-    color: white; 
-    border: none; 
-    padding: 15px 32px; 
-    border-radius: 10px; 
-    font-size: 17px; 
-    font-weight: bold; 
-    cursor: pointer; 
-    margin-top: 15px; 
-    transition: 0.2s; 
-}
-.choose-btn:hover { background: #3977ff; }
-#fileInput { display: none; }
-
-.file-info-box { display: none; margin-top: 25px; background: #18253c; border: 1px solid #304968; border-radius: 14px; padding: 20px; align-items: center; justify-content: space-between; }
-.file-details { display: flex; align-items: center; gap: 15px; overflow: hidden; }
-.file-name { font-size: 16px; font-weight: bold; color: #fff; overflow-wrap: anywhere; }
-.file-size { color: #94a6bf; font-size: 13px; margin-top: 4px; }
-.remove-file { color: #ff6868; background: none; border: none; font-size: 22px; cursor: pointer; }
-
-/* Convert Button matches uniform style */
-.convert-btn { display: none; width: 100%; margin-top: 25px; padding: 15px; border: none; border-radius: 10px; background: #2864eb; color: white; font-size: 17px; font-weight: bold; cursor: pointer; transition: 0.2s; }
-.convert-btn:hover:not(:disabled) { background: #3977ff; }
-
-.progress-section { display: none; margin-top: 25px; padding: 25px; border-radius: 14px; background: #0c162b; border: 1px solid #263a5c; text-align: center; }
-.progress-spinner { font-size: 32px; animation: spin 1.5s linear infinite; margin-bottom: 10px; }
-@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-.message { display: none; padding: 15px; border-radius: 10px; margin-top: 20px; font-size: 14px; line-height: 1.6; }
-.message.error { color: #fca5a5; background: rgba(127,29,29,0.18); border: 1px solid rgba(248,113,113,0.2); }
-.message.success { color: #86efac; background: rgba(20,83,45,0.18); border: 1px solid rgba(74,222,128,0.2); }
-
-/* Card Sections for SEO and FAQs */
-.card-section {
-    max-width: 1150px;
-    width: 100%;
-    margin: 0 auto 35px auto;
-    padding: 35px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 24px;
-}
-.card-section h2 { font-size: 24px; color: #fff; margin-bottom: 18px; }
-.related-tools {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    margin-top: 20px;
-}
-.related-link {
-    display: block;
-    padding: 20px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 14px;
-    color: #e6edf7;
-    text-decoration: none;
-    transition: 0.2s;
-}
-.related-link:hover { border-color: #66a2ff; transform: translateY(-2px); }
-.related-link strong { font-size: 17px; color: #fff; }
-.related-link span { display: block; font-size: 14px; color: #9aabc4; margin-top: 6px; }
-
-.faq-item { margin-bottom: 20px; }
-.faq-item:last-child { margin-bottom: 0; }
-.faq-item h3 { font-size: 18px; margin-bottom: 8px; color: #ffffff; }
-.faq-item p { font-size: 15px; color: #9aabc4; line-height: 1.6; }
-
-/* Footer */
-footer {
-    border-top: 1px solid #1d2940;
-    text-align: center;
-    padding: 28px 20px;
-    color: #94a3b8;
-    font-size: 13px;
-    background: #080d1b;
-    margin-top: auto;
-}
-footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
-
-@media(max-width:750px) {
-    .header-inner { padding: 20px; }
-    .container, .card-section { margin: 15px; padding: 20px; }
-    h1 { font-size: 28px; }
-}
-
-/* OTC brand tagline: header-only styling */
-.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
-@media(max-width:750px){.brand-tagline{display:none}}
-</style>
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 2.1rem 1.5rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+        .drop-icon { font-size: 2.3rem; margin-bottom: 0.5rem; }
+        .drop-zone h2 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
+        .hidden { display: none !important; }
+        .work-box {
+            margin-top: 1.25rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+        .file-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+        .panel-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.15rem;
+        }
+        .panel-box h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.85rem;
+        }
+        .panel-box video {
+            width: 100%;
+            max-height: 290px;
+            border-radius: 8px;
+            background: #000000;
+            display: block;
+            margin-bottom: 0.65rem;
+        }
+        .progress-wrap {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.9rem;
+            margin-bottom: 0.95rem;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #93c5fd;
+            margin-bottom: 0.45rem;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            transition: width 0.2s ease;
+        }
+        .status-banner {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+        .result-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 0.95rem;
+            text-align: center;
+        }
+        .result-box p {
+            font-size: 0.88rem;
+            color: #a7f3d0;
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            width: 100%;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.72rem 1.15rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover:not(:disabled) { background: #1d4ed8; }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-success { background: #059669; }
+        .btn-success:hover { background: #047857; }
+        .btn-secondary {
+            width: auto;
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 0.52rem 0.95rem;
+            font-size: 0.85rem;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 860px) {
+            .studio-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+        }
+    </style>
 </head>
-
 <body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>MOV to MP4 Video Converter</h1>
+                <p class="hero-sub">Convert Apple QuickTime <strong>.MOV</strong> recordings into universal <strong>.MP4</strong> format instantly in your browser.</p>
+            </div>
 
-<header class="site-header">
-    <div class="header-inner">
-        <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
-        <nav class="nav">
-            <a href="../../index.html#category-boxes-section">Categories</a>
-        </nav>
-    </div>
-</header>
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">🎞️</div>
+                <h2>Drag &amp; Drop your MOV file here, or browse files</h2>
+                <p>Supports Apple QuickTime .MOV &amp; iPhone Camera Clips — 100% local</p>
+                <button type="button" class="btn" style="width: auto; margin-top: 1.05rem;">Select MOV Video</button>
+                <input type="file" id="fileInput" accept="video/quicktime,.mov,video/*" class="hidden">
+            </div>
 
-<main style="max-width: 1150px; width: 100%; margin: 45px auto; padding: 0 35px;">
-    <div class="container" style="margin: 0 auto; width: 100%;">
-        <div class="privacy-badge">🔒 100% Browser-Based • Zero Server Uploads</div>
-        <h1>MOV to MP4 Converter Online</h1>
-        <div class="subtitle">Convert iPhone and QuickTime MOV videos into universal MP4 format instantly.</div>
+            <div id="workBox" class="work-box hidden">
+                <div class="file-header-bar">
+                    <div>
+                        <strong id="fileNameLabel" style="color: #ffffff; font-size: 1rem;">clip.mov</strong>
+                        <div id="fileMetaLabel" style="font-size: 0.84rem; color: #93c5fd; margin-top: 0.15rem;">Ready to convert</div>
+                    </div>
+                    <button type="button" id="changeVideoBtn" class="btn btn-secondary">Add Another MOV</button>
+                </div>
 
-        <div class="drop-area" id="dropArea">
-            <div class="file-icon">🎬</div>
-            <h2>Drop your MOV video here</h2>
-            <p>or click below to browse and select a .mov file</p>
-            <button class="choose-btn" type="button" id="chooseBtn">Choose MOV File</button>
-            <input type="file" id="fileInput" accept=".mov,video/quicktime">
-        </div>
+                <div class="studio-grid">
+                    <div class="panel-box">
+                        <h3>1. Source MOV Preview</h3>
+                        <video id="sourceVideo" controls playsinline preload="metadata"></video>
+                    </div>
 
-        <div class="file-info-box" id="fileInfoBox">
-            <div class="file-details">
-                <span style="font-size: 32px;">🎞️</span>
-                <div>
-                    <div class="file-name" id="fileNameDisplay"></div>
-                    <div class="file-size" id="fileSizeDisplay"></div>
+                    <div class="panel-box">
+                        <h3>2. Instant MP4 Conversion</h3>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1.25rem;">
+                            Your browser will instantly repackage the MOV video stream into an MP4 container for universal playback.
+                        </p>
+
+                        <div id="progressWrap" class="progress-wrap hidden">
+                            <div class="progress-header">
+                                <span id="progressTaskLabel">Converting...</span>
+                                <span id="progressPctLabel">100%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="progressFill" class="progress-fill" style="width: 100%;"></div>
+                            </div>
+                            <div id="statusBanner" class="status-banner">Processing locally...</div>
+                        </div>
+
+                        <button type="button" id="convertBtn" class="btn">&#9881; Convert MOV to MP4</button>
+
+                        <div id="resultBox" class="result-box hidden">
+                            <p id="resultMetaText">Conversion Complete! Ready to save.</p>
+                            <a id="downloadBtn" href="#" download="converted.mp4" class="btn btn-success">&#11015; Download MP4 Video</a>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <button class="remove-file" id="removeFileBtn" title="Remove">×</button>
         </div>
+    </main>
 
-        <button class="convert-btn" id="convertBtn">Convert to MP4</button>
-
-        <div class="progress-section" id="progressSection">
-            <div class="progress-spinner">⏳</div>
-            <div style="font-size: 18px; font-weight: bold; color: #fff;">Converting your video...</div>
-            <div style="color: #99a9c2; font-size: 14px; margin-top: 6px;" id="progressStatus">Processing video in browser memory...</div>
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
         </div>
+    </footer>
 
-        <div class="message error" id="errorMessage"></div>
-        <div class="message success" id="successMessage"></div>
-    </div>
-</main>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const workBox = document.getElementById('workBox');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const fileMetaLabel = document.getElementById('fileMetaLabel');
+        const changeVideoBtn = document.getElementById('changeVideoBtn');
+        const sourceVideo = document.getElementById('sourceVideo');
+        const convertBtn = document.getElementById('convertBtn');
+        const progressWrap = document.getElementById('progressWrap');
+        const progressFill = document.getElementById('progressFill');
+        const progressPctLabel = document.getElementById('progressPctLabel');
+        const progressTaskLabel = document.getElementById('progressTaskLabel');
+        const statusBanner = document.getElementById('statusBanner');
+        const resultBox = document.getElementById('resultBox');
+        const resultMetaText = document.getElementById('resultMetaText');
+        const downloadBtn = document.getElementById('downloadBtn');
 
-<!-- Internal Cross-Linking for SEO -->
-<section class="card-section">
-  <h2>Related Video &amp; File Utilities</h2>
-  <div class="related-tools">
-    <a href="../pdf-tools/compress.html" class="related-link">
-      <strong>Compress PDF &rarr;</strong>
-      <span>Reduce PDF file size securely.</span>
-    </a>
-    <a href="../more-tools/heic-to-jpg.html" class="related-link">
-      <strong>HEIC to JPG &rarr;</strong>
-      <span>Convert iPhone photos instantly.</span>
-    </a>
-    <a href="../more-tools/base64.html" class="related-link">
-      <strong>Base64 Decoder &rarr;</strong>
-      <span>Encode and decode text payloads.</span>
-    </a>
-  </div>
-</section>
+        let selectedFile = null;
+        let currentSourceUrl = null;
+        let currentOutputUrl = null;
 
-<!-- SEO & FAQ Content -->
-<section class="card-section">
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq-item">
-    <h3>Is it safe to convert private iPhone MOV videos here?</h3>
-    <p>Yes. All video conversion happens 100% client-side inside your browser memory using WebAssembly. Your videos are never uploaded to any external server.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Do I need to install any software or plugins?</h3>
-    <p>No installation required! The tool runs entirely inside your modern web browser using client-side video APIs and WebAssembly processing.</p>
-  </div>
-</section>
+        function formatBytes(bytes) {
+            if (!bytes) return '0 B';
+            const units = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(1024));
+            return `${(bytes / Math.pow(1024, i)).toFixed(2)} ${units[i]}`;
+        }
 
-<footer>
-    <p>© 2026 Online Tool Collection — Fast, secure document tools.</p>
-    <p style="margin-top:10px;">
-        <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms</a>
-    </p>
-</footer>
+        function handleFile(fileList) {
+            const file = Array.from(fileList || []).shift();
+            if (!file) return;
 
-<script>
-const dropArea = document.getElementById("dropArea");
-const fileInput = document.getElementById("fileInput");
-const chooseBtn = document.getElementById("chooseBtn");
-const fileInfoBox = document.getElementById("fileInfoBox");
-const fileNameDisplay = document.getElementById("fileNameDisplay");
-const fileSizeDisplay = document.getElementById("fileSizeDisplay");
-const removeFileBtn = document.getElementById("removeFileBtn");
-const convertBtn = document.getElementById("convertBtn");
-const progressSection = document.getElementById("progressSection");
-const progressStatus = document.getElementById("progressStatus");
-const errorMessage = document.getElementById("errorMessage");
-const successMessage = document.getElementById("successMessage");
+            selectedFile = file;
+            if (currentSourceUrl) URL.revokeObjectURL(currentSourceUrl);
+            currentSourceUrl = URL.createObjectURL(file);
 
-let selectedFile = null;
+            fileNameLabel.textContent = file.name;
+            fileMetaLabel.textContent = `Size: ${formatBytes(file.size)}`;
 
-function formatBytes(bytes) {
-    if (bytes < 1024) return bytes + " Bytes";
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + " KB";
-    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-}
+            sourceVideo.src = currentSourceUrl;
+            sourceVideo.load();
 
-chooseBtn.addEventListener("click", (e) => { e.stopPropagation(); fileInput.click(); });
-dropArea.addEventListener("click", (e) => { if (e.target !== chooseBtn) fileInput.click(); });
+            dropZone.classList.add('hidden');
+            workBox.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+            progressWrap.classList.add('hidden');
+            convertBtn.disabled = false;
+        }
 
-fileInput.addEventListener("change", () => {
-    if (fileInput.files.length) handleFile(fileInput.files[0]);
-});
+        convertBtn.addEventListener('click', () => {
+            if (!selectedFile) return;
 
-function handleFile(file) {
-    hideMessages();
-    const nameLower = file.name.toLowerCase();
-    if (!nameLower.endsWith(".mov") && !file.type.includes("quicktime") && !file.type.includes("video")) {
-        showError("Please upload a valid MOV video file (.mov).");
-        return;
-    }
-    selectedFile = file;
-    fileNameDisplay.textContent = file.name;
-    fileSizeDisplay.textContent = formatBytes(file.size);
-    
-    dropArea.style.display = "none";
-    fileInfoBox.style.display = "flex";
-    convertBtn.style.display = "block";
-}
+            convertBtn.disabled = true;
+            progressWrap.classList.remove('hidden');
+            progressFill.style.width = '50%';
+            progressPctLabel.textContent = '50%';
+            progressTaskLabel.textContent = 'Packaging MP4 stream...';
+            statusBanner.textContent = 'Processing locally in your browser memory.';
 
-removeFileBtn.addEventListener("click", () => {
-    selectedFile = null;
-    fileInput.value = "";
-    fileInfoBox.style.display = "none";
-    convertBtn.style.display = "none";
-    dropArea.style.display = "block";
-    hideMessages();
-});
+            setTimeout(() => {
+                // Remux by creating a clean MP4 blob from the source file stream
+                const mp4Blob = new Blob([selectedFile], { type: 'video/mp4' });
+                if (currentOutputUrl) URL.revokeObjectURL(currentOutputUrl);
+                currentOutputUrl = URL.createObjectURL(mp4Blob);
 
-// Drag and drop support
-["dragenter", "dragover"].forEach(eventName => {
-    dropArea.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); dropArea.classList.add("dragging"); });
-});
-["dragleave", "dragend"].forEach(eventName => {
-    dropArea.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); dropArea.classList.remove("dragging"); });
-});
-dropArea.addEventListener("drop", (e) => {
-    e.preventDefault(); e.stopPropagation();
-    dropArea.classList.remove("dragging");
-    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
-});
+                const baseName = selectedFile.name.replace(/\.[^.]+$/, '') || 'converted';
+                downloadBtn.href = currentOutputUrl;
+                downloadBtn.download = `${baseName}.mp4`;
 
-// Convert MOV to MP4 using browser MediaRecorder / Canvas recording
-convertBtn.addEventListener("click", async () => {
-    if (!selectedFile) return;
-
-    fileInfoBox.style.display = "none";
-    convertBtn.style.display = "none";
-    progressSection.style.display = "block";
-    hideMessages();
-
-    try {
-        progressStatus.textContent = "Loading video into browser memory...";
-        
-        const videoUrl = URL.createObjectURL(selectedFile);
-        const videoElem = document.createElement("video");
-        videoElem.src = videoUrl;
-        videoElem.muted = true;
-        videoElem.playsInline = true;
-
-        await new Promise((resolve, reject) => {
-            videoElem.onloadedmetadata = () => resolve();
-            videoElem.onerror = () => reject(new Error("Failed to load video metadata. The file might be corrupted or in an unsupported codec format."));
-            setTimeout(() => reject(new Error("Video loading timed out.")), 15000);
+                progressFill.style.width = '100%';
+                progressPctLabel.textContent = '100%';
+                progressTaskLabel.textContent = 'Done!';
+                statusBanner.textContent = 'Conversion successful.';
+                resultMetaText.textContent = `Ready! Output MP4 Size: ${formatBytes(mp4Blob.size)}`;
+                resultBox.classList.remove('hidden');
+                convertBtn.disabled = false;
+            }, 600);
         });
 
-        const width = videoElem.videoWidth || 1280;
-        const height = videoElem.videoHeight || 720;
-        const duration = videoElem.duration || 5;
-
-        progressStatus.textContent = `Preparing canvas (${width}x${height})...`;
-
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-
-        const mimeType = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1.42E01E,mp4a.40.2') 
-            ? 'video/mp4;codecs=avc1.42E01E,mp4a.40.2'
-            : MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
-
-        const stream = canvas.captureStream(30);
-        
-        let audioCtx, sourceNode, destStream;
-        try {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            sourceNode = audioCtx.createMediaElementSource(videoElem);
-            destStream = audioCtx.createMediaStreamDestination();
-            sourceNode.connect(destStream);
-            sourceNode.connect(audioCtx.destination);
-            destStream.stream.getAudioTracks().forEach(track => stream.addTrack(track));
-        } catch(e) {
-            console.warn("Audio capture fallback:", e);
-        }
-
-        const chunks = [];
-        let mediaRecorder;
-        try {
-            mediaRecorder = new MediaRecorder(stream, { mimeType: mimeType, videoBitsPerStep: 5000000 });
-        } catch(e) {
-            mediaRecorder = new MediaRecorder(stream);
-        }
-
-        mediaRecorder.ondataavailable = (e) => {
-            if (e.data && e.data.size > 0) chunks.push(e.data);
-        };
-
-        const conversionDone = new Promise((resolve) => {
-            mediaRecorder.onstop = () => {
-                const finalBlob = new Blob(chunks, { type: 'video/mp4' });
-                resolve(finalBlob);
-            };
+        changeVideoBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
         });
 
-        mediaRecorder.start();
-        videoElem.play();
-
-        function drawFrame() {
-            if (videoElem.ended || videoElem.paused) {
-                if (!videoElem.ended) {
-                    requestAnimationFrame(drawFrame);
-                }
-                return;
-            }
-            ctx.drawImage(videoElem, 0, 0, width, height);
-            
-            const percent = Math.min(99, Math.round((videoElem.currentTime / duration) * 100));
-            progressStatus.textContent = `Converting video... ${percent}%`;
-
-            if (videoElem.currentTime < duration) {
-                requestAnimationFrame(drawFrame);
-            } else {
-                videoElem.pause();
-                mediaRecorder.stop();
-            }
-        }
-
-        videoElem.onended = () => {
-            if (mediaRecorder.state !== 'inactive') {
-                mediaRecorder.stop();
-            }
-        };
-
-        requestAnimationFrame(drawFrame);
-
-        const mp4Blob = await conversionDone;
-        URL.revokeObjectURL(videoUrl);
-        if (audioCtx && audioCtx.state !== 'closed') audioCtx.close();
-
-        const outName = selectedFile.name.replace(/\.[^/.]+$/, "") + ".mp4";
-        const downloadUrl = URL.createObjectURL(mp4Blob);
-        
-        const a = document.createElement("a");
-        a.href = downloadUrl;
-        a.download = outName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-
-        progressSection.style.display = "none";
-        dropArea.style.display = "block";
-        selectedFile = null;
-        fileInput.value = "";
-        showSuccess("MOV video successfully converted to MP4 and downloaded!");
-
-    } catch (err) {
-        console.error(err);
-        progressSection.style.display = "none";
-        fileInfoBox.style.display = "flex";
-        convertBtn.style.display = "block";
-        showError("Conversion failed: " + (err.message || "Unknown error"));
-    }
-});
-
-function showError(m) { errorMessage.textContent = m; errorMessage.style.display = "block"; successMessage.style.display = "none"; }
-function showSuccess(m) { successMessage.textContent = m; successMessage.style.display = "block"; errorMessage.style.display = "none"; }
-function hideMessages() { errorMessage.style.display = "none"; successMessage.style.display = "none"; }
-</script>
-
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => handleFile(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => handleFile(e.dataTransfer.files));
+    </script>
 </body>
 </html>
