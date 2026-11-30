@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample MP3 Audio Files — Download 128kbps, 192kbps, 320kbps &amp; 3-Min Test MP3s | OnlineToolCollection</title>
+    <meta name="description" content="Download free MP3 sample audio files in 128 kbps, 192 kbps, and 320 kbps bitrates (5s, 15s, 30s, 60s, and 3-minute tracks) generated 100% locally in your browser for player and audio tool testing.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are these MP3 sample audio files free and safe to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All sample MP3 files are synthesized and encoded locally inside your browser using Web Audio and LAME MP3 encoding with zero external server uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What MP3 bitrates and durations are available for download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can download Short 5s (128 kbps), Medium 15s (192 kbps), Studio 30s (320 kbps), Standard 1-Minute (192 kbps), and Long 3-Minute (128 kbps) MP3 test tracks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use these sample MP3 files to test audio cutters and volume boosters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each track includes a clean musical chord progression and stereo chime tones ideal for testing MP3 cutters, speed changers, volume boosters, and HTML5 audio players."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <script src="/shared/lame.min.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .breadcrumb {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-bottom: 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+        }
+        .breadcrumb a { color: #60a5fa; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.85rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 1.25rem;
+        }
+        .sample-box {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .sample-box:hover { border-color: #3b82f6; }
+        .sample-box h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+        }
+        .audio-preview-wrap {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 0.7rem;
+            margin-bottom: 0.85rem;
+        }
+        .audio-preview-wrap audio {
+            width: 100%;
+            height: 38px;
+            display: block;
+        }
+        .spec-list {
+            list-style: none;
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.28rem 0;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+        }
+        .spec-list li:last-child { border-bottom: none; }
+        .spec-list strong { color: #94a3b8; font-weight: 600; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            width: 100%;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.72rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn.loading { opacity: 0.7; pointer-events: none; }
+        .btn.ondemand-btn {
+            background: #1e293b;
+            border: 1px solid #3b82f6;
+            color: #93c5fd;
+        }
+        .btn.ondemand-btn:hover { background: #2563eb; color: #ffffff; }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+            .samples-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">&larr; Home</a> <span>/</span>
+            <a href="/#sample-files">Sample Files</a> <span>/</span>
+            <span>Sample MP3 Audio</span>
+        </nav>
+
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Browser-Based &bull; Instant Local Generation</div>
+                <h1>Sample MP3 Audio Files</h1>
+                <p class="hero-sub">Download free MP3 test audio files in <strong>128 kbps, 192 kbps, and 320 kbps</strong> bitrates (5s, 15s, 30s, 1-minute, and 3-minute tracks) for player, uploader, and audio editor QA testing.</p>
+            </div>
+
+            <div class="samples-grid">
+                <!-- Card 1: Short 5s 128kbps -->
+                <div class="sample-box" data-dur="5" data-kbps="128" data-ch="1" data-filename="sample-short-5s-128kbps.mp3">
+                    <div>
+                        <h2>Short Test MP3 (5s)</h2>
+                        <div class="audio-preview-wrap">
+                            <audio controls preload="metadata"></audio>
+                        </div>
+                        <ul class="spec-list">
+                            <li><strong>Duration:</strong> <span>5 Seconds</span></li>
+                            <li><strong>Bitrate:</strong> <span>128 kbps (Mono)</span></li>
+                            <li><strong>Sample Rate:</strong> <span>44.1 kHz</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn loading">Preparing MP3...</a>
+                </div>
+
+                <!-- Card 2: Medium 15s 192kbps -->
+                <div class="sample-box" data-dur="15" data-kbps="192" data-ch="2" data-filename="sample-medium-15s-192kbps.mp3">
+                    <div>
+                        <h2>Medium Test MP3 (15s)</h2>
+                        <div class="audio-preview-wrap">
+                            <audio controls preload="metadata"></audio>
+                        </div>
+                        <ul class="spec-list">
+                            <li><strong>Duration:</strong> <span>15 Seconds</span></li>
+                            <li><strong>Bitrate:</strong> <span>192 kbps (Stereo)</span></li>
+                            <li><strong>Sample Rate:</strong> <span>44.1 kHz</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn loading">Preparing MP3...</a>
+                </div>
+
+                <!-- Card 3: Studio 30s 320kbps -->
+                <div class="sample-box" data-dur="30" data-kbps="320" data-ch="2" data-filename="sample-studio-30s-320kbps.mp3">
+                    <div>
+                        <h2>Studio Quality MP3 (30s)</h2>
+                        <div class="audio-preview-wrap">
+                            <audio controls preload="metadata"></audio>
+                        </div>
+                        <ul class="spec-list">
+                            <li><strong>Duration:</strong> <span>30 Seconds</span></li>
+                            <li><strong>Bitrate:</strong> <span>320 kbps (Stereo)</span></li>
+                            <li><strong>Sample Rate:</strong> <span>44.1 kHz</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn loading">Preparing MP3...</a>
+                </div>
+
+                <!-- Card 4: Standard 1-Min 192kbps (On-Demand) -->
+                <div class="sample-box" data-dur="60" data-kbps="192" data-ch="2" data-mode="ondemand" data-filename="sample-1min-192kbps.mp3">
+                    <div>
+                        <h2>1-Minute Test MP3 (60s)</h2>
+                        <div class="audio-preview-wrap">
+                            <audio controls preload="metadata"></audio>
+                        </div>
+                        <ul class="spec-list">
+                            <li><strong>Duration:</strong> <span>60 Seconds</span></li>
+                            <li><strong>Bitrate:</strong> <span>192 kbps (Stereo)</span></li>
+                            <li><strong>Sample Rate:</strong> <span>44.1 kHz</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">On-Demand (~1.4 MB)</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn ondemand-btn">&#9889; Generate &amp; Download 60s</a>
+                </div>
+
+                <!-- Card 5: Long 3-Min 128kbps (On-Demand) -->
+                <div class="sample-box" data-dur="180" data-kbps="128" data-ch="2" data-mode="ondemand" data-filename="sample-long-3min-128kbps.mp3">
+                    <div>
+                        <h2>Long Test MP3 (3 Mins)</h2>
+                        <div class="audio-preview-wrap">
+                            <audio controls preload="metadata"></audio>
+                        </div>
+                        <ul class="spec-list">
+                            <li><strong>Duration:</strong> <span>180 Seconds (3:00)</span></li>
+                            <li><strong>Bitrate:</strong> <span>128 kbps (Stereo)</span></li>
+                            <li><strong>Sample Rate:</strong> <span>44.1 kHz</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">On-Demand (~2.8 MB)</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn ondemand-btn">&#9889; Generate &amp; Download 3m</a>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>Why Use Sample MP3 Audio Files for Development &amp; QA Testing?</h2>
+            <p><strong>MP3 (MPEG-1 Audio Layer III)</strong> remains the most universally supported compressed audio format across web browsers, iOS and Android apps, podcast players, car stereos, and audio upload forms. Whether you are testing HTML5 <code>&lt;audio&gt;</code> streaming, validating file size limits on upload endpoints, or benchmarking waveform visualizers, having clean, predictable MP3 test tracks saves setup time.</p>
+            <p>Online Tool Collection's free <strong>Sample MP3 Audio</strong> repository synthesizes melodic stereo and mono chime progressions directly inside your browser using the Web Audio API and LAME MP3 encoder—delivering instant <strong>128 kbps, 192 kbps, and 320 kbps</strong> test tracks with zero external server downloads.</p>
+
+            <h3>Key Benefits of Our Sample MP3 Audio Test Files</h3>
+            <ul>
+                <li><strong>Multiple Bitrate &amp; Channel Tiers:</strong> Test compact <code>128 kbps</code> mono files alongside high-bitrate <code>192 kbps</code> and <code>320 kbps</code> stereo tracks.</li>
+                <li><strong>Clean Musical Tone Progression:</strong> Every sample renders a pleasant harmonic arpeggio with distinct left/right stereo panning so you can verify stereo channel separation and waveform peaks.</li>
+                <li><strong>Fast Hybrid Delivery:</strong> Short 5s, 15s, and 30s MP3 clips render immediately on page load, while longer 1-minute and 3-minute files generate on-demand when clicked.</li>
+                <li><strong>100% Browser-Based Generation:</strong> Preview audio right in the card player and download clean <code>.mp3</code> files locally.</li>
+            </ul>
+
+            <h3>How to Use These Sample MP3 Files</h3>
+            <p>Press play on any card above to audition the harmonic test tone, or click the download button to save the <code>.mp3</code> file locally for testing ringtone cutters, volume boosters, or custom web audio players.</p>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Sample Files &amp; Audio Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/sample-files/sample-wav.html" class="related-item">
+                    <strong>Sample WAV Audio Files &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download uncompressed lossless PCM WAV test audio clips locally.</p>
+                </a>
+                <a href="/Tools/audio-tools/ringtone-maker.html" class="related-item">
+                    <strong>MP3 Cutter &amp; Ringtone Maker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Trim MP3 audio files with visual waveform handles and smooth fade effects.</p>
+                </a>
+                <a href="/Tools/audio-tools/audio-volume-booster.html" class="related-item">
+                    <strong>Audio Volume Booster &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Amplify quiet MP3 and WAV audio tracks up to 400% with anti-clipping protection.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>Are these MP3 sample audio files free and safe to use?</h3>
+            <p>Yes. All sample MP3 files are synthesized and encoded locally inside your browser using Web Audio and LAME MP3 encoding with zero external server uploads.</p>
+
+            <h3>What MP3 bitrates and durations are available for download?</h3>
+            <p>You can download Short 5s (128 kbps), Medium 15s (192 kbps), Studio 30s (320 kbps), Standard 1-Minute (192 kbps), and Long 3-Minute (128 kbps) MP3 test tracks.</p>
+
+            <h3>Can I use these sample MP3 files to test audio cutters and volume boosters?</h3>
+            <p>Yes. Each track includes a clean musical chord progression and stereo chime tones ideal for testing MP3 cutters, speed changers, volume boosters, and HTML5 audio players.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        function formatBytes(bytes) {
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function synthesizeMp3Blob(durationSec, kbps, channels) {
+            const sampleRate = 44100;
+            const totalSamples = durationSec * sampleRate;
+            const encoder = new lamejs.Mp3Encoder(channels, sampleRate, kbps);
+            const mp3Chunks = [];
+            const blockSize = 1152;
+
+            // Pleasant C-major9 harmonic arpeggio frequencies (Hz)
+            const notes = [261.63, 329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 329.63];
+            const noteLen = Math.floor(sampleRate * 0.5);
+
+            const leftBlock = new Int16Array(blockSize);
+            const rightBlock = channels > 1 ? new Int16Array(blockSize) : leftBlock;
+
+            for (let start = 0; start < totalSamples; start += blockSize) {
+                const count = Math.min(blockSize, totalSamples - start);
+                for (let j = 0; j < count; j++) {
+                    const idx = start + j;
+                    const noteIdx = Math.floor(idx / noteLen) % notes.length;
+                    const posInNote = (idx % noteLen) / noteLen;
+                    const env = Math.sin(Math.PI * Math.min(1, posInNote * 1.15)) * 0.42;
+                    const freq = notes[noteIdx];
+                    const t = idx / sampleRate;
+
+                    const baseTone = Math.sin(2 * Math.PI * freq * t) + 0.25 * Math.sin(2 * Math.PI * freq * 2 * t);
+                    if (channels === 1) {
+                        leftBlock[j] = Math.round(baseTone * env * 32767);
+                    } else {
+                        const panL = 0.75 + 0.25 * Math.cos(2 * Math.PI * 0.5 * t);
+                        const panR = 0.75 + 0.25 * Math.sin(2 * Math.PI * 0.5 * t);
+                        leftBlock[j] = Math.round(baseTone * env * panL * 32767);
+                        rightBlock[j] = Math.round(baseTone * env * panR * 32767);
+                    }
+                }
+
+                const lSub = count === blockSize ? leftBlock : leftBlock.subarray(0, count);
+                const rSub = count === blockSize ? rightBlock : rightBlock.subarray(0, count);
+                const encoded = channels > 1 ? encoder.encodeBuffer(lSub, rSub) : encoder.encodeBuffer(lSub);
+                if (encoded.length > 0) mp3Chunks.push(encoded);
+            }
+
+            const endBuf = encoder.flush();
+            if (endBuf.length > 0) mp3Chunks.push(endBuf);
+            return new Blob(mp3Chunks, { type: 'audio/mp3' });
+        }
+        function waitForLame() {
+            return new Promise(resolve => {
+                if (typeof lamejs !== 'undefined') return resolve();
+                const timer = setInterval(() => {
+                    if (typeof lamejs !== 'undefined') {
+                        clearInterval(timer);
+                        resolve();
+                    }
+                }, 40);
+            });
+        }
+
+        async function buildMp3Card(card) {
+            await waitForLame();
+            const dur = parseInt(card.dataset.dur, 10) || 5;
+            const kbps = parseInt(card.dataset.kbps, 10) || 128;
+            const ch = parseInt(card.dataset.ch, 10) || 2;
+            const filename = card.dataset.filename;
+            const audioEl = card.querySelector('audio');
+            const sizeEl = card.querySelector('.file-size');
+            const btnEl = card.querySelector('.btn');
+
+            await new Promise(r => setTimeout(r, 30));
+            const blob = synthesizeMp3Blob(dur, kbps, ch);
+            const url = URL.createObjectURL(blob);
+
+            audioEl.src = url;
+            sizeEl.textContent = formatBytes(blob.size);
+            btnEl.href = url;
+            btnEl.download = filename;
+            btnEl.classList.remove('loading', 'ondemand-btn');
+            btnEl.dataset.ready = '1';
+            btnEl.innerHTML = `&#11015; Download ${card.querySelector('h2').textContent}`;
+            return { url, filename };
+        }
+
+        (async () => {
+            const cards = Array.from(document.querySelectorAll('.sample-box'));
+            for (const card of cards) {
+                if (card.dataset.mode !== 'ondemand') {
+                    await buildMp3Card(card);
+                } else {
+                    const btnEl = card.querySelector('.btn');
+                    btnEl.addEventListener('click', async e => {
+                        if (btnEl.dataset.ready === '1') return;
+                        e.preventDefault();
+                        btnEl.classList.add('loading');
+                        btnEl.textContent = '⏳ Encoding MP3 (Please wait)...';
+                        const res = await buildMp3Card(card);
+                        if (res && res.url) {
+                            const autoLink = document.createElement('a');
+                            autoLink.href = res.url;
+                            autoLink.download = res.filename;
+                            autoLink.click();
+                        }
+                    });
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

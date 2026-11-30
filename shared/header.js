@@ -46,7 +46,7 @@
             font-family: Arial, Helvetica, sans-serif !important;
         }
         .otc-header-inner {
-            max-width: 1150px !important;
+            max-width: 1240px !important;
             width: 100% !important;
             margin: 0 auto !important;
             padding: 24px 35px !important;
@@ -106,7 +106,7 @@
         .tool-main,
         .app-container,
         .content {
-            max-width: 1150px !important;
+            max-width: 1240px !important;
             width: 100% !important;
             padding-left: 35px !important;
             padding-right: 35px !important;
@@ -163,5 +163,61 @@
         existingHeader.outerHTML = headerHtml;
     } else {
         document.body.insertAdjacentHTML('afterbegin', headerHtml);
+    }
+
+    // Inject global floating Scroll-to-Top button across all pages
+    if (!document.getElementById('otc-scroll-top')) {
+        const scrollStyle = document.createElement('style');
+        scrollStyle.textContent = `
+            #otc-scroll-top {
+                position: fixed !important;
+                bottom: 24px !important;
+                right: 24px !important;
+                width: 44px !important;
+                height: 44px !important;
+                border-radius: 50% !important;
+                background: #1e293b !important;
+                color: #f8fafc !important;
+                border: 1px solid #334155 !important;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                cursor: pointer !important;
+                z-index: 99998 !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+                transition: opacity 0.25s ease, transform 0.2s ease, background-color 0.2s ease !important;
+            }
+            #otc-scroll-top.visible {
+                opacity: 1 !important;
+                pointer-events: auto !important;
+            }
+            #otc-scroll-top:hover {
+                background: #2563eb !important;
+                border-color: #3b82f6 !important;
+                transform: translateY(-2px) !important;
+            }
+        `;
+        document.head.appendChild(scrollStyle);
+
+        const scrollBtn = document.createElement('button');
+        scrollBtn.id = 'otc-scroll-top';
+        scrollBtn.setAttribute('aria-label', 'Scroll to top');
+        scrollBtn.title = 'Back to top';
+        scrollBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>`;
+        document.body.appendChild(scrollBtn);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
     }
 })();

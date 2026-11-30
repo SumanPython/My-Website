@@ -1,4 +1,4 @@
-/* Outer container sets 1100px / 90% once */
+/* Outer container sets 1440px / 95% once */
 html body .container,
 html body main.container,
 html body .main-container,
@@ -9,8 +9,8 @@ html body .tool-container,
 html body .app-container,
 html body .page-container,
 html body main {
-    max-width: 1100px !important;
-    width: 90% !important;
+    max-width: 1440px !important;
+    width: 95% !important;
     margin-left: auto !important;
     margin-right: auto !important;
     box-sizing: border-box !important;
@@ -75,22 +75,12 @@ footer {
 /* Align standalone bottom SEO sections with the inner tool cards */
 body > section,
 main > section:last-of-type {
-    max-width: 1100px !important;
-    width: 90% !important;
+    max-width: 1440px !important;
+    width: 95% !important;
     margin-left: auto !important;
     margin-right: auto !important;
     box-sizing: border-box !important;
 }
-
-/* Keep top header pinned and solid across all pages */
-/* header,
-.site-header {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 1000 !important;
-    background-color: #0a0f1c !important;
-    border-bottom: 1px solid #1e293b !important;
-} */
 
 /* Keep top header pinned and solid across all pages */
 html body header,
@@ -101,7 +91,6 @@ html body .site-header {
     background-color: #0a0f1c !important;
     border-bottom: 1px solid #1e293b !important;
 }
-
 
 /* Consistent compact centered pill above H1 on all tool pages */
 .otc-private-pill {
@@ -127,4 +116,21 @@ html body .site-header {
     justify-content: center !important;
     align-self: center !important;
     width: 100% !important;
+}
+
+/* Force Tool Categories overview block and grid to match 100% full width */
+#category-boxes-section,
+.categories-overview-block,
+.categories-grid {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.category-box-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
 }
