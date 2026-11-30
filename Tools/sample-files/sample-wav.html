@@ -2,659 +2,138 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
-
-<title>Sample WAV Audio Files — Download Test Audio | OnlineToolCollection</title>
-<meta name="description" content="Generate and download free uncompressed WAV audio sample files featuring configurable durations and sample rates. 100% free and secure browser-based tool.">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Sample WAV Audio Files – Free Uncompressed Downloads for Testing | Online Tool Collection</title>
+<meta name="description" content="Download free sample WAV audio files in short, medium, and long durations. Test uncompressed PCM WAV playback, audio converters, upload forms, websites, and QA workflows.">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://allinone-utilities.com/Tools/sample-files/sample-wav.html">
-
-<!-- Open Graph SEO Meta Tags -->
-<meta property="og:title" content="Sample WAV Audio Files — Download Test Audio | Online Tool Collection">
-<meta property="og:description" content="Generate and download free uncompressed WAV audio sample files instantly in your browser.">
+<meta property="og:title" content="Sample WAV Audio Files – Free Uncompressed Downloads">
+<meta property="og:description" content="Download free PCM WAV test audio in multiple durations for developers, QA, audio players, and converter testing.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://allinone-utilities.com/Tools/sample-files/sample-wav.html">
-
-<!-- FAQ Rich Snippet Schema for Google SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Are these test WAV audio files generated locally?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes! All sample WAV audio files are generated client-side using browser audio APIs and downloaded directly without any server uploads."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What audio formats and specifications are available?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can download uncompressed 16-bit PCM mono WAV audio samples with configurable durations at a 22,050 Hz sample rate."
-      }
-    }
-  ]
-}
-</script>
-
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-body {
-    background-color: #080d1b;
-    color: #e6edf7;
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 50% -10%,rgba(102,162,255,.12),transparent 55%),radial-gradient(circle at 85% 35%,rgba(103,61,233,.06),transparent 45%),radial-gradient(circle at 15% 75%,rgba(45,212,191,.06),transparent 45%)}
+header{border-bottom:1px solid #1d2940;background:#080d1b;position:sticky;top:0;z-index:5}
+.header-inner{max-width:1150px;margin:auto;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:27px;font-weight:900;letter-spacing:-1px;text-decoration:none;white-space:nowrap;background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);background-clip:text;-webkit-background-clip:text;color:transparent}
+.brand-name{color:#fff;font-size:17px;font-weight:700;margin-left:8px}
+nav a{color:#e6edf7;text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover,footer a:hover{color:#66a2ff}
+.container{width:min(1150px,calc(100% - 32px));margin:28px auto;padding:24px 32px 36px;background:#101b30;border:1px solid #263a5c;border-radius:22px;position:relative;z-index:1}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;font-size:13px;color:#9aabc4}
+.breadcrumb a{color:#9aabc4;text-decoration:none}
+.breadcrumb a:hover{color:#66a2ff}
 
-/* Ambient Background Glow Layer (matching index.html) */
-.ambient-glow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
-        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
-}
-
-.background {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
-    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
-}
-
-@keyframes drift {
-    0%, 100% { transform: translateY(0px) translateX(0px); }
-    50% { transform: translateY(-18px) translateX(6px); }
-}
-
-.star {
-    position: absolute;
-    background: #ffffff;
-    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
-    border-radius: 50%;
-    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-
-/* Header matching exact layout */
-.site-header { 
-    border-bottom: 1px solid #1d2940; 
-    background: #080d1b; 
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-.header-inner { 
-    max-width: 1150px; 
-    margin: auto; 
-    padding: 24px 35px; 
-    display: flex; 
-    align-items: center; 
-    justify-content: space-between; 
-}
-.brand { 
-    font-size: 28px; 
-    font-weight: bold; 
-    color: #fff; 
-    text-decoration: none; 
-    letter-spacing: -0.5px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    white-space: nowrap;
-}
-.brand .brand-short {
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 900;
-    letter-spacing: -1px;
-    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent !important;
-}
-.brand .brand-o { color: #ff8c24 !important; }
-.brand .brand-t { color: #ffffff !important; }
-.brand .brand-c { color: #22c55e !important; }
-.brand .brand-name {
-    color: #ffffff !important;
-    font-size: clamp(14px, 2vw, 20px);
-    font-weight: 700;
-    letter-spacing: -0.35px;
-}
-@media(max-width:480px){
-    .brand .brand-name { display: none; }
-    .brand .brand-short { font-size: 27px; }
-}
-
-nav {
-    display: flex;
-    gap: 24px;
-}
-nav a { 
-    color: #e6edf7; 
-    text-decoration: none; 
-    font-size: 15px; 
-    font-weight: 600;
-    transition: 0.2s; 
-}
-nav a:hover { color: #66a2ff; }
-
-/* Main Container matching index.html exact dimensions */
-.container { 
-    max-width: 1150px; 
-    width: 100%; 
-    margin: 30px auto; 
-    padding: 16px 35px 35px 35px; 
-    background: #101b30; 
-    border: 1px solid #263a5c; 
-    border-radius: 24px; 
-    position: relative;
-    z-index: 2;
-}
-
-.privacy-badge {
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 16px auto;
-    align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-/* Tool Header */
-.tool-header {
-    text-align: center;
-    margin-bottom: 28px;
-}
-.tool-header h1 {
-    font-size: 38px;
-    font-weight: bold;
-    color: #fff;
-    margin: 0 0 15px;
-    letter-spacing: -0.5px;
-}
-.tool-header p {
-    color: #9aabc4;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 0;
-}
-
-/* Breadcrumb */
-.breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13.5px;
-    color: #9aabc4;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-.breadcrumb a {
-    color: #9aabc4;
-    text-decoration: none;
-    transition: color 0.15s;
-}
-.breadcrumb a:hover {
-    color: #66a2ff;
-}
-
-/* Drop Area / Generator Box */
-.drop-area { 
-    position: relative;
-    border: 2px dashed #304968; 
-    border-radius: 18px; 
-    padding: 35px 22px; 
-    text-align: center; 
-    background: #18253c; 
-    transition: 0.2s; 
-}
-.file-icon { font-size: 48px; margin-bottom: 12px; }
-.drop-area h2 { font-size: 22px; margin: 8px 0; color: #fff; }
-.drop-area p { color: #9aabc4; font-size: 15px; margin: 8px 0; }
-
-/* Config & Preview Panel */
-.options-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-bottom: 20px;
-}
-.option-group label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    color: #fff;
-    margin-bottom: 8px;
-    text-align: left;
-}
-.option-group select {
-    width: 100%;
-    padding: 12px 14px;
-    background: #0c162b;
-    border: 1px solid #304968;
-    border-radius: 12px;
-    color: #e2e8f0;
-    font-size: 14.5px;
-    outline: none;
-    cursor: pointer;
-}
-.option-group select:focus {
-    border-color: #66a2ff;
-}
-
-/* Audio Player Box */
-.audio-preview-box {
-    background: #0c162b;
-    border: 1px solid #2a3d5b;
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 20px;
-    text-align: left;
-}
-.audio-player {
-    width: 100%;
-    margin-top: 8px;
-    height: 40px;
-}
-.audio-specs {
-    font-size: 13.5px;
-    color: #9aabc4;
-    margin-top: 10px;
-    line-height: 1.6;
-}
-
-/* Uniform Standardized Button Style */
-.choose-btn { 
-    background: #2864eb; 
-    color: white; 
-    border: 1px solid #3978c9;
-    padding: 12px; 
-    border-radius: 12px; 
-    font-size: 14px; 
-    font-weight: bold; 
-    cursor: pointer; 
-    margin-top: 4px; 
-    transition: background 0.15s, transform 0.15s; 
-    width: 100%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-.choose-btn:hover { background: #3977ff; }
-.choose-btn:active { transform: scale(0.99); }
-
-.message { display: none; padding: 14px; border-radius: 12px; margin-top: 16px; font-size: 14px; line-height: 1.6; }
-.message.success { color: #86efac; background: rgba(20,83,45,0.18); border: 1px solid rgba(74,222,128,0.2); }
-
-/* Info and SEO Content Blocks */
-.info-block {
-    margin-top: 35px;
-    padding-top: 24px;
-    border-top: 1px solid #1d2940;
-}
-.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
-.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
-.info-block li { margin-bottom: 6px; }
-
-.related-tools {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 16px;
-}
-.related-link {
-    display: block;
-    padding: 18px;
-    background: #18253c;
-    border: 1px solid #304968;
-    border-radius: 14px;
-    color: #e6edf7;
-    text-decoration: none;
-    transition: 0.2s;
-}
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
-.related-link strong { font-size: 16px; color: #fff; }
-.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
-
-.faq-item { margin-bottom: 16px; }
-.faq-item:last-child { margin-bottom: 0; }
-.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
-.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
-
-/* Footer */
-footer {
-    border-top: 1px solid #1d2940;
-    text-align: center;
-    padding: 28px 20px;
-    color: #9aabc4;
-    font-size: 13px;
-    background: #080d1b;
-    position: relative;
-    z-index: 2;
-}
-footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
-
-@media(max-width: 920px) {
-    .options-grid, .related-tools { grid-template-columns: 1fr; }
-}
-
-@media(max-width: 750px) {
-    .container { margin: 15px; padding: 16px 20px 20px 20px; }
-    .header-inner { padding: 20px; }
-    .brand { font-size: 25px; }
-    .tool-header h1 { font-size: 26px; }
-}
-
-.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
-@media(max-width:750px){.brand-tagline{display:none}}
+.intro{text-align:center;margin-bottom:26px}
+.intro h1{font-size:clamp(26px,4vw,38px);margin-bottom:12px;color:#fff}
+.intro p{color:#9aabc4;font-size:16px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.card{background:#18253c;border:1px solid #304968;border-radius:17px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card h2{font-size:18px;color:#fff;margin-bottom:8px}
+.meta{font-size:14px;color:#9aabc4;line-height:1.6}
+audio{display:block;width:100%;max-width:100%;height:40px}
+.download{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;width:100%;padding:12px;border-radius:12px;background:#2864eb;color:#fff;border:1px solid #3978c9;font-weight:700;font-size:14px;min-height:44px}
+.download:hover{background:#3977ff}
+.download:focus-visible,.related a:focus-visible,nav a:focus-visible,.breadcrumb a:focus-visible,footer a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+.info{margin-top:32px;padding-top:24px;border-top:1px solid #1d2940}
+.info h2{font-size:22px;color:#fff;margin-bottom:14px}
+.info h3{font-size:17px;color:#fff;margin:20px 0 8px}
+.info p,.info ul{color:#9aabc4;font-size:14.5px;line-height:1.7;margin-bottom:12px}
+.info ul{padding-left:20px}
+.info li{margin-bottom:7px}
+.related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.related a{padding:17px;background:#18253c;border:1px solid #304968;border-radius:14px;color:#e6edf7;text-decoration:none;transition:border-color .15s ease}
+.related a:hover{border-color:#60a5fa}
+.related strong{color:#fff}
+.related span{display:block;color:#9aabc4;font-size:13px;margin-top:5px}
+footer{margin-top:auto;border-top:1px solid #1d2940;text-align:center;padding:25px 16px;color:#9aabc4;font-size:13px;background:#080d1b;position:relative;z-index:1}
+footer a{color:#9aabc4;text-decoration:none;margin:0 8px}
+@media(max-width:900px){.grid,.related{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.header-inner{padding:17px 18px}.brand{font-size:25px}.brand-name{display:none}.container{margin:12px auto;padding:17px 16px 24px;border-radius:17px}.grid,.related{grid-template-columns:1fr}.intro p{font-size:15px}.card{padding:17px}.info h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<div aria-hidden="true" class="ambient-glow"></div>
-<div aria-hidden="true" class="background" id="background"></div>
-
-<header class="site-header">
-    <div class="header-inner">
-        <a class="brand" href="../../index.html">
-            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
-            <span class="brand-name">Online Tool Collection</span>
-            <span class="brand-tagline">Tools for every task. All in one place.</span>
-        </a>
-        <nav>
-            <a href="../../index.html#category-boxes-section">Categories</a>
-        </nav>
-    </div>
+<div class="glow" aria-hidden="true"></div>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="../../index.html" aria-label="Online Tool Collection home">OTC<span class="brand-name">Online Tool Collection</span></a>
+    <nav aria-label="Main navigation"><a href="../../index.html#sample-files">Categories</a></nav>
+  </div>
 </header>
-
 <main class="container">
-    <div class="breadcrumb">
-        <a href="../../index.html">← Home</a>
-        <span>/</span>
-        <a href="../../index.html#sample-files">Sample Files</a>
-        <span>/</span>
-        <span>Sample WAV Audio</span>
+  <div class="breadcrumb"><a href="../../index.html">← Home</a><span>/</span><a href="../../index.html#sample-files">Sample Files</a><span>/</span><span aria-current="page">Sample WAV Audio</span></div>
+  <section class="intro">
+    <h1>Sample WAV Audio Files</h1>
+    <p>Download free uncompressed WAV test audio in different durations for audio players, converters, upload forms, development, and quality testing.</p>
+  </section>
+  <section class="grid" aria-label="Download WAV test samples">
+    <article class="card">
+      <div><h2>Short WAV Sample</h2><p class="meta">Duration: 10 seconds<br>Test tone: 440 Hz<br>WAV • PCM 16-bit • Stereo • 44.1 kHz<br>Approx. size: 1.7 MiB</p></div>
+      <audio controls preload="none"><source src="sample-small.wav" type="audio/wav">Your browser does not support WAV playback.</audio>
+      <a class="download" href="sample-small.wav" download>⬇ Download Short WAV</a>
+    </article>
+    <article class="card">
+      <div><h2>Medium WAV Sample</h2><p class="meta">Duration: 30 seconds<br>Test tone: 440 Hz<br>WAV • PCM 16-bit • Stereo • 44.1 kHz<br>Approx. size: 5.1 MiB</p></div>
+      <audio controls preload="none"><source src="sample-medium.wav" type="audio/wav">Your browser does not support WAV playback.</audio>
+      <a class="download" href="sample-medium.wav" download>⬇ Download Medium WAV</a>
+    </article>
+    <article class="card">
+      <div><h2>Long WAV Sample</h2><p class="meta">Duration: 60 seconds<br>Test tone: 440 Hz<br>WAV • PCM 16-bit • Stereo • 44.1 kHz<br>Approx. size: 10.1 MiB</p></div>
+      <audio controls preload="none"><source src="sample-large.wav" type="audio/wav">Your browser does not support WAV playback.</audio>
+      <a class="download" href="sample-large.wav" download>⬇ Download Long WAV</a>
+    </article>
+  </section>
+
+  <section class="info">
+    <h2>Free WAV Sample Files for Testing and Development</h2>
+    <p>Use these free sample WAV audio files for testing websites, software, media applications, and audio workflows. The collection includes short, medium, and long clips that you can preview in your browser or download directly. Try them with audio upload forms, browser players, media libraries, and converters without using your personal recordings.</p>
+    <p>Each sample contains a steady 440 Hz tone rather than music or speech. The uncompressed PCM format is useful for checking file loading, playback, seeking, downloads, and applications that handle larger files. The different durations also let you test progress bars and processing behavior.</p>
+    <h3>Common uses for WAV test audio</h3>
+    <ul>
+      <li>Testing WAV upload, download, and file validation features in websites or applications.</li>
+      <li>Checking audio players, playback controls, volume, seeking, and duration displays.</li>
+      <li>Trying WAV to MP3 conversion and other audio format workflows.</li>
+      <li>Testing larger uncompressed audio files in QA, regression tests, demos, and development.</li>
+      <li>Checking audio playback and download behavior on desktop and mobile browsers.</li>
+    </ul>
+    <h3>Choose the right WAV sample size</h3>
+    <p>Use the short file for quick playback and upload checks. The medium file helps test seeking and progress indicators. The long file can test sustained playback and processing of larger uncompressed audio. All three use the same encoding and audio settings.</p>
+    <h3>Uncompressed PCM WAV format</h3>
+    <p>These files store uncompressed PCM audio in a WAV container: 16-bit samples, two channels, and a 44.1 kHz sample rate. WAV files are larger than MP3 files, making them useful for testing upload size limits, progress indicators, and conversion workflows. Displayed sizes are approximate.</p>
+    <h3>Free downloads without registration</h3>
+    <p>These samples are free for testing and demonstration, with no registration. They are direct static downloads; this page does not ask you to upload recordings. Browser previews use native audio controls, with <code>preload="none"</code> so audio is fetched only when you press play. This keeps the initial page lightweight, particularly on mobile connections.</p>
+    <h3>How to use the sample WAV files</h3>
+    <p>Choose a duration, preview it, then download the WAV file. Open it in a media player or select it in the tool you are testing. These tones are for functionality checks, not music listening or professional sound evaluation.</p>
+  </section>
+
+  <section class="info">
+    <h2>Related Sample Files and Audio Tools</h2>
+    <div class="related">
+      <a href="sample-mp3.html"><strong>Sample MP3 Audio →</strong><span>Download compressed MP3 test audio.</span></a>
+      <a href="../audio-tools/audio-speed-changer.html"><strong>Audio Speed Changer →</strong><span>Test playback speed with audio files.</span></a>
+      <a href="../audio-tools/audio-volume-booster.html"><strong>Audio Volume Booster →</strong><span>Adjust audio volume in your browser.</span></a>
     </div>
+  </section>
 
-    <div class="privacy-badge">🔒 100% Browser-Based &bull; Instant Download</div>
-    
-    <div class="tool-header">
-        <h1>Sample WAV Audio Files</h1>
-        <p>Download free uncompressed WAV audio test files for audio converter testing, upload validation, media players, QA testing, and sound experiments.</p>
-    </div>
-
-    <div class="drop-area">
-        <div class="file-icon">&#127925;</div>
-        <h2>Configure WAV Audio Sample</h2>
-        <p>Select duration and specifications below, then preview or download instantly</p>
-
-        <div style="max-width: 650px; margin: 25px auto 0 auto; text-align: left;">
-            <div class="options-grid">
-                <div class="option-group">
-                    <label for="sampleDuration">Audio Duration</label>
-                    <select id="sampleDuration" aria-label="Audio Duration">
-                        <option value="1">1 Second (Small - Quick Test)</option>
-                        <option value="3" selected>3 Seconds (Medium Standard)</option>
-                        <option value="5">5 Seconds (Large Test)</option>
-                    </select>
-                </div>
-                <div class="option-group">
-                    <label for="sampleRateSelect">Sample Rate &amp; Encoding</label>
-                    <select id="sampleRateSelect" aria-label="Sample Rate & Encoding" disabled>
-                        <option value="22050">22,050 Hz (16-bit PCM Mono)</option>
-                    </select>
-                </div>
-            </div>
-
-            <label style="display: block; font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 8px;">Audio Preview &amp; Details</label>
-            <div class="audio-preview-box">
-                <audio class="audio-player" controls id="audioPlayer"></audio>
-                <div class="audio-specs" id="audioSpecs">Loading audio specifications...</div>
-            </div>
-
-            <button class="choose-btn" id="downloadBtn" type="button">&#11015;&#65039; Download WAV Audio File</button>
-        </div>
-    </div>
-
-    <div class="message success" id="successMessage">WAV audio file successfully generated and downloaded!</div>
-
-    <!-- Informational SEO Section -->
-    <div class="info-block">
-        <h2>Why Use Sample WAV Audio Files for Development and Testing?</h2>
-        <p>
-            Waveform Audio File Format (WAV) is the primary uncompressed audio standard used across professional sound engineering, media broadcasting, audio editing software, and web development. Whether you are building web-based audio players, testing speech recognition pipelines, verifying audio converter libraries, or configuring file upload forms, having immediate access to clean, reliable, and predictable test audio files is essential[cite: 13].
-        </p>
-        <p>
-            Searching online repositories for clean uncompressed audio clips can be time-consuming and prone to broken links or licensing restrictions. Our free sample WAV generator provides developers, QA engineers, and sound designers with instant access to properly formatted PCM audio test files across customizable duration tiers. Best of all, because all audio sample generation and binary encoding executes <strong>100% client-side</strong> in your browser memory using the Web Audio API, your testing workflows operate with absolute privacy and zero external server dependencies[cite: 13].
-        </p>
-
-        <h3>Key Benefits of Our Sample WAV Audio Generator</h3>
-        <ul>
-            <li><strong>Uncompressed PCM Quality:</strong> Every generated file conforms strictly to standard RIFF WAV specifications with 16-bit PCM encoding for pristine audio fidelity.</li>
-            <li><strong>Configurable Duration Tiers:</strong> Test quick unit validations with 1-second clips, standard interactions with 3-second files, or extended streaming performance with 5-second samples.</li>
-            <li><strong>Optimized File Sizes:</strong> Keep test execution lightweight with optimized mono track sample rates (22,050 Hz) ensuring rapid generation and minimal network overhead.</li>
-            <li><strong>100% Client-Side Processing:</strong> Instantaneous file compilation directly within your browser environment with zero server latency or waiting queues.</li>
-        </ul>
-
-        <h3>How to Use These Sample WAV Files in Your Workflow</h3>
-        <p>
-            <strong>1. Configure Duration:</strong> Select your desired audio length (1, 3, or 5 seconds) from the duration dropdown menu[cite: 13].<br>
-            <strong>2. Preview Instantly:</strong> Play back the synthesized tone directly in your browser using the built-in HTML5 audio player.<br>
-            <strong>3. Download &amp; Test:</strong> Click the download button to save the <code>.wav</code> file locally for use in your application test suites or media pipelines.
-        </p>
-    </div>
-
-    <!-- Related Sample Files & Tools -->
-    <div class="info-block">
-        <h2>Related Sample Files &amp; Tools</h2>
-        <div class="related-tools">
-            <a href="sample-mp3.html" class="related-link">
-                <strong>Sample MP3 Audio &rarr;</strong>
-                <span>Download compressed MP3 test files.</span>
-            </a>
-            <a href="sample-mov.html" class="related-link">
-                <strong>Sample MOV Videos &rarr;</strong>
-                <span>Download QuickTime MOV video clips.</span>
-            </a>
-            <a href="sample-jpg.html" class="related-link">
-                <strong>Sample JPG Images &rarr;</strong>
-                <span>Download test JPEG photos.</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- FAQ Section -->
-    <div class="info-block">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-item" style="margin-top: 14px;">
-            <h3>Are these test WAV audio files generated locally?</h3>
-            <p>Yes! All sample WAV audio files are generated client-side using browser audio APIs and downloaded directly without any server uploads[cite: 13].</p>
-        </div>
-        <div class="faq-item" style="margin-top: 14px;">
-            <h3>What audio formats and specifications are available?</h3>
-            <p>You can download uncompressed 16-bit PCM mono WAV audio samples with configurable durations at a 22,050 Hz sample rate[cite: 13].</p>
-        </div>
-    </div>
+  <section class="info">
+    <h2>Frequently Asked Questions</h2>
+    <h3>Are these sample WAV files free?</h3>
+    <p>Yes. The short, medium, and long WAV samples are free to download for testing and development.</p>
+    <h3>Are the WAV files compressed?</h3>
+    <p>No. These samples use uncompressed 16-bit PCM audio in a WAV container.</p>
+    <h3>What is inside each WAV sample?</h3>
+    <p>Each file contains a steady 440 Hz test tone. The audio format remains the same while the duration changes.</p>
+    <h3>Do I need to upload my own audio?</h3>
+    <p>No. These are direct sample downloads. No account or upload is required to preview or download them.</p>
+  </section>
 </main>
-
 <footer>
-    <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
-    <p style="margin-top:10px;">
-        <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms</a>
-    </p>
+  <p>© 2026 Online Tool Collection — Fast, secure browser-based tools.</p>
+  <p style="margin-top:10px"><a href="../../index.html">Home</a><a href="#">Privacy Policy</a><a href="#">Terms</a></p>
 </footer>
-
-<script>
-    // 1. Ambient Star Field (matching index.html)
-    const background = document.getElementById("background");
-    const starCount = window.innerWidth < 600 ? 90 : 185;
-    const starFrag = document.createDocumentFragment();
-
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        
-        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        
-        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
-        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
-        star.style.setProperty("--min-op", minOp);
-        star.style.setProperty("--max-op", maxOp);
-        
-        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
-        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
-        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
-        
-        star.style.left = Math.random() * 100 + "%";
-        star.style.top = Math.random() * 100 + "%";
-        
-        starFrag.appendChild(star);
-    }
-    background.appendChild(starFrag);
-
-    // 2. Original WAV Audio Generator & Preview Functionality[cite: 13]
-    const durationSelect = document.getElementById("sampleDuration");
-    const audioPlayer = document.getElementById("audioPlayer");
-    const audioSpecs = document.getElementById("audioSpecs");
-    const downloadBtn = document.getElementById("downloadBtn");
-    const successMessage = document.getElementById("successMessage");
-
-    const sampleRate = 22050;
-    const channels = 1;
-    const bitsPerSample = 16;
-
-    function generateWav(duration) {
-        const numSamples = Math.floor(sampleRate * duration);
-        const bytesPerSample = bitsPerSample / 8;
-        const dataSize = numSamples * channels * bytesPerSample;
-
-        const buffer = new ArrayBuffer(44 + dataSize);
-        const view = new DataView(buffer);
-
-        writeString(view, 0, "RIFF");
-        view.setUint32(4, 36 + dataSize, true);
-        writeString(view, 8, "WAVE");
-
-        writeString(view, 12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true); // PCM
-        view.setUint16(22, channels, true);
-        view.setUint32(24, sampleRate, true);
-        view.setUint32(28, sampleRate * channels * bytesPerSample, true);
-        view.setUint16(32, channels * bytesPerSample, true);
-        view.setUint16(34, bitsPerSample, true);
-
-        writeString(view, 36, "data");
-        view.setUint32(40, dataSize, true);
-
-        const frequency = 440;
-        const amplitude = 0.25;
-
-        for (let i = 0; i < numSamples; i++) {
-            const time = i / sampleRate;
-            let sample = Math.sin(2 * Math.PI * frequency * time);
-
-            const fadeSamples = Math.min(sampleRate * 0.05, numSamples / 2);
-            let fade = 1;
-            if (i < fadeSamples) {
-                fade = i / fadeSamples;
-            }
-            if (i > numSamples - fadeSamples) {
-                fade = (numSamples - i) / fadeSamples;
-            }
-
-            sample *= amplitude * fade;
-            const pcmValue = Math.max(-1, Math.min(1, sample));
-            const intValue = pcmValue < 0 ? pcmValue * 32768 : pcmValue * 32767;
-
-            view.setInt16(44 + i * 2, intValue, true);
-        }
-
-        return new Blob([buffer], { type: "audio/wav" });
-    }
-
-    function writeString(view, offset, text) {
-        for (let i = 0; i < text.length; i++) {
-            view.setUint8(offset + i, text.charCodeAt(i));
-        }
-    }
-
-    function formatFileSize(bytes) {
-        if (bytes < 1024) return bytes + " bytes";
-        return (bytes / 1024).toFixed(1) + " KB";
-    }
-
-    let currentBlob = null;
-    let currentUrl = null;
-
-    function updateAudioPreview() {
-        const duration = parseInt(durationSelect.value, 10);
-        if (currentUrl) URL.revokeObjectURL(currentUrl);
-
-        currentBlob = generateWav(duration);
-        currentUrl = URL.createObjectURL(currentBlob);
-
-        audioPlayer.src = currentUrl;
-        audioSpecs.innerHTML = `Duration: ${duration} second${duration > 1 ? 's' : ''} | Sample Rate: 22,050 Hz (Mono) | Bit Depth: 16-bit PCM<br>Format: audio/wav | <strong>Approx. Size: ${formatFileSize(currentBlob.size)}</strong>`;
-    }
-
-    durationSelect.addEventListener("change", updateAudioPreview);
-
-    downloadBtn.addEventListener("click", () => {
-        if (!currentBlob) return;
-        const duration = durationSelect.value;
-        const filename = `sample-${duration}s.wav`;
-        
-        const a = document.createElement("a");
-        a.href = currentUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        
-        successMessage.style.display = "block";
-        setTimeout(() => { successMessage.style.display = "none"; }, 4000);
-    });
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", updateAudioPreview);
-    } else {
-        updateAudioPreview();
-    }
-</script>
-
 </body>
 </html>
