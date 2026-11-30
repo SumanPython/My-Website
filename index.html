@@ -1542,34 +1542,41 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
     Online Tool Collection — Fast, secure document tools.
 </footer>
 <script>
-    // 1. Ambient Star Field (185 Stars)
-    const background = document.getElementById("background");
-    const starCount = window.innerWidth < 600 ? 90 : 185;
-    const starFrag = document.createDocumentFragment();
+   // Create a DocumentFragment to batch DOM insertions (Zero forced reflows)
+const starFrag = document.createDocumentFragment();
+const starCount = 120; // Adjust as needed
 
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        
-        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        
-        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
-        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
-        star.style.setProperty("--min-op", minOp);
-        star.style.setProperty("--max-op", maxOp);
-        
-        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
-        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
-        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
-        
-        star.style.left = Math.random() * 100 + "%";
-        star.style.top = Math.random() * 100 + "%";
-        
-        starFrag.appendChild(star);
-    }
-    background.appendChild(starFrag);
+for (let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    // Randomize properties using inline style strings in one go
+    const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+    const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+    const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+    const twinkleDur = (Math.random() * 2.5 + 1.2).toFixed(2);
+    const driftDur = (Math.random() * 4.0 + 2.5).toFixed(2);
+    const delay = (Math.random() * 3.0).toFixed(2);
+    const left = (Math.random() * 100).toFixed(2);
+    const top = (Math.random() * 100).toFixed(2);
+
+    star.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${left}%;
+        top: ${top}%;
+        --min-op: ${minOp};
+        --max-op: ${maxOp};
+        --twinkle-dur: ${twinkleDur}s;
+        --drift-dur: ${driftDur}s;
+        --delay: ${delay}s;
+    `;
+
+    starFrag.appendChild(star);
+}
+
+// Single DOM append operation — eliminates layout thrashing
+background.appendChild(starFrag);
 
     // 2. Toast Notification for Planned Cards
     const toast = document.getElementById("toastNotification");
