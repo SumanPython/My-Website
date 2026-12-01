@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+
+<title>Sample JSON Files — Download Test Data | OnlineToolCollection Utilities</title>
+<meta name="description" content="Download free sample JSON payloads in small, medium, and large sizes. Use JSON test data for API testing, validators, formatters, application development, and QA testing. 100% free and secure browser-based tool.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/sample-files/sample-json.html" />
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Sample JSON Files — Download Test Data | Online Tool Collection">
+<meta property="og:description" content="Download free JSON sample data instantly in your browser for API testing, validation, and QA testing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/sample-files/sample-json.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these JSON sample payloads generated locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! All sample JSON test files are generated 100% client-side inside your browser memory with zero server uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What dataset sizes are available for testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can download Small (5 records), Medium (25 records), and Large (100 records) JSON test datasets for API and QA experiments."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Ambient Background Glow Layer (matching index.html) */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header matching exact layout */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+nav a { 
+    color: #e6edf7; 
+    text-decoration: none; 
+    font-size: 15px; 
+    font-weight: 600;
+    transition: 0.2s; 
+}
+nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Tool Header */
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+/* Sample Grid */
+.samples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+/* Sample Card */
+.sample-card {
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.sample-card:hover {
+    border-color: #fbbf24;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* JSON Preview Box */
+.preview-box {
+    background: #0c162b;
+    border: 1px solid #2a3d5b;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    height: 130px;
+    overflow: auto;
+}
+.preview-box pre {
+    color: #93c5fd;
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: Consolas, Monaco, monospace;
+    margin: 0;
+}
+
+.sample-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.sample-description {
+    color: #9aabc4;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.sample-meta {
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+.size-small { color: #38bdf8; font-weight: 600; }
+.size-medium { color: #818cf8; font-weight: 600; }
+.size-large { color: #34d399; font-weight: 600; }
+
+/* Download Button */
+.download-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    background: #2864eb;
+    color: white;
+    border: 1px solid #3978c9;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.15s;
+}
+.download-btn:hover {
+    background: #3977ff;
+}
+.download-btn:active {
+    transform: scale(0.99);
+}
+
+/* Info and SEO Content Blocks */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media(max-width: 920px) {
+    .samples-grid, .related-tools { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .brand { font-size: 25px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
+@media(max-width:750px){.brand-tagline{display:none}}
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav>
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#sample-files">Sample Files</a>
+        <span>/</span>
+        <span>Sample JSON Files</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Sample JSON Files</h1>
+        <p>Download free sample JSON payloads in small, medium, and large sizes. Use JSON test data for API testing, validators, formatters, application development, and QA testing.</p>
+    </div>
+
+    <div class="samples-grid">
+        <!-- Small JSON -->
+        <div class="sample-card">
+            <div>
+                <div class="sample-title">Small Test JSON</div>
+                <div class="sample-description">
+                    Lightweight JSON sample data for quick testing, basic validation, formatting, and simple API requests.
+                </div>
+                <div class="preview-box">
+                    <pre id="smallPreview"></pre>
+                </div>
+                <div class="sample-meta">
+                    Dataset: 5 records<br>
+                    Format: JSON<br>
+                    <span class="size-small" id="smallSize">Approx. Size: Calculating...</span>
+                </div>
+            </div>
+            <button type="button" class="download-btn" onclick="downloadJSON('small')">&#11015; Download Small JSON</button>
+        </div>
+
+        <!-- Medium JSON -->
+        <div class="sample-card">
+            <div>
+                <div class="sample-title">Medium Test JSON</div>
+                <div class="sample-description">
+                    Medium-sized JSON dataset for API response testing, data parsing, and application integration.
+                </div>
+                <div class="preview-box">
+                    <pre id="mediumPreview"></pre>
+                </div>
+                <div class="sample-meta">
+                    Dataset: 25 records<br>
+                    Format: JSON<br>
+                    <span class="size-medium" id="mediumSize">Approx. Size: Calculating...</span>
+                </div>
+            </div>
+            <button type="button" class="download-btn" onclick="downloadJSON('medium')">&#11015; Download Medium JSON</button>
+        </div>
+
+        <!-- Large JSON -->
+        <div class="sample-card">
+            <div>
+                <div class="sample-title">Large Test JSON</div>
+                <div class="sample-description">
+                    Larger JSON dataset for bulk processing, performance testing, and large data parsing experiments.
+                </div>
+                <div class="preview-box">
+                    <pre id="largePreview"></pre>
+                </div>
+                <div class="sample-meta">
+                    Dataset: 100 records<br>
+                    Format: JSON<br>
+                    <span class="size-large" id="largeSize">Approx. Size: Calculating...</span>
+                </div>
+            </div>
+            <button type="button" class="download-btn" onclick="downloadJSON('large')">&#11015; Download Large JSON</button>
+        </div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use Sample JSON Files for Development and Testing?</h2>
+        <p>
+            JavaScript Object Notation (JSON) has become the de facto standard format for data exchange across modern web applications, RESTful APIs, configuration files, and microservices architectures. Whether you are developing frontend client interfaces, building backend API endpoints, or testing data ingestion pipelines, having clean, structured, and predictable test datasets is critical to ensuring robust software behavior.
+        </p>
+        <p>
+            Creating mock payloads manually can be tedious and prone to syntax errors. Our free sample JSON repository provides developers, QA testers, and data engineers with instant access to lightweight, properly formatted test files across multiple volume tiers. Best of all, because all data structures are generated dynamically right inside your browser memory, your testing workflows operate with absolute privacy and zero external server dependencies.
+        </p>
+
+        <h3>Key Benefits of Our Sample JSON Test Datasets</h3>
+        <ul>
+            <li><strong>Standardized Schema Design:</strong> Each JSON payload features realistic entity attributes including IDs, names, corporate emails, job roles, departments, active status flags, and numerical metrics.</li>
+            <li><strong>Flexible Volume Tiers:</strong> Choose between Small (5 records for rapid unit tests), Medium (25 records for UI component rendering), and Large (100 records for pagination and performance benchmarking).</li>
+            <li><strong>Guaranteed Syntax Compliance:</strong> Every downloaded file adheres strictly to RFC standards, ensuring seamless compatibility with JSON validators, parsers, and API mock servers.</li>
+            <li><strong>100% Client-Side Generation:</strong> Instant file compilation directly in your browser with zero server latency or waiting queues.</li>
+        </ul>
+
+        <h3>How to Use These Sample JSON Files in Your Workflow</h3>
+        <p>
+            <strong>1. Select Your Dataset Size:</strong> Evaluate whether your testing scenario requires a lightweight 5-record sample or a comprehensive 100-record batch.<br>
+            <strong>2. Inspect the Live Preview:</strong> Review the structure and formatting directly within the card preview boxes before downloading.<br>
+            <strong>3. Download &amp; Integrate:</strong> Click the download button to save the <code>.json</code> file locally for use in your application code, Postman collections, or testing suites.
+        </p>
+    </div>
+
+    <!-- Related Tools Section -->
+    <div class="info-block">
+        <h2>Related Sample Files &amp; Tools</h2>
+        <div class="related-tools">
+            <a href="sample-csv.html" class="related-link">
+                <strong>Sample CSV Files &rarr;</strong>
+                <span>Download structured tabular test data.</span>
+            </a>
+            <a href="sample-txt.html" class="related-link">
+                <strong>Sample Text Files &rarr;</strong>
+                <span>Download plain text sample documents.</span>
+            </a>
+            <a href="../developer-tools/json-formatter.html" class="related-link">
+                <strong>JSON Formatter &amp; Validator &rarr;</strong>
+                <span>Beautify and validate your JSON data.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are these JSON sample payloads generated locally?</h3>
+            <p>Yes! All sample JSON test files are generated 100% client-side inside your browser memory with zero server uploads.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>What dataset sizes are available for testing?</h3>
+            <p>You can download Small (5 records), Medium (25 records), and Large (100 records) JSON test datasets for API and QA experiments.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original JSON Generator & Preview Functionality
+    "use strict";
+
+    const baseRecords = [
+        { id: 1, name: "Alex Johnson", email: "alex.johnson@example.com", role: "Developer", department: "Engineering", active: true, age: 28 },
+        { id: 2, name: "Sarah Williams", email: "sarah.williams@example.com", role: "Designer", department: "Product", active: true, age: 32 },
+        { id: 3, name: "Michael Brown", email: "michael.brown@example.com", role: "Tester", department: "Quality Assurance", active: false, age: 25 },
+        { id: 4, name: "Emily Davis", email: "emily.davis@example.com", role: "Manager", department: "Operations", active: true, age: 35 },
+        { id: 5, name: "David Wilson", email: "david.wilson@example.com", role: "Analyst", department: "Data", active: true, age: 30 },
+        { id: 6, name: "Jessica Miller", email: "jessica.miller@example.com", role: "Developer", department: "Engineering", active: true, age: 27 },
+        { id: 7, name: "Daniel Taylor", email: "daniel.taylor@example.com", role: "Support", department: "Customer Support", active: false, age: 29 },
+        { id: 8, name: "Olivia Martinez", email: "olivia.martinez@example.com", role: "Designer", department: "Product", active: true, age: 26 },
+        { id: 9, name: "James Anderson", email: "james.anderson@example.com", role: "Developer", department: "Engineering", active: true, age: 31 },
+        { id: 10, name: "Sophia Garcia", email: "sophia.garcia@example.com", role: "Analyst", department: "Finance", active: false, age: 33 }
+    ];
+
+    const firstNames = ["Emma", "Noah", "Liam", "Ava", "Mason", "Isabella", "Lucas", "Mia", "Ethan", "Charlotte", "Amelia", "Oliver", "Sophia", "Benjamin", "Elijah", "Harper", "Henry", "Evelyn", "James", "Grace"];
+    const lastNames = ["Smith", "Johnson", "Brown", "Taylor", "Anderson", "Thomas", "Jackson", "White", "Harris", "Martin", "Thompson", "Garcia", "Moore", "Clark", "Lewis", "Walker", "Hall", "Young", "King", "Wright"];
+    const roles = ["Developer", "Designer", "Tester", "Analyst", "Manager", "Support", "Administrator"];
+    const departments = ["Engineering", "Product", "Quality Assurance", "Operations", "Data", "Finance", "Customer Support", "Marketing"];
+
+    function generateRecords(totalRecords) {
+        const records = [];
+        for (let i = 0; i < totalRecords; i++) {
+            if (i < baseRecords.length) {
+                records.push(baseRecords[i]);
+                continue;
+            }
+            const firstName = firstNames[i % firstNames.length];
+            const lastName = lastNames[(i * 3) % lastNames.length];
+            records.push({
+                id: i + 1,
+                name: firstName + " " + lastName,
+                email: firstName.toLowerCase() + "." + lastName.toLowerCase() + (i + 1) + "@example.com",
+                role: roles[i % roles.length],
+                department: departments[i % departments.length],
+                active: i % 4 !== 0,
+                age: 22 + (i % 25)
+            });
+        }
+        return records;
+    }
+
+    const datasets = {
+        small: { count: 5, filename: "sample-small.json", previewElement: "smallPreview", sizeElement: "smallSize" },
+        medium: { count: 25, filename: "sample-medium.json", previewElement: "mediumPreview", sizeElement: "mediumSize" },
+        large: { count: 100, filename: "sample-large.json", previewElement: "largePreview", sizeElement: "largeSize" }
+    };
+
+    function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " bytes";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function buildJSONData(size) {
+        const config = datasets[size];
+        if (!config) return null;
+        return generateRecords(config.count);
+    }
+
+    function updatePreviews() {
+        Object.keys(datasets).forEach(size => {
+            const config = datasets[size];
+            const data = buildJSONData(size);
+            const jsonString = JSON.stringify(data, null, 2);
+
+            const previewElement = document.getElementById(config.previewElement);
+            const sizeElement = document.getElementById(config.sizeElement);
+
+            if (previewElement) {
+                const previewLength = 700;
+                previewElement.textContent = jsonString.length > previewLength
+                    ? jsonString.substring(0, previewLength) + "\n..."
+                    : jsonString;
+            }
+
+            if (sizeElement) {
+                const blob = new Blob([jsonString], { type: "application/json" });
+                sizeElement.textContent = "Approx. Size: ~" + formatBytes(blob.size);
+            }
+        });
+    }
+
+    function downloadJSON(size) {
+        const config = datasets[size];
+        if (!config) {
+            alert("Invalid JSON dataset selected.");
+            return;
+        }
+
+        const data = buildJSONData(size);
+        const jsonString = JSON.stringify(data, null, 2);
+        const blob = new Blob([jsonString], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = config.filename;
+        link.style.display = "none";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 1000);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        updatePreviews();
+    });
+</script>
+
+</body>
+</html>
+```[cite: 11]

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>PDF to Text Converter Online — Free &amp; Private | OnlineToolCollection</title>
+<meta name="description" content="Extract raw text from PDF documents instantly in your browser. Copy text to clipboard or download as a .txt file. 100% client-side—your files never leave your device.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/pdf-tools/pdf-to-text.html" />
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="PDF to Text Converter Online — Free &amp; Private | Online Tool Collection">
+<meta property="og:description" content="Extract clean, selectable text from any PDF document in seconds. Copy directly to your clipboard or save as a .txt file.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/pdf-tools/pdf-text.html">
+
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: #080d1b; color: #e6edf7; font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
+
+.site-header { border-bottom: 1px solid #1d2940; background: #080d1b; position: sticky; top: 0; z-index: 100; }
+.header-inner { max-width: 1150px; margin: auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-size: 26px; font-weight: bold; color: #fff; text-decoration: none; letter-spacing: -0.5px; }
+.brand span { color: #66a2ff; }
+/* OTC brand update: logo/header only */
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand .brand-short{
+    font-size:clamp(22px,3vw,30px);
+    font-weight:900;
+    letter-spacing:-1px;
+    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent!important;
+}
+.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
+.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
+.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
+
+.brand .brand-name{
+    color:#ffffff!important;
+    font-size:clamp(14px,2vw,20px);
+    font-weight:700;
+    letter-spacing:-0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name{display:none}
+    .brand .brand-short{font-size:27px}
+}
+
+
+nav { display: flex; gap: 24px; }
+nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.2s; }
+nav a:hover { color: #60a5fa; }
+
+.container { max-width: 1150px; margin: 24px auto; padding: 24px; background: #101b30; border: 1px solid #263a5c; border-radius: 20px; }
+h1 { text-align: center; font-size: 32px; margin: 10px 0; color: #fff; }
+.subtitle { text-align: center; color: #9aabc4; font-size: 16px; line-height: 1.6; margin-bottom: 28px; }
+
+.badge { 
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12); 
+    color: #34d399; 
+    border: 1px solid rgba(52, 211, 153, 0.3); 
+    padding: 6px 14px; 
+    border-radius: 999px; 
+    font-size: 13px; 
+    font-weight: 600; 
+}
+
+.drop-area { position: relative; border: 2px dashed #3978c9; border-radius: 16px; padding: 40px 16px; text-align: center; background: #0c162b; transition: .2s; cursor: pointer; }
+.drop-area:hover, .drop-area.dragging { background: #142342; border-color: #66a2ff; }
+.drop-area h2 { font-size: 22px; margin: 8px 0; color: #fff; }
+.drop-area p { color: #98a9c1; font-size: 15px; margin: 8px 0; }
+.choose-btn { background: #2864eb; color: white; border: none; padding: 14px 28px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 12px; width: 100%; max-width: 280px; min-height: 48px; }
+.choose-btn:hover { background: #3977ff; }
+
+#fileInput { display: none; }
+
+.file-card { display: none; align-items: center; justify-content: space-between; gap: 12px; background: #18253c; border: 1px solid #304968; border-radius: 14px; padding: 16px; margin-bottom: 20px; }
+.file-info { display: flex; align-items: center; gap: 12px; overflow: hidden; width: 100%; }
+.file-symbol { font-size: 32px; flex-shrink: 0; }
+.file-name { font-size: 16px; font-weight: bold; overflow-wrap: anywhere; color: #fff; }
+.file-size { color: #94a6bf; margin-top: 4px; font-size: 13.5px; }
+.remove-btn { background: rgba(255, 104, 104, 0.15); border: 1px solid rgba(255, 104, 104, 0.3); color: #ff6868; font-size: 14px; font-weight: bold; padding: 8px 16px; border-radius: 8px; cursor: pointer; min-height: 40px; flex-shrink: 0; z-index: 20; position: relative; }
+.remove-btn:hover { background: rgba(255, 104, 104, 0.3); color: #ff9b9b; }
+
+.controls { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 12px 0; gap: 16px; flex-wrap: wrap; }
+.options { display: flex; align-items: center; gap: 12px; font-size: 14.5px; color: #9aabc4; }
+.options input[type="checkbox"] { accent-color: #2864eb; width: 16px; height: 16px; cursor: pointer; }
+
+.btn-group { display: flex; gap: 10px; width: 100%; }
+button.tool-btn { background: #2864eb; color: white; border: none; padding: 14px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 15px; min-height: 46px; flex: 1; text-align: center; display: inline-flex; align-items: center; justify-content: center; }
+button.tool-btn:hover:not(:disabled) { background: #3977ff; }
+button.tool-btn.secondary { background: #18253c; border: 1px solid #304968; color: #dce6f4; }
+button.tool-btn.secondary:hover:not(:disabled) { background: #2864eb; color: white; border-color: #3977ff; }
+button.tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+textarea { width: 100%; min-height: 280px; background: #080d1b; color: #e6edf7; border: 1px solid #304968; border-radius: 12px; padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; resize: vertical; outline: none; }
+textarea:focus { border-color: #2864eb; }
+
+.status { font-size: 14px; color: #60a5fa; margin-bottom: 12px; min-height: 1.2em; font-weight: 500; }
+
+.card-section { background: #101b30; border: 1px solid #263a5c; border-radius: 20px; padding: 24px; margin-bottom: 24px; }
+.card-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+
+.related-tools { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+.related-link { display: block; padding: 18px; background: #0c162b; border: 1px solid #263a5c; border-radius: 12px; color: #e6edf7; text-decoration: none; transition: 0.2s; }
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+.info-section { max-width: 1150px; margin: 24px auto; padding: 24px; background: #101b30; border: 1px solid #263a5c; border-radius: 20px; }
+.info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-section h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-section p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-section li { margin-bottom: 6px; }
+
+@media(min-width: 640px) {
+    .container, .card-section, .info-section { margin: 35px auto; padding: 32px; }
+    .header-inner { padding: 20px 24px; }
+    .brand { font-size: 26px; }
+    h1 { font-size: 36px; }
+    .btn-group { width: auto; }
+    .btn-group button { flex: unset; min-width: 140px; }
+    .related-tools { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    textarea { min-height: 320px; }
+}
+
+/* OTC brand tagline: header-only styling */
+.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
+@media(max-width:750px){.brand-tagline{display:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+<div class="badge">🔒 100% Private &bull; Runs Locally in Your Browser</div>
+<h1>PDF to Text Converter Online</h1>
+<div class="subtitle">
+Extract clean, selectable text from any PDF document in seconds.<br>
+Copy directly to your clipboard or save as a plain <code>.txt</code> file.
+</div>
+
+<div class="drop-area" id="dropArea">
+    <div style="font-size:48px;margin-bottom:12px">📄</div>
+    <h2>Drop your PDF file here</h2>
+    <p>or tap below to browse your files</p>
+    <button class="choose-btn" type="button" id="chooseBtn">Choose PDF File</button>
+</div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf">
+
+<div class="file-card" id="fileCard">
+    <div class="file-info">
+        <div class="file-symbol">📘</div>
+        <div>
+            <div class="file-name" id="fileName"></div>
+            <div class="file-size" id="fileSize"></div>
+        </div>
+    </div>
+    <button class="remove-btn" id="removeBtn" title="Remove file">Remove</button>
+</div>
+
+<div class="controls">
+    <div class="options">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="pageHeaders" checked /> Include page separators
+        </label>
+        <span id="wordCount">0 words &bull; 0 chars</span>
+    </div>
+    <div class="btn-group">
+        <button id="copyBtn" class="tool-btn secondary" disabled>Copy Text</button>
+        <button id="downloadBtn" class="tool-btn" disabled>Download .TXT</button>
+    </div>
+</div>
+
+<div id="status" class="status"></div>
+<textarea id="output" placeholder="Extracted text will appear here..." readonly></textarea>
+
+</main>
+
+<!-- Informational SEO Section (350+ words) -->
+<section class="info-section">
+    <h2>Why Extract Text From PDF Files Online?</h2>
+    <p>
+        PDF documents are wonderful for maintaining strict design layouts and ensuring that fonts, tables, and vector graphics render identically across different devices and operating systems. However, extracting paragraphs, data tables, or reference notes out of a locked PDF can quickly become tedious if you are forced to retype text manually. Whether you are compiling research notes, drafting reports, or repurposing content for presentations, an efficient PDF to Text converter saves invaluable time.
+    </p>
+    <p>
+        Our free online PDF text extraction tool parses digital documents instantly, stripping away restrictive formatting while preserving clean, selectable plain text. Best of all, because the entire process executes <strong>100% client-side</strong> right inside your browser memory using advanced JavaScript parsing libraries, your confidential paperwork and personal documents never get uploaded to external servers.
+    </p>
+
+    <h3>Key Benefits of Our PDF Text Extraction Tool</h3>
+    <ul>
+        <li><strong>Absolute Privacy &amp; Data Security:</strong> Your files remain safely inside your device's browser sandbox, ensuring zero risk of interception or cloud storage leaks.</li>
+        <li><strong>Instant Page-by-Page Parsing:</strong> Quickly extract raw text from multi-page documents with options to toggle page separator headers on or off.</li>
+        <li><strong>One-Click Actions:</strong> Instantly copy extracted text directly to your clipboard or download it as a clean, universal <code>.txt</code> file.</li>
+        <li><strong>Mobile-First Usability:</strong> Fully responsive interface optimized with touch-friendly buttons for smooth operation on smartphones and tablets.</li>
+    </ul>
+
+    <h3>How to Convert PDF to Text in Seconds</h3>
+    <p>
+        <strong>1. Upload Your PDF:</strong> Drag and drop your target document into the designated drop area or tap the choose button to select a file from your phone or computer.<br>
+        <strong>2. Review &amp; Customize:</strong> Watch real-time word and character counts populate as text is parsed locally. Toggle page headers if you need structured separation.<br>
+        <strong>3. Copy or Download:</strong> Use the copy button for immediate pasting into your text editor, or download the output as a standard text file instantly.
+    </p>
+</section>
+
+<div style="max-width:1150px; margin:0 auto; padding: 0 24px;">
+    <section class="card-section">
+      <h2>Related PDF Utilities</h2>
+      <div class="related-tools">
+        <a href="ocr-text-extraction.html" class="related-link">
+          <strong>OCR Text Extraction &rarr;</strong>
+          <span>Extract text from scanned PDFs and images.</span>
+        </a>
+        <a href="extract-images.html" class="related-link">
+          <strong>Extract Images from PDF &rarr;</strong>
+          <span>Pull embedded photos and graphics as a ZIP.</span>
+        </a>
+        <a href="split.html" class="related-link">
+          <strong>Split PDF &rarr;</strong>
+          <span>Divide documents into separate page files.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Is it safe to extract text from confidential PDFs here?</h3>
+        <p>Yes. All processing happens locally inside your device's browser memory using Mozilla's PDF.js engine. Your documents are never transmitted over the internet.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why did my PDF return blank text?</h3>
+        <p>If a PDF was created by scanning physical paper or saving screenshots, it contains flat images rather than selectable text. Use our OCR Text Extraction tool for scanned files.</p>
+      </div>
+    </section>
+</div>
+
+<footer style="border-top:1px solid #1d2940;text-align:center;padding:24px 16px;color:#94a3b8;font-size:13px;background:#080d1b;margin-top:40px;">
+    Online Tool Collection — Fast, secure document tools.
+</footer>
+
+<!-- Load proper PDF.js and Worker Libraries from cdnjs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+    // Initialize PDF.js worker source properly
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const dropArea = document.getElementById('dropArea');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const fileInput = document.getElementById('fileInput');
+    const fileCard = document.getElementById('fileCard');
+    const output = document.getElementById('output');
+    const statusEl = document.getElementById('status');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const pageHeadersCheckbox = document.getElementById('pageHeaders');
+    const wordCountEl = document.getElementById('wordCount');
+
+    let currentFileName = 'extracted-text.txt';
+    let extractedPages = [];
+
+    function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' Bytes';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    dropArea.addEventListener('click', function() {
+        fileInput.value = '';
+        fileInput.click();
+    });
+
+    chooseBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        fileInput.value = '';
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', function(e) {
+        const files = e.target.files;
+        if (files && files.length > 0) {
+            handleFile(files.item(0));
+        }
+    });
+
+    ['dragenter', 'dragover'].forEach(function(eventName) {
+        dropArea.addEventListener(eventName, function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropArea.classList.add('dragging');
+        });
+    });
+
+    ['dragleave', 'dragend'].forEach(function(eventName) {
+        dropArea.addEventListener(eventName, function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropArea.classList.remove('dragging');
+        });
+    });
+
+    dropArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropArea.classList.remove('dragging');
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+            handleFile(files.item(0));
+        }
+    });
+
+    document.getElementById('removeBtn').addEventListener('click', function() {
+        fileInput.value = '';
+        fileCard.style.display = 'none';
+        dropArea.style.display = 'block';
+        output.value = '';
+        statusEl.textContent = '';
+        wordCountEl.textContent = '0 words • 0 chars';
+        copyBtn.disabled = true;
+        downloadBtn.disabled = true;
+        extractedPages = [];
+    });
+
+    pageHeadersCheckbox.addEventListener('change', renderOutput);
+
+    async function handleFile(file) {
+        if (!file) return;
+        if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+            statusEl.textContent = 'Please select a valid PDF file.';
+            return;
+        }
+        currentFileName = file.name.replace(/\.pdf$/i, '') + '.txt';
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('fileSize').textContent = formatBytes(file.size);
+        fileCard.style.display = 'flex';
+        dropArea.style.display = 'none';
+        extractedPages = [];
+        output.value = '';
+        copyBtn.disabled = true;
+        downloadBtn.disabled = true;
+        statusEl.textContent = 'Loading PDF...';
+
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+            const pdf = await loadingTask.promise;
+            const totalPages = pdf.numPages;
+
+            for (let i = 1; i <= totalPages; i++) {
+                statusEl.textContent = 'Extracting page ' + i + ' of ' + totalPages + '...';
+                const page = await pdf.getPage(i);
+                const textContent = await page.getTextContent();
+                let lastY = null;
+                let pageText = '';
+                for (const item of textContent.items) {
+                    const currentY = Array.isArray(item.transform) ? item.transform[5] : null;
+                    if (lastY !== null && currentY !== null && Math.abs(currentY - lastY) > 5) {
+                        pageText += '\n';
+                    } else if (pageText.length > 0 && !pageText.endsWith(' ') && !pageText.endsWith('\n')) {
+                        pageText += ' ';
+                    }
+                    pageText += item.str;
+                    if (currentY !== null) lastY = currentY;
+                }
+                extractedPages.push({ pageNum: i, text: pageText.trim() });
+            }
+            renderOutput();
+            statusEl.textContent = 'Done! Extracted text from ' + totalPages + ' page' + (totalPages > 1 ? 's' : '') + '.';
+        } catch (err) {
+            console.error(err);
+            statusEl.textContent = 'Error reading PDF: ' + (err.message || 'The file may be encrypted or corrupted.');
+        }
+    }
+
+    function renderOutput() {
+        if (!extractedPages.length) return;
+        const includeHeaders = pageHeadersCheckbox.checked;
+        const fullText = extractedPages
+            .map(function(p) {
+                return includeHeaders ? '--- Page ' + p.pageNum + ' ---\n' + p.text : p.text;
+            })
+            .join('\n\n');
+        output.value = fullText;
+        const words = fullText.trim() ? fullText.trim().split(/\s+/).length : 0;
+        wordCountEl.textContent = words.toLocaleString() + ' words • ' + fullText.length.toLocaleString() + ' chars';
+        copyBtn.disabled = false;
+        downloadBtn.disabled = false;
+    }
+
+    copyBtn.addEventListener('click', async function() {
+        await navigator.clipboard.writeText(output.value);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function() { copyBtn.textContent = orig; }, 1500);
+    });
+
+    downloadBtn.addEventListener('click', function() {
+        const blob = new Blob([output.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = currentFileName;
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Online Tool Collection sample text file.
+Use this file to test text upload, encoding, parsing, and conversion tools.
+Line 3: sample content.

@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Online Tool Collection — Fast, Private Browser-Based Utilities &amp; Converters</title>
+
+<meta content="Free online utility platform featuring professional PDF tools, audio &amp; video tools, WebP image converters, Base64 &amp; JWT decoders, and sample test file downloads. 100% private, client-side processing with zero server uploads." name="description"/>
+<link rel="canonical" href="https://onlinetoolcollection.com/" />
+<!-- Open Graph SEO Meta Tags -->
+<meta content="Online Tool Collection — Fast, Private Browser-Based Utilities &amp; Converters" property="og:title"/>
+<meta content="Free online utility platform featuring professional PDF tools, audio &amp; video tools, image converters, and sample test file downloads." property="og:description"/>
+<meta content="website" property="og:type"/>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+.site-header{border-bottom:1px solid #1d2940;background:#080d1b;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1150px;margin:auto;padding:24px 35px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:28px;font-weight:bold;color:#fff;text-decoration:none;letter-spacing:-0.5px}
+.brand span{color:#66a2ff}
+/* OTC brand update: logo/header only */
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand .brand-short{
+    font-size:clamp(22px,3vw,30px);
+    font-weight:900;
+    letter-spacing:-1px;
+    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent!important;
+}
+.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
+.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
+.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
+
+.brand .brand-name{
+    color:#ffffff!important;
+    font-size:clamp(14px,2vw,20px);
+    font-weight:700;
+    letter-spacing:-0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name{display:none}
+    .brand .brand-short{font-size:27px}
+}
+
+
+.container{max-width:1150px;margin:30px auto;padding:16px 35px 35px 35px;background:#101b30;border:1px solid #263a5c;border-radius:24px;position:relative;z-index:2}
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Green side-by-side scrolling announcement banner */
+.welcome-banner-wrap {
+    width: 100%;
+    background: #0d1729;
+    border-bottom: 1px solid #263a5c;
+    padding: 7px 0;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    color: #34d399;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.banner-scroll-track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    will-change: transform;
+    animation: banner-scroll 36s linear infinite;
+}
+.banner-scroll-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 4rem;
+    padding-right: 4rem;
+}
+.banner-scroll-group span { color: #34d399; white-space: nowrap; }
+.welcome-banner-wrap strong { color: #4ade80; font-weight: 700; }
+@keyframes banner-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.welcome-banner-wrap:hover .banner-scroll-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .banner-scroll-track { animation: none; } }
+@media(max-width:480px){ .welcome-banner-wrap { padding: 6px 0; font-size: 12px; } .banner-scroll-group { gap: 2rem; padding-right: 2rem; } .banner-scroll-track { animation-duration: 30s; } }
+
+.hero {
+    text-align: center;
+    margin-bottom: 22px;
+}
+.hero h1 {
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: -0.5px;
+    margin: 0 0 15px;
+    color: #fff;
+}
+
+/* Enhanced High-Contrast Search Bar + Clear Button + Keyboard Dropdown */
+.search-wrap {
+    max-width: 580px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 30;
+}
+.search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 76px 10px 44px;
+    border-radius: 14px;
+    border: 1.5px solid #3978c9;
+    background: #0c162b;
+    color: #e6edf7;
+    font-size: 15px;
+    outline: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-input::placeholder { color: #788ca8; }
+.search-input:focus {
+    border-color: #66a2ff;
+    box-shadow: 0 0 0 4px rgba(102, 162, 255, 0.22), 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+.search-input::-webkit-search-cancel-button { display: none; }
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 24px;
+    transform: translateY(-50%);
+    color: #9aabc4;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.search-kbd-hint {
+    position: absolute;
+    right: 14px;
+    top: 24px;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #9aabc4;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 6px;
+    padding: 2px 7px;
+    pointer-events: none;
+}
+
+.search-clear-btn {
+    display: none;
+    position: absolute;
+    right: 12px;
+    top: 24px;
+    transform: translateY(-50%);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #dce6f4;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 6px;
+    padding: 4px 9px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.search-clear-btn:hover {
+    background: #233554;
+    color: #fff;
+}
+.search-clear-btn.visible {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Instant Search Dropdown with Color-Coded Category Pills */
+.search-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #0c162b;
+    border: 1.5px solid #3978c9;
+    border-radius: 14px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+    max-height: 340px;
+    overflow-y: auto;
+    text-align: left;
+    z-index: 50;
+}
+.search-dropdown.open {
+    display: block;
+}
+.search-dropdown-footer {
+    padding: 8px 14px;
+    font-size: 11px;
+    color: #788ca8;
+    background: #080d1b;
+    border-top: 1px solid #1d2940;
+    display: flex;
+    justify-content: space-between;
+}
+.search-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: #e6edf7;
+    border-bottom: 1px solid #19273f;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.search-result-item:last-of-type {
+    border-bottom: none;
+}
+.search-result-item:hover,
+.search-result-item.active {
+    background: #142342;
+}
+.search-result-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.search-result-icon {
+    font-size: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--cat-bg-tint);
+    border: 1px solid color-mix(in srgb, var(--cat-accent) 40%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.search-result-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.search-result-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.search-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cat-bg-tint);
+    color: var(--cat-accent);
+    border: 1px solid color-mix(in srgb, var(--cat-accent) 35%, transparent);
+}
+.search-cat-pill .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cat-accent);
+}
+.search-result-status {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* Helpful Zero-Results Empty State */
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 36px 24px;
+    color: #dce6f4;
+    background: #101b30;
+    border: 2px dashed #3978c9;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+.no-results-icon {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+.no-results h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #fff;
+}
+.no-results p {
+    margin: 0 auto 20px;
+    font-size: 15px;
+    color: #9aabc4;
+    max-width: 500px;
+}
+.no-results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+.empty-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #dce6f4;
+    background: #18253c;
+    border: 1px solid #304968;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.empty-action-btn:hover {
+    border-color: #66a2ff;
+    color: #fff;
+    background: #233554;
+}
+.empty-action-btn.primary {
+    background: #2864eb;
+    border-color: #3978c9;
+    color: #fff;
+}
+.empty-action-btn.primary:hover {
+    background: #3977ff;
+}
+
+/* Section Headers */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1d2940;
+}
+.section-header h2 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+    color: #fff;
+    letter-spacing: -0.3px;
+}
+
+/* Category Cards Grid */
+.categories-overview-block { margin-bottom: 15px; }
+
+/* Keep the Tool Categories section the same full content width as Audio Tools */
+#category-boxes-section {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+#category-boxes-section .categories-grid {
+    width: 100% !important;
+    max-width: none !important;
+}
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+.category-box-card {
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 18px;
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+@media (hover: hover) {
+    .category-box-card:hover {
+        border-color: var(--cat-accent);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .category-box-card:hover .tool-arrow {
+        color: var(--cat-accent);
+        transform: translateX(4px);
+    }
+    .category-box-card:hover .tool-icon {
+        border-color: var(--cat-accent);
+        background: var(--cat-bg-tint);
+    }
+}
+.category-box-card:active { transform: scale(0.99); }
+
+/* Breadcrumb Context Bar for Inner Sections */
+.category-breadcrumb-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #9aabc4;
+    margin-bottom: 10px;
+}
+.category-breadcrumb-bar a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.category-breadcrumb-bar a:hover {
+    color: var(--cat-accent);
+}
+
+/* Dedicated Tool Sections Wrapper with Top Margin */
+.tool-sections-container {
+    margin-top: 38px;
+    border-top: 1px solid #1d2940;
+    padding-top: 12px;
+}
+
+/* Tool Cards Grid */
+.tool-category-block { margin-bottom: 35px; scroll-margin-top: 30px; }
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+.tool-card {
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 18px;
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+@media (hover: hover) {
+    .tool-card:hover {
+        border-color: var(--cat-accent);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .tool-card:hover .tool-arrow {
+        color: var(--cat-accent);
+        transform: translateX(4px);
+    }
+    .tool-card:hover .tool-icon {
+        border-color: var(--cat-accent);
+        background: var(--cat-bg-tint);
+    }
+}
+
+.tool-card:active { transform: scale(0.99); }
+
+.tool-card.placeholder {
+    border-style: dashed;
+    border-color: #2a3d5b;
+    background: #0e1729;
+    cursor: pointer;
+}
+.tool-card.placeholder:hover,
+.tool-card.placeholder:active {
+    transform: none;
+    border-color: #3978c9;
+    box-shadow: none;
+}
+
+.tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.tool-icon {
+    font-size: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #0c162b;
+    border: 1px solid #2a3d5b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.tool-arrow {
+    color: #9aabc4;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.tool-name { font-size: 17px; font-weight: bold; margin-bottom: 6px; color: #fff; }
+.tool-desc { color: #9aabc4; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+
+.tool-badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+}
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.badge-cat {
+    background: var(--cat-bg-tint);
+    color: var(--cat-accent);
+    border: 1px solid color-mix(in srgb, var(--cat-accent) 35%, transparent);
+}
+.badge-cat .badge-dot { background: var(--cat-accent); }
+
+.badge-available {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.badge-available .badge-dot { background: #34d399; }
+
+.badge-soon {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+.badge-soon .badge-dot { background: #fbbf24; }
+
+.toast-notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #18253c;
+    border: 1px solid #304968;
+    color: #fff;
+    padding: 16px 22px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    font-size: 14px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Floating Back-to-Top Button */
+.floating-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    background: #18253c;
+    border: 1.5px solid #3978c9;
+    color: #e6edf7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+}
+.floating-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+}
+.floating-top-btn:hover {
+    background: #2864eb;
+    border-color: #66a2ff;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+@media(max-width: 920px) {
+    .tools-grid, .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 30px; }
+}
+
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .brand { font-size: 25px; }
+    .tools-grid, .categories-grid { grid-template-columns: 1fr; gap: 14px; }
+    .hero h1 { font-size: 26px; }
+}
+
+.theme-audio { --cat-accent: #c084fc; --cat-border: rgba(192, 132, 252, 0.58); --cat-glow: rgba(168, 85, 247, 0.25); --cat-bg-tint: rgba(168, 85, 247, 0.16); }
+.theme-image { --cat-accent: #38bdf8; --cat-border: rgba(56, 189, 248, 0.58); --cat-glow: rgba(14, 165, 233, 0.25); --cat-bg-tint: rgba(14, 165, 233, 0.16); }
+.theme-pdf { --cat-accent: #2dd4bf; --cat-border: rgba(45, 212, 191, 0.58); --cat-glow: rgba(20, 184, 166, 0.26); --cat-bg-tint: rgba(20, 184, 166, 0.16); }
+.theme-video { --cat-accent: #fb7185; --cat-border: rgba(251, 113, 133, 0.58); --cat-glow: rgba(244, 63, 94, 0.24); --cat-bg-tint: rgba(244, 63, 94, 0.16); }
+.theme-dev { --cat-accent: #fbbf24; --cat-border: rgba(251, 191, 36, 0.58); --cat-glow: rgba(245, 158, 11, 0.24); --cat-bg-tint: rgba(245, 158, 11, 0.16); }
+.theme-sample { --cat-accent: #818cf8; --cat-border: rgba(129, 140, 248, 0.58); --cat-glow: rgba(99, 102, 241, 0.25); --cat-bg-tint: rgba(99, 102, 241, 0.16); }
+.theme-blue { --cat-accent: #60a5fa; --cat-border: rgba(96, 165, 250, 0.58); --cat-glow: rgba(59, 130, 246, 0.25); --cat-bg-tint: rgba(59, 130, 246, 0.16); }
+.theme-cyan { --cat-accent: #22d3ee; --cat-border: rgba(34, 211, 238, 0.58); --cat-glow: rgba(6, 182, 212, 0.25); --cat-bg-tint: rgba(6, 182, 212, 0.16); }
+.theme-emerald { --cat-accent: #34d399; --cat-border: rgba(52, 211, 153, 0.58); --cat-glow: rgba(16, 185, 129, 0.25); --cat-bg-tint: rgba(16, 185, 129, 0.16); }
+.theme-orange { --cat-accent: #fb923c; --cat-border: rgba(251, 146, 60, 0.58); --cat-glow: rgba(249, 115, 22, 0.25); --cat-bg-tint: rgba(249, 115, 22, 0.16); }
+</style>
+</head>
+<body>
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+<!-- Toast Notification Container -->
+<div class="toast-notification" id="toastNotification" role="status">
+<span>🚀</span>
+<span id="toastText">Coming soon! This tool is on our development roadmap.</span>
+</div>
+
+<!-- Floating Back-to-Top Button -->
+<button class="floating-top-btn" id="floatingTopBtn" aria-label="Back to top" title="Back to top">↑</button>
+
+<!-- Matching Header -->
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">Online Tool Collection</span></a>
+</div>
+</header>
+<!-- Single-row, continuous green scrolling welcome and privacy messages -->
+<div class="welcome-banner-wrap" role="note" aria-label="Welcome and privacy messages">
+  <div class="banner-scroll-track">
+    <div class="banner-scroll-group">
+      <span>👋 <strong>We're New Here!</strong> New tools are added regularly. Have suggestions or feedback? Leave us a comment!</span>
+      <span>🔒 <strong>Your Privacy Matters</strong> — Your files are not saved on our server. Processing methods are indicated for each tool.</span>
+    </div>
+    <div class="banner-scroll-group" aria-hidden="true">
+      <span>👋 <strong>We're New Here!</strong> New tools are added regularly. Have suggestions or feedback? Leave us a comment!</span>
+      <span>🔒 <strong>Your Privacy Matters</strong> — Your files are not saved on our server. Processing methods are indicated for each tool.</span>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+<section class="hero">
+<h1>Online Tool Collection</h1>
+<div class="search-wrap" id="searchWrap">
+<span aria-hidden="true" class="search-icon">🔍</span>
+<input aria-controls="searchDropdown" aria-expanded="false" aria-label="Search utilities" autocomplete="off" class="search-input" id="toolSearch" placeholder="Search tools or sample files (press / to focus)..." role="combobox" type="search"/>
+<span aria-hidden="true" class="search-kbd-hint" id="searchKbdHint">/</span>
+<button aria-label="Clear search" class="search-clear-btn" id="searchClearBtn" type="button">Esc ✕</button>
+<div class="search-dropdown" id="searchDropdown" role="listbox"></div>
+</div>
+</section>
+<!-- Categories Overview Section -->
+<section aria-labelledby="categories-heading" class="categories-overview-block" id="category-boxes-section">
+<div class="section-header">
+<h2 id="categories-heading">Tool Categories</h2>
+</div>
+<div class="categories-grid">
+
+<a class="category-box-card theme-audio" href="#audio-tools">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎧</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Audio Tools</div>
+<div class="tool-desc">Extract audio tracks, convert formats, trim ringtones, record voice, and adjust volume or speed.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>6 Tools</span>
+</a><a class="category-box-card theme-dev" href="#developer-tools">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✨</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Developer Tools</div>
+<div class="tool-desc">Validate JSON/XML payloads, encode Base64, debug JWT tokens, and test cron schedules.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>9 Tools</span>
+</a><a class="category-box-card theme-image" href="#image-tools">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📸</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Image Tools</div>
+<div class="tool-desc">Optimize, compress, and convert HEIC, WebP, JPG, and PNG images for web speed.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>9 Tools</span>
+</a><a class="category-box-card theme-pdf" href="#pdf-tools">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📄</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">PDF Tools</div>
+<div class="tool-desc">Count pages, check page sizes, merge, split, extract images, and convert PDFs.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>15 Tools</span>
+</a><a class="category-box-card theme-sample" href="#sample-files">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📊</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample Files</div>
+<div class="tool-desc">Download lightweight JPG, PNG, HEIC, MP3, PDF, MOV, MP4, WebM, JSON, YAML, XML, NDJSON, WAV, CSV, and ServiceNow datasets.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>18 Files</span>
+</a><a class="category-box-card theme-video" href="#video-tools">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎞️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Video Tools</div>
+<div class="tool-desc">Convert, extract frames, record webcam, check video specs, and manage YouTube timestamps.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>9 Tools</span>
+</a></div>
+</section>
+<!-- Actionable Zero-Results Empty State -->
+<div aria-live="polite" class="no-results" id="noResults" role="region">
+<div aria-hidden="true" class="no-results-icon">🔎</div>
+<h3>No tools found for "<span id="noResultsQuery"></span>"</h3>
+<p>We don't support that format yet—or try a shorter keyword. Need test files for QA or demos? Explore our Sample Files or jump into a popular utility below:</p>
+<div class="no-results-actions">
+<button class="empty-action-btn" id="resetSearchBtn" type="button">✕ Reset Search</button>
+<a class="empty-action-btn primary" href="#sample-files" id="jumpSampleBtn">📊 Browse Sample Files</a>
+<a class="empty-action-btn" href="/Tools/pdf-tools/merge.html">🔀 Merge PDF</a>
+<a class="empty-action-btn" href="Tools/sample-files/sample-jpg.html">🖼️ Sample JPG</a>
+<a class="empty-action-btn" href="Tools/sample-files/sample-svg.html">🎨 Sample SVG</a>
+</div>
+</div>
+<!-- Inline Tool Sections Container -->
+<div class="tool-sections-container">
+<!-- 1. Audio Tools -->
+<section aria-labelledby="audio-heading" class="tool-category-block theme-audio" data-category="Audio Tools" data-theme="theme-audio" id="audio-tools">
+<div class="category-breadcrumb-bar">
+<a href="index.html">← All Categories</a>
+<span>/</span>
+<span>Audio Tools</span>
+</div>
+<div class="section-header">
+<h2 id="audio-heading">Audio Tools</h2>
+<span>Fast, private browser-based audio converters, recorders, and editors</span>
+</div>
+<div class="tools-grid">
+
+<a class="tool-card" data-name="audio speed changer tempo pitch modifier playback rate" href="Tools/audio-tools/audio-speed-changer.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">⏩</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Audio Speed Changer</div>
+<div class="tool-desc">Speed up or slow down your audio playback rate and tempo without affecting pitch.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="audio volume booster amplify sound increase loudness" href="Tools/audio-tools/audio-volume-booster.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔊</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Audio Volume Booster</div>
+<div class="tool-desc">Increase or adjust the volume and loudness of your audio tracks securely in the browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="m4a to mp3 converter audio format" href="Tools/audio-tools/m4a-to-mp3.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎧</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">M4A to MP3 Converter</div>
+<div class="tool-desc">Convert M4A audio files to MP3 format instantly with high quality in your browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="mp3 cutter ringtone maker audio trimmer cut song" href="Tools/audio-tools/ringtone-maker.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✂️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">MP3 Cutter &amp; Ringtone Maker</div>
+<div class="tool-desc">Trim audio files, select custom start and end points, and export custom ringtones.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="mp4 to mp3 converter extract audio video" href="Tools/audio-tools/mp4-to-mp3.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎬</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">MP4 to MP3 Converter</div>
+<div class="tool-desc">Extract high-quality MP3 audio tracks from MP4 video files instantly in your browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="online voice recorder microphone record audio mic" href="Tools/audio-tools/voice-recorder.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎙️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Online Voice Recorder</div>
+<div class="tool-desc">Record audio directly from your microphone with waveform feedback and save as audio files.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+</div>
+</section>
+<!-- 2. Developer Tools -->
+<section aria-labelledby="developer-heading" class="tool-category-block theme-dev" data-category="Developer Tools" data-theme="theme-dev" id="developer-tools">
+<div class="category-breadcrumb-bar">
+<a href="index.html">← All Categories</a>
+<span>/</span>
+<span>Developer Tools</span>
+</div>
+<div class="section-header">
+<h2 id="developer-heading">Developer Tools</h2>
+<span>Developer utilities, config converters, and security debugging tools</span>
+</div>
+<div class="tools-grid">
+
+<a class="tool-card" data-name="base64 encoder decoder decode encode text api headers data uri" href="Tools/developer-tools/base64.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔤</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Base64 Encoder / Decoder</div>
+<div class="tool-desc">Encode or decode text and binary payloads instantly for inspecting API headers and data URIs.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="cron expression generator tester schedule job" data-tool-name="Cron Expression Generator &amp; Tester" href="Tools/developer-tools/cron-generator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">⏱️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Cron Expression Generator &amp; Tester</div>
+<div class="tool-desc">Build cron schedules visually, preview upcoming run times, and test expressions locally.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="json formatter beautify minify pretty print sort keys" href="Tools/developer-tools/json-formatter.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✨</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JSON Formatter</div>
+<div class="tool-desc">Beautify, minify, and clean up messy JSON payloads for readability.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="json to yaml converter docker kubernetes" href="Tools/developer-tools/json-to-yaml.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📄</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JSON to YAML Converter</div>
+<div class="tool-desc">Convert JSON objects and API responses into clean YAML configuration structures.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="json validator syntax check error parser" href="Tools/developer-tools/json-validator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔍</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JSON Validator</div>
+<div class="tool-desc">Check your JSON syntax, spot structural errors, and debug API payloads instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="jwt decoder decode jwt debugger oauth tokens session authentication browser based" href="Tools/developer-tools/jwt-decoder.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔑</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JWT Decoder</div>
+<div class="tool-desc">Debug login sessions, OAuth tokens, and API authentication 100% locally in your browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="webhook payload generator mock api event test" data-tool-name="Webhook Payload Generator" href="Tools/developer-tools/webhook-generator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📡</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Webhook Payload Generator</div>
+<div class="tool-desc">Generate realistic mock JSON and event payloads for testing webhook endpoints and integrations.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="xml validator syntax parse structure check" data-tool-name="XML Validator" href="Tools/developer-tools/xml-validator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📋</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">XML Validator</div>
+<div class="tool-desc">Validate XML markup syntax, check element nesting, and troubleshoot SOAP/RSS feeds.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="yaml to json converter docker kubernetes" data-tool-name="YAML to JSON Converter" href="Tools/developer-tools/yaml-to-json.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">⚙️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">YAML to JSON Converter</div>
+<div class="tool-desc">Convert Docker Compose and Kubernetes YAML configuration files to JSON.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a></div>
+</section>
+<!-- 3. Image Tools -->
+<section aria-labelledby="image-heading" class="tool-category-block theme-image" data-category="Image Tools" data-theme="theme-image" id="image-tools">
+<div class="category-breadcrumb-bar">
+<a href="index.html">← All Categories</a>
+<span>/</span>
+<span>Image Tools</span>
+</div>
+<div class="section-header">
+<h2 id="image-heading">Image Tools</h2>
+<span>Optimize, convert, and format images for web speed</span>
+</div>
+<div class="tools-grid">
+
+<a class="tool-card" data-name="add watermark to image photo picture text watermark logo protect" href="Tools/image-tools/add-watermark-to-image.html">
+<div><div class="tool-top"><div aria-hidden="true" class="tool-icon">💧</div><span aria-hidden="true" class="tool-arrow">→</span></div><div class="tool-name">Add Watermark to Image</div><div class="tool-desc">Add a text or logo watermark to your image to personalize it or protect it before sharing.</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="heic to jpg converter iphone photo" href="Tools/image-tools/heic-to-jpg.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📸</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">HEIC to JPG Converter</div>
+<div class="tool-desc">Convert iPhone HEIC photos into widely supported JPG format instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="image color picker eyedropper rgb hex color" href="Tools/image-tools/image-color-picker.html">
+<div><div class="tool-top"><div aria-hidden="true" class="tool-icon">🎨</div><span aria-hidden="true" class="tool-arrow">→</span></div><div class="tool-name">Image Color Picker</div><div class="tool-desc">Pick colors from an image and view HEX and RGB values.</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="image cropper crop photo picture" href="Tools/image-tools/image-cropper.html">
+<div><div class="tool-top"><div aria-hidden="true" class="tool-icon">✂️</div><span aria-hidden="true" class="tool-arrow">→</span></div><div class="tool-name">Image Cropper</div><div class="tool-desc">Crop images to custom dimensions or common aspect ratios.</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="photo signature joiner combine photo signature merge images document application" href="Tools/image-tools/photo-signature-joiner.html">
+<div><div class="tool-top"><div aria-hidden="true" class="tool-icon">🖼️</div><span aria-hidden="true" class="tool-arrow">→</span></div><div class="tool-name">Photo + Signature Joiner</div><div class="tool-desc">Combine your photo and signature into one image for documents, forms, and applications.</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="png jpg converter convert png to jpg jpg to png" href="Tools/image-tools/png-jpg-converter.html">
+<div><div class="tool-top"><div aria-hidden="true" class="tool-icon">🔁</div><span aria-hidden="true" class="tool-arrow">→</span></div><div class="tool-name">PNG ↔ JPG Converter</div><div class="tool-desc">Convert between PNG and JPG image formats.</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="rotate flip image rotate 90 180 horizontal vertical mirror" href="Tools/image-tools/rotate-flip-image.html">
+<div><div class="tool-top"><div aria-hidden="true" class="tool-icon">🔄</div><span aria-hidden="true" class="tool-arrow">→</span></div><div class="tool-name">Rotate &amp; Flip Image</div><div class="tool-desc">Rotate images by 90° or 180°, or flip horizontally and vertically.</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="webp jpg converter convert webp to jpg jpg to webp" href="Tools/image-tools/webp-jpg-converter.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🌐</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">WebP ↔ JPG Converter</div>
+<div class="tool-desc">Convert WebP images to JPG and JPG images to WebP in one tool.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="webp png converter convert webp to png png to webp" href="Tools/image-tools/webp-png-converter.html">
+<div><div class="tool-top"><div aria-hidden="true" class="tool-icon">🖼️</div><span aria-hidden="true" class="tool-arrow">→</span></div><div class="tool-name">WebP ↔ PNG Converter</div><div class="tool-desc">Convert WebP and PNG images while supporting transparency where available.</div></div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a></div>
+</section>
+<!-- 4. PDF Tools -->
+<section aria-labelledby="pdf-heading" class="tool-category-block theme-pdf" data-category="PDF Tools" data-theme="theme-pdf" id="pdf-tools">
+<div class="category-breadcrumb-bar">
+<a href="index.html">← All Categories</a>
+<span>/</span>
+<span>PDF Tools</span>
+</div>
+<div class="section-header">
+<h2 id="pdf-heading">PDF Tools</h2>
+<span>15 professional document utilities</span>
+</div>
+<div class="tools-grid">
+
+<a class="tool-card" data-name="blank page duplicate page remover remove empty pages repeated slides lecture pdf cleanup" data-tool-name="Blank Page &amp; Duplicate Page Remover" href="Tools/pdf-tools/blank-duplicate-page-remover.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🧹</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Blank Page &amp; Duplicate Page Remover</div>
+<div class="tool-desc">Find blank and repeated pages in lecture PDFs, review the selected pages, and clean up your document.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="extract images from pdf pictures graphics zip" href="Tools/pdf-tools/extract-images.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🏞️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Extract Images from PDF</div>
+<div class="tool-desc">Pull embedded photos, illustrations, and graphics out of PDFs and download them individually or as a ZIP.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="jpg to pdf image convert" href="Tools/pdf-tools/jpg-to-pdf.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📷</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JPG to PDF</div>
+<div class="tool-desc">Convert multiple image files into clean individual or bundled PDF documents.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Server-Side</span>
+</a><a class="tool-card" data-name="merge pdf combine join documents" href="/Tools/pdf-tools/merge.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔀</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Merge PDF</div>
+<div class="tool-desc">Combine multiple PDF files into a single unified document with custom sorting.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Server-Side</span>
+</a><a class="tool-card" data-name="ocr text extraction scan parse" href="Tools/pdf-tools/ocr-text-extraction.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔍</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">OCR Text Extraction</div>
+<div class="tool-desc">Extract selectable and searchable text from scanned documents or images.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="pdf page counter page size checker dimensions a4 letter legal portrait landscape" href="Tools/pdf-tools/pdf-page-counter.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📏</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">PDF Page Counter &amp; Page Size Checker</div>
+<div class="tool-desc">Count PDF pages and check page dimensions, paper sizes, and portrait or landscape orientation.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="pdf to jpg convert images extract" href="Tools/pdf-tools/pdf-to-jpg.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🖼️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">PDF to JPG</div>
+<div class="tool-desc">Extract and convert every page of your PDF document into high-res JPG images.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="pdf to text extract txt converter" href="Tools/pdf-tools/pdf-to-text.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📋</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">PDF to Text</div>
+<div class="tool-desc">Extract raw text from PDF documents instantly, copy it to clipboard, or save as a .txt file.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="pdf to word docx converter" href="Tools/pdf-tools/pdf-to-word.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📄</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">PDF to Word</div>
+<div class="tool-desc">Convert static PDF files into fully editable Microsoft Word DOCX format.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Server-Side</span>
+</a><a class="tool-card" data-name="protect pdf encrypt password secure" href="Tools/pdf-tools/protect-pdf.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔒</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Protect PDF</div>
+<div class="tool-desc">Encrypt sensitive PDF documents with a secure user password to restrict access.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Server-Side</span>
+</a><a class="tool-card" data-name="rotate pdf orientation pages" href="Tools/pdf-tools/rotate.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔄</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Rotate PDF</div>
+<div class="tool-desc">Fix page orientations by rotating single pages or the entire PDF document.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="sign fill pdf signature annotate" href="Tools/pdf-tools/sign-fill-pdf.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✍️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sign &amp; Fill PDF</div>
+<div class="tool-desc">Draw or type your signature and fill out form fields directly on your PDF.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a><a class="tool-card" data-name="split pdf separate extract pages" href="/Tools/pdf-tools/split.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✂️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Split PDF</div>
+<div class="tool-desc">Extract specific pages or split a large document into separate standalone files.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Server-Side</span>
+</a><a class="tool-card" data-name="unlock pdf or decrypt password" href="/Tools/pdf-tools/unlock-pdf.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔓</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Unlock PDF</div>
+<div class="tool-desc">Remove known password security restrictions from PDF files instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Server-Side</span>
+</a><a class="tool-card" data-name="word to pdf docx convert" href="Tools/pdf-tools/word-to-pdf.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📝</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Word to PDF</div>
+<div class="tool-desc">Convert Microsoft Word DOCX files into professional, secure PDF documents.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Server-Side</span>
+</a></div>
+</section>
+<!-- 5. Sample Files -->
+<section aria-labelledby="sample-heading" class="tool-category-block theme-sample" data-category="Sample Files" data-theme="theme-sample" id="sample-files">
+<div class="category-breadcrumb-bar">
+<a href="index.html">← All Categories</a>
+<span>/</span>
+<span>Sample Files</span>
+</div>
+<div class="section-header">
+<h2 id="sample-heading">Sample Files</h2>
+<span>Free lightweight test files for development, testing, and demos</span>
+</div>
+<div class="tools-grid">
+
+<a class="tool-card theme-blue" data-name="jira bulk issue import csv summary issue type priority test file" href="Tools/sample-files/jira-issue-import-csv.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📈</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Jira Bulk Issue Import CSV</div>
+<div class="tool-desc">Valid Summary, Issue Type, Priority, and Description CSV datasets for PMs and QA testers.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-cyan" data-name="salesforce lead contact csv enterprise crm test file" href="Tools/sample-files/salesforce-lead-csv.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">☁️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Salesforce Lead &amp; Contact CSV</div>
+<div class="tool-desc">Enterprise CRM lead and contact sample dataset for data migration and ingestion tests.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-image" data-name="sample heic iphone photo download test file" href="Tools/sample-files/sample-heic.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📸</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample HEIC Images</div>
+<div class="tool-desc">Download sample Apple iPhone HEIC/HEIF test photos for converter tools.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-orange" data-name="sample jpg image photo download test file" href="Tools/sample-files/sample-jpg.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🖼️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample JPG Images</div>
+<div class="tool-desc">Download small, medium, and 4K high-resolution JPEG test photos under 1 MB.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-dev" data-name="sample json data api payload test file" href="Tools/sample-files/sample-json.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📋</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample JSON Payloads</div>
+<div class="tool-desc">Download structured mock JSON data files for API testing and formatters.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-video" data-name="sample mov video quicktime test file" href="Tools/sample-files/sample-mov.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎬</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample MOV Video File</div>
+<div class="tool-desc">Download lightweight Apple QuickTime MOV sample video for testing video converters and players.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-video" data-name="sample mp4 video h264 test file" href="Tools/sample-files/sample-mp4.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎥</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample MP4 Video File</div>
+<div class="tool-desc">Download standard MP4 test video files in multiple resolutions for player and uploader QA.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-sample" data-name="sample ndjson jsonl files ai ml data engineering test file" href="Tools/sample-files/sample-ndjson.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🤖</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample NDJSON / JSONL Files</div>
+<div class="tool-desc">Line-delimited JSON datasets optimized for AI/ML training pipelines and data engineers.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-pdf" data-name="sample pdf document download test file" href="Tools/sample-files/sample-pdf.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📄</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample PDF Documents</div>
+<div class="tool-desc">Download single-page and multi-page PDF test files for compressors and viewers.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-image" data-name="sample png image transparency download test file" href="Tools/sample-files/sample-png.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✨</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample PNG Images</div>
+<div class="tool-desc">Download transparent PNG images in various sizes for testing tools.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-audio" data-name="sample mp3 audio music download test file playback converter" href="Tools/sample-files/sample-mp3.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎵</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample MP3 Audio</div>
+<div class="tool-desc">Download sample MP3 audio files for testing audio players, converters, uploaders, and playback.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-audio" data-name="sample uncompressed wav audio arraybuffer test file" href="Tools/sample-files/sample-wav.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎵</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample Uncompressed WAV Audio</div>
+<div class="tool-desc">Uncompressed PCM WAV audio generated 100% in browser via JS for converter testing.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-video" data-name="sample webm video vp9 html5 test file" href="Tools/sample-files/sample-webm.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🌐</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample WebM Video File</div>
+<div class="tool-desc">Download lightweight browser-ready WebM sample video for testing HTML5 players and converters.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-dev" data-name="sample xml files payload data interchange soap rest test file" href="Tools/sample-files/sample-xml.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📋</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample XML Files</div>
+<div class="tool-desc">Download valid small, medium, and large XML test datasets for SOAP/REST APIs and parsers.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-dev" data-name="sample yml yaml docker kubernetes config test file" href="Tools/sample-files/sample-yml.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">⚙️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample YAML Configs</div>
+<div class="tool-desc">Download Docker Compose and Kubernetes YAML configurations for parser tests.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-emerald" data-name="sample servicenow change request table csv dataset itsm cab test file" href="Tools/sample-files/servicenow-change-csv.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔄</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">ServiceNow Change Request CSV</div>
+<div class="tool-desc">Download OOTB ServiceNow change_request mock CSV data with sys_id, change type, risk, state, and schedule fields.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-emerald" data-name="sample servicenow incident table csv dataset itsm test file" href="Tools/sample-files/servicenow-incident-csv.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📊</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">ServiceNow Incident CSV</div>
+<div class="tool-desc">Download OOTB ServiceNow incident table mock CSV data (sample test records, not real incidents) with sys_id, states, and priorities.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a><a class="tool-card theme-emerald" data-name="sample servicenow problem table csv dataset itsm test file" href="Tools/sample-files/servicenow-problem-csv.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📋</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">ServiceNow Problem CSV</div>
+<div class="tool-desc">Download OOTB ServiceNow problem table mock CSV data with sys_id, root cause analysis, states, and priorities.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a></div>
+</section>
+<!-- 6. Video Tools -->
+<section aria-labelledby="video-heading" class="tool-category-block theme-video" data-category="Video Tools" data-theme="theme-video" id="video-tools">
+<div class="category-breadcrumb-bar">
+<a href="index.html">← All Categories</a>
+<span>/</span>
+<span>Video Tools</span>
+</div>
+<div class="section-header">
+<h2 id="video-heading">Video Tools</h2>
+<span>Fast, private browser-based video conversion, recording, and tools</span>
+</div>
+<div class="tools-grid">
+
+<a class="tool-card" data-name="mov to mp4 converter iphone quicktime video" href="Tools/video-tools/mov-to-mp4.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎬</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">MOV to MP4 Converter</div>
+<div class="tool-desc">Convert iPhone and QuickTime MOV videos into universal MP4 format instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video aspect ratio resolution calculator dimensions" href="Tools/video-tools/video-aspect-ratio-calculator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📐</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Video Aspect Ratio &amp; Resolution Calculator</div>
+<div class="tool-desc">Calculate dimensions, maintain aspect ratios, and scale resolutions for videos.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video info resolution checker metadata properties" href="Tools/video-tools/video-info-checker.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">ℹ️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Video Info &amp; Resolution Checker</div>
+<div class="tool-desc">Inspect video duration, resolution, codec details, and file metadata locally.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video speed loop player playback rate previewer" href="Tools/video-tools/video-speed-previewer.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">⏩</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Video Speed &amp; Loop Player</div>
+<div class="tool-desc">Play videos at custom speeds, loop specific sections, and preview clips easily.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video thumbnail maker poster frame generator image 4k" href="Tools/video-tools/video-thumbnail-maker.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🖼️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Video Thumbnail Maker &amp; Frame Extractor (4K)</div>
+<div class="tool-desc">Extract custom poster frames, 4K stills, and image thumbnails from video files instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="video to images frame extractor png jpg sequence" href="Tools/video-tools/video-to-images.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎞️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Video to Images (Frame Extractor)</div>
+<div class="tool-desc">Extract individual video frames as high-res images or full image sequences.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="webcam video photo recorder camera capture browser" href="Tools/video-tools/webcam-recorder.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📷</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Webcam Video &amp; Photo Recorder</div>
+<div class="tool-desc">Record videos or capture snapshots directly from your webcam securely in the browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="youtube thumbnail downloader image grabber 4k" href="Tools/video-tools/youtube-thumbnail-downloader.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📥</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">YouTube Thumbnail Downloader (4K)</div>
+<div class="tool-desc">Download 4K and high-definition video thumbnails from any public YouTube video link.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="youtube timestamp embed code generator link creator" href="Tools/video-tools/youtube-timestamp-generator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">⏱️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">YouTube Timestamp &amp; Embed Code Generator</div>
+<div class="tool-desc">Create shareable timestamped YouTube links and custom iframe embed snippets.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+</div>
+</section>
+</div>
+</main>
+<footer style="border-top:1px solid #1d2940;text-align:center;padding:28px 20px;color:#9aabc4;font-size:13px;background:#080d1b;position:relative;z-index:2;">
+    Online Tool Collection — Fast, secure document tools.
+</footer>
+<script>
+   // Create a DocumentFragment to batch DOM insertions (Zero forced reflows)
+const starFrag = document.createDocumentFragment();
+const starCount = 120; // Adjust as needed
+
+for (let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    // Randomize properties using inline style strings in one go
+    const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+    const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+    const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+    const twinkleDur = (Math.random() * 2.5 + 1.2).toFixed(2);
+    const driftDur = (Math.random() * 4.0 + 2.5).toFixed(2);
+    const delay = (Math.random() * 3.0).toFixed(2);
+    const left = (Math.random() * 100).toFixed(2);
+    const top = (Math.random() * 100).toFixed(2);
+
+    star.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${left}%;
+        top: ${top}%;
+        --min-op: ${minOp};
+        --max-op: ${maxOp};
+        --twinkle-dur: ${twinkleDur}s;
+        --drift-dur: ${driftDur}s;
+        --delay: ${delay}s;
+    `;
+
+    starFrag.appendChild(star);
+}
+
+// Single DOM append operation — eliminates layout thrashing
+background.appendChild(starFrag);
+
+    // 2. Toast Notification for Planned Cards
+    const toast = document.getElementById("toastNotification");
+    const toastText = document.getElementById("toastText");
+    let toastTimer;
+
+    function showPlannedToast(toolName) {
+        toastText.textContent = `${toolName} is planned and coming soon!`;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    document.querySelectorAll(".tool-card.placeholder").forEach(card => {
+        card.addEventListener("click", () => {
+            showPlannedToast(card.dataset.toolName || "This tool");
+        });
+    });
+
+    // Floating Back-to-Top Button Logic
+    const floatingTopBtn = document.getElementById("floatingTopBtn");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+            floatingTopBtn.classList.add("visible");
+        } else {
+            floatingTopBtn.classList.remove("visible");
+        }
+    });
+    floatingTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 3. Live Instant Search Filter + Color-Coded Category Pills + Keyboard Navigation
+    const searchInput = document.getElementById("toolSearch");
+    const searchDropdown = document.getElementById("searchDropdown");
+    const searchWrap = document.getElementById("searchWrap");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    const searchKbdHint = document.getElementById("searchKbdHint");
+    const categoryBlocks = document.querySelectorAll(".tool-category-block");
+    const categoriesOverviewBlock = document.getElementById("category-boxes-section");
+    const noResults = document.getElementById("noResults");
+    const noResultsQuery = document.getElementById("noResultsQuery");
+    const resetSearchBtn = document.getElementById("resetSearchBtn");
+    const jumpSampleBtn = document.getElementById("jumpSampleBtn");
+
+    const allTools = Array.from(document.querySelectorAll(".tool-card")).map(card => {
+        const block = card.closest(".tool-category-block");
+        const isAvailable = card.tagName.toLowerCase() === "a";
+        const cardTheme = Array.from(card.classList).find(c => c.startsWith("theme-"));
+        return {
+            name: card.querySelector(".tool-name").textContent.trim(),
+            icon: card.querySelector(".tool-icon").textContent.trim(),
+            category: block ? block.dataset.category : "",
+            theme: cardTheme || (block ? block.dataset.theme : "theme-image"),
+            href: isAvailable ? card.getAttribute("href") : null,
+            isAvailable,
+            searchText: (card.innerText + " " + (card.dataset.name || "") + " " + (block ? block.dataset.category : "")).toLowerCase(),
+            element: card
+        };
+    });
+
+    let activeDropdownIndex = -1;
+    let currentMatches = [];
+
+    function renderDropdown(matches, query) {
+        if (!query || matches.length === 0) {
+            searchDropdown.classList.remove("open");
+            searchInput.setAttribute("aria-expanded", "false");
+            searchDropdown.innerHTML = "";
+            activeDropdownIndex = -1;
+            return;
+        }
+
+        currentMatches = matches.slice(0, 8);
+        activeDropdownIndex = -1;
+
+        const itemsHtml = currentMatches.map((item, idx) => {
+            const statusClass = item.isAvailable ? "badge-available" : "badge-soon";
+            const statusLabel = item.isAvailable ? "Open →" : "Planned";
+            return `
+                <div class="search-result-item ${item.theme}" role="option" data-index="${idx}">
+                    <div class="search-result-left">
+                        <div class="search-result-icon">${item.icon}</div>
+                        <div class="search-result-title">${item.name}</div>
+                    </div>
+                    <div class="search-result-right">
+                        <span class="search-cat-pill"><span class="dot"></span>${item.category}</span>
+                        <span class="search-result-status ${statusClass}">${statusLabel}</span>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        searchDropdown.innerHTML = `
+            ${itemsHtml}
+            <div class="search-dropdown-footer">
+                <span>↑↓ Navigate &bull; Enter Open</span>
+                <span>Esc Clear</span>
+            </div>
+        `;
+
+        searchDropdown.classList.add("open");
+        searchInput.setAttribute("aria-expanded", "true");
+
+        searchDropdown.querySelectorAll(".search-result-item").forEach(el => {
+            el.addEventListener("click", () => {
+                const idx = Number(el.dataset.index);
+                selectDropdownItem(currentMatches[idx]);
+            });
+        });
+    }
+
+    function selectDropdownItem(item) {
+        if (!item) return;
+        searchDropdown.classList.remove("open");
+        searchInput.setAttribute("aria-expanded", "false");
+        if (item.isAvailable && item.href) {
+            window.location.href = item.href;
+        } else {
+            item.element.scrollIntoView({ behavior: "smooth", block: "center" });
+            showPlannedToast(item.name);
+        }
+    }
+
+    function updateActiveDropdownItem() {
+        const items = searchDropdown.querySelectorAll(".search-result-item");
+        items.forEach((el, idx) => {
+            el.classList.toggle("active", idx === activeDropdownIndex);
+            if (idx === activeDropdownIndex) {
+                el.scrollIntoView({ block: "nearest" });
+            }
+        });
+    }
+
+    function clearSearch(blurAfter = false) {
+        searchInput.value = "";
+        filterTools("");
+        if (blurAfter) searchInput.blur();
+    }
+
+    function filterTools(rawQuery) {
+        const query = rawQuery.toLowerCase().trim();
+        let totalVisible = 0;
+
+        if (rawQuery.length > 0) {
+            searchClearBtn.classList.add("visible");
+            searchKbdHint.style.display = "none";
+        } else {
+            searchClearBtn.classList.remove("visible");
+            searchKbdHint.style.display = "inline-block";
+        }
+
+        categoriesOverviewBlock.style.display = query ? "none" : "block";
+
+        categoryBlocks.forEach(block => {
+            const cards = block.querySelectorAll(".tool-card");
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const text = (card.innerText + " " + (card.dataset.name || "")).toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = "flex";
+                    visibleCount++;
+                    totalVisible++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            block.style.display = visibleCount > 0 ? "block" : "none";
+        });
+
+        if (query && totalVisible === 0) {
+            noResultsQuery.textContent = rawQuery.trim();
+            noResults.style.display = "block";
+        } else {
+            noResults.style.display = "none";
+        }
+
+        const matches = query ? allTools.filter(t => t.searchText.includes(query)) : [];
+        renderDropdown(matches, query);
+    }
+
+    searchInput.addEventListener("input", (e) => filterTools(e.target.value));
+    searchClearBtn.addEventListener("click", () => {
+        clearSearch(false);
+        searchInput.focus();
+    });
+    resetSearchBtn.addEventListener("click", () => {
+        clearSearch(false);
+        searchInput.focus();
+    });
+    jumpSampleBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        clearSearch(true);
+        document.getElementById("sample-files").scrollIntoView({ behavior: "smooth" });
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+        if (!searchDropdown.classList.contains("open")) return;
+
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            activeDropdownIndex = (activeDropdownIndex + 1) % currentMatches.length;
+            updateActiveDropdownItem();
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            activeDropdownIndex = (activeDropdownIndex - 1 + currentMatches.length) % currentMatches.length;
+            updateActiveDropdownItem();
+        } else if (e.key === "Enter" && activeDropdownIndex >= 0) {
+            e.preventDefault();
+            selectDropdownItem(currentMatches[activeDropdownIndex]);
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!searchWrap.contains(e.target)) {
+            searchDropdown.classList.remove("open");
+            searchInput.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    const urlQuery = new URLSearchParams(window.location.search).get("q");
+    if (urlQuery) {
+        searchInput.value = urlQuery;
+        filterTools(urlQuery);
+    }
+
+    document.addEventListener("keydown", (e) => {
+        const isTyping = ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName);
+
+        if ((e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) && !isTyping) {
+            e.preventDefault();
+            searchInput.focus();
+            if (searchInput.value.trim()) filterTools(searchInput.value);
+        } else if (e.key === "Escape") {
+            if (searchDropdown.classList.contains("open")) {
+                searchDropdown.classList.remove("open");
+                searchInput.setAttribute("aria-expanded", "false");
+            } else if (searchInput.value.trim() !== "" || document.activeElement === searchInput) {
+                clearSearch(true);
+            }
+        }
+    });
+</script>
+</body>
+</html>

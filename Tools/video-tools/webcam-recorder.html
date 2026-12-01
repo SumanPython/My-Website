@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webcam Video &amp; Photo Recorder Online Free — Record Camera &amp; Snapshots | OnlineToolCollection</title>
+    <meta name="description" content="Record webcam videos with microphone audio, take full-resolution camera photo snapshots, switch cameras, and mirror preview 100% locally in your browser with zero uploads.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I record a webcam video or take a photo online for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click Start Camera to preview your webcam locally, then click Take Photo Snapshot to save a full-resolution JPG or click Start Recording to record a video clip and download it directly to your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my webcam recordings or photos uploaded to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Camera access via navigator.mediaDevices.getUserMedia, canvas snapshots, and MediaRecorder encoding run 100% locally inside your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I switch between front and rear cameras or mute my microphone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can pick any connected camera or microphone from the device dropdowns, toggle audio recording on or off, and flip the mirror preview."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .work-box {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+        .device-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 0.75rem;
+            align-items: end;
+            margin-bottom: 1.15rem;
+        }
+        .field-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 0.32rem;
+        }
+        .field-group select {
+            width: 100%;
+            background: #020617;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.66rem 0.82rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .field-group select:focus { outline: none; border-color: #3b82f6; }
+        .stage-wrap {
+            position: relative;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            max-height: 450px;
+            margin: 0 auto 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stage-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #000000;
+        }
+        .stage-wrap video.mirrored { transform: scaleX(-1); }
+        .placeholder-overlay {
+            text-align: center;
+            padding: 1.5rem;
+            color: #94a3b8;
+        }
+        .rec-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(220, 38, 38, 0.92);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            z-index: 5;
+        }
+        .rec-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffffff;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0.2; } }
+        .hidden { display: none !important; }
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.72rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-danger { background: #dc2626; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .status-msg {
+            margin-top: 1rem;
+            padding: 0.82rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            background: rgba(220, 38, 38, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+        .captures-section {
+            margin-top: 1.35rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid #1e293b;
+        }
+        .captures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 0.85rem;
+        }
+        .capture-card {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .capture-card img,
+        .capture-card video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #000000;
+            margin-bottom: 0.6rem;
+        }
+        .capture-meta {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 820px) {
+            .device-bar { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+            .controls-bar .btn { width: 100%; }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/video-tools/webcam-recorder.html" />
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Local Camera Stream &bull; Zero Server Uploads</div>
+                <h1>Webcam Video &amp; Photo Recorder</h1>
+                <p class="hero-sub">Test your webcam and microphone, capture instant full-resolution photo snapshots, and record video clips directly in your browser with one-click download.</p>
+            </div>
+
+            <div class="work-box">
+                <div class="device-bar">
+                    <div class="field-group">
+                        <label for="camSelect">Camera Source</label>
+                        <select id="camSelect">
+                            <option value="">Default Camera</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="micSelect">Microphone Audio</label>
+                        <select id="micSelect">
+                            <option value="">Default Microphone</option>
+                            <option value="none">No Audio (Video Only)</option>
+                        </select>
+                    </div>
+                    <button type="button" id="mirrorBtn" class="btn btn-secondary">&#8644; Mirror View</button>
+                </div>
+
+                <div class="stage-wrap">
+                    <div id="recBadge" class="rec-badge hidden">
+                        <span class="rec-dot"></span>
+                        <span id="recTimer">REC 00:00</span>
+                    </div>
+                    <div id="camPlaceholder" class="placeholder-overlay">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.4rem;">📷</div>
+                        <strong style="color: #ffffff; font-size: 1.08rem;">Camera Preview Ready</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.25rem;">Click <strong>Start Camera</strong> below to enable your webcam locally.</p>
+                    </div>
+                    <video id="liveVideo" class="mirrored hidden" autoplay playsinline muted></video>
+                </div>
+
+                <div class="controls-bar">
+                    <button type="button" id="startCamBtn" class="btn">&#128249; Start Camera</button>
+                    <button type="button" id="snapPhotoBtn" class="btn btn-secondary" disabled>&#128248; Take Photo Snapshot</button>
+                    <button type="button" id="startRecBtn" class="btn btn-danger" disabled>&#9210; Start Recording</button>
+                    <button type="button" id="stopRecBtn" class="btn hidden">&#9209; Stop &amp; Save Video</button>
+                    <button type="button" id="stopCamBtn" class="btn btn-secondary hidden">Turn Off Camera</button>
+                </div>
+
+                <div id="statusMsg" class="status-msg hidden"></div>
+
+                <div id="capturesSection" class="captures-section hidden">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                        <strong id="capturesHeader" style="color: #ffffff; font-size: 1rem;">Saved Recordings &amp; Photos (0)</strong>
+                        <button type="button" id="clearAllBtn" class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.84rem;">Clear All</button>
+                    </div>
+                    <div id="capturesGrid" class="captures-grid"></div>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>Why Use a Browser-Based Webcam Video &amp; Photo Recorder?</h2>
+            <p>Whether you need to check your camera framing and microphone levels before an online interview, record a quick video message, or snap a clean webcam photo without installing heavy desktop screen-recording suites, running directly inside your browser saves time and keeps your footage completely private.</p>
+            <p>Online Tool Collection's free <strong>Webcam Video &amp; Photo Recorder</strong> uses native HTML5 <code>getUserMedia</code> and <code>MediaRecorder</code> APIs so every frame and audio sample stays 100% inside your device's local memory until you download it.</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Instant Photo Snapshots:</strong> Capture crisp full-resolution JPG photos from your webcam stream with optional mirror correction.</li>
+                <li><strong>Smooth Video + Audio Recording:</strong> Record webcam clips with live duration timer and play them back immediately before downloading.</li>
+                <li><strong>Multi-Camera &amp; Mic Selector:</strong> Switch seamlessly between built-in laptop webcams, external USB cameras, or phone front/back lenses.</li>
+                <li><strong>100% Private Local Processing:</strong> Zero server uploads, zero accounts, and instant camera shutoff whenever you close the tab or click <strong>Turn Off Camera</strong>.</li>
+            </ul>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Video &amp; Audio Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/video-tools/video-info-checker.html" class="related-item">
+                    <strong>Video Info &amp; Resolution Checker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Inspect exact resolution, aspect ratio, duration, and bitrate of your recorded clips.</p>
+                </a>
+                <a href="/Tools/video-tools/video-aspect-ratio-calculator.html" class="related-item">
+                    <strong>Video Aspect Ratio Converter &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Convert landscape 16:9 webcam recordings into vertical 9:16 Reels or Shorts.</p>
+                </a>
+                <a href="/Tools/audio-tools/voice-recorder.html" class="related-item">
+                    <strong>Online Voice &amp; Audio Recorder &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Record clean microphone audio clips and download as WAV or MP3 locally.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I record a webcam video or take a photo online for free?</h3>
+            <p>Click <strong>Start Camera</strong> to preview your webcam locally, then click <strong>Take Photo Snapshot</strong> to save a full-resolution JPG or click <strong>Start Recording</strong> to record a video clip and download it directly to your device.</p>
+
+            <h3>Are my webcam recordings or photos uploaded to any server?</h3>
+            <p>No. Camera access, canvas snapshots, and video encoding run 100% locally inside your browser with zero server uploads.</p>
+
+            <h3>Can I switch between front and rear cameras or mute my microphone?</h3>
+            <p>Yes. You can pick any connected camera or microphone from the device dropdowns, toggle audio recording off, and flip the mirror preview.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        const camSelect = document.getElementById('camSelect');
+        const micSelect = document.getElementById('micSelect');
+        const mirrorBtn = document.getElementById('mirrorBtn');
+        const recBadge = document.getElementById('recBadge');
+        const recTimer = document.getElementById('recTimer');
+        const camPlaceholder = document.getElementById('camPlaceholder');
+        const liveVideo = document.getElementById('liveVideo');
+        const startCamBtn = document.getElementById('startCamBtn');
+        const snapPhotoBtn = document.getElementById('snapPhotoBtn');
+        const startRecBtn = document.getElementById('startRecBtn');
+        const stopRecBtn = document.getElementById('stopRecBtn');
+        const stopCamBtn = document.getElementById('stopCamBtn');
+        const statusMsg = document.getElementById('statusMsg');
+        const capturesSection = document.getElementById('capturesSection');
+        const capturesHeader = document.getElementById('capturesHeader');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const capturesGrid = document.getElementById('capturesGrid');
+
+        let activeStream = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let timerInterval = null;
+        let recSeconds = 0;
+        let isMirrored = true;
+        let savedItems = [];
+
+        function formatBytes(bytes) {
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function formatClock(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        async function populateDevices() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const prevCam = camSelect.value;
+                const prevMic = micSelect.value;
+
+                camSelect.innerHTML = '<option value="">Default Camera</option>';
+                micSelect.innerHTML = '<option value="">Default Microphone</option><option value="none">No Audio (Video Only)</option>';
+
+                let camIdx = 1;
+                let micIdx = 1;
+                devices.forEach(d => {
+                    if (d.kind === 'videoinput' && d.deviceId) {
+                        const opt = document.createElement('option');
+                        opt.value = d.deviceId;
+                        opt.textContent = d.label || `Camera ${camIdx++}`;
+                        camSelect.appendChild(opt);
+                    } else if (d.kind === 'audioinput' && d.deviceId) {
+                        const opt = document.createElement('option');
+                        opt.value = d.deviceId;
+                        opt.textContent = d.label || `Microphone ${micIdx++}`;
+                        micSelect.appendChild(opt);
+                    }
+                });
+
+                if (prevCam) camSelect.value = prevCam;
+                if (prevMic) micSelect.value = prevMic;
+            } catch (_) {}
+        }
+
+        function stopActiveStream() {
+            if (activeStream) {
+                activeStream.getTracks().forEach(t => t.stop());
+                activeStream = null;
+            }
+            liveVideo.srcObject = null;
+            liveVideo.classList.add('hidden');
+            camPlaceholder.classList.remove('hidden');
+            snapPhotoBtn.disabled = true;
+            startRecBtn.disabled = true;
+            stopCamBtn.classList.add('hidden');
+            startCamBtn.classList.remove('hidden');
+        }
+
+        async function startCamera() {
+            statusMsg.classList.add('hidden');
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                statusMsg.textContent = 'Camera access is not supported in this browser or requires HTTPS / localhost.';
+                statusMsg.classList.remove('hidden');
+                return;
+            }
+
+            stopActiveStream();
+
+            const videoConstraint = camSelect.value
+                ? { deviceId: { exact: camSelect.value }, width: { ideal: 1280 }, height: { ideal: 720 } }
+                : { width: { ideal: 1280 }, height: { ideal: 720 } };
+
+            const audioConstraint = micSelect.value === 'none'
+                ? false
+                : (micSelect.value ? { deviceId: { exact: micSelect.value } } : true);
+
+            try {
+                activeStream = await navigator.mediaDevices.getUserMedia({
+                    video: videoConstraint,
+                    audio: audioConstraint
+                });
+
+                liveVideo.srcObject = activeStream;
+                camPlaceholder.classList.add('hidden');
+                liveVideo.classList.remove('hidden');
+
+                snapPhotoBtn.disabled = false;
+                startRecBtn.disabled = false;
+                startCamBtn.classList.add('hidden');
+                stopCamBtn.classList.remove('hidden');
+
+                await populateDevices();
+            } catch (err) {
+                statusMsg.textContent = 'Could not access camera/microphone. Please allow browser camera permissions and ensure no other app is locking the webcam.';
+                statusMsg.classList.remove('hidden');
+            }
+        }
+        function addSavedCard(type, url, filename, metaText) {
+            savedItems.push(url);
+            capturesSection.classList.remove('hidden');
+            capturesHeader.textContent = `Saved Recordings & Photos (${savedItems.length})`;
+
+            const card = document.createElement('div');
+            card.className = 'capture-card';
+            const mediaHtml = type === 'photo'
+                ? `<img src="${url}" alt="Webcam Snapshot">`
+                : `<video src="${url}" controls playsinline preload="metadata"></video>`;
+
+            card.innerHTML = `
+                <div>
+                    ${mediaHtml}
+                    <div class="capture-meta">
+                        <span>${type === 'photo' ? '📷 Photo' : '🎬 Video'}</span>
+                        <span>${metaText}</span>
+                    </div>
+                </div>
+                <a href="${url}" download="${filename}" class="btn" style="padding: 0.52rem 0.85rem; font-size: 0.84rem; width: 100%;">&#11015; Download ${type === 'photo' ? 'JPG' : 'Video'}</a>
+            `;
+            capturesGrid.prepend(card);
+        }
+
+        snapPhotoBtn.addEventListener('click', () => {
+            if (!liveVideo.videoWidth) return;
+            const canvas = document.createElement('canvas');
+            canvas.width = liveVideo.videoWidth;
+            canvas.height = liveVideo.videoHeight;
+            const ctx = canvas.getContext('2d');
+
+            if (isMirrored) {
+                ctx.translate(canvas.width, 0);
+                ctx.scale(-1, 1);
+            }
+            ctx.drawImage(liveVideo, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob(blob => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+                addSavedCard('photo', url, `webcam-photo-${stamp}.jpg`, `${canvas.width}×${canvas.height} • ${formatBytes(blob.size)}`);
+            }, 'image/jpeg', 0.94);
+        });
+
+        startRecBtn.addEventListener('click', () => {
+            if (!activeStream || typeof MediaRecorder === 'undefined') return;
+
+            const mimes = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+            const chosen = mimes.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+            mediaRecorder = chosen ? new MediaRecorder(activeStream, { mimeType: chosen }) : new MediaRecorder(activeStream);
+            recordedChunks = [];
+
+            mediaRecorder.ondataavailable = e => {
+                if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+            };
+
+            mediaRecorder.onstop = () => {
+                const actualMime = mediaRecorder.mimeType || chosen || 'video/webm';
+                const isMp4 = actualMime.includes('mp4');
+                const ext = isMp4 ? 'mp4' : 'webm';
+                const blob = new Blob(recordedChunks, { type: actualMime });
+                const url = URL.createObjectURL(blob);
+                const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+
+                addSavedCard('video', url, `webcam-recording-${stamp}.${ext}`, `${formatClock(recSeconds)} • ${formatBytes(blob.size)}`);
+            };
+
+            mediaRecorder.start(250);
+            recSeconds = 0;
+            recTimer.textContent = 'REC 00:00';
+            recBadge.classList.remove('hidden');
+            startRecBtn.classList.add('hidden');
+            stopRecBtn.classList.remove('hidden');
+            stopCamBtn.disabled = true;
+
+            timerInterval = setInterval(() => {
+                recSeconds++;
+                recTimer.textContent = `REC ${formatClock(recSeconds)}`;
+            }, 1000);
+        });
+
+        stopRecBtn.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            recBadge.classList.add('hidden');
+            stopRecBtn.classList.add('hidden');
+            startRecBtn.classList.remove('hidden');
+            stopCamBtn.disabled = false;
+
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+        });
+
+        mirrorBtn.addEventListener('click', () => {
+            isMirrored = !isMirrored;
+            liveVideo.classList.toggle('mirrored', isMirrored);
+        });
+
+        startCamBtn.addEventListener('click', startCamera);
+        stopCamBtn.addEventListener('click', stopActiveStream);
+        camSelect.addEventListener('change', () => { if (activeStream) startCamera(); });
+        micSelect.addEventListener('change', () => { if (activeStream) startCamera(); });
+
+        clearAllBtn.addEventListener('click', () => {
+            savedItems.forEach(u => URL.revokeObjectURL(u));
+            savedItems = [];
+            capturesGrid.innerHTML = '';
+            capturesSection.classList.add('hidden');
+        });
+
+        populateDevices();
+    </script>
+</body>
+</html>

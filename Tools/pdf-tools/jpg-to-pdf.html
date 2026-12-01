@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#080d1b">
+    <title>JPG to PDF Converter Online — Free &amp; Secure | OnlineToolCollection</title>
+    <meta name="description" content="Convert JPG and PNG images into individual PDF files packaged inside a ZIP archive instantly in your browser. 100% free, private, and secure with no file limits.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://onlinetoolcollection.com/Tools/pdf-tools/jpg-to-pdf.html" />
+
+    <!-- Open Graph SEO Meta Tags -->
+    <meta property="og:title" content="JPG to PDF Converter Online — Free &amp; Secure | Online Tool Collection">
+    <meta property="og:description" content="Convert JPG and PNG images into individual PDF files packaged inside a ZIP archive instantly in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://allinone-utilities.com/Tools/pdf-tools/jpg-to-pdf.html">
+
+    <!-- Include jsPDF and JSZip Libraries for Client-Side Processing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <!-- FAQ Rich Snippet Schema for Google SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it safe to convert confidential images to PDF here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AllInOne processes your images locally inside your device's browser memory. Your files are never uploaded to any external server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert multiple JPG or PNG images at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! You can select or drag and drop multiple JPG or PNG image files simultaneously, and they will be packaged into a convenient ZIP archive."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080d1b;
+            color: #e6edf7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Stars */
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffffff;
+            opacity: 0.35;
+            border-radius: 50%;
+        }
+
+        /* Header */
+        .site-header {
+            border-bottom: 1px solid #1d2940;
+            background: #080d1b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: #66a2ff;
+        }
+/* OTC brand update: logo/header only */
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand .brand-short{
+    font-size:clamp(22px,3vw,30px);
+    font-weight:900;
+    letter-spacing:-1px;
+    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent!important;
+}
+.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
+.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
+.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
+
+.brand .brand-name{
+    color:#ffffff!important;
+    font-size:clamp(14px,2vw,20px);
+    font-weight:700;
+    letter-spacing:-0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name{display:none}
+    .brand .brand-short{font-size:27px}
+}
+
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1150px;
+            margin: 24px auto;
+            padding: 24px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 20px;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            margin: 10px 0;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9aabc4;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: flex;
+            width: fit-content;
+            margin: 0 auto 16px auto;
+            align-items: center;
+            gap: 6px;
+            background: rgba(52, 211, 153, 0.12);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Drop Area */
+        .drop-area {
+            position: relative;
+            border: 2px dashed #3978c9;
+            border-radius: 16px;
+            padding: 40px 16px;
+            text-align: center;
+            background: #0c162b;
+            transition: .2s;
+            cursor: pointer;
+        }
+
+        .drop-area:hover,
+        .drop-area.dragging {
+            background: #142342;
+            border-color: #66a2ff;
+        }
+
+        .drop-area h3 {
+            font-size: 22px;
+            margin: 8px 0;
+            color: #fff;
+        }
+
+        .drop-area p {
+            color: #98a9c1;
+            font-size: 15px;
+            margin: 8px 0;
+        }
+
+        .choose-btn {
+            background: #2864eb;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            width: 100%;
+            max-width: 280px;
+            min-height: 48px;
+            transition: 0.2s;
+        }
+
+        .choose-btn:hover {
+            background: #3977ff;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* File List Container */
+        .file-list-container {
+            display: none;
+            margin-top: 28px;
+        }
+
+        .file-list-container.visible {
+            display: block;
+        }
+
+        .file-list-container h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #18253c;
+            border: 1px solid #304968;
+            padding: 14px 16px;
+            border-radius: 12px;
+            gap: 12px;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .file-name {
+            color: #e2e8f0;
+            font-size: 15px;
+            word-break: break-all;
+            overflow-wrap: anywhere;
+        }
+
+        .remove-btn {
+            background: rgba(255, 104, 104, 0.15);
+            border: 1px solid rgba(255, 104, 104, 0.3);
+            color: #ff6868;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            min-height: 40px;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: rgba(255, 104, 104, 0.3);
+            color: #ff9b9b;
+        }
+
+        /* Convert Button */
+        .convert-button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 18px;
+            border: 0;
+            border-radius: 14px;
+            background: linear-gradient(100deg, #2864eb, #673de9);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            min-height: 52px;
+            transition: 0.2s;
+        }
+
+        .convert-button:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .convert-button:disabled {
+            background: #18253c;
+            color: #94a3b8;
+            border: 1px solid #304968;
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        /* Messages */
+        .message {
+            display: none;
+            padding: 16px;
+            margin-top: 20px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        .message.visible {
+            display: block;
+        }
+
+        .message.error {
+            color: #ff9b9b;
+            background: #261b2b;
+            border: 1px solid #63344b;
+        }
+
+        .message.success {
+            color: #56d9a9;
+            background: #0e222e;
+            border: 1px solid #14534b;
+        }
+
+        /* Card Sections for SEO and FAQs */
+        .card-section, .info-section {
+            max-width: 1150px;
+            margin: 24px auto;
+            padding: 24px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 20px;
+        }
+
+        .card-section h2, .info-section h2 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+
+        .info-section h3 {
+            font-size: 17px;
+            color: #fff;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .info-section p {
+            color: #9aabc4;
+            font-size: 14.5px;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .info-section ul {
+            color: #9aabc4;
+            font-size: 14.5px;
+            line-height: 1.65;
+            padding-left: 18px;
+            margin-bottom: 12px;
+        }
+
+        .info-section li {
+            margin-bottom: 6px;
+        }
+
+        .related-tools {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .related-link {
+            display: block;
+            padding: 18px;
+            background: #0c162b;
+            border: 1px solid #263a5c;
+            border-radius: 12px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .related-link:hover {
+            border-color: #60a5fa;
+            transform: translateY(-2px);
+        }
+
+        .related-link strong {
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .related-link span {
+            display: block;
+            font-size: 13.5px;
+            color: #9aabc4;
+            margin-top: 4px;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-item h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .faq-item p {
+            font-size: 14.5px;
+            color: #9aabc4;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #1d2940;
+            text-align: center;
+            padding: 24px 16px;
+            color: #94a3b8;
+            font-size: 13px;
+            background: #080d1b;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: #60a5fa;
+        }
+
+        @media(min-width: 640px) {
+            .container, .card-section, .info-section {
+                margin: 35px auto;
+                padding: 32px;
+            }
+            .header-inner {
+                padding: 20px 24px;
+            }
+            .brand {
+                font-size: 26px;
+            }
+            h1 {
+                font-size: 36px;
+            }
+            .convert-button {
+                font-size: 20px;
+                padding: 20px;
+            }
+            .related-tools {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+        }
+    
+/* OTC brand tagline: header-only styling */
+.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
+@media(max-width:750px){.brand-tagline{display:none}}
+</style>
+</head>
+
+<body>
+
+    <div class="background" id="background"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
+            <nav class="nav">
+                <a href="../../index.html#category-boxes-section">Categories</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="badge">🔒 100% Private &bull; Secure Client-Side Conversion</div>
+        <h1>JPG to PDF Converter Online</h1>
+        <div class="subtitle">
+            Convert your JPG and PNG images into individual PDF files packaged inside a ZIP archive quickly and securely.
+        </div>
+
+        <div class="drop-area" id="dropArea">
+            <div style="font-size:48px;margin-bottom:12px">🖼️</div>
+            <h3>Drop your image files here</h3>
+            <p>or tap below to select multiple JPG/PNG files</p>
+            <button type="button" class="choose-btn" id="chooseButton">
+                Choose Image Files
+            </button>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple>
+        </div>
+
+        <div class="file-list-container" id="fileListContainer">
+            <h3>Selected Images</h3>
+            <div class="file-list" id="fileList"></div>
+            <button type="button" class="convert-button" id="convertButton" disabled>
+                Convert to ZIP (Individual PDFs)
+            </button>
+        </div>
+
+        <div class="message error" id="errorMessage"></div>
+        <div class="message success" id="successMessage"></div>
+    </main>
+
+    <!-- Informational SEO Section (350+ words) -->
+    <section class="info-section">
+        <h2>Why Convert JPG and PNG Images to PDF Online?</h2>
+        <p>
+            Image formats like JPG and PNG are universally utilized for photographs, digital graphics, and screenshots. However, when you need to submit formal documents, compile portfolio archives, or share official paperwork across strict enterprise systems, converting images into professional PDF files is frequently required. Standardizing your image assets into PDF documents ensures consistent viewing, reliable printing, and structured document organization.
+        </p>
+        <p>
+            Our free online JPG to PDF conversion tool empowers you to transform single or multiple images into standalone PDF documents instantly. Best of all, our tool operates <strong>100% client-side</strong> right inside your web browser sandbox using advanced JavaScript engines. Your personal photos, sensitive scans, and confidential graphics never leave your device or get uploaded to any third-party cloud servers.
+        </p>
+
+        <h3>Key Features of Our Image to PDF Converter</h3>
+        <ul>
+            <li><strong>Batch Processing Capability:</strong> Select or drag and drop dozens of JPG or PNG images simultaneously to process your entire photo library in one go.</li>
+            <li><strong>Automated ZIP Packaging:</strong> Converted documents are automatically compiled and compressed into a clean ZIP archive for effortless bulk downloading.</li>
+            <li><strong>Absolute Privacy &amp; Security:</strong> Because all rendering happens locally in your browser memory, your files are completely protected against interception or data leaks.</li>
+            <li><strong>Mobile-First Optimization:</strong> Fully responsive interface designed with touch-friendly controls for seamless operation on mobile phones and tablets.</li>
+        </ul>
+
+        <h3>How to Convert Images to PDF in 3 Simple Steps</h3>
+        <p>
+            <strong>1. Select Your Images:</strong> Drag and drop your JPG or PNG files into the drop area or tap the choose button to browse your device library.<br>
+            <strong>2. Review Your Queue:</strong> Inspect your selected files in the clean status queue and remove any unwanted images instantly with a single click.<br>
+            <strong>3. Convert &amp; Download:</strong> Click the conversion button to compile your files locally and download your organized ZIP folder containing individual PDFs.
+        </p>
+    </section>
+
+    <!-- Internal Cross-Linking for SEO -->
+    <section class="card-section">
+      <h2>Related PDF Utilities</h2>
+      <div class="related-tools">
+        <a href="pdf-to-text.html" class="related-link">
+          <strong>PDF to Text &rarr;</strong>
+          <span>Extract selectable text from documents.</span>
+        </a>
+        <a href="extract-images.html" class="related-link">
+          <strong>Extract Images from PDF &rarr;</strong>
+          <span>Pull embedded photos and graphics as a ZIP.</span>
+        </a>
+        <a href="split.html" class="related-link">
+          <strong>Split PDF &rarr;</strong>
+          <span>Divide documents into separate page files.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SEO & FAQ Content -->
+    <section class="card-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Is it safe to convert confidential images to PDF here?</h3>
+        <p>Yes. All processing happens locally inside your browser memory. Your files are never uploaded to any external server.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I convert multiple JPG or PNG images at once?</h3>
+        <p>Yes! You can select or drag and drop multiple image files simultaneously, and they will be compiled into individual PDFs packaged within a single ZIP archive.</p>
+      </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
+        <p style="margin-top:10px;">
+            <a href="../../index.html">Home</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms</a>
+        </p>
+    </footer>
+
+    <script>
+        // Background Stars Animation
+        const background = document.getElementById("background");
+        for (let i = 0; i < 70; i++) {
+            const star = document.createElement("div");
+            star.className = "star";
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            background.appendChild(star);
+        }
+
+        const dropArea = document.getElementById("dropArea");
+        const fileInput = document.getElementById("fileInput");
+        const chooseButton = document.getElementById("chooseButton");
+        const fileListContainer = document.getElementById("fileListContainer");
+        const fileList = document.getElementById("fileList");
+        const convertButton = document.getElementById("convertButton");
+        const errorMessage = document.getElementById("errorMessage");
+        const successMessage = document.getElementById("successMessage");
+
+        let selectedFiles = [];
+
+        function showError(msg) {
+            errorMessage.textContent = msg;
+            errorMessage.classList.add("visible");
+            successMessage.classList.remove("visible");
+        }
+
+        function showSuccess(msg) {
+            successMessage.textContent = msg;
+            successMessage.classList.add("visible");
+            errorMessage.classList.remove("visible");
+        }
+
+        function clearMessages() {
+            errorMessage.classList.remove("visible");
+            successMessage.classList.remove("visible");
+        }
+
+        chooseButton.addEventListener("click", (e) => {
+            e.stopPropagation();
+            fileInput.value = "";
+            fileInput.click();
+        });
+        
+        dropArea.addEventListener("click", () => {
+            fileInput.value = "";
+            fileInput.click();
+        });
+
+        fileInput.addEventListener("change", (e) => {
+            const newFiles = Array.from(e.target.files);
+            addFiles(newFiles);
+        });
+
+        function addFiles(files) {
+            clearMessages();
+            files.forEach(file => {
+                if (file.type.startsWith("image/") || file.name.match(/\.(jpg|jpeg|png)$/i)) {
+                    selectedFiles.push(file);
+                } else {
+                    showError(`Skipped non-image file: ${file.name}`);
+                }
+            });
+            renderFileList();
+        }
+
+        function renderFileList() {
+            fileList.innerHTML = "";
+            if (selectedFiles.length > 0) {
+                fileListContainer.classList.add("visible");
+                convertButton.disabled = false;
+            } else {
+                fileListContainer.classList.remove("visible");
+                convertButton.disabled = true;
+                return;
+            }
+
+            selectedFiles.forEach((file, index) => {
+                const item = document.createElement("div");
+                item.className = "file-item";
+
+                item.innerHTML = `
+                    <div class="file-info">
+                        <span>🖼️</span>
+                        <span class="file-name">${index + 1}. ${file.name}</span>
+                    </div>
+                    <button class="remove-btn" type="button" onclick="removeFile(${index})">Remove</button>
+                `;
+                fileList.appendChild(item);
+            });
+        }
+
+        window.removeFile = function(index) {
+            selectedFiles.splice(index, 1);
+            renderFileList();
+            clearMessages();
+        };
+
+        // Drag and Drop support
+        ["dragenter", "dragover"].forEach(eventName => {
+            dropArea.addEventListener(eventName, e => {
+                e.preventDefault();
+                dropArea.classList.add("dragging");
+            });
+        });
+
+        ["dragleave", "dragend"].forEach(eventName => {
+            dropArea.addEventListener(eventName, e => {
+                e.preventDefault();
+                dropArea.classList.remove("dragging");
+            });
+        });
+
+        dropArea.addEventListener("drop", e => {
+            e.preventDefault();
+            dropArea.classList.remove("dragging");
+            const files = Array.from(e.dataTransfer.files);
+            addFiles(files);
+        });
+
+        // Helper to read file as Data URL
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Helper to get image dimensions
+        function getImageDimensions(dataUrl) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve({ width: img.width, height: img.height });
+                img.onerror = reject;
+                img.src = dataUrl;
+            });
+        }
+
+        // Handle Client-Side Conversion & ZIP Packaging
+        convertButton.addEventListener("click", async () => {
+            if (selectedFiles.length === 0) {
+                showError("Please select at least one image file.");
+                return;
+            }
+
+            clearMessages();
+            convertButton.disabled = true;
+            convertButton.textContent = "Processing PDFs & ZIP...";
+
+            try {
+                const zip = new JSZip();
+                const { jsPDF } = window.jspdf;
+
+                for (let i = 0; i < selectedFiles.length; i++) {
+                    const file = selectedFiles[i];
+                    const dataUrl = await readFileAsDataURL(file);
+                    const dims = await getImageDimensions(dataUrl);
+
+                    // Determine orientation based on image dimensions
+                    const orientation = dims.width > dims.height ? 'landscape' : 'portrait';
+                    const pdf = new jsPDF({
+                        orientation: orientation,
+                        unit: 'px',
+                        format: [dims.width, dims.height]
+                    });
+
+                    pdf.addImage(dataUrl, 'JPEG', 0, 0, dims.width, dims.height);
+                    const pdfArrayBuffer = pdf.output('arraybuffer');
+
+                    // Generate clean PDF filename
+                    const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+                    const pdfFilename = `${baseName}.pdf`;
+
+                    zip.file(pdfFilename, pdfArrayBuffer);
+                }
+
+                convertButton.textContent = "Generating ZIP Archive...";
+                const content = await zip.generateAsync({ type: "blob" });
+
+                // Trigger download
+                const url = window.URL.createObjectURL(content);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "converted-images-pdfs.zip";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
+
+                showSuccess("All images successfully converted to individual PDFs and downloaded as a ZIP!");
+
+            } catch (error) {
+                console.error(error);
+                showError(error.message || "An error occurred during client-side conversion.");
+            } finally {
+                convertButton.disabled = false;
+                convertButton.textContent = "Convert to ZIP (Individual PDFs)";
+            }
+        });
+    </script>
+
+</body>
+</html>

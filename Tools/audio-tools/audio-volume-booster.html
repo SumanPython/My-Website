@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Volume Booster Online Free — Increase MP3 &amp; WAV Loudness (Up to 400%) | OnlineToolCollection</title>
+    <meta name="description" content="Boost and amplify quiet MP3, WAV, M4A, and OGG audio files up to 400% (+12 dB) with anti-clipping limiter protection and real-time preview 100% locally in your browser.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I increase the volume of an MP3 or WAV audio file online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload any MP3, WAV, M4A, or OGG audio file, adjust the volume boost slider or preset (150%, 200%, 300%, or 400%), listen to the real-time boosted preview, and click Boost & Download Audio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Anti-Clipping Protection keep boosted audio from distorting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When Anti-Clipping Soft Limiter is enabled, peaks that exceed 0 dBFS are smoothly compressed instead of harshly clipped, preventing static distortion on loud speech or music."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my audio files uploaded to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Web Audio gain amplification, peak limiting, and MP3/WAV encoding run 100% locally inside your browser with zero server uploads."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <script src="/shared/lame.min.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 2.1rem 1.5rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+        .drop-icon { font-size: 2.3rem; margin-bottom: 0.5rem; }
+        .drop-zone h2 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
+        .hidden { display: none !important; }
+        .work-box {
+            margin-top: 1.25rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+        .file-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.2rem;
+        }
+        .player-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.15rem;
+        }
+        .player-box audio {
+            width: 100%;
+            height: 42px;
+            display: block;
+        }
+        .controls-panel {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+        }
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 0.55rem;
+        }
+        .gain-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+        .pill-btn {
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.48rem 0.85rem;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .pill-btn:hover { border-color: #3b82f6; color: #ffffff; }
+        .pill-btn.active {
+            background: rgba(37, 99, 235, 0.24);
+            border-color: #3b82f6;
+            color: #93c5fd;
+        }
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #93c5fd;
+        }
+        .slider-row input[type="range"] {
+            flex: 1;
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid #1e293b;
+        }
+        .check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            cursor: pointer;
+        }
+        .check-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #2563eb;
+        }
+        .export-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            align-items: center;
+        }
+        select {
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.62rem 0.82rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.68rem 1.15rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .status-text {
+            margin-top: 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #93c5fd;
+            text-align: center;
+        }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+            .export-group, .export-group .btn, .export-group select { width: 100%; }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/audio-tools/audio-volume-booster.html" />
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>Audio Volume Booster</h1>
+                <p class="hero-sub">Increase the volume and loudness of quiet <strong>MP3, WAV, and M4A</strong> recordings up to <strong>400% (+12 dB)</strong> with anti-clipping protection and real-time preview.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">🔊</div>
+                <h2>Drag &amp; Drop an Audio File Here</h2>
+                <p>Supports MP3, WAV, and M4 — processes 100% locally in your browser</p>
+                <button type="button" class="btn" style="margin-top: 1.05rem;">Select Audio File</button>
+                <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" class="hidden">
+            </div>
+
+            <div id="workBox" class="work-box hidden">
+                <div class="file-header-bar">
+                    <div>
+                        <strong id="fileNameLabel" style="color: #ffffff; font-size: 1rem;">audio.mp3</strong>
+                        <div id="fileMetaLabel" style="font-size: 0.84rem; color: #93c5fd; margin-top: 0.15rem;">Volume Boost: 150% (+3.5 dB)</div>
+                    </div>
+                    <button type="button" id="changeFileBtn" class="btn btn-secondary">Add Another Audio</button>
+                </div>
+
+                <div class="player-box">
+                    <div class="section-label">Real-Time Boosted Audio Preview (Press Play to Hear Gain)</div>
+                    <audio id="audioPlayer" controls preload="metadata"></audio>
+                </div>
+
+                <div class="controls-panel">
+                    <div class="section-label">Choose Volume Boost Level</div>
+                    <div class="gain-pills" id="gainPills">
+                        <button type="button" class="pill-btn" data-gain="50">50% (-6 dB)</button>
+                        <button type="button" class="pill-btn" data-gain="100">100% Original</button>
+                        <button type="button" class="pill-btn active" data-gain="150">150% (+3.5 dB)</button>
+                        <button type="button" class="pill-btn" data-gain="200">200% (+6 dB)</button>
+                        <button type="button" class="pill-btn" data-gain="300">300% (+9.5 dB)</button>
+                        <button type="button" class="pill-btn" data-gain="400">400% (+12 dB)</button>
+                    </div>
+
+                    <div class="slider-row">
+                        <span>Loudness:</span>
+                        <input type="range" id="gainSlider" min="25" max="400" step="5" value="150">
+                        <span id="gainValLabel">150% (+3.5 dB)</span>
+                    </div>
+
+                    <div class="options-row">
+                        <label class="check-label">
+                            <input type="checkbox" id="limiterCheck" checked>
+                            Anti-Clipping Soft Limiter (Prevents Distortion)
+                        </label>
+
+                        <div class="export-group">
+                            <select id="exportFormat">
+                                <option value="mp3" selected>Export as MP3 (192 kbps)</option>
+                                <option value="wav">Export as Lossless WAV</option>
+                            </select>
+                            <button type="button" id="exportBtn" class="btn">&#11015; Boost &amp; Download Audio</button>
+                        </div>
+                    </div>
+
+                    <div id="statusText" class="status-text hidden"></div>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>How to Increase Audio Volume Online Without Distortion</h2>
+            <p>Voice memos recorded from across a room, quiet podcast interviews, lecture captures, and low-volume background tracks often sound barely audible on laptop or phone speakers. Simply multiplying digital audio samples without peak control can cause harsh clipping distortion on louder syllables.</p>
+            <p>Online Tool Collection's free <strong>Audio Volume Booster</strong> amplifies your <strong>MP3, WAV, M4A, OGG, or FLAC</strong> tracks up to <strong>400% (+12 dB)</strong> directly inside your browser using the Web Audio API. With a real-time <code>GainNode</code> preview player and built-in soft-knee peak limiting, you can hear the exact loudness increase immediately and export a clean MP3 or WAV file with zero server uploads.</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Real-Time Live Gain Preview:</strong> Drag the volume slider from <code>25%</code> up to <code>400%</code> while playing your track to hear the boosted loudness live.</li>
+                <li><strong>Anti-Clipping Soft Limiter:</strong> Smoothly tames signal peaks near <code>0 dBFS</code> so quiet speech gets louder without crackling or digital clipping.</li>
+                <li><strong>High-Quality MP3 &amp; Lossless WAV Export:</strong> Save your amplified audio as a 192 kbps <code>.mp3</code> or uncompressed <code>.wav</code> file in seconds.</li>
+                <li><strong>100% Client-Side Privacy:</strong> Your audio files never leave your computer or phone.</li>
+            </ul>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Audio &amp; Document Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/audio-tools/audio-speed-changer.html" class="related-item">
+                    <strong>Audio Speed Changer &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Speed up or slow down MP3 and WAV audio tracks without changing voice pitch.</p>
+                </a>
+                <a href="/Tools/audio-tools/ringtone-maker.html" class="related-item">
+                    <strong>MP3 Cutter &amp; Ringtone Maker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Trim audio files with visual waveform selection and export MP3 or WAV clips.</p>
+                </a>
+                <a href="/Tools/pdf-tools/compress.html" class="related-item">
+                    <strong>Compress PDF &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Reduce PDF file size locally in your browser without losing readability.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I increase the volume of an MP3 or WAV audio file online?</h3>
+            <p>Upload any MP3, WAV, M4A, or OGG audio file, adjust the volume boost slider or preset (150%, 200%, 300%, or 400%), listen to the real-time boosted preview, and click <strong>Boost &amp; Download Audio</strong>.</p>
+
+            <h3>How does Anti-Clipping Protection keep boosted audio from distorting?</h3>
+            <p>When <strong>Anti-Clipping Soft Limiter</strong> is enabled, peaks that exceed 0 dBFS are smoothly compressed instead of harshly clipped, preventing static distortion on loud speech or music.</p>
+
+            <h3>Are my audio files uploaded to any server?</h3>
+            <p>No. Web Audio gain amplification, peak limiting, and MP3/WAV encoding run 100% locally inside your browser with zero server uploads.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const workBox = document.getElementById('workBox');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const fileMetaLabel = document.getElementById('fileMetaLabel');
+        const changeFileBtn = document.getElementById('changeFileBtn');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const gainSlider = document.getElementById('gainSlider');
+        const gainValLabel = document.getElementById('gainValLabel');
+        const limiterCheck = document.getElementById('limiterCheck');
+        const exportFormat = document.getElementById('exportFormat');
+        const exportBtn = document.getElementById('exportBtn');
+        const statusText = document.getElementById('statusText');
+
+        let currentAudioUrl = null;
+        let activeFile = null;
+        let liveCtx = null;
+        let liveGainNode = null;
+        let liveCompNode = null;
+
+        function ensureLiveGraph() {
+            if (liveCtx) return;
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            liveCtx = new AudioCtx();
+            const source = liveCtx.createMediaElementSource(audioPlayer);
+            liveGainNode = liveCtx.createGain();
+            liveCompNode = liveCtx.createDynamicsCompressor();
+            liveCompNode.threshold.value = -2;
+            liveCompNode.knee.value = 12;
+            liveCompNode.ratio.value = 12;
+            liveCompNode.attack.value = 0.003;
+            liveCompNode.release.value = 0.15;
+
+            source.connect(liveGainNode);
+            liveGainNode.connect(liveCompNode);
+            liveCompNode.connect(liveCtx.destination);
+        }
+
+        function applyGainToChannel(input, gainFactor, useLimiter) {
+            const out = new Float32Array(input.length);
+            for (let i = 0; i < input.length; i++) {
+                let s = input[i] * gainFactor;
+                if (useLimiter) {
+                    // Smooth tanh soft-knee saturation above 0.75 to prevent harsh digital clipping
+                    if (Math.abs(s) > 0.75) {
+                        const sign = s < 0 ? -1 : 1;
+                        const over = Math.abs(s) - 0.75;
+                        s = sign * (0.75 + 0.24 * Math.tanh(over / 0.5));
+                    }
+                } else {
+                    s = Math.max(-1, Math.min(1, s));
+                }
+                out[i] = s;
+            }
+            return out;
+        }
+
+        function encodeWav(channels, sampleRate) {
+            const numCh = channels.length;
+            const len = channels.at(0).length;
+            const dataBytes = len * numCh * 2;
+            const buf = new ArrayBuffer(44 + dataBytes);
+            const view = new DataView(buf);
+
+            function writeStr(off, s) {
+                for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+            }
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + dataBytes, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numCh, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * numCh * 2, true);
+            view.setUint16(32, numCh * 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, dataBytes, true);
+
+            let offset = 44;
+            for (let i = 0; i < len; i++) {
+                for (let ch = 0; ch < numCh; ch++) {
+                    const s = Math.max(-1, Math.min(1, channels[ch][i]));
+                    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+                    offset += 2;
+                }
+            }
+            return new Blob([buf], { type: 'audio/wav' });
+        }
+
+        function encodeMp3(channels, sampleRate) {
+            const numCh = Math.min(2, channels.length);
+            const len = channels.at(0).length;
+            const encoder = new lamejs.Mp3Encoder(numCh, sampleRate, 192);
+            const mp3Chunks = [];
+            const blockSize = 1152;
+
+            function floatTo16(f32) {
+                const i16 = new Int16Array(f32.length);
+                for (let i = 0; i < f32.length; i++) {
+                    const s = Math.max(-1, Math.min(1, f32[i]));
+                    i16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                }
+                return i16;
+            }
+
+            const left = floatTo16(channels.at(0));
+            const right = numCh > 1 ? floatTo16(channels.at(1)) : left;
+
+            for (let i = 0; i < len; i += blockSize) {
+                const lChunk = left.subarray(i, i + blockSize);
+                const rChunk = right.subarray(i, i + blockSize);
+                const buf = numCh > 1 ? encoder.encodeBuffer(lChunk, rChunk) : encoder.encodeBuffer(lChunk);
+                if (buf.length > 0) mp3Chunks.push(buf);
+            }
+            const end = encoder.flush();
+            if (end.length > 0) mp3Chunks.push(end);
+            return new Blob(mp3Chunks, { type: 'audio/mp3' });
+        }
+        function updateGainUI(pctVal) {
+            const pct = Math.max(25, Math.min(400, parseInt(pctVal, 10) || 150));
+            const factor = pct / 100;
+            const db = (20 * Math.log10(factor)).toFixed(1);
+            const dbSign = parseFloat(db) >= 0 ? `+${db}` : db;
+
+            gainSlider.value = pct;
+            gainValLabel.textContent = `${pct}% (${dbSign} dB)`;
+            fileMetaLabel.textContent = `Volume Boost: ${pct}% (${dbSign} dB)`;
+
+            document.querySelectorAll('#gainPills .pill-btn').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.gain, 10) === pct);
+            });
+
+            if (liveGainNode) {
+                liveGainNode.gain.value = factor;
+            }
+            if (liveCompNode) {
+                liveCompNode.ratio.value = limiterCheck.checked ? 12 : 1;
+            }
+        }
+
+        audioPlayer.addEventListener('play', () => {
+            ensureLiveGraph();
+            if (liveCtx && liveCtx.state === 'suspended') liveCtx.resume();
+            updateGainUI(gainSlider.value);
+        });
+
+        document.querySelectorAll('#gainPills .pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => updateGainUI(btn.dataset.gain));
+        });
+
+        gainSlider.addEventListener('input', () => updateGainUI(gainSlider.value));
+        limiterCheck.addEventListener('change', () => updateGainUI(gainSlider.value));
+
+        exportBtn.addEventListener('click', async () => {
+            if (!activeFile) return;
+            exportBtn.disabled = true;
+            statusText.textContent = 'Amplifying audio volume locally...';
+            statusText.classList.remove('hidden');
+
+            try {
+                const arrayBuf = await activeFile.arrayBuffer();
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const decoded = await ctx.decodeAudioData(arrayBuf);
+                const pct = parseInt(gainSlider.value, 10) || 150;
+                const factor = pct / 100;
+                const useLimiter = limiterCheck.checked;
+
+                const boostedChannels = [];
+                for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+                    boostedChannels.push(applyGainToChannel(decoded.getChannelData(ch), factor, useLimiter));
+                }
+
+                const fmt = exportFormat.value;
+                const useMp3 = fmt === 'mp3' && typeof lamejs !== 'undefined';
+                const outBlob = useMp3
+                    ? encodeMp3(boostedChannels, decoded.sampleRate)
+                    : encodeWav(boostedChannels, decoded.sampleRate);
+                const ext = useMp3 ? 'mp3' : 'wav';
+
+                const url = URL.createObjectURL(outBlob);
+                const base = (activeFile.name.replace(/\.[^.]+$/, '') || 'audio') + `-boosted-${pct}pct`;
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${base}.${ext}`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+                statusText.textContent = `✅ Downloaded ${base}.${ext}!`;
+                ctx.close();
+            } catch (err) {
+                statusText.textContent = 'Could not decode this audio format in browser. Try an MP3, WAV, or M4A file.';
+            } finally {
+                exportBtn.disabled = false;
+            }
+        });
+
+        function handleFile(fileList) {
+            const file = Array.from(fileList || []).shift();
+            if (!file) return;
+            activeFile = file;
+            if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+            currentAudioUrl = URL.createObjectURL(file);
+
+            fileNameLabel.textContent = file.name;
+            audioPlayer.src = currentAudioUrl;
+            audioPlayer.load();
+            statusText.classList.add('hidden');
+        }
+
+        audioPlayer.addEventListener('loadedmetadata', () => {
+            dropZone.classList.add('hidden');
+            workBox.classList.remove('hidden');
+            updateGainUI(gainSlider.value);
+        });
+
+        changeFileBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+        });
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => handleFile(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => handleFile(e.dataTransfer.files));
+    </script>
+</body>
+</html>

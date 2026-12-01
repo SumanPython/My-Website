@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>WebP to JPG &amp; JPG to WebP Converter Online Free | OnlineToolCollection</title>
+<meta name="description" content="Convert WebP to JPG or JPG to WebP online for free. Fast, mobile-responsive, 100% client-side browser conversion with batch support, ZIP download, and zero server uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/image-tools/webp-jpg-converter.html" />
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="WebP to JPG &amp; JPG to WebP Converter Online Free | OnlineToolCollection">
+<meta property="og:description" content="Convert WebP to JPG or JPG to WebP online for free without uploading files to a server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/image-tools/webp-jpg-converter.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this convert both WebP to JPG and JPG to WebP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Simply drop or select any WebP or JPG/JPEG file—the converter automatically turns WebP images into JPG and JPG photos into WebP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to transparent areas when converting WebP to JPG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the JPG format does not support transparency, any transparent areas in a WebP image are automatically filled with a clean solid white background."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my image files uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All WebP and JPG conversions run 100% locally inside your web browser using HTML5 Canvas with zero server uploads."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav { display: flex; gap: 24px; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.mode-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.mode-pill {
+    background: #2864eb;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13.5px;
+    font-weight: bold;
+}
+
+.drop-zone {
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #0c162b;
+    transition: all 0.2s ease;
+}
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: #66a2ff;
+    background: #142342;
+}
+.drop-icon { font-size: 40px; margin-bottom: 12px; }
+.drop-zone h2 { font-size: 18px; font-weight: bold; color: #ffffff; margin-bottom: 6px; }
+.drop-zone p { color: #9aabc4; font-size: 14.5px; }
+.hidden { display: none !important; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #2864eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    min-height: 44px;
+}
+.btn:hover { background: #3977ff; }
+.btn-secondary {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+}
+.btn-secondary:hover { background: #233554; color: #ffffff; border-color: #66a2ff; }
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #1d2940;
+}
+.results-count { font-weight: bold; color: #ffffff; font-size: 15px; }
+.results-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+.result-item {
+    background: #0c162b;
+    border: 1px solid #263a5c;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+.thumb-box {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+    background: #080d1b;
+    border: 1px solid #1d2940;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.thumb-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.format-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(40, 100, 235, 0.2);
+    color: #66a2ff;
+    width: fit-content;
+}
+.item-name {
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffffff;
+    word-break: break-all;
+    margin-top: 6px;
+}
+.item-meta { font-size: 13px; color: #9aabc4; margin-top: 3px; }
+
+.status-msg {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.status-error {
+    background: rgba(239, 68, 68, 0.14);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { padding-left: 18px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+    .results-actions, .results-actions .btn { width: 100%; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#image-tools">Image Tools</a>
+        <span>/</span>
+        <span>WebP ↔ JPG Converter</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>WebP ↔ JPG Converter</h1>
+        <p>Automatically detects your image format and converts <strong>WebP to JPG</strong> or <strong>JPG to WebP</strong>[cite: 22].</p>
+    </div>
+
+    <div class="mode-bar">
+        <span class="mode-pill">🔄 Auto-Swap (WebP ↔ JPG)</span>
+    </div>
+
+    <div id="dropZone" class="drop-zone">
+        <div class="drop-icon">⚡</div>
+        <h2>Drag &amp; Drop WebP or JPG files here</h2>
+        <p>or click to browse from your device. Select multiple images at once[cite: 22].</p>
+        <button type="button" class="btn" style="margin-top: 16px;">Choose Image Files</button>
+        <input type="file" id="fileInput" accept=".webp,.jpg,.jpeg,image/webp,image/jpeg" multiple class="hidden">
+    </div>
+
+    <div id="statusMsg" class="status-msg hidden"></div>
+
+    <div id="resultsSection" class="hidden">
+        <div class="results-header">
+            <div id="resultsCount" class="results-count">0 images converted</div>
+            <div class="results-actions">
+                <button type="button" id="addMoreBtn" class="btn btn-secondary">+ Add More Images</button>
+                <button type="button" id="clearBtn" class="btn btn-secondary">Clear</button>
+            </div>
+        </div>
+        <div id="resultsGrid" class="results-grid"></div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Convert WebP to JPG &amp; JPG to WebP Online — Free &amp; Private</h2>
+        <p>Need to open a downloaded <code>.webp</code> image in an editor that only accepts JPG, or convert standard JPG photos into modern WebP format for faster website loading? Our <strong>WebP ↔ JPG Converter</strong> handles both directions seamlessly in seconds[cite: 22].</p>
+        <p>Unlike cloud-based converters that upload your personal photos or client assets to external servers, this tool runs <strong>100% client-side inside your web browser</strong> using native HTML5 Canvas rendering. Your images stay completely private on your device from start to finish[cite: 22].</p>
+
+        <h3>Key Features for Fast Two-Way Conversion</h3>
+        <ul>
+            <li><strong>Smart Auto-Swap Detection:</strong> Drop a mix of WebP and JPG files at the same time—WebP images automatically convert to JPG while JPG photos convert to WebP[cite: 22].</li>
+            <li><strong>Clean White Background Fill:</strong> Because JPG does not support transparency, any transparent areas in a WebP image are automatically filled with solid white so your converted photo looks clean everywhere[cite: 22].</li>
+            <li><strong>Batch Processing &amp; Preview:</strong> Preview thumbnails, pixel dimensions, and file sizes before downloading individual files[cite: 22].</li>
+        </ul>
+
+        <h3>How to Convert WebP and JPG Images</h3>
+        <p>Drag and drop your WebP or JPG files into the upload box above. Once converted, inspect your thumbnail gallery and click <strong>Download</strong> on any single image[cite: 22].</p>
+    </div>
+
+    <!-- Related Tools -->
+    <div class="info-block">
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="related-tools">
+            <a href="png-jpg-converter.html" class="related-link">
+                <strong>PNG ↔ JPG Converter &rarr;</strong>
+                <span>Automatically convert PNG images to JPG or JPG photos to PNG locally[cite: 22].</span>
+            </a>
+            <a href="image-cropper.html" class="related-link">
+                <strong>Image Cropper &rarr;</strong>
+                <span>Crop JPG, PNG, and WebP images online for free[cite: 22].</span>
+            </a>
+            <a href="../pdf-tools/jpg-to-pdf.html" class="related-link">
+                <strong>JPG to PDF &rarr;</strong>
+                <span>Combine JPG and converted images into a single unified PDF document[cite: 22].</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>1. Does this convert both WebP to JPG and JPG to WebP?</h3>
+            <p>Yes. Simply drop or select any <code>.webp</code> or <code>.jpg</code>/<code>.jpeg</code> file—the tool automatically converts WebP images to JPG and JPG photos to WebP[cite: 22].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>2. What happens to transparent areas when converting WebP to JPG?</h3>
+            <p>Because the JPG format does not support transparency, transparent pixels in WebP graphics are automatically filled with a clean solid white background[cite: 22].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>3. Are my image files uploaded to a server?</h3>
+            <p>No. All decoding and conversion happen 100% locally in your web browser with zero server uploads[cite: 22].</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure browser tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original WebP <-> JPG Conversion Logic[cite: 22]
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const statusMsg = document.getElementById('statusMsg');
+    const resultsSection = document.getElementById('resultsSection');
+    const resultsCount = document.getElementById('resultsCount');
+    const resultsGrid = document.getElementById('resultsGrid');
+    const addMoreBtn = document.getElementById('addMoreBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    let convertedItems = [];
+
+    function showStatus(text, isError = false) {
+        statusMsg.textContent = text;
+        statusMsg.className = isError ? 'status-msg status-error' : 'status-msg';
+        statusMsg.classList.remove('hidden');
+    }
+
+    function hideStatus() {
+        statusMsg.classList.add('hidden');
+    }
+
+    function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function getTargetFormat(file) {
+        const nameLower = file.name.toLowerCase();
+        const isWebp = file.type === 'image/webp' || nameLower.endsWith('.webp');
+        const isJpg = file.type === 'image/jpeg' || /\.jpe?g$/i.test(nameLower);
+
+        if (!isWebp && !isJpg) {
+            return { error: `Unsupported file: ${file.name} (only WebP or JPG allowed)` };
+        }
+        return isWebp
+            ? { mime: 'image/jpeg', ext: 'jpg', label: 'WEBP → JPG' }
+            : { mime: 'image/webp', ext: 'webp', label: 'JPG → WEBP' };
+    }
+
+    function loadImageFast(file) {
+        return new Promise((resolve, reject) => {
+            const srcUrl = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(srcUrl);
+                resolve(img);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(srcUrl);
+                reject(new Error(`Could not decode ${file.name}`));
+            };
+            img.src = srcUrl;
+        });
+    }
+
+    function makeTinyThumb(sourceCanvas) {
+        const maxDim = 260;
+        const scale = Math.min(1, maxDim / Math.max(sourceCanvas.width, sourceCanvas.height));
+        if (scale >= 1) return sourceCanvas.toDataURL('image/jpeg', 0.7);
+        const tCanvas = document.createElement('canvas');
+        tCanvas.width = Math.round(sourceCanvas.width * scale);
+        tCanvas.height = Math.round(sourceCanvas.height * scale);
+        tCanvas.getContext('2d').drawImage(sourceCanvas, 0, 0, tCanvas.width, tCanvas.height);
+        return tCanvas.toDataURL('image/jpeg', 0.7);
+    }
+
+    async function convertSingleFile(file) {
+        const target = getTargetFormat(file);
+        if (target.error) throw new Error(target.error);
+
+        const img = await loadImageFast(file);
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+
+        if (target.mime === 'image/jpeg') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(img, 0, 0);
+
+        const thumbUrl = makeTinyThumb(canvas);
+
+        const blob = await new Promise((resolve, reject) => {
+            canvas.toBlob(b => b ? resolve(b) : reject(new Error(`Conversion failed for ${file.name}`)), target.mime, 0.90);
+        });
+
+        canvas.width = 0;
+        canvas.height = 0;
+
+        const baseName = file.name.replace(/\.[^.]+$/, '');
+        const outName = `${baseName}.${target.ext}`;
+        const url = URL.createObjectURL(blob);
+
+        return {
+            outName,
+            url,
+            thumbUrl,
+            label: target.label,
+            width: img.naturalWidth,
+            height: img.naturalHeight,
+            size: blob.size
+        };
+    }
+
+    function createCardElement(item) {
+        const card = document.createElement('div');
+        card.className = 'result-item';
+        card.innerHTML = `
+            <div>
+                <div class="thumb-box"><img src="${item.thumbUrl}" alt="${item.outName}"></div>
+                <div style="margin-top: 8px;">
+                    <span class="format-tag">${item.label}</span>
+                    <div class="item-name">${item.outName}</div>
+                    <div class="item-meta">${item.width} × ${item.height} px &bull; ${formatBytes(item.size)}</div>
+                </div>
+            </div>
+            <a href="${item.url}" download="${item.outName}" class="btn" style="width: 100%;">⬇ Download</a>
+        `;
+        return card;
+    }
+
+    async function handleFiles(fileList) {
+        hideStatus();
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+
+        resultsSection.classList.remove('hidden');
+        let errors = [];
+
+        const batchSize = 3;
+        for (let i = 0; i < files.length; i += batchSize) {
+            resultsCount.textContent = `Converting ${Math.min(i + batchSize, files.length)} of ${files.length} images...`;
+            const chunk = files.slice(i, i + batchSize);
+            const settled = await Promise.allSettled(chunk.map(f => convertSingleFile(f)));
+
+            settled.forEach(res => {
+                if (res.status === 'fulfilled') {
+                    convertedItems.push(res.value);
+                    resultsGrid.appendChild(createCardElement(res.value));
+                } else {
+                    errors.push(res.reason.message);
+                }
+            });
+            await new Promise(r => setTimeout(r, 0));
+        }
+
+        if (!convertedItems.length) {
+            resultsSection.classList.add('hidden');
+        } else {
+            resultsCount.textContent = `${convertedItems.length} ${convertedItems.length === 1 ? 'image' : 'images'} ready`;
+        }
+
+        if (errors.length) {
+            showStatus(errors.join(' • '), true);
+        }
+    }
+
+    clearBtn.addEventListener('click', () => {
+        convertedItems.forEach(item => URL.revokeObjectURL(item.url));
+        convertedItems = [];
+        fileInput.value = '';
+        resultsGrid.innerHTML = '';
+        resultsSection.classList.add('hidden');
+        hideStatus();
+    });
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    addMoreBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+        handleFiles(fileInput.files);
+        fileInput.value = '';
+    });
+
+    ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    }));
+    ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+    }));
+    dropZone.addEventListener('drop', e => handleFiles(e.dataTransfer.files));
+</script>
+
+</body>
+</html>
+```[cite: 22]

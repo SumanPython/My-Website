@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M4A to MP3 Converter Online Free — Batch Convert Apple M4A &amp; AAC to MP3 | OnlineToolCollection</title>
+    <meta name="description"
+        content="Convert Apple M4A and AAC audio files to universal MP3 format (128 to 320 kbps) with batch support and instant playback preview 100% locally in your browser.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert M4A audio files to MP3 online for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select or drag and drop one or multiple M4A or AAC files, choose your target MP3 bitrate (128 kbps, 192 kbps, 256 kbps, or 320 kbps), and click Convert to MP3 to download your MP3 files locally."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my M4A recordings or Voice Memos uploaded to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Web Audio decoding and LAME MP3 encoding run 100% client-side inside your browser with zero server uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert iPhone Voice Memos (.m4a) to MP3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Apple iPhone Voice Memos and iTunes M4A tracks decode directly in modern browsers and export as standard MP3 files compatible with every car stereo, media player, and editor."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <script src="/shared/lame.min.js" defer></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 2.1rem 1.5rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+
+        .drop-icon {
+            font-size: 2.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .drop-zone h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .drop-zone p {
+            color: #cbd5e1;
+            font-size: 0.94rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .work-box {
+            margin-top: 1.25rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+
+        .toolbar-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .toolbar-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        select {
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.62rem 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.66rem 1.15rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .file-item {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.95rem 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .file-title {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 0.96rem;
+            word-break: break-word;
+        }
+
+        .file-sub {
+            font-size: 0.83rem;
+            color: #93c5fd;
+            margin-top: 0.15rem;
+        }
+
+        .file-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .file-actions audio {
+            height: 36px;
+            max-width: 230px;
+        }
+
+        .status-text {
+            margin-top: 0.9rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #93c5fd;
+            text-align: center;
+        }
+
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .info-card h2 {
+            font-size: 1.42rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.85rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin: 1.35rem 0 0.45rem;
+        }
+
+        .info-card p,
+        .info-card ul {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .info-card ul {
+            padding-left: 1.35rem;
+        }
+
+        .info-card li {
+            margin-bottom: 0.45rem;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+
+        .related-item:hover {
+            border-color: #3b82f6;
+        }
+
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding-top: 62px;
+            }
+
+            .container {
+                padding: 16px 20px 24px 20px;
+                margin: 16px auto;
+            }
+
+            .tool-card,
+            .info-card {
+                padding: 1.35rem;
+            }
+
+            h1 {
+                font-size: 1.65rem;
+            }
+
+            .toolbar-controls,
+            .toolbar-controls .btn,
+            .toolbar-controls select,
+            .file-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/audio-tools/m4a-to-mp3.html" />
+</head>
+
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>M4A to MP3 Converter</h1>
+                <p class="hero-sub">Convert Apple <strong>M4A</strong> and <strong>AAC</strong> audio tracks or iPhone
+                    Voice Memos into universal <strong>MP3</strong> files (128 to 320 kbps) locally in your browser.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">🎧</div>
+                <h2>Drag &amp; Drop M4A or AAC Audio Files Here</h2>
+                <p>Supports single or batch .m4a, .aac, and .wav files — converts 100% locally in your browser</p>
+                <button type="button" class="btn" style="margin-top: 1.05rem;">Select Files</button>
+                <input type="file" id="fileInput" accept=".m4a,.aac,audio/mp4,audio/x-m4a,audio/aac,audio/*" multiple
+                    class="hidden">
+            </div>
+
+            <div id="workBox" class="work-box hidden">
+                <div class="toolbar-row">
+                    <div>
+                        <strong id="queueCountLabel" style="color: #ffffff; font-size: 1rem;">Selected Audio Files
+                            (0)</strong>
+                        <div style="font-size: 0.83rem; color: #94a3b8;">Choose MP3 audio quality and convert all tracks
+                            locally</div>
+                    </div>
+                    <div class="toolbar-controls">
+                        <select id="bitrateSelect" aria-label="MP3 Bitrate">
+                            <option value="128">128 kbps (Standard)</option>
+                            <option value="192" selected>192 kbps (High Quality)</option>
+                            <option value="256">256 kbps (Studio)</option>
+                            <option value="320">320 kbps (Max Quality)</option>
+                        </select>
+                        <button type="button" id="convertAllBtn" class="btn">&#9889; Convert All to MP3</button>
+                        <button type="button" id="addMoreBtn" class="btn btn-secondary">+ Add More</button>
+                        <button type="button" id="clearAllBtn" class="btn btn-secondary">Clear All</button>
+
+                    </div>
+                </div>
+
+                <div id="fileList" class="file-list"></div>
+                <div id="statusText" class="status-text hidden"></div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>Why Convert M4A Audio Files to Universal MP3 Format?</h2>
+            <p>Apple devices, iPhone Voice Memos, macOS QuickTime recordings, and iTunes downloads save audio in
+                <strong>M4A (MPEG-4 Audio / AAC)</strong> format by default. While M4A offers great compression on Apple
+                hardware, many older car stereos, Windows media players, DJ decks, web upload forms, and audio editors
+                still require standard <strong>MP3</strong> files.
+            </p>
+            <p>Online Tool Collection's free <strong>M4A to MP3 Converter</strong> decodes your M4A and AAC audio tracks
+                directly inside your browser using the Web Audio API and encodes crisp stereo or mono MP3 files using
+                LAME—with zero server uploads, batch file support, and selectable bitrates up to <strong>320
+                    kbps</strong>.</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Batch M4A to MP3 Conversion:</strong> Drop multiple M4A voice memos or songs at once and
+                    convert them all in seconds.</li>
+                <li><strong>Selectable MP3 Bitrates (128 to 320 kbps):</strong> Pick compact <code>128 kbps</code> for
+                    voice recordings or <code>192–320 kbps</code> for music tracks.</li>
+                <li><strong>Built-In Audio Preview Player:</strong> Listen to your converted MP3 track directly on the
+                    page before saving it to your device.</li>
+                <li><strong>100% Client-Side Privacy:</strong> Personal voice notes and unreleased music never leave
+                    your phone or computer.</li>
+            </ul>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Audio &amp; Document Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/audio-tools/mp4-to-mp3.html" class="related-item">
+                    <strong>MP4 to MP3 Converter &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Extract clean MP3 audio tracks directly from MP4
+                        and MOV video files locally.</p>
+                </a>
+                <a href="/Tools/audio-tools/ringtone-maker.html" class="related-item">
+                    <strong>MP3 Cutter &amp; Ringtone Maker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Trim audio clips with visual waveform selection
+                        and export MP3 or WAV files.</p>
+                </a>
+                <a href="//Tools/pdf-tools/merge.html" class="related-item">
+                    <strong>Merge PDF &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Combine multiple PDF documents into one unified
+                        file locally in your browser.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I convert M4A audio files to MP3 online for free?</h3>
+            <p>Select or drag and drop one or multiple M4A or AAC files, choose your target MP3 bitrate (128 kbps, 192
+                kbps, 256 kbps, or 320 kbps), and click <strong>Convert All to MP3</strong> to download your MP3 files
+                locally.</p>
+
+            <h3>Are my M4A recordings or Voice Memos uploaded to any server?</h3>
+            <p>No. Web Audio decoding and LAME MP3 encoding run 100% client-side inside your browser with zero server
+                uploads.</p>
+
+            <h3>Can I convert iPhone Voice Memos (.m4a) to MP3?</h3>
+            <p>Yes. Apple iPhone Voice Memos and iTunes M4A tracks decode directly in modern browsers and export as
+                standard MP3 files compatible with every car stereo, media player, and editor.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const workBox = document.getElementById('workBox');
+        const queueCountLabel = document.getElementById('queueCountLabel');
+        const bitrateSelect = document.getElementById('bitrateSelect');
+        const convertAllBtn = document.getElementById('convertAllBtn');
+        const addMoreBtn = document.getElementById('addMoreBtn');
+        const fileListEl = document.getElementById('fileList');
+        const statusText = document.getElementById('statusText');
+
+        let audioQueue = [];
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function encodeAudioBufferToMp3(audioBuffer, kbps) {
+            const numCh = Math.min(2, audioBuffer.numberOfChannels);
+            const sampleRate = audioBuffer.sampleRate;
+            const len = audioBuffer.length;
+            const encoder = new lamejs.Mp3Encoder(numCh, sampleRate, kbps);
+            const chunks = [];
+            const blockSize = 1152;
+
+            function floatTo16(f32) {
+                const i16 = new Int16Array(f32.length);
+                for (let i = 0; i < f32.length; i++) {
+                    const s = Math.max(-1, Math.min(1, f32[i]));
+                    i16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                }
+                return i16;
+            }
+
+            const left = floatTo16(audioBuffer.getChannelData(0));
+            const right = numCh > 1 ? floatTo16(audioBuffer.getChannelData(1)) : left;
+
+            for (let i = 0; i < len; i += blockSize) {
+                const lChunk = left.subarray(i, i + blockSize);
+                const rChunk = right.subarray(i, i + blockSize);
+                const mp3Buf = numCh > 1 ? encoder.encodeBuffer(lChunk, rChunk) : encoder.encodeBuffer(lChunk);
+                if (mp3Buf.length > 0) chunks.push(mp3Buf);
+            }
+            const endBuf = encoder.flush();
+            if (endBuf.length > 0) chunks.push(endBuf);
+
+            return new Blob(chunks, { type: 'audio/mp3' });
+        }
+        async function convertSingleItem(item) {
+            const subEl = item.el.querySelector('.file-sub');
+            const actionsEl = item.el.querySelector('.file-actions');
+            const btnEl = item.el.querySelector('.single-conv-btn');
+            if (btnEl) btnEl.disabled = true;
+            subEl.textContent = 'Decoding & encoding MP3 locally...';
+
+            try {
+                if (typeof lamejs === 'undefined') {
+                    throw new Error('MP3 encoder still loading—please try again in 1 second.');
+                }
+                const arrayBuf = await item.file.arrayBuffer();
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const decoded = await ctx.decodeAudioData(arrayBuf);
+                const kbps = parseInt(bitrateSelect.value, 10) || 192;
+                const mp3Blob = encodeAudioBufferToMp3(decoded, kbps);
+                ctx.close();
+
+                if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+                item.outUrl = URL.createObjectURL(mp3Blob);
+                const outName = (item.file.name.replace(/\.[^.]+$/, '') || 'converted') + '.mp3';
+
+                subEl.textContent = `Ready • ${kbps} kbps MP3 (${formatBytes(mp3Blob.size)}) • ${decoded.duration.toFixed(1)}s`;
+                actionsEl.innerHTML = `
+                    <audio controls src="${item.outUrl}" preload="metadata"></audio>
+                    <a href="${item.outUrl}" download="${outName}" class="btn">&#11015; Download MP3</a>
+                `;
+                item.converted = true;
+            } catch (err) {
+                subEl.textContent = err.message || 'Could not decode this file in browser.';
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+
+        function addFiles(fileList) {
+            const incoming = Array.from(fileList || []).filter(f =>
+                f.type.startsWith('audio/') || /\.(m4a|aac|mp4|wav|ogg|mp3)$/i.test(f.name)
+            );
+            if (!incoming.length) return;
+
+            dropZone.classList.add('hidden');
+            workBox.classList.remove('hidden');
+
+            incoming.forEach(file => {
+                const row = document.createElement('div');
+                row.className = 'file-item';
+                row.innerHTML = `
+                    <div class="file-info">
+                        <div class="file-title">${file.name}</div>
+                        <div class="file-sub">Original Size: ${formatBytes(file.size)} • Ready to convert</div>
+                    </div>
+                    <div class="file-actions">
+                        <button type="button" class="btn single-conv-btn">Convert to MP3</button>
+                    </div>
+                `;
+                const itemObj = { file, el: row, outUrl: null, converted: false };
+                row.querySelector('.single-conv-btn').addEventListener('click', () => convertSingleItem(itemObj));
+                audioQueue.push(itemObj);
+                fileListEl.appendChild(row);
+            });
+
+            queueCountLabel.textContent = `Selected Audio Files (${audioQueue.length})`;
+        }
+
+        convertAllBtn.addEventListener('click', async () => {
+            if (!audioQueue.length) return;
+            convertAllBtn.disabled = true;
+            statusText.textContent = 'Converting to MP3 locally in your browser — larger files may take 15–30 seconds, please be patient...';
+            statusText.classList.remove('hidden');
+            await new Promise(r => setTimeout(r, 40));
+            for (const item of audioQueue) {
+                if (!item.converted) {
+                    await convertSingleItem(item);
+                }
+            }
+
+            statusText.textContent = `✅ Finished converting ${audioQueue.length} file(s) to MP3!`;
+            convertAllBtn.disabled = false;
+        });
+
+        addMoreBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+        });
+
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        clearAllBtn.addEventListener('click', () => {
+            audioQueue.forEach(item => {
+                if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+            });
+            audioQueue = [];
+            fileListEl.innerHTML = '';
+            fileInput.value = '';
+            statusText.classList.add('hidden');
+            workBox.classList.add('hidden');
+            dropZone.classList.remove('hidden');
+        });
+
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => addFiles(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+    </script>
+</body>
+
+</html>

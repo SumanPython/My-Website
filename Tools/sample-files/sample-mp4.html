@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample MP4 Videos — Download 360p, 720p, 1080p, Reels &amp; 4K Test Videos | OnlineToolCollection</title>
+    <meta name="description" content="Download free MPEG-4 MP4 test videos in Small 360p, Medium 480p, HD 720p, Full HD 1080p, Instagram/Reels 1080x1920 (9:16), and 4K Ultra HD 3840x2160 locally in your browser.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are these MP4 sample videos free and safe to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! All sample MP4 videos are generated locally inside your browser for immediate preview and direct download without uploading anything from your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What resolutions and aspect ratios are available for download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can download Small (640x360), Medium (854x480), HD (1280x720), Full HD (1920x1080), Instagram/Reels Vertical (1080x1920 9:16), and 4K Ultra HD (3840x2160) MP4 test videos."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .breadcrumb {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-bottom: 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+        }
+        .breadcrumb a { color: #60a5fa; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 2rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+        .sample-box {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .sample-box:hover { border-color: #3b82f6; }
+        .video-wrap {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 0.95rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #000000;
+        }
+        .sample-box h2 {
+            font-size: 1.14rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.65rem;
+        }
+        .spec-list {
+            list-style: none;
+            margin-bottom: 1.05rem;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+        .spec-list li {
+            padding: 0.28rem 0;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .spec-list li:last-child { border-bottom: none; }
+        .spec-list strong { color: #94a3b8; font-weight: 600; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            width: 100%;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.72rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn.loading { opacity: 0.75; pointer-events: none; }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 900px) {
+            .samples-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/sample-files/sample-mp4.html" />
+</head>
+<body>
+    <main class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span>
+            <a href="/#sample-files">Sample Files</a> <span>/</span>
+            <span>Sample MP4 Videos</span>
+        </nav>
+
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Browser-Based &bull; Instant Local Generation</div>
+                <h1>Sample MP4 Videos</h1>
+                <p class="hero-sub">Download free MP4 test videos in 360p, 480p, 720p HD, 1080p Full HD, Instagram/Reels 1080&times;1920 (9:16), and 4K Ultra HD for player, converter, and QA testing.</p>
+            </div>
+
+            <div class="samples-grid">
+                <!-- Card 1: Small Test MP4 -->
+                <div class="sample-box" data-w="640" data-h="360" data-dur="3" data-filename="sample-small-360p.mp4">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Small Test MP4</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>640 &times; 360 px</span></li>
+                            <li><strong>Aspect Ratio:</strong> <span>16:9 Widescreen</span></li>
+                            <li><strong>Format:</strong> <span>MPEG-4 MP4</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-small-360p.mp4" class="btn loading">&#11015; Download Small MP4</a>
+                </div>
+
+                <!-- Card 2: Medium Test MP4 -->
+                <div class="sample-box" data-w="854" data-h="480" data-dur="3" data-filename="sample-medium-480p.mp4">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Medium Test MP4</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>854 &times; 480 px</span></li>
+                            <li><strong>Aspect Ratio:</strong> <span>16:9 Widescreen</span></li>
+                            <li><strong>Format:</strong> <span>MPEG-4 MP4</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-medium-480p.mp4" class="btn loading">&#11015; Download Medium MP4</a>
+                </div>
+
+                <!-- Card 3: HD Test MP4 -->
+                <div class="sample-box" data-w="1280" data-h="720" data-dur="3" data-filename="sample-hd-720p.mp4">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>HD Test MP4</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>1280 &times; 720 px (HD)</span></li>
+                            <li><strong>Aspect Ratio:</strong> <span>16:9 Widescreen</span></li>
+                            <li><strong>Format:</strong> <span>MPEG-4 MP4</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-hd-720p.mp4" class="btn loading">&#11015; Download HD MP4</a>
+                </div>
+
+                <!-- Card 4: Full HD 1080p MP4 -->
+                <div class="sample-box" data-mode="ondemand" data-w="1920" data-h="1080" data-dur="3" data-filename="sample-fullhd-1080p.mp4">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Full HD 1080p MP4</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>1920 &times; 1080 px (FHD)</span></li>
+                            <li><strong>Aspect Ratio:</strong> <span>16:9 Widescreen</span></li>
+                            <li><strong>Format:</strong> <span>MPEG-4 MP4</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">On-Demand (~650 KB)</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-fullhd-1080p.mp4" class="btn ondemand-btn">&#9889; Generate &amp; Download 1080p</a>
+                </div>
+
+                <!-- Card 5: Instagram / Reels Vertical 1080x1920 MP4 -->
+                <div class="sample-box" data-mode="ondemand" data-w="1080" data-h="1920" data-dur="3" data-filename="sample-instagram-reels-1080x1920.mp4">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Instagram / Reels 1080p</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>1080 &times; 1920 px (9:16)</span></li>
+                            <li><strong>Aspect Ratio:</strong> <span>9:16 Vertical Social</span></li>
+                            <li><strong>Format:</strong> <span>MPEG-4 MP4</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">On-Demand (~650 KB)</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-instagram-reels-1080x1920.mp4" class="btn ondemand-btn">&#9889; Generate &amp; Download 9:16</a>
+                </div>
+
+                <!-- Card 6: 4K Ultra HD 3840x2160 MP4 -->
+                <div class="sample-box" data-mode="ondemand" data-w="3840" data-h="2160" data-dur="3" data-filename="sample-4k-uhd-2160p.mp4">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>4K Ultra HD MP4</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>3840 &times; 2160 px (4K)</span></li>
+                            <li><strong>Aspect Ratio:</strong> <span>16:9 Ultra HD</span></li>
+                            <li><strong>Format:</strong> <span>MPEG-4 MP4</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">On-Demand (~2.4 MB)</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-4k-uhd-2160p.mp4" class="btn ondemand-btn">&#9889; Generate &amp; Download 4K</a>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>Why Use Sample MP4 Video Files for Software Development and Testing?</h2>
+            <p>MPEG-4 (<strong>MP4</strong>) is the universal standard multimedia container format used across web browsers, mobile devices, social media platforms, and desktop video editors. Whether you are building HTML5 video players, testing vertical <strong>9:16 Instagram Reels / Shorts</strong> upload forms, or benchmarking <strong>4K Ultra HD</strong> video playback, having clean, predictable test clips is essential.</p>
+            <p>Our free sample MP4 repository gives developers, QA testers, and video engineers instant access to six standard resolution and aspect ratio tiers—from lightweight <strong>360p, 480p, and 720p HD</strong> clips to <strong>1080p Full HD, 1080&times;1920 Instagram/Reels vertical video, and 3840&times;2160 4K UHD</strong>. Every clip is synthesized directly inside your browser memory with zero external server uploads.</p>
+
+            <h3>Key Benefits of Our Sample MP4 Video Test Files</h3>
+            <ul>
+                <li><strong>Complete Resolution &amp; Ratio Coverage:</strong> Test landscape <code>16:9</code> players (360p to 4K UHD) as well as vertical <code>9:16</code> mobile social feeds (<code>1080&times;1920</code>).</li>
+                <li><strong>Standardized SMPTE Color Bars &amp; Timecode:</strong> Each clip renders live frame counters and motion indicators to verify frame accuracy and scaling.</li>
+                <li><strong>Fast Hybrid Delivery:</strong> Standard 360p–720p files prepare immediately on load, while high-resolution 1080p, 9:16, and 4K clips render on-demand in seconds so page load stays instant.</li>
+                <li><strong>100% Browser-Based Delivery:</strong> Instantaneous playback previews and direct one-click file downloads on desktop and mobile.</li>
+            </ul>
+
+            <h3>How to Use These Sample MP4 Videos in Your Workflow</h3>
+            <p><strong>1. Pick Your Resolution or Aspect Ratio:</strong> Choose standard 360p/480p/720p clips or select 1080p Full HD, Instagram 9:16, or 4K Ultra HD.</p>
+            <p><strong>2. Preview &amp; Download:</strong> Click the download button to save the <code>.mp4</code> file locally for testing video upload forms, thumbnail makers, or custom media players.</p>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Sample Files &amp; Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/sample-files/sample-mov.html" class="related-item">
+                    <strong>Sample MOV Videos &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download QuickTime MOV test clips in 360p, 720p, 1080p, Reels, and 4K.</p>
+                </a>
+                <a href="/Tools/sample-files/sample-webm.html" class="related-item">
+                    <strong>Sample WebM Videos &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download open WebM test videos for HTML5 web playback checks.</p>
+                </a>
+                <a href="/Tools/video-tools/video-thumbnail-maker.html" class="related-item">
+                    <strong>Video Thumbnail Maker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Capture full-resolution JPG or PNG frames from MP4, MOV, and WebM videos.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>Are these MP4 sample videos free and safe to use?</h3>
+            <p>Yes! All sample MP4 videos are generated locally inside your browser for immediate preview and direct download without uploading anything from your device.</p>
+
+            <h3>What resolutions and aspect ratios are available for download?</h3>
+            <p>You can download Small (640&times;360), Medium (854&times;480), HD (1280&times;720), Full HD (1920&times;1080), Instagram/Reels Vertical (1080&times;1920 9:16), and 4K Ultra HD (3840&times;2160) MP4 test videos.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        function formatBytes(bytes) {
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function paintSampleFrame(ctx, w, h, frameIdx, totalFrames, fps, label) {
+            const bars = ['#ffffff', '#facc15', '#22d3ee', '#4ade80', '#e879f9', '#ef4444', '#3b82f6'];
+            const barW = w / bars.length;
+            bars.forEach((c, i) => {
+                ctx.fillStyle = c;
+                ctx.fillRect(i * barW, 0, Math.ceil(barW), h * 0.68);
+            });
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+            const progress = frameIdx / Math.max(1, totalFrames);
+            const ballX = 30 + progress * (w - 60);
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath();
+            ctx.arc(ballX, h * 0.77, Math.max(8, Math.min(w, h) * 0.032), 0, Math.PI * 2);
+            ctx.fill();
+
+            const minSide = Math.min(w, h);
+            const boxW = w * 0.88;
+            const boxH = Math.max(76, h * 0.25);
+            const boxX = (w - boxW) / 2;
+            const boxY = (h * 0.68 - boxH) / 2;
+
+            ctx.fillStyle = 'rgba(10, 15, 28, 0.9)';
+            ctx.fillRect(boxX, boxY, boxW, boxH);
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = Math.max(3, Math.round(minSide * 0.005));
+            ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+            const sec = (frameIdx / fps).toFixed(2);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 ${Math.max(15, Math.round(minSide * 0.064))}px system-ui, -apple-system, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${label} • ${w}×${h}`, w / 2, boxY + boxH * 0.36);
+
+            ctx.fillStyle = '#93c5fd';
+            ctx.font = `700 ${Math.max(12, Math.round(minSide * 0.045))}px monospace`;
+            ctx.fillText(`TIME: ${sec}s  |  FRAME: ${frameIdx + 1}/${totalFrames}`, w / 2, boxY + boxH * 0.72);
+        }
+
+        function setCardPoster(card) {
+            const w = parseInt(card.dataset.w, 10);
+            const h = parseInt(card.dataset.h, 10);
+            const label = card.querySelector('h2').textContent.toUpperCase();
+            const videoEl = card.querySelector('video');
+
+            const posterCanvas = document.createElement('canvas');
+            posterCanvas.width = Math.min(w, 960);
+            posterCanvas.height = Math.round(posterCanvas.width * (h / w));
+            paintSampleFrame(posterCanvas.getContext('2d'), posterCanvas.width, posterCanvas.height, 0, 45, 15, label);
+            videoEl.poster = posterCanvas.toDataURL('image/jpeg', 0.85);
+        }
+        function buildCardVideo(card, onProgress) {
+            return new Promise(resolve => {
+                const w = parseInt(card.dataset.w, 10);
+                const h = parseInt(card.dataset.h, 10);
+                const dur = parseInt(card.dataset.dur, 10) || 3;
+                const filename = card.dataset.filename;
+                const videoEl = card.querySelector('video');
+                const sizeEl = card.querySelector('.file-size');
+                const btnEl = card.querySelector('.btn');
+                const label = card.querySelector('h2').textContent.toUpperCase();
+
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                const fps = 15;
+                const totalFrames = dur * fps;
+
+                paintSampleFrame(ctx, w, h, 0, totalFrames, fps, label);
+
+                if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+                    sizeEl.textContent = 'Unsupported';
+                    btnEl.textContent = 'Browser Unsupported';
+                    resolve(null);
+                    return;
+                }
+
+                const mimes = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+                const chosen = mimes.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+                const stream = canvas.captureStream(fps);
+                const recorder = chosen ? new MediaRecorder(stream, { mimeType: chosen }) : new MediaRecorder(stream);
+                const chunks = [];
+
+                recorder.ondataavailable = e => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                recorder.onstop = () => {
+                    const blob = new Blob(chunks, { type: 'video/mp4' });
+                    const url = URL.createObjectURL(blob);
+
+                    videoEl.src = url;
+                    sizeEl.textContent = formatBytes(blob.size);
+                    btnEl.href = url;
+                    btnEl.download = filename;
+                    btnEl.classList.remove('loading', 'ondemand-btn');
+                    btnEl.dataset.ready = '1';
+                    btnEl.innerHTML = `&#11015; Download ${card.querySelector('h2').textContent}`;
+                    resolve(url);
+                };
+
+                recorder.start();
+                let frame = 0;
+                const timer = setInterval(() => {
+                    paintSampleFrame(ctx, w, h, frame, totalFrames, fps, label);
+                    frame++;
+                    if (onProgress) onProgress(Math.min(99, Math.round((frame / totalFrames) * 100)));
+                    if (frame >= totalFrames) {
+                        clearInterval(timer);
+                        setTimeout(() => recorder.stop(), 50);
+                    }
+                }, Math.round(1000 / fps));
+            });
+        }
+
+        (async () => {
+            const cards = Array.from(document.querySelectorAll('.sample-box'));
+            cards.forEach(card => {
+                if (card.dataset.mode === 'ondemand') setCardPoster(card);
+            });
+
+            for (const card of cards) {
+                if (card.dataset.mode !== 'ondemand') {
+                    await buildCardVideo(card);
+                } else {
+                    const btnEl = card.querySelector('.btn');
+                    btnEl.addEventListener('click', async e => {
+                        if (btnEl.dataset.ready === '1') return;
+                        e.preventDefault();
+                        btnEl.classList.add('loading');
+                        const url = await buildCardVideo(card, pct => {
+                            btnEl.textContent = `⏳ Rendering ${pct}%...`;
+                        });
+                        if (url) {
+                            const autoLink = document.createElement('a');
+                            autoLink.href = url;
+                            autoLink.download = card.dataset.filename;
+                            autoLink.click();
+                        }
+                    });
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

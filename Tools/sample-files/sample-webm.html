@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#080d1b">
+    <title>Sample WebM Videos — Download Test Videos | OnlineToolCollection</title>
+    <meta name="description" content="Download free WebM test videos (Small 360p, Medium 480p, and HD 720p) for HTML5 video player testing, video converters, upload validation, QA testing, and media experiments.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://onlinetoolcollection.com/Tools/sample-files/sample-webm.html" />
+
+    <!-- Open Graph SEO Meta Tags -->
+    <meta property="og:title" content="Sample WebM Videos — Download Test Videos | OnlineToolCollection">
+    <meta property="og:description" content="Download free WebM test videos (Small 360p, Medium 480p, and HD 720p) for HTML5 video player testing, video converters, upload validation, and QA testing.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://allinone-utilities.com/Tools/sample-files/sample-webm.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are these WebM sample videos free and safe to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! All sample WebM videos are generated locally inside your browser for immediate preview and direct download without uploading anything from your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What resolutions and formats are available for download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can download Small (640x360), Medium (854x480), and HD (1280x720) open-source WebM test videos ready for HTML5 players, converters, and upload testing."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080d1b;
+            color: #e6edf7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            overflow-y: scroll;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #080d1b; }
+        ::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+        /* Ambient Background Glow Layer */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+                radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+                radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+            50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-18px) translateX(6px); }
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+            border-radius: 50%;
+            animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        .site-header {
+            border-bottom: 1px solid #1d2940;
+            background: #080d1b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1150px;
+            width: 100%;
+            margin: auto;
+            padding: 24px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-sizing: border-box;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -.5px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+        }
+
+        .brand-short {
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand-o { color: #ff8c24 !important; }
+        .brand-t { color: #fff !important; }
+        .brand-c { color: #22c55e !important; }
+        .brand-name {
+            font-size: clamp(14px, 2vw, 20px);
+            font-weight: 700;
+            color: #fff !important;
+            letter-spacing: -.35px;
+        }
+        .brand-tagline {
+            color: #a9b7cf;
+            font-size: 12px;
+            margin-left: 5px;
+            white-space: nowrap;
+        }
+
+        nav { display: flex; gap: 24px; }
+        nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 600; }
+        nav a:hover, footer a:hover { color: #60a5fa; }
+
+        /* Unified Container Dimensions matching index.html */
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+            box-sizing: border-box;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: #9aabc4;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb a {
+            color: #9aabc4;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .breadcrumb a:hover { color: #66a2ff; }
+
+        .tool-card {
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 2rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #34d399;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
+        .hero-sub {
+            color: #9aabc4;
+            font-size: 1.02rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+        .sample-box {
+            background: #0c162b;
+            border: 1px solid #263a5c;
+            border-radius: 14px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .sample-box:hover { border-color: #66a2ff; }
+        .video-wrap {
+            background: #080d1b;
+            border: 1px solid #1d2940;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 0.95rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #000000;
+        }
+        .sample-box h2 {
+            font-size: 1.14rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.65rem;
+        }
+        .spec-list {
+            list-style: none;
+            margin-bottom: 1.05rem;
+            font-size: 0.88rem;
+            color: #9aabc4;
+        }
+        .spec-list li {
+            padding: 0.28rem 0;
+            border-bottom: 1px solid rgba(42, 61, 91, 0.7);
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .spec-list li:last-child { border-bottom: none; }
+        .spec-list strong { color: #e2e8f0; font-weight: 600; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            width: 100%;
+            background: #2864eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.78rem 1.1rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #3977ff; }
+        .btn.loading { opacity: 0.75; pointer-events: none; }
+        
+        .info-card {
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 18px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #ffffff; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #9aabc4; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0c162b;
+            border: 1px solid #263a5c;
+            border-radius: 12px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #66a2ff; }
+
+        footer {
+            border-top: 1px solid #1d2940;
+            padding: 28px 20px;
+            text-align: center;
+            color: #9aabc4;
+            font-size: 13px;
+            background: #080d1b;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #9aabc4; text-decoration: none; }
+        .footer-links a:hover { color: #60a5fa; }
+
+        @media (max-width: 900px) {
+            .samples-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 750px) {
+            .brand-tagline { display: none; }
+            .container { margin: 15px; padding: 16px 20px 20px 20px; width: calc(100% - 30px); }
+            .header-inner { padding: 20px; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+        }
+        @media (max-width: 480px) {
+            .brand-name { display: none; }
+            .brand-short { font-size: 27px; }
+        }
+    </style>
+</head>
+<body>
+    <div aria-hidden="true" class="ambient-glow"></div>
+    <div aria-hidden="true" class="background" id="background"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../../index.html">
+                <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+                <span class="brand-name">Online Tool Collection</span>
+                <span class="brand-tagline">Tools for every task. All in one place.</span>
+            </a>
+            <nav><a href="../../index.html#category-boxes-section">Categories</a></nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="../../index.html">← Home</a>
+            <span>/</span>
+            <a href="../../index.html#sample-files">Sample Files</a>
+            <span>/</span>
+            <span>Sample WebM Videos</span>
+        </div>
+
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>Sample WebM Videos</h1>
+                <p class="hero-sub">Download free open-source WebM test videos for HTML5 video player testing, video converters, upload validation, QA testing, and media experiments.</p>
+            </div>
+
+            <div class="samples-grid">
+                <div class="sample-box" data-tier="small" data-w="640" data-h="360" data-dur="5" data-filename="sample-small-360p.webm">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Small Test WebM</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>640 &times; 360 px</span></li>
+                            <li><strong>Duration:</strong> <span>5 seconds</span></li>
+                            <li><strong>Format:</strong> <span>WebM (VP8/VP9)</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-small-360p.webm" class="btn loading">&#11015; Download Small WebM</a>
+                </div>
+
+                <div class="sample-box" data-tier="medium" data-w="854" data-h="480" data-dur="5" data-filename="sample-medium-480p.webm">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Medium Test WebM</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>854 &times; 480 px</span></li>
+                            <li><strong>Duration:</strong> <span>5 seconds</span></li>
+                            <li><strong>Format:</strong> <span>WebM (VP8/VP9)</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-medium-480p.webm" class="btn loading">&#11015; Download Medium WebM</a>
+                </div>
+
+                <div class="sample-box" data-tier="hd" data-w="1280" data-h="720" data-dur="5" data-filename="sample-hd-720p.webm">
+                    <div>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata"></video>
+                        </div>
+                        <h2>HD Test WebM</h2>
+                        <ul class="spec-list">
+                            <li><strong>Resolution:</strong> <span>1280 &times; 720 px (HD)</span></li>
+                            <li><strong>Duration:</strong> <span>5 seconds</span></li>
+                            <li><strong>Format:</strong> <span>WebM (VP8/VP9)</span></li>
+                            <li><strong>Est. Size:</strong> <span class="file-size">Preparing...</span></li>
+                        </ul>
+                    </div>
+                    <a href="#" download="sample-hd-720p.webm" class="btn loading">&#11015; Download HD WebM</a>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-card">
+            <h2>Why Use Sample WebM Video Files for Software Development and Testing?</h2>
+            <p><strong>WebM</strong> is an open, royalty-free multimedia container format designed specifically for the modern web, utilizing VP8 or VP9 video compression alongside Vorbis or Opus audio. Whether you are testing HTML5 <code>&lt;video&gt;</code> streaming fallbacks, validating file upload forms, benchmarking browser transcoders, or verifying screen-recording pipelines, having instant access to clean, lightweight WebM clips is essential.</p>
+            <p>Searching external repositories for short, properly formatted WebM test files can slow down your workflow. Our free sample WebM generator gives developers, QA engineers, and creators immediate access to ready-to-download WebM clips across three standard resolutions (Small 360p, Medium 480p, and HD 720p). Because each clip is synthesized directly inside your browser memory, previews and downloads start instantaneously with zero server delays.</p>
+
+            <h3>Key Benefits of Our Sample WebM Video Test Files</h3>
+            <ul>
+                <li><strong>Standardized Web Encoding:</strong> Each test video renders crisp SMPTE color bars, live timecode overlays, and smooth motion graphics for verifying frame accuracy.</li>
+                <li><strong>Flexible Resolution Tiers:</strong> Test responsive HTML5 players and scaling layouts using Small (640&times;360), Medium (854&times;480), and HD (1280&times;720) dimensions.</li>
+                <li><strong>Lightweight &amp; Fast:</strong> Compact file sizes keep automated test suites and upload checks fast on both desktop and mobile networks.</li>
+                <li><strong>100% Browser-Based Delivery:</strong> Instantaneous playback previews and direct one-click downloads with zero server uploads.</li>
+            </ul>
+
+            <h3>How to Use These Sample WebM Videos in Your Workflow</h3>
+            <p><strong>1. Choose Your Resolution:</strong> Pick the Small 360p clip, Medium 480p file, or HD 720p video card based on your testing requirements.</p>
+            <p><strong>2. Preview Instantly:</strong> Play back the video clip directly in your browser using the embedded HTML5 video controls.</p>
+            <p><strong>3. Download &amp; Test:</strong> Click the download button to save the <code>.webm</code> file locally for testing video players, thumbnail makers, or upload forms.</p>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Sample Files &amp; PDF Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/sample-files/sample-mp4.html" class="related-item">
+                    <strong>Sample MP4 Videos &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download standard MP4 test clips in 360p, 480p, and 720p HD.</p>
+                </a>
+                <a href="/Tools/sample-files/sample-mov.html" class="related-item">
+                    <strong>Sample MOV Videos &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download Apple QuickTime MOV test videos for converter and player checks.</p>
+                </a>
+                <a href="//Tools/pdf-tools/merge.html" class="related-item">
+                    <strong>Merge PDF &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Combine multiple PDF documents into one unified file locally.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>Are these WebM sample videos free and safe to use?</h3>
+            <p>Yes! All sample WebM videos are generated locally inside your browser for immediate preview and direct download without uploading anything from your device.</p>
+
+            <h3>What resolutions and formats are available for download?</h3>
+            <p>You can download Small (640&times;360), Medium (854&times;480), and HD (1280&times;720) open-source WebM test videos ready for HTML5 players, converters, and upload testing.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>Online Tool Collection — Fast, secure document tools.</div>
+        <div class="footer-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Ambient Star Field
+        const background = document.getElementById("background");
+        const starCount = window.innerWidth < 600 ? 90 : 185;
+        const starFrag = document.createDocumentFragment();
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement("div");
+            star.className = "star";
+            
+            const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            
+            const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+            const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+            star.style.setProperty("--min-op", minOp);
+            star.style.setProperty("--max-op", maxOp);
+            
+            star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+            star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+            star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+            
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            
+            starFrag.appendChild(star);
+        }
+        background.appendChild(starFrag);
+
+        // 2. Video Synthesis Script
+        function formatBytes(bytes) {
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function paintSampleFrame(ctx, w, h, frameIdx, totalFrames, fps, label) {
+            const bars = ['#ffffff', '#facc15', '#22d3ee', '#4ade80', '#e879f9', '#ef4444', '#3b82f6'];
+            const barW = w / bars.length;
+            bars.forEach((c, i) => {
+                ctx.fillStyle = c;
+                ctx.fillRect(i * barW, 0, Math.ceil(barW), h * 0.68);
+            });
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+            const progress = frameIdx / Math.max(1, totalFrames);
+            const ballX = 30 + progress * (w - 60);
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath();
+            ctx.arc(ballX, h * 0.77, Math.max(8, h * 0.032), 0, Math.PI * 2);
+            ctx.fill();
+
+            const boxW = w * 0.84;
+            const boxH = Math.max(76, h * 0.28);
+            const boxX = (w - boxW) / 2;
+            const boxY = (h * 0.68 - boxH) / 2;
+
+            ctx.fillStyle = 'rgba(10, 15, 28, 0.88)';
+            ctx.fillRect(boxX, boxY, boxW, boxH);
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+            const sec = (frameIdx / fps).toFixed(2);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 ${Math.max(16, Math.round(h * 0.062))}px system-ui, -apple-system, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${label} • ${w}×${h}`, w / 2, boxY + boxH * 0.36);
+
+            ctx.fillStyle = '#93c5fd';
+            ctx.font = `700 ${Math.max(12, Math.round(h * 0.045))}px monospace`;
+            ctx.fillText(`TIME: ${sec}s  |  FRAME: ${frameIdx + 1}/${totalFrames}`, w / 2, boxY + boxH * 0.72);
+        }
+
+        function buildCardVideo(card) {
+            return new Promise(resolve => {
+                const w = parseInt(card.dataset.w, 10);
+                const h = parseInt(card.dataset.h, 10);
+                const dur = parseInt(card.dataset.dur, 10);
+                const filename = card.dataset.filename;
+                const videoEl = card.querySelector('video');
+                const sizeEl = card.querySelector('.file-size');
+                const btnEl = card.querySelector('.btn');
+                const label = card.querySelector('h2').textContent.toUpperCase();
+
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                const fps = 24;
+                const totalFrames = dur * fps;
+
+                paintSampleFrame(ctx, w, h, 0, totalFrames, fps, label);
+
+                if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+                    sizeEl.textContent = 'Unsupported';
+                    btnEl.textContent = 'Browser Unsupported';
+                    resolve();
+                    return;
+                }
+
+                const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+                const chosen = mimes.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+                const stream = canvas.captureStream(fps);
+                const recorder = chosen ? new MediaRecorder(stream, { mimeType: chosen }) : new MediaRecorder(stream);
+                const chunks = [];
+
+                recorder.ondataavailable = e => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                recorder.onstop = () => {
+                    const mime = chosen && chosen.startsWith('video/webm') ? 'video/webm' : (recorder.mimeType || 'video/webm');
+                    const blob = new Blob(chunks, { type: mime });
+                    const url = URL.createObjectURL(blob);
+
+                    videoEl.src = url;
+                    sizeEl.textContent = formatBytes(blob.size);
+                    btnEl.href = url;
+                    btnEl.download = filename;
+                    btnEl.classList.remove('loading');
+                    resolve();
+                };
+
+                recorder.start();
+                let frame = 0;
+                const timer = setInterval(() => {
+                    paintSampleFrame(ctx, w, h, frame, totalFrames, fps, label);
+                    frame++;
+                    if (frame >= totalFrames) {
+                        clearInterval(timer);
+                        setTimeout(() => recorder.stop(), 60);
+                    }
+                }, Math.round(1000 / fps));
+            });
+        }
+
+        (async () => {
+            const cards = Array.from(document.querySelectorAll('.sample-box'));
+            for (const card of cards) {
+                await buildCardVideo(card);
+            }
+        })();
+    </script>
+</body>
+</html>

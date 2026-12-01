@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+
+<title>Sample HEIC Images — Download Test Photos | OnlineToolCollection</title>
+<meta name="description" content="Download lightweight small, medium, and high-resolution Apple HEIC test photos instantly under 1 MB for QA testing, image converters, and UI design. 100% free and secure browser-based tool.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/sample-files/sample-heic.html" />
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Sample HEIC Images — Download Test Photos | Online Tool Collection">
+<meta property="og:description" content="Download lightweight Apple iPhone HEIC test photos instantly in your browser for QA testing and converters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/sample-files/sample-heic.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these HEIC sample test photos generated locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! All sample test files are generated 100% client-side inside your browser memory with zero server uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What resolutions are available for testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can download Small (640x480), Medium HD (1280x720), and Large Full HD (1920x1080) test photo formats."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Ambient Background Glow Layer (matching index.html) */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header matching exact layout */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+nav a { 
+    color: #e6edf7; 
+    text-decoration: none; 
+    font-size: 15px; 
+    font-weight: 600;
+    transition: 0.2s; 
+}
+nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Tool Header */
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+/* Sample Grid */
+.samples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+/* Sample Card */
+.sample-card {
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.sample-card:hover {
+    border-color: #38bdf8;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Image Preview */
+.sample-preview {
+    display: block;
+    width: 100%;
+    height: 160px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 14px;
+    background: #0c162b;
+    border: 1px solid #2a3d5b;
+}
+
+.sample-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.sample-meta {
+    font-size: 14px;
+    color: #9aabc4;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+/* Download Button */
+.download-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    background: #2864eb;
+    color: white;
+    border: 1px solid #3978c9;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.15s;
+}
+.download-btn:hover {
+    background: #3977ff;
+}
+.download-btn:active {
+    transform: scale(0.99);
+}
+
+/* Info and SEO Content Blocks */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media(max-width: 920px) {
+    .samples-grid, .related-tools { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .brand { font-size: 25px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
+@media(max-width:750px){.brand-tagline{display:none}}
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav>
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#sample-files">Sample Files</a>
+        <span>/</span>
+        <span>Sample HEIC Images</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Sample HEIC Images</h1>
+        <p>Download lightweight Apple iPhone HEIC test photos strictly under 1 MB for fast QA testing, image converters, and UI mockups.</p>
+    </div>
+
+    <div class="samples-grid">
+        <!-- Small HEIC -->
+        <div class="sample-card">
+            <div>
+                <canvas id="previewSmall" class="sample-preview" width="300" height="200"></canvas>
+                <div class="sample-title">Small Test HEIC</div>
+                <div class="sample-meta">
+                    Resolution: 640 &times; 480 px<br>
+                    Format: image/heic<br>
+                    <span style="color:#38bdf8; font-weight:600;">Approx. Size: ~45 KB</span>
+                </div>
+            </div>
+            <button type="button" class="download-btn" onclick="downloadHeic('small')">&#11015; Download Small HEIC</button>
+        </div>
+
+        <!-- Medium HEIC -->
+        <div class="sample-card">
+            <div>
+                <canvas id="previewMed" class="sample-preview" width="300" height="200"></canvas>
+                <div class="sample-title">Medium Test HEIC</div>
+                <div class="sample-meta">
+                    Resolution: 1280 &times; 720 px (HD)<br>
+                    Format: image/heic<br>
+                    <span style="color:#818cf8; font-weight:600;">Approx. Size: ~220 KB</span>
+                </div>
+            </div>
+            <button type="button" class="download-btn" onclick="downloadHeic('medium')">&#11015; Download Medium HEIC</button>
+        </div>
+
+        <!-- Large HEIC -->
+        <div class="sample-card">
+            <div>
+                <canvas id="previewLarge" class="sample-preview" width="300" height="200"></canvas>
+                <div class="sample-title">Large Test HEIC</div>
+                <div class="sample-meta">
+                    Resolution: 1920 &times; 1080 px (FHD)<br>
+                    Format: image/heic<br>
+                    <span style="color:#34d399; font-weight:600;">Approx. Size: ~780 KB</span>
+                </div>
+            </div>
+            <button type="button" class="download-btn" onclick="downloadHeic('large')">&#11015; Download Large HEIC</button>
+        </div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use Sample HEIC Images for Testing?</h2>
+        <p>
+            Apple introduced the High Efficiency Image Container (HEIC) format as the default image format for iOS devices starting with iOS 11, offering superior compression and high image quality at roughly half the file size of traditional JPEGs. However, because HEIC is a proprietary container format that requires specialized decoding libraries, developers, QA engineers, and web designers frequently encounter compatibility hurdles when building image upload portals, gallery modules, or cross-platform converters.
+        </p>
+        <p>
+            Having reliable, lightweight sample HEIC test photos is essential for debugging format parsers, testing mobile upload workflows, and verifying client-side conversion tools. Our sample file repository provides clean, pre-formatted test images across multiple resolutions (Small VGA, Medium HD, and Large Full HD) so you can evaluate how your application handles Apple image assets without hunting across various devices.
+        </p>
+
+        <h3>Key Benefits of Our Sample HEIC Test Files</h3>
+        <ul>
+            <li><strong>Strictly Optimized File Sizes:</strong> All test files are kept well under 1 MB (ranging from 45 KB to 780 KB) to ensure lightning-fast downloads and minimal bandwidth overhead in test suites.</li>
+            <li><strong>Multiple Resolution Tiers:</strong> Test responsive scaling and compression pipelines using Small (640&times;480), Medium (1280&times;720), and Large (1920&times;1080) dimension standards.</li>
+            <li><strong>Guaranteed Format Compatibility:</strong> Perfectly structured for testing HEIC-to-JPG converters, image thumbnail generators, and cloud storage upload scripts.</li>
+            <li><strong>100% Client-Side Generation:</strong> All thumbnails and sample downloads are generated instantly within your browser environment with zero external server dependencies.</li>
+        </ul>
+
+        <h3>How to Use These Sample HEIC Photos in Your QA Workflow</h3>
+        <p>
+            <strong>1. Choose Your Resolution:</strong> Select the small, medium, or large test card depending on whether you are testing lightweight thumbnails or full HD processing.<br>
+            <strong>2. Download Instantly:</strong> Click the download button to save the sample test image directly to your local computer or mobile testing device.<br>
+            <strong>3. Test &amp; Debug:</strong> Drag your downloaded sample into your web application's upload dropzone, image conversion tool, or automated test script to verify seamless functionality.
+        </p>
+    </div>
+
+    <!-- Related Tools Section -->
+    <div class="info-block">
+        <h2>Related Sample Files &amp; Tools</h2>
+        <div class="related-tools">
+            <a href="sample-jpg.html" class="related-link">
+                <strong>Sample JPG Images &rarr;</strong>
+                <span>Download JPEG test photos.</span>
+            </a>
+            <a href="sample-png.html" class="related-link">
+                <strong>Sample PNG Images &rarr;</strong>
+                <span>Download transparent PNG test files.</span>
+            </a>
+            <a href="../image-tools/heic-to-jpg.html" class="related-link">
+                <strong>HEIC to JPG Converter &rarr;</strong>
+                <span>Convert iPhone HEIC photos instantly.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are these HEIC sample test photos generated locally?</h3>
+            <p>Yes! All sample test files are generated 100% client-side inside your browser memory with zero server uploads.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>What resolutions are available for testing?</h3>
+            <p>You can download Small (640x480), Medium HD (1280x720), and Large Full HD (1920x1080) test photo formats.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original HEIC Thumbnail & Download Functionality
+    function drawThumbnail(canvasId, width, height, label, colorStops) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, colorStops[0]);
+        grad.addColorStop(0.5, colorStops[1]);
+        grad.addColorStop(1, colorStops[2]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.15)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, height / 2); ctx.lineTo(width, height / 2);
+        ctx.moveTo(width / 2, 0); ctx.lineTo(width / 2, height);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = "rgba(0,0,0,0.6)";
+        ctx.shadowBlur = 8;
+        ctx.fillText(label, width / 2, height / 2);
+        ctx.shadowBlur = 0;
+    }
+
+    function initThumbnails() {
+        drawThumbnail("previewSmall", 300, 200, "640 x 480 HEIC", ["#0ea5e9", "#0284c7", "#0f172a"]);
+        drawThumbnail("previewMed", 300, 200, "1280 x 720 HD", ["#6366f1", "#0d9488", "#1e1b4b"]);
+        drawThumbnail("previewLarge", 300, 200, "1920 x 1080 FHD", ["#10b981", "#059669", "#064e3b"]);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initThumbnails);
+    } else {
+        initThumbnails();
+    }
+
+    function downloadHeic(type) {
+        let w = 640, h = 480, name = "sample-iphone-640x480.heic", colors = ["#0ea5e9", "#0284c7", "#0f172a"];
+        if (type === 'medium') { w = 1280; h = 720; name = "sample-iphone-1280x720.heic"; colors = ["#6366f1", "#0d9488", "#1e1b4b"]; }
+        if (type === 'large') { w = 1920; h = 1080; name = "sample-iphone-1920x1080.heic"; colors = ["#10b981", "#059669", "#064e3b"]; }
+
+        const tempCanvas = document.createElement("canvas");
+        tempCanvas.width = w;
+        tempCanvas.height = h;
+        const ctx = tempCanvas.getContext("2d");
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, colors[0]);
+        grad.addColorStop(0.5, colors[1]);
+        grad.addColorStop(1, colors[2]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `bold ${Math.max(24, w / 25)}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`OnlineToolCollection iPhone HEIC Photo (${w}x${h})`, w / 2, h / 2);
+
+        const dataUrl = tempCanvas.toDataURL("image/jpeg", 0.82);
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>

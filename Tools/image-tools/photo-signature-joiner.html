@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Photo + Signature Joiner Online Free — Merge Photo &amp; Signature in One JPG (20KB–50KB) | OnlineToolCollection</title>
+<meta name="description" content="Merge passport photo and signature into a single vertical or side-by-side JPG file under 20KB–50KB for UPPSC, BPSC, TSPSC, SSC, and banking exam forms. 100% client-side with zero uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/image-tools/photo-signature-joiner.html" />
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Photo + Signature Joiner Online Free — Merge Photo &amp; Signature in One JPG (20KB–50KB) | OnlineToolCollection">
+<meta property="og:description" content="Merge passport photo and signature into a single vertical or side-by-side JPG file under 20KB–50KB without server uploads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/image-tools/photo-signature-joiner.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I combine my passport photo and signature into one JPG file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your passport photo in Box 1 and your signature in Box 2, choose Vertical Stack (Top–Bottom) or Side-by-Side, set your target KB limit (such as 50 KB), and click Download Combined JPG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep the merged photo and signature under 50KB or 20KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use the Target File Size slider (15 KB to 100 KB)—the tool automatically compresses the combined JPG to stay under your selected KB limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my photo and signature uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All merging, alignment, and KB compression happen 100% locally inside your web browser using HTML5 Canvas with zero server uploads."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav { display: flex; gap: 24px; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.dual-upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+.drop-zone {
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #0c162b;
+    transition: all 0.2s ease;
+    min-height: 185px;
+}
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: #66a2ff;
+    background: #142342;
+}
+.drop-zone.loaded {
+    border-color: #34d399;
+    border-style: solid;
+}
+.drop-icon { font-size: 36px; margin-bottom: 10px; }
+.drop-zone h2 { font-size: 17px; font-weight: bold; color: #ffffff; margin-bottom: 6px; text-align: center; }
+.drop-zone p { color: #9aabc4; font-size: 14px; text-align: center; }
+.mini-thumb {
+    max-width: 110px;
+    max-height: 85px;
+    border-radius: 8px;
+    border: 1px solid #304968;
+    margin-bottom: 8px;
+    background: #ffffff;
+    object-fit: contain;
+}
+.hidden { display: none !important; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #2864eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    min-height: 44px;
+}
+.btn:hover { background: #3977ff; }
+.btn-secondary {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+}
+.btn-secondary:hover { background: #233554; color: #ffffff; border-color: #66a2ff; }
+
+.joiner-workspace {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: start;
+    padding-top: 20px;
+    border-top: 1px solid #1d2940;
+}
+.preview-box {
+    background: #080d1b;
+    border: 1px solid #1d2940;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+.preview-box img {
+    max-width: 100%;
+    max-height: 420px;
+    width: auto;
+    height: auto;
+    border: 1px solid #304968;
+    border-radius: 10px;
+    background: #ffffff;
+    object-fit: contain;
+}
+.size-pill {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: bold;
+    background: rgba(52, 211, 153, 0.16);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.controls-panel {
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.toggle-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.toggle-btn {
+    background: #0c162b;
+    color: #9aabc4;
+    border: 1px solid #304968;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.toggle-btn:hover { border-color: #66a2ff; color: #ffffff; }
+.toggle-btn.active {
+    background: #2864eb;
+    border-color: #2864eb;
+    color: #ffffff;
+}
+
+.field-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: bold;
+    color: #9aabc4;
+    margin-bottom: 6px;
+}
+.field-group input[type="range"] {
+    width: 100%;
+    accent-color: #2864eb;
+    cursor: pointer;
+}
+.kb-presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+.kb-chip {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.kb-chip:hover { border-color: #66a2ff; color: #ffffff; }
+
+.status-msg {
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(239, 68, 68, 0.14);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { padding-left: 18px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .dual-upload-grid, .joiner-workspace { grid-template-columns: 1fr; }
+}
+@media (max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#image-tools">Image Tools</a>
+        <span>/</span>
+        <span>Photo + Signature Joiner</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Photo + Signature Joiner</h1>
+        <p>Merge your <strong>passport photo and signature into one JPG file</strong> (20 KB – 50 KB) for UPPSC, BPSC, TSPSC, SSC, and banking exam forms.</p>
+    </div>
+
+    <div id="statusMsg" class="status-msg hidden"></div>
+
+    <div class="dual-upload-grid">
+        <!-- BOX 1: PASSPORT PHOTO -->
+        <div id="photoDrop" class="drop-zone">
+            <div id="photoEmpty">
+                <div class="drop-icon">🪪</div>
+                <h2>1. Upload Passport Photo</h2>
+                <p>Drag &amp; drop or click to choose photo (JPG, PNG, WebP)</p>
+                <button type="button" class="btn" style="margin-top: 14px;">Select Photo</button>
+            </div>
+            <div id="photoLoaded" class="hidden">
+                <img id="photoThumb" class="mini-thumb" alt="Passport photo">
+                <h2 id="photoLabel">Photo Ready</h2>
+                <p style="font-size: 12.5px; color: #34d399;">Click to replace photo</p>
+            </div>
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden">
+        </div>
+
+        <!-- BOX 2: SIGNATURE -->
+        <div id="sigDrop" class="drop-zone">
+            <div id="sigEmpty">
+                <div class="drop-icon">✍️</div>
+                <h2>2. Upload Signature</h2>
+                <p>Drag &amp; drop or click to choose signature (JPG, PNG, WebP)</p>
+                <button type="button" class="btn" style="margin-top: 14px;">Select Signature</button>
+            </div>
+            <div id="sigLoaded" class="hidden">
+                <img id="sigThumb" class="mini-thumb" alt="Signature">
+                <h2 id="sigLabel">Signature Ready</h2>
+                <p style="font-size: 12.5px; color: #34d399;">Click to replace signature</p>
+            </div>
+            <input type="file" id="sigInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden">
+        </div>
+    </div>
+
+    <div id="workspace" class="joiner-workspace hidden">
+        <div class="preview-box">
+            <img id="mergedPreview" alt="Combined photo and signature preview">
+            <div>
+                <span id="sizeBadge" class="size-pill">Combined Size: 0 KB &bull; 0 × 0 px</span>
+            </div>
+        </div>
+
+        <div class="controls-panel">
+            <div class="field-group">
+                <label>Join Layout</label>
+                <div class="toggle-row">
+                    <button type="button" id="layoutVerticalBtn" class="toggle-btn active">⬇️ Vertical Stack</button>
+                    <button type="button" id="layoutSideBtn" class="toggle-btn">➡️ Side-by-Side</button>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label for="targetKbRange"><span>Target Max Size (KB)</span><span id="targetKbLabel">50 KB</span></label>
+                <input type="range" id="targetKbRange" min="15" max="100" step="1" value="50">
+                <div class="kb-presets">
+                    <button type="button" class="kb-chip" data-kb="20">20 KB</button>
+                    <button type="button" class="kb-chip" data-kb="30">30 KB</button>
+                    <button type="button" class="kb-chip" data-kb="40">40 KB</button>
+                    <button type="button" class="kb-chip" data-kb="50">50 KB</button>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label for="gapRange"><span>Divider Spacing</span><span id="gapLabel">8 px</span></label>
+                <input type="range" id="gapRange" min="0" max="24" value="8">
+            </div>
+
+            <a id="downloadBtn" href="#" download="photo-signature-joined.jpg" class="btn" style="width: 100%;">⬇ Download Combined JPG</a>
+            <button type="button" id="resetBtn" class="btn btn-secondary" style="width: 100%;">Reset Both</button>
+        </div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Photo + Signature Joiner Online Free — Merge Photo &amp; Signature in One JPG</h2>
+        <p>Applying for state public service commission exams like <strong>UPPSC, BPSC, TSPSC, APPSC</strong>, or national banking and recruitment portals that require your passport photo and signature merged into a single JPG file under <strong>20 KB – 50 KB</strong>? Our <strong>Photo + Signature Joiner</strong> aligns and compresses both images automatically in seconds.</p>
+        <p>Unlike server-based exam tools that upload your personal portrait and signature to unknown cloud servers, this utility runs <strong>100% client-side inside your web browser</strong> using HTML5 Canvas. Your files never leave your device.</p>
+
+        <h3>Key Features Built for Exam &amp; Job Portals</h3>
+        <ul>
+            <li><strong>Vertical Stack &amp; Side-by-Side Toggles:</strong> Place your signature directly below your passport photo (standard for UPPSC, BPSC, and TSPSC) or side-by-side with automatic width/height matching and a crisp white border.</li>
+            <li><strong>Smart 20 KB – 50 KB Auto-Compression:</strong> Drag the Target Max Size slider or tap quick chips (<code>20 KB</code>, <code>30 KB</code>, <code>40 KB</code>, <code>50 KB</code>) to automatically optimize JPG quality so your file passes strict portal limits.</li>
+            <li><strong>Clean White Background:</strong> Transparent PNG signatures are automatically placed onto a solid white background with no black boxes.</li>
+        </ul>
+
+        <h3>How to Combine Photo and Signature for Exam Forms</h3>
+        <p>Upload your passport photo in Box 1 and your signature in Box 2 above. Pick <strong>Vertical Stack</strong> or <strong>Side-by-Side</strong>, set your required KB limit, and click <strong>Download Combined JPG</strong>.</p>
+    </div>
+
+    <!-- Related Tools -->
+    <div class="info-block">
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="related-tools">
+            <a href="image-cropper.html" class="related-link">
+                <strong>Image Cropper &rarr;</strong>
+                <span>Crop your passport photo or scanned signature before joining.</span>
+            </a>
+            <a href="image-resizer.html" class="related-link">
+                <strong>Image Resizer &rarr;</strong>
+                <span>Resize photos to exact pixel dimensions with automatic aspect-ratio lock.</span>
+            </a>
+            <a href="../pdf-tools/jpg-to-pdf.html" class="related-link">
+                <strong>JPG to PDF &rarr;</strong>
+                <span>Convert exam certificates and ID scans into a single PDF file.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>1. How do I combine my passport photo and signature into one JPG file?</h3>
+            <p>Upload your passport photo in Box 1 and your signature in Box 2 above, choose <strong>Vertical Stack</strong> or <strong>Side-by-Side</strong>, adjust your KB target, and click <strong>Download Combined JPG</strong>.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>2. Can I keep the merged photo and signature under 50KB or 20KB?</h3>
+            <p>Yes. Set the <strong>Target Max Size (KB)</strong> slider to <code>20 KB</code>, <code>30 KB</code>, <code>40 KB</code>, or <code>50 KB</code>—the converter automatically tunes JPG compression to stay below your target size.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>3. Are my photo and signature uploaded to a server?</h3>
+            <p>No. Everything runs 100% locally inside your web browser with zero server uploads.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure browser tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original Photo + Signature Joiner Logic
+    const statusMsg = document.getElementById('statusMsg');
+    const photoDrop = document.getElementById('photoDrop');
+    const photoInput = document.getElementById('photoInput');
+    const photoEmpty = document.getElementById('photoEmpty');
+    const photoLoaded = document.getElementById('photoLoaded');
+    const photoThumb = document.getElementById('photoThumb');
+    const photoLabel = document.getElementById('photoLabel');
+
+    const sigDrop = document.getElementById('sigDrop');
+    const sigInput = document.getElementById('sigInput');
+    const sigEmpty = document.getElementById('sigEmpty');
+    const sigLoaded = document.getElementById('sigLoaded');
+    const sigThumb = document.getElementById('sigThumb');
+    const sigLabel = document.getElementById('sigLabel');
+
+    const workspace = document.getElementById('workspace');
+    const mergedPreview = document.getElementById('mergedPreview');
+    const sizeBadge = document.getElementById('sizeBadge');
+    const layoutVerticalBtn = document.getElementById('layoutVerticalBtn');
+    const layoutSideBtn = document.getElementById('layoutSideBtn');
+    const targetKbRange = document.getElementById('targetKbRange');
+    const targetKbLabel = document.getElementById('targetKbLabel');
+    const gapRange = document.getElementById('gapRange');
+    const gapLabel = document.getElementById('gapLabel');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let photoImg = null;
+    let sigImg = null;
+    let layoutMode = 'vertical';
+    let currentBlobUrl = null;
+
+    function showError(msg) {
+        statusMsg.textContent = msg;
+        statusMsg.classList.remove('hidden');
+    }
+
+    function hideError() {
+        statusMsg.classList.add('hidden');
+    }
+
+    function loadSingleImage(fileList, onSuccess) {
+        hideError();
+        const file = Array.from(fileList || []).shift();
+        if (!file) return;
+        if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+            showError('Please upload a valid JPG, PNG, or WebP image.');
+            return;
+        }
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+            onSuccess(img, objUrl, file.name);
+        };
+        img.onerror = () => {
+            URL.revokeObjectURL(objUrl);
+            showError('Could not read that image file.');
+        };
+        img.src = objUrl;
+    }
+
+    function canvasToBlobAsync(canvas, quality) {
+        return new Promise(resolve => {
+            canvas.toBlob(blob => resolve(blob), 'image/jpeg', quality);
+        });
+    }
+
+    async function rebuildJoinedJpg() {
+        if (!photoImg || !sigImg) return;
+        workspace.classList.remove('hidden');
+
+        const gap = parseInt(gapRange.value, 10);
+        const pad = 10;
+        const targetBytes = parseInt(targetKbRange.value, 10) * 1024;
+
+        let scaleFactor = 1.0;
+        let bestBlob = null;
+        let finalW = 0;
+        let finalH = 0;
+
+        for (let pass = 0; pass < 4; pass++) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            if (layoutMode === 'vertical') {
+                const baseW = Math.max(240, Math.min(420, Math.round(photoImg.naturalWidth * scaleFactor)));
+                const pH = Math.round((photoImg.naturalHeight / photoImg.naturalWidth) * baseW);
+                const sH = Math.max(55, Math.round((sigImg.naturalHeight / sigImg.naturalWidth) * baseW));
+
+                finalW = baseW + pad * 2;
+                finalH = pH + gap + sH + pad * 2;
+                canvas.width = finalW;
+                canvas.height = finalH;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, finalW, finalH);
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(photoImg, pad, pad, baseW, pH);
+                ctx.drawImage(sigImg, pad, pad + pH + gap, baseW, sH);
+            } else {
+                const baseH = Math.max(180, Math.min(340, Math.round(photoImg.naturalHeight * scaleFactor)));
+                const pW = Math.round((photoImg.naturalWidth / photoImg.naturalHeight) * baseH);
+                const sW = Math.max(120, Math.round((sigImg.naturalWidth / sigImg.naturalHeight) * Math.round(baseH * 0.55)));
+                const sH = Math.round(baseH * 0.55);
+                const sY = pad + Math.round((baseH - sH) / 2);
+
+                finalW = pW + gap + sW + pad * 2;
+                finalH = baseH + pad * 2;
+                canvas.width = finalW;
+                canvas.height = finalH;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, finalW, finalH);
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(photoImg, pad, pad, pW, baseH);
+                ctx.drawImage(sigImg, pad + pW + gap, sY, sW, sH);
+            }
+
+            let low = 0.25;
+            let high = 0.94;
+            let passBest = await canvasToBlobAsync(canvas, high);
+
+            if (passBest && passBest.size > targetBytes) {
+                for (let i = 0; i < 6; i++) {
+                    const mid = (low + high) / 2;
+                    const testBlob = await canvasToBlobAsync(canvas, mid);
+                    if (!testBlob) break;
+                    passBest = testBlob;
+                    if (testBlob.size > targetBytes) {
+                        high = mid;
+                    } else {
+                        low = mid;
+                    }
+                }
+            }
+
+            canvas.width = 0;
+            canvas.height = 0;
+            bestBlob = passBest;
+            if (bestBlob && bestBlob.size <= targetBytes) break;
+            scaleFactor *= 0.78;
+        }
+
+        if (!bestBlob) return;
+        if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = URL.createObjectURL(bestBlob);
+
+        mergedPreview.src = currentBlobUrl;
+        downloadBtn.href = currentBlobUrl;
+        const kb = (bestBlob.size / 1024).toFixed(1);
+        sizeBadge.textContent = `Combined Size: ${kb} KB \u2022 ${finalW} \u00d7 ${finalH} px`;
+    }
+
+    function bindZone(dropEl, inputEl, onFiles) {
+        dropEl.addEventListener('click', () => inputEl.click());
+        inputEl.addEventListener('change', () => {
+            onFiles(inputEl.files);
+            inputEl.value = '';
+        });
+        ['dragenter', 'dragover'].forEach(evt => dropEl.addEventListener(evt, e => {
+            e.preventDefault();
+            dropEl.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropEl.addEventListener(evt, e => {
+            e.preventDefault();
+            dropEl.classList.remove('dragover');
+        }));
+        dropEl.addEventListener('drop', e => onFiles(e.dataTransfer.files));
+    }
+
+    bindZone(photoDrop, photoInput, files => {
+        loadSingleImage(files, (img, url, name) => {
+            photoImg = img;
+            photoThumb.src = url;
+            photoLabel.textContent = name;
+            photoEmpty.classList.add('hidden');
+            photoLoaded.classList.remove('hidden');
+            photoDrop.classList.add('loaded');
+            rebuildJoinedJpg();
+        });
+    });
+
+    bindZone(sigDrop, sigInput, files => {
+        loadSingleImage(files, (img, url, name) => {
+            sigImg = img;
+            sigThumb.src = url;
+            sigLabel.textContent = name;
+            sigEmpty.classList.add('hidden');
+            sigLoaded.classList.remove('hidden');
+            sigDrop.classList.add('loaded');
+            rebuildJoinedJpg();
+        });
+    });
+
+    layoutVerticalBtn.addEventListener('click', () => {
+        layoutMode = 'vertical';
+        layoutVerticalBtn.classList.add('active');
+        layoutSideBtn.classList.remove('active');
+        rebuildJoinedJpg();
+    });
+
+    layoutSideBtn.addEventListener('click', () => {
+        layoutMode = 'side';
+        layoutSideBtn.classList.add('active');
+        layoutVerticalBtn.classList.remove('active');
+        rebuildJoinedJpg();
+    });
+
+    targetKbRange.addEventListener('input', () => {
+        targetKbLabel.textContent = `${targetKbRange.value} KB`;
+        rebuildJoinedJpg();
+    });
+
+    document.querySelectorAll('.kb-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            targetKbRange.value = chip.dataset.kb;
+            targetKbLabel.textContent = `${chip.dataset.kb} KB`;
+            rebuildJoinedJpg();
+        });
+    });
+
+    gapRange.addEventListener('input', () => {
+        gapLabel.textContent = `${gapRange.value} px`;
+        rebuildJoinedJpg();
+    });
+
+    resetBtn.addEventListener('click', () => {
+        photoImg = null;
+        sigImg = null;
+        if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = null;
+        photoEmpty.classList.remove('hidden');
+        photoLoaded.classList.add('hidden');
+        photoDrop.classList.remove('loaded');
+        sigEmpty.classList.remove('hidden');
+        sigLoaded.classList.add('hidden');
+        sigDrop.classList.remove('loaded');
+        workspace.classList.add('hidden');
+        hideError();
+    });
+</script>
+
+</body>
+</html>

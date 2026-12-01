@@ -1,0 +1,8 @@
+Phase 1 technical SEO fixes applied
+- Removed duplicate homepage meta description (one remains).
+- Added canonical to Word-to-PDF page.
+- Added sample CSV, TXT, and SVG pages and matching sample assets for previously missing sample-page links.
+- Added valid short/medium/long WAV and MP3 sample downloads using a 5-second sample source looped to 10/30/60 seconds.
+- Corrected obvious internal links to existing tool pages.
+- Regenerated sitemap from canonical pages.
+- Privacy/Terms pages and links to unavailable PDF compression/image-resizer tools remain unresolved; not fabricated.

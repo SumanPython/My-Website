@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Thumbnail Maker &amp; Frame Extractor (4K &amp; Instagram Sizes) | OnlineToolCollection</title>
+    <meta name="description" content="Scrub through any MP4, MOV, or WebM video, extract high-res 4K native stills, and export with Instagram presets (1:1 Square &amp; 9:16 Reels) 100% client-side in your browser.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I capture a thumbnail or frame from a video online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drag and drop any MP4, MOV, or WebM video, scrub the timeline slider to your desired frame, choose an aspect ratio preset (Original, 1:1 Instagram Square, 9:16 Reels, or 16:9), and click Capture Current Frame to download a high-resolution JPG or PNG."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my videos uploaded to a server when creating a thumbnail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Frame seeking, aspect-ratio cropping, and JPG/PNG export run 100% client-side inside your browser with zero server uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export native 4K thumbnails without losing resolution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When Original Video Aspect is selected, the Video Thumbnail Maker exports your frame at the exact native pixel resolution of your video (including 1080p Full HD and 3840x2160 4K UHD)."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 2.1rem 1.5rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+        .drop-icon { font-size: 2.3rem; margin-bottom: 0.5rem; }
+        .drop-zone h2 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
+        .hidden { display: none !important; }
+        .work-box {
+            margin-top: 1.25rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+        .file-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+        .panel-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.15rem;
+        }
+        .panel-box h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.85rem;
+        }
+        .panel-box video {
+            width: 100%;
+            max-height: 290px;
+            border-radius: 8px;
+            background: #000000;
+            display: block;
+            margin-bottom: 0.85rem;
+        }
+        .scrub-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #93c5fd;
+        }
+        .scrub-row input[type="range"] {
+            flex: 1;
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+        .field-group { margin-bottom: 0.9rem; }
+        .field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 0.35rem;
+        }
+        .field-group select {
+            width: 100%;
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.68rem 0.82rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        .field-group select:focus { outline: none; border-color: #3b82f6; }
+        .canvas-wrap {
+            background: #0a0f1c;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 0.65rem;
+            text-align: center;
+            margin-bottom: 0.85rem;
+        }
+        #thumbCanvas {
+            max-width: 100%;
+            max-height: 240px;
+            border-radius: 6px;
+            background: #000000;
+        }
+        .res-line {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #93c5fd;
+            margin-bottom: 0.85rem;
+            text-align: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            width: 100%;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.72rem 1.15rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn-secondary {
+            width: auto;
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 0.52rem 0.95rem;
+            font-size: 0.85rem;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 860px) {
+            .studio-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/video-tools/video-thumbnail-maker.html" />
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>Video Thumbnail Maker &amp; Frame Extractor</h1>
+                <p class="hero-sub">Scrub through any MP4, MOV, or WebM video, extract high-res <strong>4K native stills</strong>, and export with <strong>Instagram presets (1:1 Square &amp; 9:16 Reels)</strong> instantly.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">🎬</div>
+                <h2>Drag &amp; Drop your video here, or browse files</h2>
+                <p>Supports MP4, MOV, WebM (Up to 4K Ultra HD) — runs 100% locally in your browser</p>
+                <button type="button" class="btn" style="width: auto; margin-top: 1.05rem;">Select Video File</button>
+                <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v" class="hidden">
+            </div>
+
+            <div id="workBox" class="work-box hidden">
+                <div class="file-header-bar">
+                    <div>
+                        <strong id="fileNameLabel" style="color: #ffffff; font-size: 1rem;">video.mp4</strong>
+                        <div id="fileMetaLabel" style="font-size: 0.84rem; color: #93c5fd; margin-top: 0.15rem;">1920 &times; 1080 px</div>
+                    </div>
+                    <button type="button" id="changeVideoBtn" class="btn btn-secondary">Add Another Video</button>
+                </div>
+
+                <div class="studio-grid">
+                    <div class="panel-box">
+                        <h3>1. Video Preview &amp; Scrubbing</h3>
+                        <video id="sourceVideo" controls playsinline preload="metadata"></video>
+                        <div class="scrub-row">
+                            <span id="curTimeLabel">0:00</span>
+                            <input type="range" id="timeSlider" min="0" max="100" step="0.01" value="0">
+                            <span id="durTimeLabel">0:00</span>
+                        </div>
+                        <button type="button" id="captureBtn" class="btn">&#128248; Capture Current Frame</button>
+                    </div>
+
+                    <div class="panel-box">
+                        <h3>2. Export Settings &amp; Preview</h3>
+                        <div class="field-group">
+                            <label for="aspectSelect">Aspect Ratio Preset</label>
+                            <select id="aspectSelect">
+                                <option value="native" selected>Original Video Aspect (16:9 / Native)</option>
+                                <option value="1:1">Instagram Square (1:1)</option>
+                                <option value="9:16">Instagram Reel / Story (9:16)</option>
+                                <option value="16:9">Standard Widescreen (16:9)</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="formatSelect">Image Format &amp; Quality</label>
+                            <select id="formatSelect">
+                                <option value="image/jpeg" selected>High Quality JPEG (.jpg)</option>
+                                <option value="image/png">Lossless PNG (.png)</option>
+                            </select>
+                        </div>
+
+                        <div class="canvas-wrap">
+                            <canvas id="thumbCanvas" width="1280" height="720"></canvas>
+                        </div>
+
+                        <div class="res-line" id="resLabel">Resolution: --</div>
+                        <a id="downloadBtn" href="#" download="thumbnail.jpg" class="btn">&#11015; Download Thumbnail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>How to Use the Video Thumbnail Maker</h2>
+            <p>Whether you need a striking cover photo for YouTube, an Instagram feed square (<code>1:1</code>), or an engaging vertical frame for Instagram Reels and TikTok (<code>9:16</code>), this tool lets you extract professional stills directly from your video files without installing heavy editing software.</p>
+            <p>Online Tool Collection's free <strong>Video Thumbnail Maker &amp; Frame Extractor</strong> reads your <strong>MP4, MOV, or WebM</strong> footage directly inside your browser memory, letting you scrub frame-by-frame to the exact expression or action shot and export lossless PNG or high-quality JPG thumbnails instantaneously.</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Native 4K Frame Export:</strong> Extracts exact pixel data without downscaling if your source clip is in Ultra HD 4K (<code>3840 &times; 2160</code>).</li>
+                <li><strong>Instant Aspect Ratio Cropping:</strong> Automatically center-crops your captured frames into Instagram Square (<code>1:1</code>), Story/Reels (<code>9:16</code>), or Widescreen (<code>16:9</code>) dimensions with a single click.</li>
+                <li><strong>Lossless PNG &amp; High-Quality JPG Output:</strong> Export crisp cover photos ready for YouTube Studio, social media schedulers, and blog posts.</li>
+                <li><strong>100% Privacy:</strong> Your files never leave your device; everything runs client-side in your browser with zero server uploads.</li>
+            </ul>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Video &amp; Document Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/video-tools/youtube-thumbnail-downloader.html" class="related-item">
+                    <strong>YouTube Thumbnail Downloader &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download HD 1280&times;720 and SD cover images directly from YouTube links.</p>
+                </a>
+                <a href="/Tools/video-tools/video-to-images.html" class="related-item">
+                    <strong>Video to Images (Frame Extractor) &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Extract full JPG or PNG image sequences at custom intervals with ZIP download.</p>
+                </a>
+                <a href="/Tools/pdf-tools/jpg-to-pdf.html" class="related-item">
+                    <strong>Images to PDF Converter &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Combine extracted JPG or PNG thumbnails into a single PDF document locally.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I capture a thumbnail or frame from a video online?</h3>
+            <p>Drag and drop any MP4, MOV, or WebM video, scrub the timeline slider to your desired frame, choose an aspect ratio preset (Original, 1:1 Instagram Square, 9:16 Reels, or 16:9), and click <strong>Capture Current Frame</strong> to download a high-resolution JPG or PNG.</p>
+
+            <h3>Are my videos uploaded to a server when creating a thumbnail?</h3>
+            <p>No. Frame seeking, aspect-ratio cropping, and JPG/PNG export run 100% client-side inside your browser with zero server uploads.</p>
+
+            <h3>Can I export native 4K thumbnails without losing resolution?</h3>
+            <p>Yes. When <strong>Original Video Aspect</strong> is selected, the Video Thumbnail Maker exports your frame at the exact native pixel resolution of your video (including 1080p Full HD and 3840&times;2160 4K UHD).</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const workBox = document.getElementById('workBox');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const fileMetaLabel = document.getElementById('fileMetaLabel');
+        const changeVideoBtn = document.getElementById('changeVideoBtn');
+        const sourceVideo = document.getElementById('sourceVideo');
+        const curTimeLabel = document.getElementById('curTimeLabel');
+        const durTimeLabel = document.getElementById('durTimeLabel');
+        const timeSlider = document.getElementById('timeSlider');
+        const captureBtn = document.getElementById('captureBtn');
+        const aspectSelect = document.getElementById('aspectSelect');
+        const formatSelect = document.getElementById('formatSelect');
+        const thumbCanvas = document.getElementById('thumbCanvas');
+        const ctx = thumbCanvas.getContext('2d');
+        const resLabel = document.getElementById('resLabel');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let currentVideoUrl = null;
+        let currentThumbUrl = null;
+        let baseName = 'thumbnail';
+
+        function formatTime(sec) {
+            if (!isFinite(sec) || sec < 0) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function renderThumbnail() {
+            const vw = sourceVideo.videoWidth;
+            const vh = sourceVideo.videoHeight;
+            if (!vw || !vh) return;
+
+            const preset = aspectSelect.value;
+            let sx = 0, sy = 0, sw = vw, sh = vh;
+
+            if (preset !== 'native') {
+                const [rw, rh] = preset.split(':').map(Number);
+                const targetRatio = rw / rh;
+                const srcRatio = vw / vh;
+
+                if (srcRatio > targetRatio) {
+                    sw = Math.round(vh * targetRatio);
+                    sx = Math.round((vw - sw) / 2);
+                } else if (srcRatio < targetRatio) {
+                    sh = Math.round(vw / targetRatio);
+                    sy = Math.round((vh - sh) / 2);
+                }
+            }
+
+            thumbCanvas.width = sw;
+            thumbCanvas.height = sh;
+            ctx.drawImage(sourceVideo, sx, sy, sw, sh, 0, 0, sw, sh);
+
+            const mime = formatSelect.value;
+            const ext = mime === 'image/png' ? 'png' : 'jpg';
+            resLabel.textContent = `Resolution: ${sw} × ${sh} px (${ext.toUpperCase()})`;
+
+            thumbCanvas.toBlob(blob => {
+                if (!blob) return;
+                if (currentThumbUrl) URL.revokeObjectURL(currentThumbUrl);
+                currentThumbUrl = URL.createObjectURL(blob);
+                downloadBtn.href = currentThumbUrl;
+                downloadBtn.download = `${baseName}-thumb-${sw}x${sh}.${ext}`;
+            }, mime, 0.95);
+        }
+        function loadVideoFile(fileList) {
+            const file = Array.from(fileList || []).shift();
+            if (!file) return;
+            if (!file.type.startsWith('video/') && !/\.(mp4|mov|webm|m4v)$/i.test(file.name)) return;
+
+            if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+            currentVideoUrl = URL.createObjectURL(file);
+            baseName = file.name.replace(/\.[^.]+$/, '') || 'thumbnail';
+            fileNameLabel.textContent = file.name;
+
+            sourceVideo.src = currentVideoUrl;
+            sourceVideo.load();
+        }
+
+        sourceVideo.addEventListener('loadedmetadata', () => {
+            const dur = sourceVideo.duration || 0;
+            fileMetaLabel.textContent = `${sourceVideo.videoWidth} × ${sourceVideo.videoHeight} px • Duration: ${formatTime(dur)}`;
+            durTimeLabel.textContent = formatTime(dur);
+            timeSlider.max = dur > 0 ? dur : 100;
+            timeSlider.value = 0;
+
+            dropZone.classList.add('hidden');
+            workBox.classList.remove('hidden');
+            sourceVideo.currentTime = Math.min(0.25, dur * 0.1);
+        });
+
+        sourceVideo.addEventListener('timeupdate', () => {
+            curTimeLabel.textContent = formatTime(sourceVideo.currentTime);
+            if (!timeSlider.matches(':active')) {
+                timeSlider.value = sourceVideo.currentTime;
+            }
+        });
+
+        sourceVideo.addEventListener('seeked', renderThumbnail);
+
+        timeSlider.addEventListener('input', () => {
+            sourceVideo.pause();
+            sourceVideo.currentTime = parseFloat(timeSlider.value) || 0;
+            curTimeLabel.textContent = formatTime(sourceVideo.currentTime);
+        });
+
+        captureBtn.addEventListener('click', () => {
+            sourceVideo.pause();
+            renderThumbnail();
+        });
+
+        aspectSelect.addEventListener('change', renderThumbnail);
+        formatSelect.addEventListener('change', renderThumbnail);
+
+        changeVideoBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+        });
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => loadVideoFile(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => loadVideoFile(e.dataTransfer.files));
+    </script>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Aspect Ratio Converter &amp; Calculator Online Free | OnlineToolCollection</title>
+    <meta name="description"
+        content="Upload any MP4, MOV, or WebM video to change its aspect ratio (16:9, 9:16 Shorts/Reels, 4:5, 1:1) with crop or blurred-bar padding and download 100% locally in your browser.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I change a video's aspect ratio online for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select or drag and drop your MP4, MOV, or WebM video, choose a target aspect ratio like 9:16 for Reels/Shorts or 16:9 for YouTube, pick Crop to Fill or Blurred Bars, and click Render & Download Video."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my videos uploaded to a server when changing aspect ratio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Video decoding, canvas reframing, and MediaRecorder encoding run 100% client-side inside your browser with zero server uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I also use this tool as a quick pixel dimension calculator without uploading a video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can type any custom width, height, or aspect ratio right in the calculator panel without selecting a video file."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+
+        /* .container {
+            max-width: 1150px;
+            width: 100%;
+            padding: 0 35px;
+            margin: 2.25rem auto;
+        } */
+.container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 1.5rem 1.25rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+            margin-bottom: 1.35rem;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+
+        .drop-zone h2 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.2rem;
+        }
+
+        .drop-zone p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .video-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: rgba(37, 99, 235, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .work-box {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .presets-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 0.55rem;
+        }
+
+        .presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .preset-btn {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.52rem 0.9rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        .preset-btn.active {
+            background: rgba(37, 99, 235, 0.22);
+            border-color: #3b82f6;
+            color: #93c5fd;
+        }
+
+        .calc-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 1.35rem;
+            align-items: stretch;
+        }
+
+        .inputs-panel {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .ratio-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto;
+            gap: 0.65rem;
+            align-items: end;
+            margin-bottom: 1rem;
+        }
+
+        .dim-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0.65rem;
+            align-items: end;
+            margin-bottom: 1rem;
+        }
+
+        .field-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 0.35rem;
+        }
+
+        .field-group input[type="number"],
+        .field-group select {
+            width: 100%;
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.68rem 0.82rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .sep-symbol {
+            padding-bottom: 0.68rem;
+            font-weight: 800;
+            color: #64748b;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.72rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        .preview-panel {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+        }
+
+        #previewCanvas {
+            max-width: 100%;
+            max-height: 310px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #000000;
+        }
+
+        #sourceVideo {
+            position: fixed;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .progress-wrap {
+            margin-top: 1rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 999px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            transition: width 0.15s ease;
+        }
+
+        .status-text {
+            margin-top: 0.55rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #93c5fd;
+            text-align: center;
+        }
+
+        .download-bar {
+            margin-top: 1.15rem;
+            padding-top: 1rem;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 0.85rem;
+            margin-top: 1.25rem;
+        }
+
+        .stat-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .stat-val {
+            font-size: 1.02rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 0.2rem;
+        }
+
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .info-card h2 {
+            font-size: 1.42rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.85rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin: 1.35rem 0 0.45rem;
+        }
+
+        .info-card p,
+        .info-card ul {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .info-card ul {
+            padding-left: 1.35rem;
+        }
+
+        .info-card li {
+            margin-bottom: 0.45rem;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+
+        .related-item:hover {
+            border-color: #3b82f6;
+        }
+
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 820px) {
+            .calc-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding-top: 62px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .tool-card,
+            .info-card {
+                padding: 1.35rem;
+            }
+
+            h1 {
+                font-size: 1.65rem;
+            }
+
+            .download-bar .btn {
+                width: 100%;
+            }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/video-tools/video-aspect-ratio-calculator.html" />
+</head>
+
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+                <h1>Video Aspect Ratio Converter &amp; Calculator</h1>
+                <p class="hero-sub">Upload any MP4, MOV, or WebM video to detect its aspect ratio, convert it to 16:9,
+                    9:16 (Shorts/Reels), 4:5, or 1:1 with crop or blurred bars, and download locally.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <h2>🎬 Upload or Drag &amp; Drop a Video to Change Aspect Ratio</h2>
+                <p>Supports MP4, MOV, and WebM — or use the calculator below without uploading a file.</p>
+                <button type="button" class="btn" style="margin-top: 0.85rem;">Select Video File</button>
+                <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v"
+                    class="hidden">
+            </div>
+
+            <div id="videoBanner" class="video-banner hidden">
+                <div>
+                    <strong id="loadedFileName" style="color: #ffffff;">video.mp4</strong>
+                    <div id="loadedFileSpec" style="font-size: 0.85rem; color: #93c5fd;">Original: 1920 &times; 1080
+                        (16:9)</div>
+                </div>
+                <button type="button" id="removeVideoBtn" class="btn btn-secondary"
+                    style="padding: 0.48rem 0.9rem; font-size: 0.84rem;">Add Another Video</button>
+            </div>
+
+            <video id="sourceVideo" playsinline muted preload="auto"></video>
+
+            <div class="work-box">
+                <div class="presets-label">1. Choose Target Aspect Ratio</div>
+                <div class="presets-row" id="presetsRow">
+                    <button type="button" class="preset-btn active" data-rw="16" data-rh="9" data-w="1280"
+                        data-h="720">16:9 &bull; YouTube / HD</button>
+                    <button type="button" class="preset-btn" data-rw="9" data-rh="16" data-w="720" data-h="1280">9:16
+                        &bull; Shorts / Reels / TikTok</button>
+                    <button type="button" class="preset-btn" data-rw="4" data-rh="5" data-w="864" data-h="1080">4:5
+                        &bull; Instagram Feed</button>
+                    <button type="button" class="preset-btn" data-rw="1" data-rh="1" data-w="1080" data-h="1080">1:1
+                        &bull; Square Social</button>
+                    <button type="button" class="preset-btn" data-rw="21" data-rh="9" data-w="1680" data-h="720">21:9
+                        &bull; Ultrawide</button>
+                </div>
+
+                <div class="calc-layout">
+                    <div class="inputs-panel">
+                        <div class="ratio-row">
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label for="ratioW">Ratio Width</label>
+                                <input type="number" id="ratioW" min="1" max="9999" value="16">
+                            </div>
+                            <div class="sep-symbol">:</div>
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label for="ratioH">Ratio Height</label>
+                                <input type="number" id="ratioH" min="1" max="9999" value="9">
+                            </div>
+                            <button type="button" id="swapBtn" class="btn btn-secondary">&#8644; Swap</button>
+                        </div>
+
+                        <div class="dim-row">
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label for="pixelW">Output Width (px)</label>
+                                <input type="number" id="pixelW" min="2" max="3840" value="1280">
+                            </div>
+                            <div class="sep-symbol">&times;</div>
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label for="pixelH">Output Height (px)</label>
+                                <input type="number" id="pixelH" min="2" max="3840" value="720">
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="fitModeSelect">Framing Fit Mode (For Uploaded Video)</label>
+                            <select id="fitModeSelect">
+                                <option value="blur-pad" selected>Fit Entire Video + Blurred Background Bars
+                                    (Recommended)</option>
+                                <option value="black-pad">Fit Entire Video + Clean Black Bars</option>
+                                <option value="crop-fill">Center Crop to Fill Full Frame (No Bars)</option>
+                            </select>
+                        </div>
+
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                            <button type="button" id="exportVideoBtn" class="btn hidden">🎬 Convert &amp; Render Video</button>
+                        </div>
+                    </div>
+
+                    <div class="preview-panel">
+                        <canvas id="previewCanvas" width="1280" height="720"></canvas>
+                        <div id="previewCaption"
+                            style="font-size: 0.83rem; color: #94a3b8; margin-top: 0.6rem; font-weight: 600;">Live
+                            Aspect Ratio Frame Preview (16:9 &bull; 1280 &times; 720 px)</div>
+                    </div>
+                </div>
+
+                <div id="progressArea" class="hidden">
+                    <div class="progress-wrap">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                    <div id="statusText" class="status-text">Converting video aspect ratio...</div>
+                </div>
+
+                <div id="downloadBar" class="download-bar hidden">
+                    <span id="downloadInfo" style="color: #6ee7b7; font-weight: 700; font-size: 0.92rem;">Converted
+                        Video Ready</span>
+                    <a id="downloadLink" href="#" download="reframed-video.mp4" class="btn">&#11015; Download Converted
+                        Video</a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Target Ratio</div>
+                        <div class="stat-val" id="statRatio">16:9</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Output Resolution</div>
+                        <div class="stat-val" id="statRes">1280 &times; 720 px</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Orientation</div>
+                        <div class="stat-val" id="statOrient">Landscape (Horizontal)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Total Megapixels</div>
+                        <div class="stat-val" id="statMp">0.92 MP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>How to Change a Video's Aspect Ratio Online Without Losing Quality</h2>
+            <p>Converting a horizontal <strong>16:9 YouTube or iPhone video</strong> into a vertical <strong>9:16 clip
+                    for Instagram Reels, TikTok, or YouTube Shorts</strong>—or fitting vertical footage into a
+                widescreen 16:9 presentation—usually requires heavy desktop editing software. Without proper framing,
+                social platforms either crop out important subjects or add distracting grey borders.</p>
+            <p>Online Tool Collection's free <strong>Video Aspect Ratio Converter &amp; Calculator</strong> lets you
+                upload any <strong>MP4, MOV, or WebM</strong> video directly in your browser, inspect its native
+                resolution, pick a target ratio (<code>16:9</code>, <code>9:16</code>, <code>4:5</code>,
+                <code>1:1</code>, or <code>21:9</code>), preview how it looks with blurred background fill or center
+                crop, and export the converted video locally with zero server uploads.
+            </p>
+
+            <h3>Three Smart Framing Modes for Every Platform</h3>
+            <ul>
+                <li><strong>Blurred Background Bars (Recommended):</strong> Keeps 100% of your original video visible
+                    while filling top/bottom or left/right margins with a smooth, darkened blur of your video—ideal for
+                    turning horizontal videos into 9:16 Reels or Shorts.</li>
+                <li><strong>Clean Black Letterbox / Pillarbox Bars:</strong> Preserves your full frame inside crisp
+                    cinema-style black bars without cropping a single pixel.</li>
+                <li><strong>Center Crop to Fill Full Frame:</strong> Scales and crops your video symmetrically to fill
+                    the entire target aspect ratio edge-to-edge.</li>
+            </ul>
+
+            <h3>Steps to Convert &amp; Download a Video Aspect Ratio</h3>
+            <p>Click <strong>Select Video File</strong> (or drag and drop an MP4, MOV, or WebM file), select your target
+                aspect ratio preset and framing fit mode, verify the live preview canvas, and click <strong>Convert
+                    &amp; Render Video</strong> to download your reframed clip.</p>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Video &amp; Document Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/video-tools/video-thumbnail-maker.html" class="related-item">
+                    <strong>Video Thumbnail Maker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Capture full-resolution JPG or PNG cover frames
+                        from MP4, MOV, and WebM videos.</p>
+                </a>
+                <a href="/Tools/video-tools/mov-to-mp4.html" class="related-item">
+                    <strong>MOV to MP4 Converter &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Convert Apple QuickTime MOV videos into universal
+                        MP4 format in your browser.</p>
+                </a>
+                <a href="/Tools/pdf-tools/pdf-page-counter.html" class="related-item">
+                    <strong>PDF Page Counter &amp; Size Checker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Inspect PDF page counts, paper dimensions, and
+                        portrait/landscape orientation.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I change a video's aspect ratio online for free?</h3>
+            <p>Select or drag and drop your MP4, MOV, or WebM video, choose a target aspect ratio like 9:16 for
+                Reels/Shorts or 16:9 for YouTube, pick Crop to Fill or Blurred Bars, and click <strong>Convert &amp;
+                    Render Video</strong>.</p>
+
+            <h3>Are my videos uploaded to a server when changing aspect ratio?</h3>
+            <p>No. Video decoding, canvas reframing, and MediaRecorder encoding run 100% client-side inside your browser
+                with zero server uploads.</p>
+
+            <h3>Can I also use this tool as a quick pixel dimension calculator without uploading a video?</h3>
+            <p>Yes. You can type any custom width, height, or aspect ratio right in the calculator panel without
+                selecting a video file.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const videoBanner = document.getElementById('videoBanner');
+        const loadedFileName = document.getElementById('loadedFileName');
+        const loadedFileSpec = document.getElementById('loadedFileSpec');
+        const removeVideoBtn = document.getElementById('removeVideoBtn');
+        const sourceVideo = document.getElementById('sourceVideo');
+        const ratioWInput = document.getElementById('ratioW');
+        const ratioHInput = document.getElementById('ratioH');
+        const pixelWInput = document.getElementById('pixelW');
+        const pixelHInput = document.getElementById('pixelH');
+        const swapBtn = document.getElementById('swapBtn');
+        const fitModeSelect = document.getElementById('fitModeSelect');
+        const exportVideoBtn = document.getElementById('exportVideoBtn');
+        const previewCanvas = document.getElementById('previewCanvas');
+        const ctx = previewCanvas.getContext('2d');
+        const previewCaption = document.getElementById('previewCaption');
+        const progressArea = document.getElementById('progressArea');
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('statusText');
+        const downloadBar = document.getElementById('downloadBar');
+        const downloadInfo = document.getElementById('downloadInfo');
+        const downloadLink = document.getElementById('downloadLink');
+        const statRatio = document.getElementById('statRatio');
+        const statRes = document.getElementById('statRes');
+        const statOrient = document.getElementById('statOrient');
+        const statMp = document.getElementById('statMp');
+
+        let hasVideoLoaded = false;
+        let currentVideoUrl = null;
+        let currentOutUrl = null;
+        let baseOutputName = 'reframed-video';
+
+        function gcd(a, b) {
+            a = Math.abs(Math.round(a));
+            b = Math.abs(Math.round(b));
+            while (b) {
+                const t = b;
+                b = a % b;
+                a = t;
+            }
+            return a || 1;
+        }
+
+        function toEven(num) {
+            const r = Math.max(2, Math.round(num));
+            return r % 2 === 0 ? r : r + 1;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function drawFrameToCanvas() {
+            const outW = toEven(parseInt(pixelWInput.value, 10) || 1280);
+            const outH = toEven(parseInt(pixelHInput.value, 10) || 720);
+            previewCanvas.width = outW;
+            previewCanvas.height = outH;
+
+            const rw = Math.max(1, parseFloat(ratioWInput.value) || 16);
+            const rh = Math.max(1, parseFloat(ratioHInput.value) || 9);
+            const d = gcd(rw, rh);
+            const simpRatio = `${Math.round(rw / d)}:${Math.round(rh / d)}`;
+
+            statRatio.textContent = simpRatio;
+            statRes.textContent = `${outW} × ${outH} px`;
+            statOrient.textContent = outW > outH ? 'Landscape (Horizontal)' : (outH > outW ? 'Portrait (Vertical)' : 'Square (1:1)');
+            statMp.textContent = `${((outW * outH) / 1000000).toFixed(2)} MP`;
+            // copyResBtn.textContent = `📋 Copy ${outW}×${outH}`;
+            previewCaption.textContent = `Live Preview (${simpRatio} • ${outW} × ${outH} px)`;
+
+            if (!hasVideoLoaded || !sourceVideo.videoWidth) {
+                const grad = ctx.createLinearGradient(0, 0, outW, outH);
+                grad.addColorStop(0, '#1e3a8a');
+                grad.addColorStop(1, '#0f172a');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, outW, outH);
+
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = Math.max(4, Math.round(outW * 0.006));
+                ctx.strokeRect(12, 12, outW - 24, outH - 24);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `800 ${Math.max(24, Math.round(Math.min(outW, outH) * 0.09))}px system-ui, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`${simpRatio}  (${outW} × ${outH})`, outW / 2, outH / 2);
+                return;
+            }
+
+            const vw = sourceVideo.videoWidth;
+            const vh = sourceVideo.videoHeight;
+            const mode = fitModeSelect.value;
+
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, outW, outH);
+
+            if (mode === 'crop-fill') {
+                const scale = Math.max(outW / vw, outH / vh);
+                const dw = vw * scale;
+                const dh = vh * scale;
+                ctx.drawImage(sourceVideo, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
+            } else {
+                if (mode === 'blur-pad') {
+                    ctx.save();
+                    ctx.filter = 'blur(26px) brightness(0.45)';
+                    const coverScale = Math.max(outW / vw, outH / vh) * 1.08;
+                    const bw = vw * coverScale;
+                    const bh = vh * coverScale;
+                    ctx.drawImage(sourceVideo, (outW - bw) / 2, (outH - bh) / 2, bw, bh);
+                    ctx.restore();
+                }
+                const fitScale = Math.min(outW / vw, outH / vh);
+                const fw = vw * fitScale;
+                const fh = vh * fitScale;
+                ctx.drawImage(sourceVideo, (outW - fw) / 2, (outH - fh) / 2, fw, fh);
+            }
+        }
+        function loadVideoFile(fileList) {
+            const file = Array.from(fileList || []).shift();
+            if (!file) return;
+            if (!file.type.startsWith('video/') && !/\.(mp4|mov|webm|m4v)$/i.test(file.name)) return;
+
+            if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+            currentVideoUrl = URL.createObjectURL(file);
+            baseOutputName = (file.name.replace(/\.[^.]+$/, '') || 'video') + '-reframed';
+            loadedFileName.textContent = file.name;
+
+            sourceVideo.src = currentVideoUrl;
+            sourceVideo.load();
+        }
+
+        sourceVideo.addEventListener('loadedmetadata', () => {
+            hasVideoLoaded = true;
+            const vw = sourceVideo.videoWidth;
+            const vh = sourceVideo.videoHeight;
+            const d = gcd(vw, vh);
+            loadedFileSpec.textContent = `Original: ${vw} × ${vh} px (${Math.round(vw / d)}:${Math.round(vh / d)}) • ${(sourceVideo.duration || 0).toFixed(1)}s`;
+
+            dropZone.classList.add('hidden');
+            videoBanner.classList.remove('hidden');
+            exportVideoBtn.classList.remove('hidden');
+            downloadBar.classList.add('hidden');
+
+            sourceVideo.currentTime = Math.min(0.2, (sourceVideo.duration || 0) * 0.1);
+        });
+
+        sourceVideo.addEventListener('seeked', () => {
+            if (!sourceVideo.seeking) drawFrameToCanvas();
+        });
+
+        // removeVideoBtn.addEventListener('click', () => {
+        //     hasVideoLoaded = false;
+        //     if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+        //     currentVideoUrl = null;
+        //     sourceVideo.removeAttribute('src');
+        //     sourceVideo.load();
+        //     fileInput.value = '';
+        //     videoBanner.classList.add('hidden');
+        //     exportVideoBtn.classList.add('hidden');
+        //     downloadBar.classList.add('hidden');
+        //     progressArea.classList.add('hidden');
+        //     dropZone.classList.remove('hidden');
+        //     drawFrameToCanvas();
+        // });
+
+        removeVideoBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+        });
+
+
+        function clearActivePresets() {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        }
+
+        [ratioWInput, ratioHInput, pixelWInput].forEach(el => {
+            el.addEventListener('input', () => {
+                if (el !== pixelWInput) clearActivePresets();
+                const rw = Math.max(1, parseFloat(ratioWInput.value) || 1);
+                const rh = Math.max(1, parseFloat(ratioHInput.value) || 1);
+                const pw = toEven(parseInt(pixelWInput.value, 10) || 1280);
+                pixelHInput.value = toEven((pw * rh) / rw);
+                drawFrameToCanvas();
+            });
+        });
+
+        pixelHInput.addEventListener('input', () => {
+            const rw = Math.max(1, parseFloat(ratioWInput.value) || 1);
+            const rh = Math.max(1, parseFloat(ratioHInput.value) || 1);
+            const ph = toEven(parseInt(pixelHInput.value, 10) || 720);
+            pixelWInput.value = toEven((ph * rw) / rh);
+            drawFrameToCanvas();
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                clearActivePresets();
+                btn.classList.add('active');
+                ratioWInput.value = btn.dataset.rw;
+                ratioHInput.value = btn.dataset.rh;
+                pixelWInput.value = btn.dataset.w;
+                pixelHInput.value = btn.dataset.h;
+                drawFrameToCanvas();
+            });
+        });
+
+        swapBtn.addEventListener('click', () => {
+            clearActivePresets();
+            [ratioWInput.value, ratioHInput.value] = [ratioHInput.value, ratioWInput.value];
+            [pixelWInput.value, pixelHInput.value] = [pixelHInput.value, pixelWInput.value];
+            drawFrameToCanvas();
+        });
+
+        fitModeSelect.addEventListener('change', drawFrameToCanvas);
+
+        // copyResBtn.addEventListener('click', async () => {
+        //     try {
+        //         await navigator.clipboard.writeText(`${pixelWInput.value}x${pixelHInput.value}`);
+        //         const orig = copyResBtn.textContent;
+        //         copyResBtn.textContent = '✅ Copied!';
+        //         setTimeout(() => { copyResBtn.textContent = orig; }, 1500);
+        //     } catch (_) { }
+        // });
+
+        exportVideoBtn.addEventListener('click', () => {
+            if (!hasVideoLoaded || typeof MediaRecorder === 'undefined' || !previewCanvas.captureStream) return;
+
+            exportVideoBtn.disabled = true;
+            downloadBar.classList.add('hidden');
+            progressArea.classList.remove('hidden');
+            progressBar.style.width = '2%';
+            statusText.textContent = 'Converting & recording reframed video in real time...';
+
+            const mimes = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+            const chosenMime = mimes.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+            const stream = previewCanvas.captureStream(30);
+            const recorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: 3500000 }) : new MediaRecorder(stream);
+            const chunks = [];
+
+            recorder.ondataavailable = e => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            recorder.onstop = () => {
+                const isMp4 = (recorder.mimeType || chosenMime).includes('mp4');
+                const ext = isMp4 ? 'mp4' : 'webm';
+                const blob = new Blob(chunks, { type: isMp4 ? 'video/mp4' : 'video/webm' });
+                if (currentOutUrl) URL.revokeObjectURL(currentOutUrl);
+                currentOutUrl = URL.createObjectURL(blob);
+
+                const outName = `${baseOutputName}-${pixelWInput.value}x${pixelHInput.value}.${ext}`;
+                downloadLink.href = currentOutUrl;
+                downloadLink.download = outName;
+                downloadInfo.textContent = `${outName} • ${formatBytes(blob.size)}`;
+                downloadBar.classList.remove('hidden');
+                progressBar.style.width = '100%';
+                statusText.textContent = 'Conversion complete!';
+                exportVideoBtn.disabled = false;
+            };
+
+            sourceVideo.pause();
+            sourceVideo.currentTime = 0;
+            sourceVideo.muted = true;
+            recorder.start();
+            sourceVideo.play();
+
+            let rafId;
+            function stepRender() {
+                if (sourceVideo.paused || sourceVideo.ended) {
+                    cancelAnimationFrame(rafId);
+                    if (recorder.state === 'recording') recorder.stop();
+                    return;
+                }
+                drawFrameToCanvas();
+                const pct = sourceVideo.duration ? Math.min(98, Math.round((sourceVideo.currentTime / sourceVideo.duration) * 100)) : 50;
+                progressBar.style.width = `${pct}%`;
+                rafId = requestAnimationFrame(stepRender);
+            }
+            rafId = requestAnimationFrame(stepRender);
+        });
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => loadVideoFile(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => loadVideoFile(e.dataTransfer.files));
+
+        drawFrameToCanvas();
+    </script>
+</body>
+
+</html>

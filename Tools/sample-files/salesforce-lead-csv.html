@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Salesforce Lead CSV Generator — Free &amp; Secure | OnlineToolCollection</title>
+<meta name="description" content="Generate and download valid Salesforce Lead CSV datasets for data migration and CRM ingestion tests. 100% free and secure browser-based tool.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/sample-files/salesforce-lead-csv.html" />
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Salesforce Lead CSV Generator — Free &amp; Secure | Online Tool Collection">
+<meta property="og:description" content="Generate and download enterprise CRM lead sample datasets instantly in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/sample-files/salesforce-lead-csv.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these CSV files compatible with Salesforce Data Loader and Import Wizard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! The generated CSV files include standard Salesforce Lead object fields for both Data Loader bulk imports and Web-to-Lead form capture endpoints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install any software to generate these datasets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No installation required. All file generation runs 100% client-side inside your web browser."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Ambient Background Glow Layer (matching index.html) */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header matching exact layout */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+nav a { 
+    color: #e6edf7; 
+    text-decoration: none; 
+    font-size: 15px; 
+    font-weight: 600;
+    transition: 0.2s; 
+}
+nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Tool Header */
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+/* Drop Area */
+.drop-area { 
+    position: relative;
+    border: 2px dashed #3978c9; 
+    border-radius: 18px; 
+    padding: 35px 20px; 
+    text-align: center; 
+    background: #0c162b; 
+    transition: 0.2s; 
+}
+.file-icon { font-size: 48px; margin-bottom: 12px; }
+.drop-area h2 { font-size: 22px; margin: 8px 0; color: #fff; }
+.drop-area p { color: #98a9c1; font-size: 15px; margin: 8px 0; }
+
+/* Config & Preview Panel */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+.option-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+}
+.option-group select {
+    width: 100%;
+    padding: 12px 16px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-size: 14.5px;
+    outline: none;
+    cursor: pointer;
+}
+.option-group select:focus {
+    border-color: #66a2ff;
+}
+
+/* Preview Box */
+.preview-box {
+    background: #080d1b;
+    border: 1px solid #263a5c;
+    border-radius: 12px;
+    padding: 16px;
+    font-family: monospace;
+    font-size: 13px;
+    color: #94a6bf;
+    overflow-x: auto;
+    white-space: pre;
+    max-height: 200px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Uniform Standardized Button Style */
+.choose-btn { 
+    background: linear-gradient(100deg, #2864eb, #673de9);
+    color: white; 
+    border: none; 
+    padding: 16px; 
+    border-radius: 12px; 
+    font-size: 16px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    margin-top: 12px; 
+    transition: 0.2s; 
+    width: 100%;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.choose-btn:hover { opacity: 0.92; }
+.choose-btn:active { transform: scale(0.99); }
+
+.message { display: none; padding: 16px; border-radius: 12px; margin-top: 20px; font-size: 14.5px; line-height: 1.6; }
+.message.success { color: #56d9a9; background: #0e222e; border: 1px solid #14534b; }
+
+/* Info and SEO Content Blocks */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media(max-width: 920px) {
+    .options-grid, .related-tools { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .brand { font-size: 25px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
+@media(max-width:750px){.brand-tagline{display:none}}
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav>
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#sample-files">Sample Files</a>
+        <span>/</span>
+        <span>Salesforce Lead CSV</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Instant Download</div>
+    
+    <div class="tool-header">
+        <h1>Salesforce Lead CSV Generator</h1>
+        <p>Enterprise CRM lead sample dataset for data migration, ingestion, and testing.</p>
+    </div>
+
+    <div class="drop-area">
+        <div class="file-icon">☁️</div>
+        <h2>Configure Salesforce CRM Lead Dataset</h2>
+        <p>Select dataset size and export profile below, then preview or download instantly</p>
+
+        <div style="max-width: 650px; margin: 25px auto 0 auto; text-align: left;">
+            <div class="options-grid">
+                <div class="option-group">
+                    <label for="datasetSize">Dataset Size</label>
+                    <select id="datasetSize">
+                        <option value="10">10 Leads (Quick Test)</option>
+                        <option value="25" selected>25 Leads (Standard)</option>
+                        <option value="50">50 Leads (Large Migration)</option>
+                        <option value="100">100 Leads (Stress Test)</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="exportProfile">Export Profile</label>
+                    <select id="exportProfile">
+                        <option value="Standard">Standard Data Loader</option>
+                        <option value="WebToLead">Web-to-Lead Form</option>
+                    </select>
+                </div>
+            </div>
+
+            <label style="display: block; font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 8px;">CSV Data Preview</label>
+            <div class="preview-box" id="csvPreview">Loading preview...</div>
+
+            <button class="choose-btn" id="downloadBtn" type="button">⬇️ Download Salesforce Lead CSV</button>
+        </div>
+    </div>
+
+    <div class="message success" id="successMessage">Salesforce Lead CSV dataset successfully generated and downloaded!</div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use a Salesforce Lead CSV Generator?</h2>
+        <p>
+            Implementing enterprise CRM architectures, testing data migration pipelines, or configuring automated web-to-lead ingestion forms frequently requires realistic lead datasets. Creating mock records manually is tedious and prone to formatting errors. Utilizing a standardized CSV template built specifically for Salesforce Lead object fields enables developers, administrators, and QA engineers to test data loader upserts, assignment rules, and validation triggers efficiently.
+        </p>
+        <p>
+            Our free online Salesforce Lead CSV Generator creates clean, fully compliant comma-separated datasets tailored for Salesforce Data Loader and Web-to-Lead API endpoints. Each generated profile accurately structures object fields—from standard Data Loader bulk attributes (FirstName, LastName, Title, Rating, Status) to lowercase snake_case Web-to-Lead form fields (<code>first_name</code>, <code>last_name</code>, <code>lead_source</code>, <code>country</code>, <code>description</code>). Best of all, because dataset generation executes <strong>100% client-side</strong> in your browser, your proprietary schema configurations and test parameters never leave your device.
+        </p>
+
+        <h3>Key Benefits of Our CRM Dataset Generator</h3>
+        <ul>
+            <li><strong>Salesforce-Ready Field Mapping:</strong> Automatically adapts columns to match either Bulk Data Loader schemas or Web-to-Lead API form specifications.</li>
+            <li><strong>Configurable Volume:</strong> Generate anywhere from 10 quick test records up to 100 leads for comprehensive migration stress testing.</li>
+            <li><strong>Realistic Metadata:</strong> Includes professional job titles, lead ratings (Hot, Warm, Cold), and contextual website inquiry notes.</li>
+            <li><strong>Instant Client-Side Downloads:</strong> Instantaneous file compilation directly in your browser with zero server latency or waiting queues.</li>
+        </ul>
+
+        <h3>How to Import Generated CSV Files Into Salesforce</h3>
+        <p>
+            <strong>1. Configure &amp; Download:</strong> Select your desired dataset size and export profile above, then click the download button to save your <code>.csv</code> file.<br>
+            <strong>2. Open Data Loader:</strong> Launch Salesforce Data Loader or navigate to Setup &gt; Data Import Wizard in your Salesforce environment.<br>
+            <strong>3. Map &amp; Insert:</strong> Upload your CSV file, match the object fields to standard Lead attributes, and execute your insert or upsert operation.
+        </p>
+    </div>
+
+    <!-- Related Tools Section -->
+    <div class="info-block">
+        <h2>Related Sample Test Files</h2>
+        <div class="related-tools">
+            <a href="jira-issue-import-csv.html" class="related-link">
+                <strong>Jira Issue Import CSV &rarr;</strong>
+                <span>Valid Jira summary and issue datasets.</span>
+            </a>
+            <a href="servicenow-incident-csv.html" class="related-link">
+                <strong>ServiceNow Incident CSV &rarr;</strong>
+                <span>ITSM incident table mock records.</span>
+            </a>
+            <a href="sample-json.html" class="related-link">
+                <strong>Sample JSON Payloads &rarr;</strong>
+                <span>Structured mock JSON data files.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are these CSV files compatible with Salesforce Data Loader and Import Wizard?</h3>
+            <p>Yes! The generated CSV files include standard Salesforce Lead object fields tailored for both Data Loader bulk imports and Web-to-Lead form capture endpoints.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Do I need to install any software to generate these datasets?</h3>
+            <p>No installation required. All file generation runs 100% client-side inside your web browser.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original Salesforce Lead CSV Generator Functionality
+    const datasetSizeSelect = document.getElementById("datasetSize");
+    const exportProfileSelect = document.getElementById("exportProfile");
+    const csvPreview = document.getElementById("csvPreview");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const successMessage = document.getElementById("successMessage");
+
+    const firstNames = [
+        "Alexander", "Sophia", "Liam", "Olivia", "Ethan", "Emma", "Noah", "Ava", "Lucas", "Mia", 
+        "Mason", "Isabella", "Logan", "Harper", "Benjamin", "Evelyn", "James", "Charlotte", "Elijah", "Amelia", 
+        "Henry", "Grace", "Sebastian", "Chloe", "Daniel", "Zoe", "Mateo", "Penelope", "Owen", "Victoria"
+    ];
+    const lastNames = [
+        "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", 
+        "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Taylor", "Moore", "Jackson", "Martin", 
+        "Lee", "Perez", "Thompson", "White", "Harris", "Clark", "Lewis", "Robinson", "Walker", "Young"
+    ];
+    const companies = [
+        "Apex Solutions", "CloudScale Dynamics", "Nexus Group", "Pioneer Systems", "Summit Innovations", 
+        "Vanguard Corp", "Vertex Digital", "Zenith Software", "Horizon Labs", "BluePeak Financial", 
+        "MedCore Systems", "Titan Corp", "OmniRetail Group", "Stratos Telecom", "Solaris Energy", 
+        "BrightPath Academy", "Quantum Logic", "Crestline Capital", "VitalCare Diagnostics", "ForgeWorks", 
+        "UrbanCart", "FiberLink Networks", "EcoVolt", "EdVantage Learning", "CyberPulse Security"
+    ];
+    const titles = [
+        "VP of Engineering", "Product Manager", "Director of Sales", "CTO", "Operations Manager", 
+        "IT Administrator", "Senior Architect", "Marketing Director", "Account Executive", "DevOps Lead"
+    ];
+    const leadSourcesStandard = ["Trade Show", "Partner Referral", "Web", "Cold Call", "PPC Campaign"];
+    const ratings = ["Hot", "Warm", "Cold"];
+    const industries = ["Technology", "Financial Services", "Healthcare", "Manufacturing", "Retail", "Telecommunications", "Energy", "Education"];
+    const statuses = ["Open - Not Contacted", "Working - Contacted", "Closed - Converted", "Closed - Not Converted"];
+    const countries = ["United States", "United Kingdom", "Canada", "Australia", "Germany", "Singapore", "Japan", "France"];
+    const inquiryDescriptions = [
+        "Requested enterprise demo via pricing page",
+        "Downloaded whitepaper on CRM security & compliance",
+        "Inquired about volume tier pricing for 50+ seats",
+        "Submitted contact form regarding API rate limits",
+        "Registered for upcoming webinar on automated workflows"
+    ];
+
+    function generateCSVData() {
+        const count = parseInt(datasetSizeSelect.value, 10);
+        const profile = exportProfileSelect.value;
+        
+        let csv = "";
+        
+        if (profile === "Standard") {
+            csv = "FirstName,LastName,Company,Title,Email,Phone,LeadSource,Industry,Rating,Status\n";
+            
+            for (let i = 1; i <= count; i++) {
+                const fn = firstNames[(i - 1) % firstNames.length];
+                const ln = lastNames[(i - 1) % lastNames.length];
+                const company = companies[(i - 1) % companies.length];
+                const title = titles[(i - 1) % titles.length];
+                const source = leadSourcesStandard[(i - 1) % leadSourcesStandard.length];
+                const industry = industries[(i - 1) % industries.length];
+                const rating = ratings[(i - 1) % ratings.length];
+                const status = statuses[(i - 1) % statuses.length];
+                const email = `${fn.toLowerCase()}.${ln.toLowerCase()}${i}@example.com`;
+                const phone = `+1-555-${String(100 + i).slice(-3)}-${String(4500 + i).slice(-4)}`;
+                
+                csv += `"${fn}","${ln}","${company}","${title}","${email}","${phone}","${source}","${industry}","${rating}","${status}"\n`;
+            }
+        } else {
+            // Web-to-Lead Form (Salesforce lowercase snake_case API field names)
+            csv = "first_name,last_name,company,email,phone,lead_source,country,description\n";
+            
+            for (let i = 1; i <= count; i++) {
+                const fn = firstNames[(i - 1) % firstNames.length];
+                const ln = lastNames[(i - 1) % lastNames.length];
+                const company = companies[(i - 1) % companies.length];
+                const country = countries[(i - 1) % countries.length];
+                const desc = inquiryDescriptions[(i - 1) % inquiryDescriptions.length];
+                const email = `${fn.toLowerCase()}.${ln.toLowerCase()}${i}@example.com`;
+                const phone = `+1-555-${String(100 + i).slice(-3)}-${String(4500 + i).slice(-4)}`;
+                
+                csv += `"${fn}","${ln}","${company}","${email}","${phone}","Web","${country}","${desc}"\n`;
+            }
+        }
+        
+        return csv;
+    }
+
+    function updatePreview() {
+        const csv = generateCSVData();
+        const lines = csv.split("\n");
+        const previewLines = lines.slice(0, 6).join("\n") + (lines.length > 6 ? "\n... (truncated for preview)" : "");
+        csvPreview.textContent = previewLines;
+    }
+
+    datasetSizeSelect.addEventListener("change", updatePreview);
+    exportProfileSelect.addEventListener("change", updatePreview);
+
+    downloadBtn.addEventListener("click", () => {
+        const csvContent = generateCSVData();
+        const profileKey = exportProfileSelect.value === "Standard" ? "dataloader-leads" : "webtolead-leads";
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${profileKey}-${datasetSizeSelect.value}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        successMessage.style.display = "block";
+        setTimeout(() => { successMessage.style.display = "none"; }, 4000);
+    });
+
+    // Initialize preview immediately
+    updatePreview();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP3 Cutter &amp; Ringtone Maker Online Free — Trim Audio with Waveform | OnlineToolCollection</title>
+    <meta name="description" content="Trim MP3, WAV, and M4A audio files with an interactive waveform selector, add smooth fade-in/fade-out, preview your cut, and download MP3 or WAV ringtones 100% locally.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I cut an MP3 or make a ringtone online for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload any MP3, WAV, or M4A, audio file, drag the Start and End handles on the waveform (or enter exact seconds), click Preview Cut, and click Cut & Download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my audio files uploaded to a server when trimming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Waveform rendering, audio buffer slicing, fade effects, and MP3/WAV encoding run 100% client-side inside your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add fade-in and fade-out effects to my ringtone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enable Smooth Fade-In & Fade-Out before downloading so your trimmed audio clip starts and ends cleanly without abrupt clicks."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <script src="/shared/lame.min.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 2.1rem 1.5rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+        .drop-icon { font-size: 2.3rem; margin-bottom: 0.5rem; }
+        .drop-zone h2 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
+        .hidden { display: none !important; }
+        .work-box {
+            margin-top: 1.25rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+        .file-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.2rem;
+        }
+        .wave-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.15rem;
+        }
+        #waveCanvas {
+            width: 100%;
+            height: 150px;
+            display: block;
+            border-radius: 8px;
+            background: #0a0f1c;
+            cursor: ew-resize;
+            touch-action: none;
+        }
+        .range-sliders {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            margin-top: 0.85rem;
+        }
+        .slider-item label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #93c5fd;
+            margin-bottom: 0.25rem;
+        }
+        .slider-item input[type="range"] {
+            width: 100%;
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+        .controls-panel {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.15rem;
+        }
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .field-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 0.32rem;
+        }
+        .field-group input[type="number"],
+        .stat-pill {
+            width: 100%;
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.65rem 0.82rem;
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+        .stat-pill {
+            color: #93c5fd;
+            border-color: #1e293b;
+        }
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid #1e293b;
+        }
+        .check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            cursor: pointer;
+        }
+        .check-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #2563eb;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            align-items: center;
+        }
+        select {
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.62rem 0.82rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.68rem 1.15rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .status-text {
+            margin-top: 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #93c5fd;
+            text-align: center;
+        }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 720px) {
+            .range-sliders, .time-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+            .btn-group, .btn-group .btn, .btn-group select { width: 100%; }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/audio-tools/ringtone-maker.html" />
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>MP3 Cutter &amp; Ringtone Maker</h1>
+                <p class="hero-sub">Trim <strong>MP3, WAV, and M4A</strong> audio tracks with an interactive waveform selector, add smooth fade-in/fade-out, preview your cut, and export custom ringtones locally.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">✂️</div>
+                <h2>Drag &amp; Drop an Audio File Here</h2>
+                <p>Supports MP3, WAV, M4A, and AAC audio files — renders waveform &amp; cuts locally in your browser</p>
+                <button type="button" class="btn" style="margin-top: 1.05rem;">Select Audio File</button>
+                <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.aac" class="hidden">
+            </div>
+
+            <div id="workBox" class="work-box hidden">
+                <div class="file-header-bar">
+                    <div>
+                        <strong id="fileNameLabel" style="color: #ffffff; font-size: 1rem;">song.mp3</strong>
+                        <div id="fileMetaLabel" style="font-size: 0.84rem; color: #93c5fd; margin-top: 0.15rem;">Total Length: 0:00.0</div>
+                    </div>
+                    <button type="button" id="changeFileBtn" class="btn btn-secondary">Add Another Audio</button>
+                </div>
+
+                <div class="wave-box">
+                    <canvas id="waveCanvas" width="1000" height="150"></canvas>
+                    <div class="range-sliders">
+                        <div class="slider-item">
+                            <label for="startSlider"><span>Start Trim Handle</span><span id="startBadge">0.00s</span></label>
+                            <input type="range" id="startSlider" min="0" max="10" step="0.05" value="0">
+                        </div>
+                        <div class="slider-item">
+                            <label for="endSlider"><span>End Trim Handle</span><span id="endBadge">10.00s</span></label>
+                            <input type="range" id="endSlider" min="0" max="10" step="0.05" value="10">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-panel">
+                    <div class="time-grid">
+                        <div class="field-group">
+                            <label for="startInput">Start Time (Seconds)</label>
+                            <input type="number" id="startInput" min="0" step="0.05" value="0">
+                        </div>
+                        <div class="field-group">
+                            <label for="endInput">End Time (Seconds)</label>
+                            <input type="number" id="endInput" min="0.1" step="0.05" value="10">
+                        </div>
+                        <div class="field-group">
+                            <label>Selected Ringtone Length</label>
+                            <div class="stat-pill" id="selDurLabel">10.00s</div>
+                        </div>
+                    </div>
+
+                    <div class="actions-row">
+                        <label class="check-label">
+                            <input type="checkbox" id="fadeCheck" checked>
+                            Smooth Fade-In &amp; Fade-Out (0.4s)
+                        </label>
+
+                        <div class="btn-group">
+                            <button type="button" id="previewBtn" class="btn btn-secondary">&#9654; Preview Cut</button>
+                            <select id="exportFormat">
+                                <option value="mp3" selected>Export MP3 (192 kbps)</option>
+                                <option value="wav">Export Lossless WAV</option>
+                            </select>
+                            <button type="button" id="exportBtn" class="btn">&#9986; Cut &amp; Download</button>
+                        </div>
+                    </div>
+
+                    <div id="statusText" class="status-text hidden"></div>
+                </div>
+            </div>
+        </div>
+        <section class="info-card">
+            <h2>How to Trim MP3 Files &amp; Create Custom Ringtones Online</h2>
+            <p>Whether you want to cut out the best 25-second chorus of a song for a custom phone ringtone, trim dead silence from the start and end of a podcast interview, or isolate a clean sound effect, editing audio in your browser is fast and effortless when you can see the waveform visually.</p>
+            <p>Online Tool Collection's free <strong>MP3 Cutter &amp; Ringtone Maker</strong> decodes your <strong>MP3, WAV, or M4A</strong> track directly inside browser memory, draws a high-contrast waveform preview, and lets you drag start/end handles or type exact second markers—with zero server uploads.</p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Interactive Waveform Visualizer:</strong> See loud peaks and quiet pauses clearly so you can place cut points with millisecond precision.</li>
+                <li><strong>Instant Selection Auditioning:</strong> Click <strong>Preview Cut</strong> to listen only to the highlighted region (with live moving playhead) before exporting.</li>
+                <li><strong>Smooth Fade-In &amp; Fade-Out:</strong> Automatically applies a gentle 0.4-second volume ramp at the beginning and end of your ringtone to prevent harsh pops.</li>
+                <li><strong>MP3 &amp; Lossless WAV Export:</strong> Save your trimmed clip as a universal <code>.mp3</code> or uncompressed <code>.wav</code> file locally.</li>
+            </ul>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Audio &amp; Document Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/audio-tools/audio-volume-booster.html" class="related-item">
+                    <strong>Audio Volume Booster &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Increase the loudness of quiet MP3 and WAV ringtones up to 400% locally.</p>
+                </a>
+                <a href="/Tools/audio-tools/m4a-to-mp3.html" class="related-item">
+                    <strong>M4A to MP3 Converter &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Convert Apple M4A and AAC audio files into universal MP3 format in seconds.</p>
+                </a>
+                <a href="//Tools/pdf-tools/split.html" class="related-item">
+                    <strong>Split PDF Pages &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Extract specific pages or split large PDF files locally in your browser.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I cut an MP3 or make a ringtone online for free?</h3>
+            <p>Upload any MP3, WAV, or M4A audio file, drag the Start and End handles on the waveform (or enter exact seconds), click <strong>Preview Cut</strong>, and click <strong>Cut &amp; Download</strong>.</p>
+
+            <h3>Are my audio files uploaded to a server when trimming?</h3>
+            <p>No. Waveform rendering, audio buffer slicing, fade effects, and MP3/WAV encoding run 100% client-side inside your browser.</p>
+
+            <h3>Can I add fade-in and fade-out effects to my ringtone?</h3>
+            <p>Yes. Enable <strong>Smooth Fade-In &amp; Fade-Out</strong> before downloading so your trimmed audio clip starts and ends cleanly without abrupt clicks.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const workBox = document.getElementById('workBox');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const fileMetaLabel = document.getElementById('fileMetaLabel');
+        const changeFileBtn = document.getElementById('changeFileBtn');
+        const waveCanvas = document.getElementById('waveCanvas');
+        const wCtx = waveCanvas.getContext('2d');
+        const startSlider = document.getElementById('startSlider');
+        const endSlider = document.getElementById('endSlider');
+        const startBadge = document.getElementById('startBadge');
+        const endBadge = document.getElementById('endBadge');
+        const startInput = document.getElementById('startInput');
+        const endInput = document.getElementById('endInput');
+        const selDurLabel = document.getElementById('selDurLabel');
+        const fadeCheck = document.getElementById('fadeCheck');
+        const previewBtn = document.getElementById('previewBtn');
+        const exportFormat = document.getElementById('exportFormat');
+        const exportBtn = document.getElementById('exportBtn');
+        const statusText = document.getElementById('statusText');
+
+        let decodedBuffer = null;
+        let activeFile = null;
+        let peaks = [];
+        let playCtx = null;
+        let playSource = null;
+        let isPlaying = false;
+        let playStartClock = 0;
+        let playOffset = 0;
+        let playEndTime = 0;
+        let rafId = null;
+
+        function computePeaks(audioBuffer, numBars) {
+            const ch0 = audioBuffer.getChannelData(0);
+            const blockSize = Math.max(1, Math.floor(ch0.length / numBars));
+            const out = new Float32Array(numBars);
+            let maxPeak = 0.001;
+
+            for (let i = 0; i < numBars; i++) {
+                const start = i * blockSize;
+                const end = Math.min(ch0.length, start + blockSize);
+                let peak = 0;
+                for (let j = start; j < end; j += 4) {
+                    const v = Math.abs(ch0[j]);
+                    if (v > peak) peak = v;
+                }
+                out[i] = peak;
+                if (peak > maxPeak) maxPeak = peak;
+            }
+            for (let i = 0; i < numBars; i++) out[i] /= maxPeak;
+            return out;
+        }
+
+        function drawWaveform(playheadSec) {
+            const W = waveCanvas.width;
+            const H = waveCanvas.height;
+            wCtx.clearRect(0, 0, W, H);
+            wCtx.fillStyle = '#0a0f1c';
+            wCtx.fillRect(0, 0, W, H);
+
+            if (!decodedBuffer || !peaks.length) return;
+            const dur = decodedBuffer.duration;
+            const startSec = parseFloat(startInput.value) || 0;
+            const endSec = parseFloat(endInput.value) || dur;
+            const startX = (startSec / dur) * W;
+            const endX = (endSec / dur) * W;
+
+            wCtx.fillStyle = 'rgba(37, 99, 235, 0.22)';
+            wCtx.fillRect(startX, 0, Math.max(2, endX - startX), H);
+
+            const barW = W / peaks.length;
+            for (let i = 0; i < peaks.length; i++) {
+                const x = i * barW;
+                const barH = Math.max(4, peaks[i] * (H * 0.82));
+                const y = (H - barH) / 2;
+                const inSel = x >= startX && x <= endX;
+                wCtx.fillStyle = inSel ? '#60a5fa' : '#334155';
+                wCtx.fillRect(x, y, Math.max(1.5, barW - 1), barH);
+            }
+
+            wCtx.fillStyle = '#34d399';
+            wCtx.fillRect(startX, 0, 3, H);
+            wCtx.fillStyle = '#fb7185';
+            wCtx.fillRect(Math.max(0, endX - 3), 0, 3, H);
+
+            if (typeof playheadSec === 'number') {
+                const px = (playheadSec / dur) * W;
+                wCtx.fillStyle = '#fbbf24';
+                wCtx.fillRect(px, 0, 2, H);
+            }
+        }
+
+        function sliceAndFadeChannels(audioBuffer, startSec, endSec, applyFade) {
+            const sr = audioBuffer.sampleRate;
+            const startSample = Math.max(0, Math.floor(startSec * sr));
+            const endSample = Math.min(audioBuffer.length, Math.floor(endSec * sr));
+            const len = Math.max(1, endSample - startSample);
+            const fadeSamples = applyFade ? Math.min(Math.floor(sr * 0.4), Math.floor(len * 0.25)) : 0;
+
+            const channels = [];
+            for (let ch = 0; ch < audioBuffer.numberOfChannels; ch++) {
+                const src = audioBuffer.getChannelData(ch);
+                const slice = new Float32Array(len);
+                for (let i = 0; i < len; i++) {
+                    let s = src[startSample + i] || 0;
+                    if (fadeSamples > 0) {
+                        if (i < fadeSamples) s *= i / fadeSamples;
+                        else if (i > len - fadeSamples) s *= (len - i) / fadeSamples;
+                    }
+                    slice[i] = s;
+                }
+                channels.push(slice);
+            }
+            return channels;
+        }
+
+        function encodeWav(channels, sampleRate) {
+            const numCh = channels.length;
+            const len = channels.at(0).length;
+            const dataBytes = len * numCh * 2;
+            const buf = new ArrayBuffer(44 + dataBytes);
+            const view = new DataView(buf);
+
+            function writeStr(off, s) {
+                for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+            }
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + dataBytes, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numCh, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * numCh * 2, true);
+            view.setUint16(32, numCh * 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, dataBytes, true);
+
+            let offset = 44;
+            for (let i = 0; i < len; i++) {
+                for (let ch = 0; ch < numCh; ch++) {
+                    const s = Math.max(-1, Math.min(1, channels[ch][i]));
+                    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+                    offset += 2;
+                }
+            }
+            return new Blob([buf], { type: 'audio/wav' });
+        }
+
+        function encodeMp3(channels, sampleRate) {
+            const numCh = Math.min(2, channels.length);
+            const len = channels.at(0).length;
+            const encoder = new lamejs.Mp3Encoder(numCh, sampleRate, 192);
+            const chunks = [];
+            const blockSize = 1152;
+
+            function floatTo16(f32) {
+                const i16 = new Int16Array(f32.length);
+                for (let i = 0; i < f32.length; i++) {
+                    const s = Math.max(-1, Math.min(1, f32[i]));
+                    i16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                }
+                return i16;
+            }
+
+            const left = floatTo16(channels.at(0));
+            const right = numCh > 1 ? floatTo16(channels.at(1)) : left;
+
+            for (let i = 0; i < len; i += blockSize) {
+                const lChunk = left.subarray(i, i + blockSize);
+                const rChunk = right.subarray(i, i + blockSize);
+                const buf = numCh > 1 ? encoder.encodeBuffer(lChunk, rChunk) : encoder.encodeBuffer(lChunk);
+                if (buf.length > 0) chunks.push(buf);
+            }
+            const end = encoder.flush();
+            if (end.length > 0) chunks.push(end);
+            return new Blob(chunks, { type: 'audio/mp3' });
+        }
+        function stopPreview() {
+            if (playSource) {
+                try { playSource.stop(); } catch (_) {}
+                playSource.disconnect();
+                playSource = null;
+            }
+            if (rafId) cancelAnimationFrame(rafId);
+            isPlaying = false;
+            previewBtn.textContent = '▶ Preview Cut';
+            drawWaveform();
+        }
+
+        function syncBounds(changedSource) {
+            if (!decodedBuffer) return;
+            const dur = decodedBuffer.duration;
+            let s = parseFloat(changedSource === 'slider' ? startSlider.value : startInput.value) || 0;
+            let e = parseFloat(changedSource === 'slider' ? endSlider.value : endInput.value) || dur;
+
+            s = Math.max(0, Math.min(s, dur - 0.1));
+            e = Math.max(s + 0.1, Math.min(e, dur));
+
+            startSlider.value = s.toFixed(2);
+            endSlider.value = e.toFixed(2);
+            startInput.value = s.toFixed(2);
+            endInput.value = e.toFixed(2);
+            startBadge.textContent = `${s.toFixed(2)}s`;
+            endBadge.textContent = `${e.toFixed(2)}s`;
+            selDurLabel.textContent = `${(e - s).toFixed(2)}s`;
+
+            stopPreview();
+        }
+
+        startSlider.addEventListener('input', () => syncBounds('slider'));
+        endSlider.addEventListener('input', () => syncBounds('slider'));
+        startInput.addEventListener('input', () => syncBounds('input'));
+        endInput.addEventListener('input', () => syncBounds('input'));
+
+        waveCanvas.addEventListener('pointerdown', e => {
+            if (!decodedBuffer) return;
+            const rect = waveCanvas.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const clickSec = ratio * decodedBuffer.duration;
+            const s = parseFloat(startInput.value) || 0;
+            const end = parseFloat(endInput.value) || decodedBuffer.duration;
+
+            if (Math.abs(clickSec - s) <= Math.abs(clickSec - end)) {
+                startInput.value = clickSec.toFixed(2);
+            } else {
+                endInput.value = clickSec.toFixed(2);
+            }
+            syncBounds('input');
+        });
+
+        previewBtn.addEventListener('click', () => {
+            if (!decodedBuffer) return;
+            if (isPlaying) {
+                stopPreview();
+                return;
+            }
+
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!playCtx) playCtx = new AudioCtx();
+            if (playCtx.state === 'suspended') playCtx.resume();
+
+            const s = parseFloat(startInput.value) || 0;
+            const e = parseFloat(endInput.value) || decodedBuffer.duration;
+            const segDur = Math.max(0.1, e - s);
+
+            playSource = playCtx.createBufferSource();
+            playSource.buffer = decodedBuffer;
+            playSource.connect(playCtx.destination);
+            playSource.start(0, s, segDur);
+
+            isPlaying = true;
+            playStartClock = playCtx.currentTime;
+            playOffset = s;
+            playEndTime = e;
+            previewBtn.textContent = '⏹ Stop Preview';
+
+            playSource.onended = () => {
+                if (isPlaying) stopPreview();
+            };
+
+            function tickPlayhead() {
+                if (!isPlaying) return;
+                const cur = playOffset + (playCtx.currentTime - playStartClock);
+                if (cur >= playEndTime) {
+                    stopPreview();
+                    return;
+                }
+                drawWaveform(cur);
+                rafId = requestAnimationFrame(tickPlayhead);
+            }
+            rafId = requestAnimationFrame(tickPlayhead);
+        });
+
+        exportBtn.addEventListener('click', async () => {
+            if (!decodedBuffer) return;
+            stopPreview();
+            exportBtn.disabled = true;
+            statusText.textContent = 'Trimming & encoding audio locally in your browser — larger files may take 15–30 seconds, please be patient...';
+            statusText.classList.remove('hidden');
+            await new Promise(r => setTimeout(r, 40));
+
+            try {
+                const s = parseFloat(startInput.value) || 0;
+                const e = parseFloat(endInput.value) || decodedBuffer.duration;
+                const slicedChannels = sliceAndFadeChannels(decodedBuffer, s, e, fadeCheck.checked);
+
+                const fmt = exportFormat.value;
+                const useMp3 = fmt === 'mp3' && typeof lamejs !== 'undefined';
+                const blob = useMp3
+                    ? encodeMp3(slicedChannels, decodedBuffer.sampleRate)
+                    : encodeWav(slicedChannels, decodedBuffer.sampleRate);
+                const ext = useMp3 ? 'mp3' : 'wav';
+
+                const url = URL.createObjectURL(blob);
+                const base = (activeFile ? activeFile.name.replace(/\.[^.]+$/, '') : 'ringtone') + '-cut';
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${base}.${ext}`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+                statusText.textContent = `✅ Downloaded ${base}.${ext}!`;
+            } catch (_) {
+                statusText.textContent = 'Error exporting trimmed audio.';
+            } finally {
+                exportBtn.disabled = false;
+            }
+        });
+
+        async function loadAudioFile(fileList) {
+            const file = Array.from(fileList || []).shift();
+            if (!file) return;
+            stopPreview();
+            activeFile = file;
+            statusText.textContent = 'Decoding audio waveform...';
+            statusText.classList.remove('hidden');
+
+            try {
+                const buf = await file.arrayBuffer();
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                decodedBuffer = await ctx.decodeAudioData(buf);
+                ctx.close();
+
+                const dur = decodedBuffer.duration;
+                peaks = computePeaks(decodedBuffer, 260);
+                fileNameLabel.textContent = file.name;
+                fileMetaLabel.textContent = `Total Length: ${dur.toFixed(2)}s • ${decodedBuffer.sampleRate} Hz • ${decodedBuffer.numberOfChannels}ch`;
+
+                startSlider.max = dur;
+                endSlider.max = dur;
+                startInput.max = dur;
+                endInput.max = dur;
+
+                startSlider.value = 0;
+                endSlider.value = dur.toFixed(2);
+                startInput.value = 0;
+                endInput.value = dur.toFixed(2);
+
+                dropZone.classList.add('hidden');
+                workBox.classList.remove('hidden');
+                statusText.classList.add('hidden');
+                syncBounds('input');
+            } catch (_) {
+                statusText.textContent = 'Could not decode this audio file in browser. Try MP3, WAV, or M4A.';
+            }
+        }
+
+        changeFileBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+        });
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => loadAudioFile(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => loadAudioFile(e.dataTransfer.files));
+    </script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Info &amp; Resolution Checker Online Free — Inspect MP4, MOV &amp; WebM | OnlineToolCollection</title>
+    <meta name="description" content="Check video resolution (4K, 1080p, 720p), aspect ratio, exact duration, estimated bitrate, file size, and orientation of any MP4, MOV, or WebM file 100% locally in your browser.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I check the exact resolution and aspect ratio of a video file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select or drag and drop any MP4, MOV, WebM, or M4V video file. The Video Info & Resolution Checker reads its native videoWidth, videoHeight, simplified aspect ratio, duration, and estimated bitrate immediately in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my videos uploaded to a server during inspection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your video file stays 100% on your device and is inspected locally using HTML5 video metadata APIs with zero server uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export the video metadata or grab a full-resolution frame snapshot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can copy the full specification summary to your clipboard, download a clean JSON metadata report, or save a full-resolution JPG snapshot from any timestamp."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .drop-zone {
+            border: 1.5px dashed #475569 !important;
+            border-radius: 12px !important;
+            padding: 2.1rem 1.5rem !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer;
+            background: #0f172a !important;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #3b82f6 !important;
+            background: #16223b !important;
+        }
+        .drop-icon { font-size: 2.3rem; margin-bottom: 0.5rem; }
+        .drop-zone h2 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .drop-zone p { color: #cbd5e1; font-size: 0.94rem; }
+        .hidden { display: none !important; }
+        .work-box {
+            margin-top: 1.25rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+        .file-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+        .tier-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.22);
+            border: 1px solid #3b82f6;
+            color: #93c5fd;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .inspector-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+        .preview-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 0.85rem;
+            text-align: center;
+        }
+        .preview-box video {
+            width: 100%;
+            max-height: 310px;
+            border-radius: 8px;
+            background: #000000;
+            display: block;
+        }
+        .preview-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 0.85rem;
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+        .spec-card {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 0.85rem 0.95rem;
+        }
+        .spec-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .spec-val {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 0.2rem;
+            word-break: break-word;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.68rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .status-msg {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(220, 38, 38, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 880px) {
+            .inspector-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+            .specs-grid { grid-template-columns: 1fr; }
+            .preview-actions .btn { width: 100%; }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/video-tools/video-info-checker.html" />
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
+                <h1>Video Info &amp; Resolution Checker</h1>
+                <p class="hero-sub">Inspect exact pixel resolution (4K, 1080p, 720p), simplified aspect ratio, duration, file size, estimated bitrate, and orientation of any video file locally.</p>
+            </div>
+
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">🔍</div>
+                <h2>Drag &amp; Drop a Video File Here</h2>
+                <p>Supports MP4, MOV, WebM, and M4V — reads video metadata instantaneously in your browser</p>
+                <button type="button" class="btn" style="margin-top: 1.05rem;">Select Video File</button>
+                <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v" class="hidden">
+            </div>
+
+            <div id="workBox" class="work-box hidden">
+                <div class="file-header-bar">
+                    <div>
+                        <strong id="fileNameLabel" style="color: #ffffff; font-size: 1rem;">video.mp4</strong>
+                        <span id="qualityBadge" class="tier-badge">1080p Full HD</span>
+                        <div id="fileSubLabel" style="font-size: 0.84rem; color: #94a3b8; margin-top: 0.2rem;">MIME: video/mp4</div>
+                    </div>
+                    <button type="button" id="changeFileBtn" class="btn btn-secondary">Check Another Video</button>
+                </div>
+
+                <div class="inspector-layout">
+                    <div class="preview-box">
+                        <video id="previewVideo" controls playsinline preload="metadata"></video>
+                        <div class="preview-actions">
+                            <button type="button" id="copySpecsBtn" class="btn">&#128203; Copy All Specs</button>
+                            <button type="button" id="downloadJsonBtn" class="btn btn-secondary">&#11015; JSON Report</button>
+                            <button type="button" id="snapshotBtn" class="btn btn-secondary">&#128247; Save Frame JPG</button>
+                        </div>
+                    </div>
+
+                    <div class="specs-grid">
+                        <div class="spec-card">
+                            <div class="spec-label">Resolution (W &times; H)</div>
+                            <div class="spec-val" id="specResolution">1920 &times; 1080 px</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Aspect Ratio</div>
+                            <div class="spec-val" id="specAspect">16:9 (1.78:1)</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Exact Duration</div>
+                            <div class="spec-val" id="specDuration">00:05.00 (5.00s)</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">File Size</div>
+                            <div class="spec-val" id="specSize">1.20 MB</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Estimated Overall Bitrate</div>
+                            <div class="spec-val" id="specBitrate">1,920 kbps</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Orientation</div>
+                            <div class="spec-val" id="specOrientation">Landscape (Horizontal)</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Total Megapixels</div>
+                            <div class="spec-val" id="specMegapixels">2.07 MP</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Container / MIME</div>
+                            <div class="spec-val" id="specContainer">MP4 (video/mp4)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="statusMsg" class="status-msg hidden"></div>
+        </div>
+        <section class="info-card">
+            <h2>Why Check Video Resolution, Aspect Ratio, and Bitrate Before Publishing?</h2>
+            <p>Knowing the exact technical specifications of a video file prevents upload rejections, unexpected cropping, and playback stuttering across social platforms, websites, and video editors. Before uploading footage to YouTube, Instagram Reels, TikTok, or a client CMS, verifying its true pixel dimensions, aspect ratio, duration, and bitrate ensures your video meets platform guidelines.</p>
+            <p>Online Tool Collection's free <strong>Video Info &amp; Resolution Checker</strong> inspects your <strong>MP4, MOV, WebM, or M4V</strong> files directly inside your browser. Because it reads native HTML5 video metadata locally, even multi-gigabyte 4K recordings load instantaneously with zero uploading or waiting.</p>
+
+            <h3>What Technical Video Details Are Inspected?</h3>
+            <ul>
+                <li><strong>Exact Pixel Resolution &amp; Quality Tier:</strong> Displays exact width and height in pixels alongside standard quality badges (4K UHD, 2K QHD, 1080p Full HD, 720p HD, or 480p SD).</li>
+                <li><strong>Simplified &amp; Decimal Aspect Ratio:</strong> Automatically calculates the greatest common divisor ratio (such as <code>16:9</code>, <code>9:16</code>, <code>4:5</code>, or <code>1:1</code>) and orientation.</li>
+                <li><strong>Duration, File Size &amp; Estimated Bitrate:</strong> Measures exact playback length to hundredths of a second and computes average overall bitrate in kbps/Mbps.</li>
+                <li><strong>One-Click JSON Report &amp; Frame Snapshot:</strong> Export a structured <code>.json</code> metadata report or capture a full-resolution <code>.jpg</code> frame at the current playback timestamp.</li>
+            </ul>
+
+            <h3>How to Inspect a Video File Online</h3>
+            <p>Click <strong>Select Video File</strong> (or drag and drop any video into the box above). Your video's resolution, aspect ratio, duration, bitrate, and playable preview appear immediately, ready to copy or download as a JSON report.</p>
+        </section>
+
+        <section class="info-card">
+            <h2>Related Video &amp; Document Tools</h2>
+            <div class="related-grid">
+                <a href="/Tools/video-tools/video-aspect-ratio-calculator.html" class="related-item">
+                    <strong>Video Aspect Ratio Converter &amp; Calculator &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Change any video to 9:16, 16:9, 4:5, or 1:1 with blurred bars or crop and download locally.</p>
+                </a>
+                <a href="/Tools/video-tools/video-thumbnail-maker.html" class="related-item">
+                    <strong>Video Thumbnail Maker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Capture full-resolution JPG or PNG cover frames from MP4, MOV, and WebM videos.</p>
+                </a>
+                <a href="/Tools/pdf-tools/pdf-page-counter.html" class="related-item">
+                    <strong>PDF Page Counter &amp; Size Checker &rarr;</strong>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Inspect PDF page counts, paper dimensions, and portrait/landscape orientation.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-card" style="width: 100% !important;">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I check the exact resolution and aspect ratio of a video file?</h3>
+            <p>Select or drag and drop any MP4, MOV, WebM, or M4V video file. The Video Info &amp; Resolution Checker reads its native width, height, simplified aspect ratio, duration, and estimated bitrate immediately in your browser.</p>
+
+            <h3>Are my videos uploaded to a server during inspection?</h3>
+            <p>No. Your video file stays 100% on your device and is inspected locally using HTML5 video metadata APIs with zero server uploads.</p>
+
+            <h3>Can I export the video metadata or grab a full-resolution frame snapshot?</h3>
+            <p>Yes. You can copy the full specification summary to your clipboard, download a clean JSON metadata report, or save a full-resolution JPG snapshot from any timestamp.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const workBox = document.getElementById('workBox');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const qualityBadge = document.getElementById('qualityBadge');
+        const fileSubLabel = document.getElementById('fileSubLabel');
+        const changeFileBtn = document.getElementById('changeFileBtn');
+        const previewVideo = document.getElementById('previewVideo');
+        const copySpecsBtn = document.getElementById('copySpecsBtn');
+        const downloadJsonBtn = document.getElementById('downloadJsonBtn');
+        const snapshotBtn = document.getElementById('snapshotBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
+        const specResolution = document.getElementById('specResolution');
+        const specAspect = document.getElementById('specAspect');
+        const specDuration = document.getElementById('specDuration');
+        const specSize = document.getElementById('specSize');
+        const specBitrate = document.getElementById('specBitrate');
+        const specOrientation = document.getElementById('specOrientation');
+        const specMegapixels = document.getElementById('specMegapixels');
+        const specContainer = document.getElementById('specContainer');
+
+        let currentVideoUrl = null;
+        let currentReport = null;
+
+        function gcd(a, b) {
+            a = Math.abs(Math.round(a));
+            b = Math.abs(Math.round(b));
+            while (b) {
+                const t = b;
+                b = a % b;
+                a = t;
+            }
+            return a || 1;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+            return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+        }
+
+        function formatDuration(sec) {
+            if (!isFinite(sec) || sec <= 0) return '00:00.00 (0.00s)';
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = (sec % 60).toFixed(2).padStart(5, '0');
+            const mm = String(m).padStart(2, '0');
+            const formatted = h > 0 ? `${h}:${mm}:${s}` : `${mm}:${s}`;
+            return `${formatted} (${sec.toFixed(2)}s)`;
+        }
+
+        function getQualityTier(w, h) {
+            const maxDim = Math.max(w, h);
+            const minDim = Math.min(w, h);
+            if (maxDim >= 3840 || minDim >= 2160) return '4K Ultra HD';
+            if (maxDim >= 2560 || minDim >= 1440) return '2K QHD';
+            if (maxDim >= 1920 || minDim >= 1080) return '1080p Full HD';
+            if (maxDim >= 1280 || minDim >= 720) return '720p HD';
+            if (maxDim >= 854 || minDim >= 480) return '480p SD';
+            return `${minDim}p`;
+        }
+        let activeFile = null;
+
+        function handleVideoFile(fileList) {
+            statusMsg.classList.add('hidden');
+            const file = Array.from(fileList || []).shift();
+            if (!file) return;
+
+            if (!file.type.startsWith('video/') && !/\.(mp4|mov|webm|m4v|mkv|avi)$/i.test(file.name)) {
+                statusMsg.textContent = 'Please select a valid video file (MP4, MOV, WebM, or M4V).';
+                statusMsg.classList.remove('hidden');
+                return;
+            }
+
+            activeFile = file;
+            if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+            currentVideoUrl = URL.createObjectURL(file);
+
+            fileNameLabel.textContent = file.name;
+            fileSubLabel.textContent = `Last Modified: ${new Date(file.lastModified).toLocaleDateString()} • Size: ${formatBytes(file.size)}`;
+            previewVideo.src = currentVideoUrl;
+            previewVideo.load();
+        }
+
+        previewVideo.addEventListener('loadedmetadata', () => {
+            if (!activeFile) return;
+            const w = previewVideo.videoWidth;
+            const h = previewVideo.videoHeight;
+            const dur = previewVideo.duration || 0;
+            const d = gcd(w, h);
+            const simpRatio = `${Math.round(w / d)}:${Math.round(h / d)}`;
+            const decRatio = h > 0 ? (w / h).toFixed(2) : '0.00';
+            const tier = getQualityTier(w, h);
+            const orient = w > h ? 'Landscape (Horizontal)' : (h > w ? 'Portrait (Vertical)' : 'Square (1:1)');
+            const mp = ((w * h) / 1000000).toFixed(2);
+            const ext = (activeFile.name.split('.').pop() || 'VIDEO').toUpperCase();
+            const mime = activeFile.type || `video/${ext.toLowerCase()}`;
+
+            let bitrateStr = 'N/A';
+            if (dur > 0) {
+                const bps = (activeFile.size * 8) / dur;
+                bitrateStr = bps >= 1000000
+                    ? `${(bps / 1000000).toFixed(2)} Mbps (${Math.round(bps / 1000).toLocaleString()} kbps)`
+                    : `${Math.round(bps / 1000).toLocaleString()} kbps`;
+            }
+
+            qualityBadge.textContent = tier;
+            specResolution.textContent = `${w} × ${h} px`;
+            specAspect.textContent = `${simpRatio} (${decRatio}:1)`;
+            specDuration.textContent = formatDuration(dur);
+            specSize.textContent = `${formatBytes(activeFile.size)} (${activeFile.size.toLocaleString()} bytes)`;
+            specBitrate.textContent = bitrateStr;
+            specOrientation.textContent = orient;
+            specMegapixels.textContent = `${mp} MP (${(w * h).toLocaleString()} px)`;
+            specContainer.textContent = `${ext} (${mime})`;
+
+            currentReport = {
+                fileName: activeFile.name,
+                qualityTier: tier,
+                resolution: `${w}x${h}`,
+                width: w,
+                height: h,
+                aspectRatio: simpRatio,
+                decimalRatio: `${decRatio}:1`,
+                orientation: orient,
+                durationSeconds: Number(dur.toFixed(2)),
+                fileSizeBytes: activeFile.size,
+                fileSizeFormatted: formatBytes(activeFile.size),
+                estimatedBitrate: bitrateStr,
+                megapixels: `${mp} MP`,
+                mimeType: mime
+            };
+
+            dropZone.classList.add('hidden');
+            workBox.classList.remove('hidden');
+        });
+
+        previewVideo.addEventListener('error', () => {
+            statusMsg.textContent = 'This browser could not decode this video codec natively. Try an MP4 (H.264), MOV, or WebM file.';
+            statusMsg.classList.remove('hidden');
+        });
+
+        copySpecsBtn.addEventListener('click', async () => {
+            if (!currentReport) return;
+            const summary = [
+                `File: ${currentReport.fileName}`,
+                `Quality: ${currentReport.qualityTier} (${currentReport.resolution})`,
+                `Aspect Ratio: ${currentReport.aspectRatio} (${currentReport.decimalRatio})`,
+                `Orientation: ${currentReport.orientation}`,
+                `Duration: ${currentReport.durationSeconds}s`,
+                `File Size: ${currentReport.fileSizeFormatted}`,
+                `Est. Bitrate: ${currentReport.estimatedBitrate}`,
+                `Format: ${currentReport.mimeType}`
+            ].join('\n');
+
+            try {
+                await navigator.clipboard.writeText(summary);
+                const orig = copySpecsBtn.textContent;
+                copySpecsBtn.textContent = '✅ Copied Specs!';
+                setTimeout(() => { copySpecsBtn.textContent = orig; }, 1600);
+            } catch (_) {}
+        });
+
+        downloadJsonBtn.addEventListener('click', () => {
+            if (!currentReport) return;
+            const blob = new Blob([JSON.stringify(currentReport, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const base = currentReport.fileName.replace(/\.[^.]+$/, '') || 'video';
+            a.href = url;
+            a.download = `${base}-metadata.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        snapshotBtn.addEventListener('click', () => {
+            if (!previewVideo.videoWidth) return;
+            const canvas = document.createElement('canvas');
+            canvas.width = previewVideo.videoWidth;
+            canvas.height = previewVideo.videoHeight;
+            canvas.getContext('2d').drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
+
+            const base = (activeFile ? activeFile.name.replace(/\.[^.]+$/, '') : 'frame') || 'frame';
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/jpeg', 0.95);
+            a.download = `${base}-${canvas.width}x${canvas.height}.jpg`;
+            a.click();
+        });
+
+        changeFileBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+        });
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => handleVideoFile(fileInput.files));
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+        }));
+        dropZone.addEventListener('drop', e => handleVideoFile(e.dataTransfer.files));
+    </script>
+</body>
+</html>

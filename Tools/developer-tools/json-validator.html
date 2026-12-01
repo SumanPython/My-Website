@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>JSON Validator Online — Free &amp; Secure | OnlineToolCollection</title>
+<meta name="description" content="Validate JSON syntax, spot errors instantly, and get smart fix suggestions in your browser. 100% free, private, and secure with zero server uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/developer-tools/json-validator.html" />
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="JSON Validator Online — Free &amp; Secure | Online Tool Collection">
+<meta property="og:description" content="Validate JSON syntax and debug payloads instantly in your browser without uploading files to a server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/more-tools/json-validator.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe to validate confidential JSON payloads here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All validation happens 100% client-side inside your browser memory. Your data is never uploaded to any external server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I upload local .json files to check syntax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! You can load any .json file directly from your computer using the file loader button."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+.nav a { 
+    color: #e6edf7; 
+    text-decoration: none; 
+    font-size: 15px; 
+    font-weight: 600;
+    transition: 0.2s; 
+}
+.nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Tool Header */
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Uniform Standardized Button Style */
+button {
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: bold;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #304968;
+    background: #18253c;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 44px;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+button:hover {
+    border-color: #66a2ff;
+    background: #233554;
+    color: #fff;
+}
+
+.choose-btn { 
+    background: #2864eb; 
+    color: white; 
+    border: none; 
+    padding: 12px 20px; 
+    border-radius: 12px; 
+    font-size: 14.5px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: 0.2s; 
+}
+.choose-btn:hover { background: #3977ff; }
+#fileInput { display: none; }
+
+/* JSON Editor Textarea */
+.editor-wrap {
+    position: relative;
+}
+textarea {
+    width: 100%;
+    height: 320px;
+    background: #0c162b;
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 16px;
+    color: #f8fafc;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: 0.2s;
+}
+textarea:focus {
+    border-color: #66a2ff;
+    background: #142342;
+}
+textarea::placeholder {
+    color: #64748b;
+}
+
+/* Validation Result Box */
+.result-box {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    display: none;
+}
+.result-valid {
+    display: block;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #34d399;
+}
+.result-invalid {
+    display: block;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    color: #f87171;
+}
+.result-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.result-meta {
+    font-size: 13.5px;
+    opacity: 0.9;
+    font-family: monospace;
+    word-break: break-all;
+}
+
+/* Informational SEO Section & Card Sections */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media(min-width: 640px) {
+    .header-inner { padding: 24px 35px; }
+    .brand { font-size: 28px; }
+    .tool-header h1 { font-size: 38px; }
+    .btn-group { width: auto; }
+    button { flex: unset; min-width: 120px; }
+    textarea { height: 380px; }
+}
+@media(max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media(max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#developer-tools">Developer Tools</a>
+        <span>/</span>
+        <span>JSON Validator</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>JSON Validator Online</h1>
+        <p>Paste or upload JSON to verify syntax, spot errors instantly, and get smart fix suggestions[cite: 22].</p>
+    </div>
+
+    <div class="toolbar">
+        <div class="btn-group">
+            <button class="choose-btn" id="validateBtn" type="button">✓ Validate JSON</button>
+            <button id="uploadBtn" type="button">📁 Load .json File</button>
+            <input type="file" id="fileInput" accept=".json,application/json,text/plain">
+        </div>
+        <div class="btn-group">
+            <button id="sampleValidBtn" type="button">Sample Valid</button>
+            <button id="sampleErrorBtn" type="button">Sample Broken</button>
+            <button id="clearBtn" type="button">Clear</button>
+        </div>
+    </div>
+
+    <div class="editor-wrap">
+        <textarea id="jsonInput" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder='Paste your JSON here... e.g. {"service": "allinone", "active": true}'></textarea>
+    </div>
+
+    <div id="resultBox" class="result-box"></div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use an Online JSON Validator?</h2>
+        <p>
+            JavaScript Object Notation (JSON) has become the absolute industry standard for asynchronous browser communication, API payloads, application configuration files, and NoSQL document storage. However, JSON syntax is notoriously strict. A single misplaced comma, an unquoted object key, a missing curly brace, or the accidental inclusion of single quotes instead of double quotes will instantly break your parser, disrupt API integrations, and halt application workflows[cite: 22].
+        </p>
+        <p>
+            Online Tool Collection's free online JSON Validator provides developers, engineers, and data analysts with an immediate, client-side debugging utility. As you paste or upload your structured data payloads, our engine evaluates syntax against formal RFC standards, pinpoints exact error positions down to the line and column number, and delivers smart fix suggestions to resolve formatting snags instantly. Best of all, because everything executes locally inside your browser sandbox, your confidential API responses and internal configuration files never leave your device[cite: 22].
+        </p>
+
+        <h3>Key Features of Our JSON Validation Tool</h3>
+        <ul>
+            <li><strong>Instant Syntax Verification:</strong> Quickly check whether complex payloads adhere strictly to valid JSON formatting standards with one click[cite: 22].</li>
+            <li><strong>Precise Error Debugging:</strong> Automatically parse parsing exceptions to highlight exact line numbers, column offsets, and contextual code snippets[cite: 22].</li>
+            <li><strong>Smart Fix Suggestions:</strong> Receive intelligent recommendations for common mistakes like trailing commas, unquoted keys, or mismatched brackets[cite: 22].</li>
+            <li><strong>Absolute Privacy &amp; Security:</strong> Zero server uploads guarantee that sensitive database exports, tokens, and payloads remain entirely secure[cite: 22].</li>
+        </ul>
+
+        <h3>How to Validate JSON Payloads in 3 Simple Steps</h3>
+        <p>
+            <strong>1. Input Your Data:</strong> Paste your raw JSON string into the editor box, click the sample buttons to test formats, or load a local <code>.json</code> file[cite: 22].<br>
+            <strong>2. Run Validation:</strong> Click the validate button (or watch real-time status) to check structural integrity and identify syntax exceptions[cite: 22].<br>
+            <strong>3. Fix &amp; Deploy:</strong> Review actionable suggestions for any flagged errors, clean up your payload, and copy your verified data for production use[cite: 22].
+        </p>
+    </div>
+
+    <!-- Related Developer Utilities -->
+    <div class="info-block">
+        <h2>Related Developer Utilities</h2>
+        <div class="related-tools">
+            <a href="base64.html" class="related-link">
+                <strong>Base64 Encoder / Decoder &rarr;</strong>
+                <span>Encode and decode text payloads.</span>
+            </a>
+            <a href="jwt-decoder.html" class="related-link">
+                <strong>JWT Decoder &rarr;</strong>
+                <span>Debug login sessions and OAuth tokens.</span>
+            </a>
+            <a href="json-formatter.html" class="related-link">
+                <strong>JSON Formatter &rarr;</strong>
+                <span>Beautify, minify, and clean up JSON payloads.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- SEO & FAQ Content -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Is it safe to validate confidential JSON payloads here?</h3>
+            <p>Yes. All validation happens 100% client-side inside your browser memory. Your data is never uploaded to any external server[cite: 22].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I upload local .json files to check syntax?</h3>
+            <p>Yes! You can load any .json file directly from your computer using the file loader button[cite: 22].</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original JSON Validator Logic[cite: 22]
+    const jsonInput = document.getElementById("jsonInput");
+    const resultBox = document.getElementById("resultBox");
+    const validateBtn = document.getElementById("validateBtn");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const fileInput = document.getElementById("fileInput");
+    const sampleValidBtn = document.getElementById("sampleValidBtn");
+    const sampleErrorBtn = document.getElementById("sampleErrorBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    function getLineAndColumn(text, position) {
+        const lines = text.slice(0, position).split("\n");
+        return {
+            line: lines.length,
+            column: lines[lines.length - 1].length + 1
+        };
+    }
+
+    function getSmartSuggestion(errorMessage, rawText, position) {
+        const msg = errorMessage.toLowerCase();
+        if (msg.includes("trailing comma")) {
+            return "💡 **Fix Suggestion:** You have an extra comma at the end of your list or object. Remove the last comma before the closing bracket `}` or `]`.";
+        }
+        if (msg.includes("unexpected token") || msg.includes("expected")) {
+            let snippet = "";
+            if (position !== null && position !== undefined && position < rawText.length) {
+                const start = Math.max(0, position - 15);
+                const end = Math.min(rawText.length, position + 15);
+                snippet = ` Near: \`...${rawText.slice(start, end).replace(/\n/g, " ")}...\``;
+            }
+            if (rawText.includes("'")) {
+                return `💡 **Fix Suggestion:** JSON requires double quotes (\`"\`) for keys and strings. It looks like you might be using single quotes (\`'\').${snippet}`;
+            }
+            return `💡 **Fix Suggestion:** Check for a missing comma between items, a missing colon (\`:\`), or unquoted key names.${snippet}`;
+        }
+        if (msg.includes("unexpected end of json input")) {
+            return "💡 **Fix Suggestion:** Your JSON seems cut off. Check if you forgot a closing bracket `}` or `]`.";
+        }
+        return "💡 **Fix Suggestion:** Check for unmatched brackets, missing quotation marks around keys, or trailing commas.";
+    }
+
+    function validateJSON() {
+        const raw = jsonInput.value.trim();
+
+        if (!raw) {
+            resultBox.className = "result-box result-invalid";
+            resultBox.innerHTML = `<div class="result-title">⚠️ Empty Input</div><div>Please paste or load some JSON data before validating.</div>`;
+            return;
+        }
+
+        try {
+            const parsed = JSON.parse(raw);
+            const rootType = Array.isArray(parsed)
+                ? `Array (${parsed.length} items)`
+                : (parsed !== null && typeof parsed === "object")
+                    ? `Object (${Object.keys(parsed).length} top-level keys)`
+                    : `Primitive (${typeof parsed})`;
+
+            resultBox.className = "result-box result-valid";
+            resultBox.innerHTML = `
+                <div class="result-title">✅ Valid JSON</div>
+                <div class="result-meta">Root Type: ${rootType} • Size: ${new Blob([raw]).size} bytes</div>
+            `;
+        } catch (err) {
+            let locationInfo = "";
+            let pos = null;
+            const posMatch = err.message.match(/position\s+(\d+)/i);
+            
+            if (posMatch) {
+                pos = parseInt(posMatch[1], 10);
+                const loc = getLineAndColumn(raw, pos);
+                locationInfo = ` (Line ${loc.line}, Column ${loc.column})`;
+            }
+
+            const suggestion = getSmartSuggestion(err.message, raw, pos);
+
+            resultBox.className = "result-box result-invalid";
+            resultBox.innerHTML = `
+                <div class="result-title">❌ Invalid JSON${locationInfo}</div>
+                <div class="result-meta" style="margin-bottom: 8px;">${err.message}</div>
+                <div style="font-size: 13.5px; border-top: 1px solid rgba(248, 113, 113, 0.25); padding-top: 8px; margin-top: 6px;">${suggestion}</div>
+            `;
+        }
+    }
+
+    validateBtn.addEventListener("click", validateJSON);
+
+    uploadBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            jsonInput.value = event.target.result;
+            validateJSON();
+        };
+        reader.readAsText(file);
+        fileInput.value = "";
+    });
+
+    sampleValidBtn.addEventListener("click", () => {
+        jsonInput.value = JSON.stringify({
+            platform: "Online Tool Collection",
+            version: 1.0,
+            categories: ["Audio Converter", "Image Tools", "PDF Tools", "Video Converter", "Developer Tools"],
+            clientSideOnly: true
+        }, null, 2);
+        validateJSON();
+    });
+
+    sampleErrorBtn.addEventListener("click", () => {
+        jsonInput.value = `{\n  "platform": "Online Tool Collection",\n  "missingComma": true\n  "status": "broken"\n}`;
+        validateJSON();
+    });
+
+    clearBtn.addEventListener("click", () => {
+        jsonInput.value = "";
+        resultBox.className = "result-box";
+        resultBox.innerHTML = "";
+    });
+</script>
+
+</body>
+</html>
+```[cite: 22]

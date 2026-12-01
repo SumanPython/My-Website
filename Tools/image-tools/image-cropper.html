@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Image Cropper Online Free — Crop Photos to Custom Size or Aspect Ratio | OnlineToolCollection</title>
+<meta name="description" content="Crop JPG, PNG, and WebP images online for free. Drag and resize your crop area with 1:1, 16:9, 4:3, or custom freeform ratios—100% client-side with zero server uploads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/image-tools/image-cropper.html" />
+
+<!-- Open Graph SEO Meta Tags -->
+<meta property="og:title" content="Image Cropper Online Free — Crop Photos to Custom Size or Aspect Ratio | OnlineToolCollection">
+<meta property="og:description" content="Crop JPG, PNG, and WebP images online for free without uploading files to a server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allinone-utilities.com/Tools/image-tools/image-cropper.html">
+
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I crop an image online for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload any JPG, PNG, or WebP photo, drag or resize the crop selection box to frame your subject, choose a preset aspect ratio or freeform crop, and click Crop & Download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What aspect ratios can I crop images to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can crop freely to any custom rectangle or lock the selection to 1:1 (Square profile/Instagram), 16:9 (Widescreen/YouTube), 4:3 (Standard photo), or 9:16 (Stories/Reels)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my photos uploaded to a server when cropping?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All image cropping happens 100% locally inside your web browser using HTML5 Canvas with zero server uploads."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+@media(max-width:480px){
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
+}
+
+nav { display: flex; gap: 24px; }
+.nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+.nav a:hover { color: #66a2ff; }
+
+/* Main Container matching index.html exact dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.drop-zone {
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #0c162b;
+    transition: all 0.2s ease;
+}
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: #66a2ff;
+    background: #142342;
+}
+.drop-icon { font-size: 40px; margin-bottom: 12px; }
+.drop-zone h2 { font-size: 18px; font-weight: bold; color: #ffffff; margin-bottom: 6px; }
+.drop-zone p { color: #9aabc4; font-size: 14.5px; }
+.hidden { display: none !important; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #2864eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    min-height: 44px;
+}
+.btn:hover { background: #3977ff; }
+.btn-secondary {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+}
+.btn-secondary:hover { background: #233554; color: #ffffff; border-color: #66a2ff; }
+
+.ratio-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.ratio-btn {
+    background: #0c162b;
+    color: #9aabc4;
+    border: 1px solid #304968;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.ratio-btn:hover { border-color: #66a2ff; color: #ffffff; }
+.ratio-btn.active {
+    background: #2864eb;
+    color: #ffffff;
+    border-color: #2864eb;
+}
+
+.workspace {
+    background: #080d1b;
+    border: 1px solid #1d2940;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.stage-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    user-select: none;
+    touch-action: none;
+    line-height: 0;
+}
+.stage-wrap img {
+    display: block;
+    max-width: 100%;
+    max-height: 520px;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+}
+.crop-box {
+    position: absolute;
+    border: 2px solid #38bdf8;
+    box-shadow: 0 0 0 9999px rgba(8, 13, 27, 0.70);
+    cursor: move;
+}
+.crop-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px);
+    background-size: 33.33% 33.33%;
+    pointer-events: none;
+}
+.handle {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border: 2px solid #2864eb;
+    border-radius: 3px;
+}
+.handle.nw { top: -7px; left: -7px; cursor: nwse-resize; }
+.handle.ne { top: -7px; right: -7px; cursor: nesw-resize; }
+.handle.sw { bottom: -7px; left: -7px; cursor: nesw-resize; }
+.handle.se { bottom: -7px; right: -7px; cursor: nwse-resize; }
+
+.controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #1d2940;
+}
+.dim-badge {
+    font-size: 14px;
+    font-weight: bold;
+    color: #66a2ff;
+    background: rgba(40, 100, 235, 0.16);
+    border: 1px solid rgba(102, 162, 255, 0.35);
+    padding: 8px 14px;
+    border-radius: 10px;
+}
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+select.format-select {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.status-msg {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(239, 68, 68, 0.14);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { padding-left: 18px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+    .action-group, .action-group .btn, .action-group select { width: 100%; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#image-tools">Image Tools</a>
+        <span>/</span>
+        <span>Image Cropper</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Image Cropper</h1>
+        <p>Crop <strong>JPG, PNG, or WebP</strong> images to exact custom dimensions or popular social aspect ratios directly in your browser[cite: 21].</p>
+    </div>
+
+    <div id="dropZone" class="drop-zone">
+        <div class="drop-icon">✂️</div>
+        <h2>Drag &amp; Drop an image here to crop</h2>
+        <p>Supports JPG, PNG, and WebP files. Instant, full-resolution browser cropping[cite: 21].</p>
+        <button type="button" class="btn" style="margin-top: 16px;">Choose Image File</button>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden">
+    </div>
+
+    <div id="statusMsg" class="status-msg hidden"></div>
+
+    <div id="editorSection" class="hidden">
+        <div class="ratio-bar" id="ratioBar">
+            <button type="button" class="ratio-btn active" data-ratio="free">Freeform</button>
+            <button type="button" class="ratio-btn" data-ratio="1">1:1 Square</button>
+            <button type="button" class="ratio-btn" data-ratio="1.7777777778">16:9 Widescreen</button>
+            <button type="button" class="ratio-btn" data-ratio="1.3333333333">4:3 Standard</button>
+            <button type="button" class="ratio-btn" data-ratio="0.5625">9:16 Story / Reel</button>
+        </div>
+
+        <div class="workspace">
+            <div class="stage-wrap" id="stageWrap">
+                <img id="previewImg" alt="Crop preview">
+                <div class="crop-box" id="cropBox">
+                    <div class="crop-grid"></div>
+                    <div class="handle nw" data-dir="nw"></div>
+                    <div class="handle ne" data-dir="ne"></div>
+                    <div class="handle sw" data-dir="sw"></div>
+                    <div class="handle se" data-dir="se"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div id="dimBadge" class="dim-badge">Selection: 0 × 0 px</div>
+            <div class="action-group">
+                <select id="formatSelect" class="format-select" aria-label="Output format">
+                    <option value="image/png">Save as PNG</option>
+                    <option value="image/jpeg">Save as JPG</option>
+                </select>
+                <button type="button" id="cropDownloadBtn" class="btn">✂️ Crop &amp; Download</button>
+                <button type="button" id="resetBtn" class="btn btn-secondary">Change Image</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Crop Images Online Free — Custom Size &amp; Social Aspect Ratios</h2>
+        <p>Need to trim distracting edges from a photo, frame a square <code>1:1</code> profile avatar, or prepare a <code>16:9</code> YouTube thumbnail or <code>9:16</code> story graphic? Our <strong>Image Cropper</strong> lets you drag, resize, and export full-resolution crops in seconds[cite: 21].</p>
+        <p>Unlike server-based editors that upload your personal photos to external cloud storage, this tool runs <strong>100% client-side inside your web browser</strong> using native HTML5 Canvas rendering. Your images never leave your device[cite: 21].</p>
+
+        <h3>Key Features for Precision Image Cropping</h3>
+        <ul>
+            <li><strong>Interactive Drag &amp; Corner Resize:</strong> Move the selection frame anywhere across your photo or drag any of the four corner handles with mouse or touch controls[cite: 21].</li>
+            <li><strong>One-Click Aspect Ratio Presets:</strong> Switch instantly between <strong>Freeform</strong>, <strong>1:1 Square</strong>, <strong>16:9 Widescreen</strong>, <strong>4:3 Standard</strong>, and <strong>9:16 Story / Reel</strong> proportions[cite: 21].</li>
+            <li><strong>Full-Resolution PNG &amp; JPG Export:</strong> View the exact output pixel dimensions in real time and export your cropped image as a lossless PNG or compact JPG file[cite: 21].</li>
+        </ul>
+
+        <h3>How to Crop an Image in Your Browser</h3>
+        <p>Drop or select any JPG, PNG, or WebP file above. Choose an aspect ratio preset (or keep <strong>Freeform</strong>), drag the corners to frame your subject, select PNG or JPG output, and click <strong>Crop &amp; Download</strong>[cite: 21].</p>
+    </div>
+
+    <!-- Related Tools -->
+    <div class="info-block">
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="related-tools">
+            <a href="png-jpg-converter.html" class="related-link">
+                <strong>PNG ↔ JPG Converter &rarr;</strong>
+                <span>Automatically convert PNG images to JPG or JPG photos to PNG locally[cite: 21].</span>
+            </a>
+            <a href="webp-jpg-converter.html" class="related-link">
+                <strong>WebP ↔ JPG Converter &rarr;</strong>
+                <span>Convert WebP and JPG photos two ways inside your browser[cite: 21].</span>
+            </a>
+            <a href="../pdf-tools/jpg-to-pdf.html" class="related-link">
+                <strong>JPG to PDF &rarr;</strong>
+                <span>Combine cropped images into a single unified PDF document[cite: 21].</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>1. How do I crop an image online for free?</h3>
+            <p>Upload any JPG, PNG, or WebP photo above, drag or resize the crop box to frame your image, and click <strong>Crop &amp; Download</strong>[cite: 21].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>2. What aspect ratios can I crop images to?</h3>
+            <p>You can crop freely to any custom rectangle or lock the crop area to <code>1:1</code>, <code>16:9</code>, <code>4:3</code>, or <code>9:16</code>[cite: 21].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>3. Are my photos uploaded to a server?</h3>
+            <p>No. Every crop runs 100% locally inside your web browser with zero server uploads[cite: 21].</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure browser tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Ambient Star Field (matching index.html)
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
+
+    // 2. Original Image Cropper Logic[cite: 21]
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const statusMsg = document.getElementById('statusMsg');
+    const editorSection = document.getElementById('editorSection');
+    const ratioBar = document.getElementById('ratioBar');
+    const stageWrap = document.getElementById('stageWrap');
+    const previewImg = document.getElementById('previewImg');
+    const cropBox = document.getElementById('cropBox');
+    const dimBadge = document.getElementById('dimBadge');
+    const formatSelect = document.getElementById('formatSelect');
+    const cropDownloadBtn = document.getElementById('cropDownloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let currentObjUrl = null;
+    let currentBaseName = 'cropped-image';
+    let lockedRatio = null;
+    let box = { x: 0, y: 0, w: 100, h: 100 };
+    let dragState = null;
+
+    function showError(msg) {
+        statusMsg.textContent = msg;
+        statusMsg.classList.remove('hidden');
+    }
+
+    function hideError() {
+        statusMsg.classList.add('hidden');
+    }
+
+    function getStageBounds() {
+        return { w: previewImg.clientWidth, h: previewImg.clientHeight };
+    }
+
+    function updateBoxUI() {
+        cropBox.style.left = box.x + 'px';
+        cropBox.style.top = box.y + 'px';
+        cropBox.style.width = box.w + 'px';
+        cropBox.style.height = box.h + 'px';
+
+        const stage = getStageBounds();
+        if (stage.w > 0 && stage.h > 0) {
+            const scaleX = previewImg.naturalWidth / stage.w;
+            const scaleY = previewImg.naturalHeight / stage.h;
+            const realW = Math.max(1, Math.round(box.w * scaleX));
+            const realH = Math.max(1, Math.round(box.h * scaleY));
+            dimBadge.textContent = `Selection: ${realW} × ${realH} px`;
+        }
+    }
+
+    function initCropBox() {
+        const stage = getStageBounds();
+        let w = Math.round(stage.w * 0.75);
+        let h = Math.round(stage.h * 0.75);
+        if (lockedRatio) {
+            if (w / h > lockedRatio) {
+                w = Math.round(h * lockedRatio);
+            } else {
+                h = Math.round(w / lockedRatio);
+            }
+        }
+        box = {
+            x: Math.round((stage.w - w) / 2),
+            y: Math.round((stage.h - h) / 2),
+            w: Math.max(24, w),
+            h: Math.max(24, h)
+        };
+        updateBoxUI();
+    }
+
+    function loadFile(file) {
+        hideError();
+        if (!file) return;
+        if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+            showError('Please choose a valid JPG, PNG, or WebP image file.');
+            return;
+        }
+
+        if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
+        currentObjUrl = URL.createObjectURL(file);
+        currentBaseName = file.name.replace(/\.[^.]+$/, '') || 'cropped-image';
+        formatSelect.value = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+
+        previewImg.onload = () => {
+            dropZone.classList.add('hidden');
+            editorSection.classList.remove('hidden');
+            requestAnimationFrame(initCropBox);
+        };
+        previewImg.onerror = () => showError('Could not read that image file.');
+        previewImg.src = currentObjUrl;
+    }
+
+    ratioBar.addEventListener('click', e => {
+        const btn = e.target.closest('.ratio-btn');
+        if (!btn) return;
+        ratioBar.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const val = btn.dataset.ratio;
+        lockedRatio = val === 'free' ? null : parseFloat(val);
+        initCropBox();
+    });
+
+    cropBox.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        const handle = e.target.closest('.handle');
+        dragState = {
+            mode: handle ? handle.dataset.dir : 'move',
+            startX: e.clientX,
+            startY: e.clientY,
+            orig: { ...box }
+        };
+        cropBox.setPointerCapture(e.pointerId);
+    });
+
+    cropBox.addEventListener('pointermove', e => {
+        if (!dragState) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        const stage = getStageBounds();
+        const minSize = 24;
+        const o = dragState.orig;
+
+        if (dragState.mode === 'move') {
+            box.x = Math.max(0, Math.min(stage.w - o.w, o.x + dx));
+            box.y = Math.max(0, Math.min(stage.h - o.h, o.y + dy));
+        } else {
+            let nx = o.x, ny = o.y, nw = o.w, nh = o.h;
+            if (dragState.mode.includes('e')) nw = Math.max(minSize, Math.min(stage.w - o.x, o.w + dx));
+            if (dragState.mode.includes('s')) nh = Math.max(minSize, Math.min(stage.h - o.y, o.h + dy));
+            if (dragState.mode.includes('w')) {
+                const maxLeft = o.x + o.w - minSize;
+                nx = Math.max(0, Math.min(maxLeft, o.x + dx));
+                nw = o.w + (o.x - nx);
+            }
+            if (dragState.mode.includes('n')) {
+                const maxTop = o.y + o.h - minSize;
+                ny = Math.max(0, Math.min(maxTop, o.y + dy));
+                nh = o.h + (o.y - ny);
+            }
+
+            if (lockedRatio) {
+                nh = Math.round(nw / lockedRatio);
+                if (ny + nh > stage.h) {
+                    nh = stage.h - ny;
+                    nw = Math.round(nh * lockedRatio);
+                }
+                if (nx + nw > stage.w) {
+                    nw = stage.w - nx;
+                    nh = Math.round(nw / lockedRatio);
+                }
+            }
+            box = { x: nx, y: ny, w: Math.max(minSize, nw), h: Math.max(minSize, nh) };
+        }
+        updateBoxUI();
+    });
+
+    cropBox.addEventListener('pointerup', () => { dragState = null; });
+    cropBox.addEventListener('pointercancel', () => { dragState = null; });
+    window.addEventListener('resize', () => {
+        if (!editorSection.classList.contains('hidden')) initCropBox();
+    });
+
+    cropDownloadBtn.addEventListener('click', () => {
+        const stage = getStageBounds();
+        if (!stage.w || !stage.h) return;
+
+        const scaleX = previewImg.naturalWidth / stage.w;
+        const scaleY = previewImg.naturalHeight / stage.h;
+
+        const sx = Math.round(box.x * scaleX);
+        const sy = Math.round(box.y * scaleY);
+        const sw = Math.max(1, Math.round(box.w * scaleX));
+        const sh = Math.max(1, Math.round(box.h * scaleY));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = sw;
+        canvas.height = sh;
+        const ctx = canvas.getContext('2d');
+
+        const mime = formatSelect.value;
+        if (mime === 'image/jpeg') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, sw, sh);
+        }
+        ctx.drawImage(previewImg, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        canvas.toBlob(blob => {
+            canvas.width = 0;
+            canvas.height = 0;
+            if (!blob) return showError('Could not export cropped image.');
+            const ext = mime === 'image/jpeg' ? 'jpg' : 'png';
+            const dlUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = dlUrl;
+            a.download = `${currentBaseName}-cropped.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(dlUrl), 4000);
+        }, mime, 0.92);
+    });
+
+    resetBtn.addEventListener('click', () => {
+        if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
+        currentObjUrl = null;
+        fileInput.value = '';
+        editorSection.classList.add('hidden');
+        dropZone.classList.remove('hidden');
+        hideError();
+    });
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => loadFile(fileInput.files[0]));
+    ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    }));
+    ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+    }));
+    dropZone.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+</script>
+
+</body>
+</html>
+```[cite: 21]

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Thumbnail Downloader (HD, 4K &amp; Instagram Sizes) | OnlineToolCollection</title>
+    <meta name="description" content="Download YouTube thumbnails in 1280x720 HD and instantly crop or export them into Instagram 1:1 Square, 9:16 Reels, and 4K Ultra HD formats 100% client-side.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I download YouTube thumbnails in Instagram or 4K sizes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any YouTube link to fetch all native resolutions. Beneath each thumbnail, use the size action buttons to instantly export as Instagram 1:1 Square, Instagram 9:16 Reel/Story, or 4K Ultra HD format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work with YouTube Shorts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! You can paste standard watch links, youtu.be short URLs, YouTube Shorts links, or 11-character video IDs to grab and format cover images."
+          }
+        }
+      ]
+    }
+    </script>
+    <script src="/shared/header.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0f1c;
+            color: #f1f5f9;
+            line-height: 1.65;
+            padding-top: 78px;
+        }
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .tool-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2rem;
+        }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
+        .otc-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        .hero-sub {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .work-box {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .input-bar {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+        }
+        .input-bar input[type="text"] {
+            width: 100%;
+            background: #020617;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.78rem 0.95rem;
+            font-size: 0.96rem;
+            font-weight: 600;
+        }
+        .input-bar input[type="text"]:focus { outline: none; border-color: #3b82f6; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.72rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .btn-secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+        .btn-success {
+            background: #059669;
+        }
+        .btn-success:hover { background: #047857; }
+        .status-msg {
+            margin-bottom: 1rem;
+            padding: 0.82rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-align: center;
+            background: rgba(220, 38, 38, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+        .hidden { display: none !important; }
+        .thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+        .thumb-card {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .thumb-card:hover { border-color: #3b82f6; }
+        .thumb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.7rem;
+        }
+        .thumb-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .res-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #93c5fd;
+        }
+        .res-badge.unavailable {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(251, 191, 36, 0.4);
+            color: #fde68a;
+        }
+        .img-frame {
+            background: #0a0f1c;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .thumb-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+            margin-bottom: 0.5rem;
+        }
+        .thumb-actions-secondary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.45rem;
+        }
+        .thumb-actions-secondary .btn {
+            font-size: 0.78rem;
+            padding: 0.5rem 0.4rem;
+        }
+        .info-card {
+            background: #131c31;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 2.15rem;
+            margin-bottom: 1.75rem;
+        }
+        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
+        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
+        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
+        .info-card ul { padding-left: 1.35rem; }
+        .info-card li { margin-bottom: 0.45rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+        .related-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1.15rem;
+            text-decoration: none;
+            color: #f1f5f9;
+            display: block;
+            transition: border-color 0.2s;
+        }
+        .related-item:hover { border-color: #3b82f6; }
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        @media (max-width: 820px) {
+            .thumbs-grid { grid-template-columns: 1fr; }
+            .input-bar { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding-top: 62px; }
+            .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+            .tool-card, .info-card { padding: 1.35rem; }
+            h1 { font-size: 1.65rem; }
+        }
+    </style>
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/video-tools/youtube-thumbnail-downloader.html" />
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <div class="hero">
+                <div class="otc-private-pill">🔒 100% Client-Side &bull; HD, 4K &amp; Instagram Export</div>
+                <h1>YouTube Thumbnail Downloader</h1>
+                <p class="hero-sub">Preview and download high-resolution YouTube cover images in standard HD, plus instant custom exports for <strong>Instagram 1:1 Square</strong>, <strong>9:16 Reels</strong>, and <strong>4K Ultra HD</strong>.</p>
+            </div>
+
+            <div class="work-box">
+                <div class="input-bar">
+                    <input type="text" id="ytInput" value="https://youtube.com" placeholder="Paste YouTube URL (watch?v=..., youtu.be/..., Shorts) or 11-char Video ID">
+                    <button type="button" id="fetchBtn" class="btn">&#128269; Get Thumbnails</button>
+                    <button type="button" id="clearBtn" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <div id="statusMsg" class="status-msg hidden">Please paste a valid YouTube video URL or 11-character video ID.</div>
+
+                <div id="thumbsGrid" class="thumbs-grid">
+                    <!-- MaxRes HD 1280x720 -->
+                    <div class="thumb-card" data-variant="maxresdefault">
+                        <div>
+                            <div class="thumb-header">
+                                <span class="thumb-title">MaxRes HD Cover</span>
+                                <span class="res-badge" id="badge-maxresdefault">Checking...</span>
+                            </div>
+                            <div class="img-frame">
+                                <img id="img-maxresdefault" crossorigin="anonymous" alt="YouTube MaxRes HD Thumbnail">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="thumb-actions">
+                                <button type="button" class="btn dl-btn" data-variant="maxresdefault">&#11015; Download HD</button>
+                                <button type="button" class="btn btn-secondary copy-url-btn" data-variant="maxresdefault">Copy URL</button>
+                            </div>
+                            <div class="thumb-actions-secondary">
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="maxresdefault" data-preset="1:1">IG Square</button>
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="maxresdefault" data-preset="9:16">IG Reel</button>
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="maxresdefault" data-preset="4k">4K Ultra</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard SD 640x480 -->
+                    <div class="thumb-card" data-variant="sddefault">
+                        <div>
+                            <div class="thumb-header">
+                                <span class="thumb-title">Standard Definition (SD)</span>
+                                <span class="res-badge" id="badge-sddefault">Checking...</span>
+                            </div>
+                            <div class="img-frame">
+                                <img id="img-sddefault" crossorigin="anonymous" alt="YouTube SD Thumbnail">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="thumb-actions">
+                                <button type="button" class="btn dl-btn" data-variant="sddefault">&#11015; Download SD</button>
+                                <button type="button" class="btn btn-secondary copy-url-btn" data-variant="sddefault">Copy URL</button>
+                            </div>
+                            <div class="thumb-actions-secondary">
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="sddefault" data-preset="1:1">IG Square</button>
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="sddefault" data-preset="9:16">IG Reel</button>
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="sddefault" data-preset="4k">4K Ultra</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- High Quality HQ 480x360 -->
+                    <div class="thumb-card" data-variant="hqdefault">
+                        <div>
+                            <div class="thumb-header">
+                                <span class="thumb-title">High Quality (HQ)</span>
+                                <span class="res-badge" id="badge-hqdefault">Checking...</span>
+                            </div>
+                            <div class="img-frame">
+                                <img id="img-hqdefault" crossorigin="anonymous" alt="YouTube HQ Thumbnail">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="thumb-actions">
+                                <button type="button" class="btn dl-btn" data-variant="hqdefault">&#11015; Download HQ</button>
+                                <button type="button" class="btn btn-secondary copy-url-btn" data-variant="hqdefault">Copy URL</button>
+                            </div>
+                            <div class="thumb-actions-secondary">
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="hqdefault" data-preset="1:1">IG Square</button>
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="hqdefault" data-preset="9:16">IG Reel</button>
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="hqdefault" data-preset="4k">4K Ultra</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medium Quality MQ 320x180 -->
+                    <div class="thumb-card" data-variant="mqdefault">
+                        <div>
+                            <div class="thumb-header">
+                                <span class="thumb-title">Medium Quality (MQ)</span>
+                                <span class="res-badge" id="badge-mqdefault">Checking...</span>
+                            </div>
+                            <div class="img-frame">
+                                <img id="img-mqdefault" crossorigin="anonymous" alt="YouTube MQ Thumbnail">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="thumb-actions">
+                                <button type="button" class="btn dl-btn" data-variant="mqdefault">&#11015; Download MQ</button>
+                                <button type="button" class="btn btn-secondary copy-url-btn" data-variant="mqdefault">Copy URL</button>
+                            </div>
+                            <div class="thumb-actions-secondary">
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="mqdefault" data-preset="1:1">IG Square</button>
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="mqdefault" data-preset="9:16">IG Reel</button>
+                                <button type="button" class="btn btn-success export-preset-btn" data-variant="mqdefault" data-preset="4k">4K Ultra</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-card">
+            <h2>Download Thumbnails in Instagram &amp; 4K Formats</h2>
+            <p>In addition to fetching original YouTube cover images, you can instantly export any thumbnail into custom aspect ratios and resolutions:</p>
+            <ul>
+                <li><strong>Instagram Square (1:1):</strong> Center-crops the 16:9 thumbnail into a square format ideal for standard Instagram grid posts.</li>
+                <li><strong>Instagram Reel / Story (9:16):</strong> Formats the image into a vertical 9:16 canvas with blurred background padding or centered composition for Reels and Stories.</li>
+                <li><strong>4K Ultra HD (3840x2160):</strong> Upscales and renders the image into a high-density 4K container for ultra-crisp presentations and professional displays.</li>
+            </ul>
+        </section>
+
+        <section class="info-card">
+            <h2>Frequently Asked Questions</h2>
+            <h3>How do I download YouTube thumbnails in Instagram or 4K sizes?</h3>
+            <p>Paste any YouTube link to fetch all native resolutions. Beneath each thumbnail, use the size action buttons to instantly export as Instagram 1:1 Square, Instagram 9:16 Reel/Story, or 4K Ultra HD format.</p>
+            <h3>Does this work with YouTube Shorts?</h3>
+            <p>Yes! You can paste standard watch links, youtu.be short URLs, YouTube Shorts links, or 11-character video IDs to grab and format cover images.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+        </div>
+    </footer>
+
+    <script>
+        const ytInput = document.getElementById('ytInput');
+        const fetchBtn = document.getElementById('fetchBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const statusMsg = document.getElementById('statusMsg');
+        const thumbsGrid = document.getElementById('thumbsGrid');
+
+        const VARIANTS = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault'];
+        let currentVideoId = '';
+
+        function extractYouTubeId(raw) {
+            const input = (raw || '').trim();
+            if (!input) return null;
+            if (/^[a-zA-Z0-9_-]{11}$/.test(input)) return input;
+
+            try {
+                const url = new URL(input.startsWith('http') ? input : 'https://' + input);
+                const host = url.hostname.replace(/^www\./, '');
+                if (host === 'youtu.be') {
+                    const id = url.pathname.split('/').filter(Boolean).shift();
+                    if (id && /^[a-zA-Z0-9_-]{11}$/.test(id)) return id;
+                }
+                if (host.endsWith('youtube.com')) {
+                    const vParam = url.searchParams.get('v');
+                    if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) return vParam;
+                    const parts = url.pathname.split('/').filter(Boolean);
+                    if (parts.length >= 2 && ['shorts', 'embed', 'live', 'v'].includes(parts.at(0))) {
+                        const segId = parts.at(1);
+                        if (segId && /^[a-zA-Z0-9_-]{11}$/.test(segId)) return segId;
+                    }
+                }
+            } catch (_) {}
+
+            return null;
+        }
+
+        function getThumbUrl(videoId, variant) {
+            return `https://i.ytimg.com/vi/${videoId}/${variant}.jpg`;
+        }
+
+        function loadThumbnails() {
+            const videoId = extractYouTubeId(ytInput.value);
+            if (!videoId) {
+                statusMsg.classList.remove('hidden');
+                thumbsGrid.classList.add('hidden');
+                return;
+            }
+
+            currentVideoId = videoId;
+            statusMsg.classList.add('hidden');
+            thumbsGrid.classList.remove('hidden');
+
+            VARIANTS.forEach(variant => {
+                const img = document.getElementById(`img-${variant}`);
+                const badge = document.getElementById(`badge-${variant}`);
+                badge.textContent = 'Loading...';
+                badge.classList.remove('unavailable');
+
+                img.onload = () => {
+                    if (img.naturalWidth <= 120 && (variant === 'maxresdefault' || variant === 'sddefault')) {
+                        badge.textContent = 'Not Available (Placeholder)';
+                        badge.classList.add('unavailable');
+                    } else {
+                        badge.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+                        badge.classList.remove('unavailable');
+                    }
+                };
+
+                img.onerror = () => {
+                    badge.textContent = 'Unavailable';
+                    badge.classList.add('unavailable');
+                };
+
+                img.src = getThumbUrl(videoId, variant);
+            });
+        }
+
+        async function downloadThumbnail(variant, btn) {
+            if (!currentVideoId) return;
+            const url = getThumbUrl(currentVideoId, variant);
+            const filename = `youtube-${currentVideoId}-${variant}.jpg`;
+            const origText = btn.textContent;
+            btn.textContent = '⏳ Saving...';
+
+            try {
+                const res = await fetch(url, { mode: 'cors' });
+                if (!res.ok) throw new Error('Fetch failed');
+                const blob = await res.blob();
+                const blobUrl = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+            } catch (_) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            } finally {
+                btn.textContent = origText;
+            }
+        }
+
+        async function exportPreset(variant, preset, btn) {
+            const img = document.getElementById(`img-${variant}`);
+            if (!img || img.naturalWidth <= 120) return;
+
+            const origText = btn.textContent;
+            btn.textContent = '⏳ Exporting...';
+
+            try {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const srcW = img.naturalWidth;
+                const srcH = img.naturalHeight;
+
+                if (preset === '1:1') {
+                    const size = Math.min(srcW, srcH);
+                    canvas.width = size;
+                    canvas.height = size;
+                    const sx = (srcW - size) / 2;
+                    const sy = (srcH - size) / 2;
+                    ctx.drawImage(img, sx, sy, size, size, 0, 0, size, size);
+                } else if (preset === '9:16') {
+                    canvas.width = 1080;
+                    canvas.height = 1920;
+                    // Draw blurred background fill
+                    ctx.filter = 'blur(20px)';
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    ctx.filter = 'none';
+                    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Draw centered letterboxed image
+                    const targetW = canvas.width;
+                    const targetH = targetW * (srcH / srcW);
+                    const y = (canvas.height - targetH) / 2;
+                    ctx.drawImage(img, 0, y, targetW, targetH);
+                } else if (preset === '4k') {
+                    canvas.width = 3840;
+                    canvas.height = 2160;
+                    // Fill dark background and center 16:9
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    const targetH = canvas.height;
+                    const targetW = targetH * (srcW / srcH);
+                    const x = (canvas.width - targetW) / 2;
+                    ctx.drawImage(img, x, 0, targetW, targetH);
+                }
+
+                canvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `youtube-${currentVideoId}-${variant}-${preset.replace(':', '-')}.jpg`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 1500);
+                    btn.textContent = origText;
+                }, 'image/jpeg', 0.95);
+            } catch (err) {
+                console.error(err);
+                btn.textContent = 'Error';
+                setTimeout(() => { btn.textContent = origText; }, 1500);
+            }
+        }
+
+        document.querySelectorAll('.dl-btn').forEach(btn => {
+            btn.addEventListener('click', () => downloadThumbnail(btn.dataset.variant, btn));
+        });
+
+        document.querySelectorAll('.export-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => exportPreset(btn.dataset.variant, btn.dataset.preset, btn));
+        });
+
+        document.querySelectorAll('.copy-url-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                if (!currentVideoId) return;
+                const url = getThumbUrl(currentVideoId, btn.dataset.variant);
+                try {
+                    await navigator.clipboard.writeText(url);
+                    const orig = btn.textContent;
+                    btn.textContent = '✅ Copied!';
+                    setTimeout(() => { btn.textContent = orig; }, 1500);
+                } catch (_) {}
+            });
+        });
+
+        fetchBtn.addEventListener('click', loadThumbnails);
+        ytInput.addEventListener('input', () => {
+            if (extractYouTubeId(ytInput.value)) loadThumbnails();
+        });
+        ytInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') loadThumbnails();
+        });
+
+        clearBtn.addEventListener('click', () => {
+            ytInput.value = '';
+            currentVideoId = '';
+            thumbsGrid.classList.add('hidden');
+            statusMsg.classList.add('hidden');
+            ytInput.focus();
+        });
+
+        loadThumbnails();
+    </script>
+</body>
+</html>
