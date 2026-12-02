@@ -1,29 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#080d1b">
-
-  <title>Split PDF Online Free – Extract PDF Pages | OnlineToolCollection</title>
-  <meta name="description" content="Split PDF files online for free. Extract every page into separate PDF files and download them together in a ZIP. Fast, mobile-friendly, and easy to use.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-
-  <link rel="canonical" href="https://onlinetoolcollection.com/Tools/pdf-tools/split.html" />
-
-  <meta property="og:title" content="Split PDF Online Free – Extract PDF Pages | OnlineToolCollection">
-  <meta property="og:description" content="Separate a PDF into individual page files and download them in one ZIP archive with our free online PDF splitter.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://alltoocollection.com//Tools/pdf-tools/split.html">
-  <meta property="og:site_name" content="OnlineToolCollection">
-
-  <!-- WebApplication Structured Data -->
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#080d1b" name="theme-color"/>
+<title>Split PDF Online Free – Extract PDF Pages | OnlineToolCollection</title>
+<meta content="Split PDF files online for free. Extract every page into separate PDF files and download them together in a ZIP. Fast, mobile-friendly, and easy to use." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<link href="https://onlinetoolcollection.com/Tools/pdf-tools/split.html" rel="canonical"/>
+<meta content="Split PDF Online Free – Extract PDF Pages | OnlineToolCollection" property="og:title"/>
+<meta content="Separate a PDF into individual page files and download them in one ZIP archive with our free online PDF splitter." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://alltoocollection.com/Tools/pdf-tools/split.html" property="og:url"/>
+<meta content="OnlineToolCollection" property="og:site_name"/>
+<!-- WebApplication Structured Data -->
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Split PDF Online",
-    "url": "https://alltoocollection.com//Tools/pdf-tools/split.html",
+    "url": "https://onlinetoolcollection.com/Tools/pdf-tools/split.html",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "offers": {
@@ -34,9 +30,8 @@
     "description": "Split a PDF into individual page files and download the results as a ZIP archive."
   }
   </script>
-
-  <!-- FAQ Structured Data -->
-  <script type="application/ld+json">
+<!-- FAQ Structured Data -->
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -46,7 +41,7 @@
         "name": "Can I split a PDF into separate pages?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. This tool extracts the pages from your selected PDF into separate PDF files and packages them in a ZIP archive."
+          "text": "Yes. This tool extracts the pages from your selected PDF into separate PDF files and packages them in a ZIP archive[cite: 16]."
         }
       },
       {
@@ -54,7 +49,7 @@
         "name": "How do I download the split PDF pages?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "After processing, the ZIP archive downloads automatically. Extract the ZIP on your device to access the individual page PDFs."
+          "text": "After processing, the ZIP archive downloads automatically. Extract the ZIP on your device to access the individual page PDFs[cite: 16]."
         }
       },
       {
@@ -62,7 +57,7 @@
         "name": "Can I use the PDF splitter on my phone?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The page is designed to work on mobile phones, tablets, laptops, and desktop browsers."
+          "text": "Yes. The page is designed to work on mobile phones, tablets, laptops, and desktop browsers[cite: 16]."
         }
       },
       {
@@ -70,14 +65,13 @@
         "name": "Is this PDF splitter free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. You can use the online PDF splitter without paying or installing a desktop application."
+          "text": "Yes. You can use the online PDF splitter without paying or installing a desktop application[cite: 16]."
         }
       }
     ]
   }
   </script>
-
-  <style>
+<style>
     * {
       margin: 0;
       padding: 0;
@@ -90,7 +84,28 @@
       background: #080d1b;
       color: #e6edf7;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #080d1b; }
+    ::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+    /* Ambient Background Glow Layer */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
     }
 
     /* Background */
@@ -99,7 +114,7 @@
       inset: 0;
       overflow: hidden;
       pointer-events: none;
-      z-index: -1;
+      z-index: 1;
     }
 
     .star {
@@ -117,13 +132,13 @@
       background: #080d1b;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 100;
     }
 
     .header-inner {
       max-width: 1150px;
       margin: auto;
-      padding: 15px 20px;
+      padding: 24px 35px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -144,6 +159,7 @@
       font-weight: 900;
       letter-spacing: -1px;
       background: linear-gradient(110deg, #22d3ee, #4f66ff, #a855f7);
+      -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
@@ -151,22 +167,26 @@
     .brand-o {
       color: #ff8c24 !important;
       -webkit-text-fill-color: #ff8c24;
+      background: none !important;
     }
 
     .brand-t {
       color: #fff !important;
       -webkit-text-fill-color: #fff;
+      background: none !important;
     }
 
     .brand-c {
       color: #22c55e !important;
       -webkit-text-fill-color: #22c55e;
+      background: none !important;
     }
 
     .brand-name {
       font-size: clamp(14px, 2vw, 20px);
       font-weight: 700;
       letter-spacing: -.35px;
+      color: #fff !important;
     }
 
     .brand-tagline {
@@ -177,30 +197,33 @@
     }
 
     nav a {
-      color: #cbd5e1;
+      color: #e6edf7;
       text-decoration: none;
       font-size: 15px;
-      font-weight: 500;
+      font-weight: 600;
+      transition: 0.2s;
     }
 
     nav a:hover {
-      color: #60a5fa;
+      color: #66a2ff;
     }
 
     /* Main Tool Container */
     main {
       width: calc(100% - 32px);
       max-width: 1150px;
-      margin: 24px auto;
-      padding: 24px;
+      margin: 30px auto;
+      padding: 35px;
       background: #101b30;
       border: 1px solid #263a5c;
-      border-radius: 20px;
+      border-radius: 24px;
+      position: relative;
+      z-index: 2;
     }
 
     .tool-header {
       text-align: center;
-      margin-bottom: 25px;
+      margin-bottom: 28px;
     }
 
     .tool-header .icon {
@@ -209,9 +232,10 @@
     }
 
     .tool-header h1 {
-      font-size: clamp(25px, 4vw, 36px);
-      margin: 10px 0;
+      font-size: clamp(25px, 4vw, 38px);
+      margin: 0 0 15px;
       color: #fff;
+      letter-spacing: -0.5px;
     }
 
     .tool-header p {
@@ -230,7 +254,7 @@
     .upload-area {
       border: 2px dashed #3978c9;
       border-radius: 16px;
-      padding: 36px 16px;
+      padding: 36px 20px;
       text-align: center;
       background: #0c162b;
       cursor: pointer;
@@ -244,35 +268,41 @@
     }
 
     .upload-icon {
-      font-size: 46px;
-      margin-bottom: 10px;
+      font-size: 40px;
+      margin-bottom: 12px;
     }
 
     .upload-area h2 {
-      font-size: 21px;
-      margin: 8px 0;
+      font-size: 18px;
+      margin: 0 0 6px;
       color: #fff;
+      font-weight: bold;
     }
 
     .upload-area p {
-      color: #98a9c1;
-      font-size: 15px;
-      margin: 8px 0;
+      color: #9aabc4;
+      font-size: 14.5px;
+      margin: 0;
     }
 
     .browse-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       background: #2864eb;
       color: white;
       border: none;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-size: 16px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14.5px;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 16px;
       width: 100%;
       max-width: 280px;
-      min-height: 48px;
+      min-height: 44px;
+      transition: 0.2s;
     }
 
     .browse-button:hover {
@@ -286,7 +316,7 @@
     /* Selected File */
     .file-status-container {
       display: none;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
     .file-status-container.visible {
@@ -299,10 +329,10 @@
       justify-content: space-between;
       background: #18253c;
       border: 1px solid #304968;
-      padding: 15px;
+      padding: 16px;
       border-radius: 14px;
-      margin-bottom: 18px;
-      gap: 12px;
+      margin-bottom: 20px;
+      gap: 16px;
     }
 
     .file-info {
@@ -314,8 +344,8 @@
     }
 
     .file-name {
-      color: #e2e8f0;
-      font-size: 16px;
+      color: #fff;
+      font-size: 15px;
       font-weight: bold;
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -327,11 +357,12 @@
       color: #ff6868;
       font-size: 14px;
       font-weight: bold;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 8px;
       cursor: pointer;
       min-height: 40px;
       flex-shrink: 0;
+      transition: 0.2s;
     }
 
     .remove-btn:hover {
@@ -341,21 +372,21 @@
 
     /* Split Options */
     .options-box {
-      background: #141f36;
-      border: 1px solid #2d436a;
+      background: #0c162b;
+      border: 1px solid #263a5c;
       padding: 18px;
       border-radius: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .options-box h3 {
-      font-size: 18px;
+      font-size: 17px;
       color: #fff;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .options-box p {
-      color: #98a9c1;
+      color: #9aabc4;
       font-size: 14.5px;
       line-height: 1.6;
     }
@@ -363,7 +394,7 @@
     /* Split Button */
     .split-button {
       width: 100%;
-      padding: 17px;
+      padding: 18px;
       border: 0;
       border-radius: 14px;
       background: linear-gradient(100deg, #2864eb, #673de9);
@@ -372,6 +403,7 @@
       font-weight: bold;
       cursor: pointer;
       min-height: 52px;
+      transition: opacity 0.2s, transform 0.15s;
     }
 
     .split-button:hover:not(:disabled) {
@@ -386,8 +418,8 @@
     /* Messages */
     .message {
       display: none;
-      padding: 15px;
-      margin-top: 18px;
+      padding: 16px;
+      margin-top: 20px;
       border-radius: 12px;
       font-size: 14.5px;
       line-height: 1.6;
@@ -411,18 +443,22 @@
 
     /* SEO and Information Sections */
     .info-section,
-    .related-section {
+    .related-section,
+    .card-section {
       width: calc(100% - 32px);
       max-width: 1150px;
       margin: 24px auto;
-      padding: 25px;
+      padding: 35px;
       background: #101b30;
       border: 1px solid #263a5c;
-      border-radius: 20px;
+      border-radius: 24px;
+      position: relative;
+      z-index: 2;
     }
 
     .info-section h2,
-    .related-section h2 {
+    .related-section h2,
+    .card-section h2 {
       font-size: 22px;
       color: #fff;
       margin-bottom: 14px;
@@ -454,16 +490,16 @@
     .related-tools {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 18px;
+      margin-top: 16px;
     }
 
     .related-link {
       display: block;
-      padding: 16px;
-      background: #0c162b;
-      border: 1px solid #263a5c;
-      border-radius: 12px;
+      padding: 18px;
+      background: #18253c;
+      border: 1px solid #304968;
+      border-radius: 14px;
       color: #e6edf7;
       text-decoration: none;
       transition: .2s;
@@ -471,7 +507,7 @@
 
     .related-link:hover {
       border-color: #60a5fa;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .related-link strong {
@@ -483,7 +519,7 @@
       display: block;
       font-size: 13.5px;
       color: #9aabc4;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     /* FAQ */
@@ -511,17 +547,19 @@
     footer {
       border-top: 1px solid #1d2940;
       text-align: center;
-      padding: 24px 16px;
+      padding: 28px 20px;
       color: #94a3b8;
       font-size: 13px;
       background: #080d1b;
-      margin-top: 35px;
+      margin-top: auto;
+      position: relative;
+      z-index: 2;
     }
 
     footer a {
-      color: #cbd5e1;
+      color: #94a3b8;
       text-decoration: none;
-      margin: 0 8px;
+      margin: 0 10px;
     }
 
     footer a:hover {
@@ -538,21 +576,22 @@
     @media (min-width: 640px) {
       main,
       .info-section,
-      .related-section {
-        margin: 34px auto;
-        padding: 32px;
+      .related-section,
+      .card-section {
+        margin: 30px auto;
+        padding: 35px;
       }
 
       .header-inner {
-        padding: 18px 24px;
+        padding: 24px 35px;
       }
 
       .tool-header h1 {
-        font-size: 36px;
+        font-size: 38px;
       }
 
       .file-box {
-        padding: 20px;
+        padding: 16px 20px;
       }
 
       .split-button {
@@ -561,7 +600,7 @@
       }
 
       .related-tools {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
@@ -574,7 +613,7 @@
     /* Mobile */
     @media (max-width: 480px) {
       .header-inner {
-        padding: 13px 14px;
+        padding: 20px;
       }
 
       .brand-name {
@@ -591,11 +630,12 @@
 
       main,
       .info-section,
-      .related-section {
-        width: calc(100% - 20px);
+      .related-section,
+      .card-section {
+        width: calc(100% - 24px);
         padding: 18px;
-        margin: 16px auto;
-        border-radius: 15px;
+        margin: 15px auto;
+        border-radius: 16px;
       }
 
       .upload-area {
@@ -603,16 +643,16 @@
       }
 
       .upload-area h2 {
-        font-size: 19px;
+        font-size: 18px;
       }
 
       .file-box {
         align-items: flex-start;
-        padding: 12px;
+        padding: 14px;
       }
 
       .remove-btn {
-        padding: 8px 10px;
+        padding: 8px 12px;
       }
 
       .options-box {
@@ -621,132 +661,75 @@
     }
   </style>
 </head>
-
 <body>
-
-  <div class="background" id="background" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <div class="header-inner">
-
-      <a href="../../index.html"
-         class="brand"
-         aria-label="OnlineToolCollection home">
-
-        <span class="brand-short">
-          <span class="brand-o">O</span>
-          <span class="brand-t">T</span>
-          <span class="brand-c">C</span>
-        </span>
-
-        <span class="brand-name">OnlineToolCollection</span>
-
-        <span class="brand-tagline">
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
+<header class="site-header">
+<div class="header-inner">
+<a aria-label="OnlineToolCollection home" class="brand" href="../../index.html">
+<span class="brand-short">
+<span class="brand-o">O</span>
+<span class="brand-t">T</span>
+<span class="brand-c">C</span>
+</span>
+<span class="brand-name">OnlineToolCollection</span>
+<span class="brand-tagline">
           Tools for every task. All in one place.
         </span>
-      </a>
-
-      <nav aria-label="Main navigation">
-        <a href="../../index.html#category-boxes-section">Categories</a>
-      </nav>
-
-    </div>
-  </header>
-
-  <main>
-
-    <section class="tool-header">
-
-      <div class="icon" aria-hidden="true">✂️</div>
-
-      <h1>Split PDF Online</h1>
-
-      <p>
+</a>
+<nav aria-label="Main navigation">
+<a href="../../index.html#category-boxes-section">Categories</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="tool-header">
+<div aria-hidden="true" class="icon">✂️</div>
+<h1>Split PDF Online</h1>
+<p>
         Separate your PDF into individual page files and download them
-        together in one ZIP archive. Free, simple, and mobile-friendly.
+        together in one ZIP archive. Free, simple, and mobile-friendly[cite: 16].
       </p>
-
-    </section>
-
-    <section class="converter-card" aria-label="PDF splitting tool">
-
-      <div class="upload-area"
-           id="uploadArea"
-           role="button"
-           tabindex="0"
-           aria-label="Select a PDF file to split">
-
-        <div class="upload-icon" aria-hidden="true">📄</div>
-
-        <h2>Drop your PDF file here</h2>
-
-        <p>or tap below to browse your device</p>
-
-        <button type="button"
-                class="browse-button"
-                id="browseButton">
+</section>
+<section aria-label="PDF splitting tool" class="converter-card">
+<div aria-label="Select a PDF file to split" class="upload-area" id="uploadArea" role="button" tabindex="0">
+<div aria-hidden="true" class="upload-icon">📄</div>
+<h2>Drop your PDF file here</h2>
+<p>or tap below to browse your device</p>
+<button class="browse-button" id="browseButton" type="button">
           Choose PDF File
         </button>
-
-        <input type="file"
-               id="fileInput"
-               accept=".pdf,application/pdf"
-               aria-label="Choose a PDF file">
-
-      </div>
-
-      <div class="file-status-container" id="fileStatusContainer">
-
-        <div class="file-box">
-
-          <div class="file-info">
-            <span aria-hidden="true">📄</span>
-            <span class="file-name" id="fileNameDisplay">document.pdf</span>
-          </div>
-
-          <button type="button"
-                  class="remove-btn"
-                  id="removeFileBtn">
+<input accept=".pdf,application/pdf" aria-label="Choose a PDF file" id="fileInput" type="file"/>
+</div>
+<div class="file-status-container" id="fileStatusContainer">
+<div class="file-box">
+<div class="file-info">
+<span aria-hidden="true">📄</span>
+<span class="file-name" id="fileNameDisplay">document.pdf</span>
+</div>
+<button class="remove-btn" id="removeFileBtn" type="button">
             Remove
           </button>
-
-        </div>
-
-        <div class="options-box">
-          <h3>Extraction Mode</h3>
-          <p>
+</div>
+<div class="options-box">
+<h3>Extraction Mode</h3>
+<p>
             All pages will be extracted into separate PDF files and
-            packaged in a ZIP archive for convenient downloading.
+            packaged in a ZIP archive for convenient downloading[cite: 16].
           </p>
-        </div>
-
-        <button type="button"
-                class="split-button"
-                id="splitButton">
+</div>
+<button class="split-button" id="splitButton" type="button">
           Split PDF
         </button>
+</div>
+<div class="message error" id="errorMessage" role="alert"></div>
+<div class="message success" id="successMessage" role="status"></div>
+</section>
+</main>
 
-      </div>
-
-      <div class="message error"
-           id="errorMessage"
-           role="alert"></div>
-
-      <div class="message success"
-           id="successMessage"
-           role="status"></div>
-
-    </section>
-
-  </main>
-
-  <!-- SEO Content: 300–500 words -->
-
-  <section class="info-section">
-
-    <h2>Split PDF Files Online for Free</h2>
-
-    <p>
+<section class="info-section">
+<h2>Split PDF Files Online for Free</h2>
+<p>
       PDF files are useful for keeping documents organized and consistent,
       but sometimes you only need a few pages from a larger file. A long
       report, scanned collection, course material, invoice bundle, or user
@@ -754,34 +737,29 @@
       it. Splitting a PDF makes it easier to share the pages you need,
       organize your documents, and work with smaller files. This free online
       PDF splitter is designed to help you separate a document into
-      individual page PDFs without installing a desktop application.
+      individual page PDFs without installing a desktop application[cite: 16].
     </p>
-
-    <p>
+<p>
       Use this tool when you need to extract pages from a PDF for email,
       uploading to a website, submitting paperwork, preparing study notes,
       or archiving records. The splitter processes the document and creates
       a separate PDF file for each page. The resulting page files are
       collected into a ZIP archive, so you can download everything in one
-      convenient package instead of saving files one by one.
+      convenient package instead of saving files one by one[cite: 16].
     </p>
-
-    <h3>How the PDF Splitter Works</h3>
-
-    <p>
+<h3>How the PDF Splitter Works</h3>
+<p>
       Start by selecting a PDF from your device or dragging it into the
       upload area on supported desktop browsers. After the file is selected,
       the page displays its name so you can confirm that you chose the
       correct document. Click <strong>Split PDF</strong> to begin. Once
       processing is complete, your browser downloads a ZIP file containing
       the extracted pages. Unzip the archive to access each page as its own
-      PDF file. The tool is designed with a straightforward workflow,
+      PDF file[cite: 16]. The tool is designed with a straightforward workflow,
       making it easy to use even if you have never split a PDF before.
     </p>
-
-    <h3>Useful for Work, Study, and Everyday Documents</h3>
-
-    <p>
+<h3>Useful for Work, Study, and Everyday Documents</h3>
+<p>
       Extract pages from meeting reports, contracts, class handouts,
       manuals, forms, receipts, or multi-page statements when you need to
       share only part of a document. Individual page files can be easier
@@ -791,108 +769,86 @@
       so extracted pages remain PDF documents rather than being converted
       into images.
     </p>
-
-    <h3>Simple, Responsive, and Convenient</h3>
-
-    <p>
+<h3>Simple, Responsive, and Convenient</h3>
+<p>
       The Split PDF page is built to adapt to phones, tablets, laptops,
       and desktop screens. Large controls and a clear upload area make it
       convenient to use with touch or mouse input. No extra PDF software
       needs to be installed on your device to use the page. Choose your
-      file, split it, and download the ZIP archive when processing finishes.
+      file, split it, and download the ZIP archive when processing finishes[cite: 16].
       For best results, use a PDF file that opens normally and keep the
       original document as a backup before making changes to your file
       collection.
     </p>
+</section>
 
-  </section>
+<section aria-labelledby="seo-b3-title" class="seo-help-content info-section" id="seo-content-batch3">
+<h2 id="seo-b3-title">Split PDF Online</h2>
+<p class="seo-howto">Choose a PDF file and use the extraction mode to separate its pages. The tool packages the extracted page files into a ZIP archive for download[cite: 16].</p>
+</section>
 
-  <!-- Related PDF Tools -->
+<section class="card-section">
+<h2>Related PDF Utilities</h2>
+<div class="related-tools">
+<a class="related-link" href="pdf-to-jpg.html">
+<strong>PDF to JPG &rarr;</strong>
+<span>Convert PDF pages into image files.</span>
+</a>
+<a class="related-link" href="merge.html">
+<strong>Merge PDF &rarr;</strong>
+<span>Combine PDF documents into one file.</span>
+</a>
+<a class="related-link" href="jpg-to-pdf.html">
+<strong>JPG to PDF &rarr;</strong>
+<span>Convert image files into a PDF.</span>
+</a>
+</div>
+</section>
 
-  <section class="related-section">
+<section class="card-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item">
+<h3>1. What does this split tool produce?</h3>
+<p>It extracts pages into separate PDF files and packages them together in a ZIP archive[cite: 16].</p>
+</div>
+<div class="faq-item">
+<h3>2. Can I download all split files together?</h3>
+<p>Yes. The ZIP archive is provided for convenient downloading[cite: 16].</p>
+</div>
+<div class="faq-item">
+<h3>3. Will the original PDF be changed?</h3>
+<p>The split output is a separate download; keep your original file if you need it unchanged.</p>
+</div>
+<div class="faq-item">
+<h3>4. Can I split a PDF into single pages?</h3>
+<p>Yes. This tool extracts each page as a separate PDF and places the files into a ZIP archive for download[cite: 16].</p>
+</div>
+<div class="faq-item">
+<h3>5. How do I save the extracted pages?</h3>
+<p>The ZIP archive downloads after processing. Open or extract it on your device to access the individual PDF pages[cite: 16].</p>
+</div>
+<div class="faq-item">
+<h3>6. Does this PDF splitter work on mobile?</h3>
+<p>Yes. The layout adapts to mobile screens and works on supported mobile browsers as well as desktop browsers[cite: 16].</p>
+</div>
+<div class="faq-item">
+<h3>7. Is there a cost to split a PDF?</h3>
+<p>No. The online splitter is free to use and does not require you to install an additional application[cite: 16].</p>
+</div>
+</section>
 
-    <h2>Related PDF Tools</h2>
-
-    <div class="related-tools">
-
-      <a class="related-link" href="pdf-to-jpg.html">
-        <strong>PDF to JPG</strong>
-        <span>Convert PDF pages into image files.</span>
-      </a>
-
-      <a class="related-link" href="merge.html">
-        <strong>Merge PDF</strong>
-        <span>Combine PDF documents into one file.</span>
-      </a>
-
-      <a class="related-link" href="jpg-to-pdf.html">
-        <strong>JPG to PDF</strong>
-        <span>Convert image files into a PDF.</span>
-      </a>
-
-    </div>
-
-  </section>
-
-  <!-- FAQ -->
-
-  <section class="related-section"
-           aria-label="Frequently asked questions">
-
-    <h2>Frequently Asked Questions</h2>
-
-    <div class="faq-item">
-      <h3>Can I split a PDF into single pages?</h3>
-      <p>
-        Yes. This tool extracts each page as a separate PDF and places
-        the files into a ZIP archive for download.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>How do I save the extracted pages?</h3>
-      <p>
-        The ZIP archive downloads after processing. Open or extract it
-        on your device to access the individual PDF pages.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Does this PDF splitter work on mobile?</h3>
-      <p>
-        Yes. The layout adapts to mobile screens and works on supported
-        mobile browsers as well as desktop browsers.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Is there a cost to split a PDF?</h3>
-      <p>
-        No. The online splitter is free to use and does not require you
-        to install an additional application.
-      </p>
-    </div>
-
-  </section>
-
-  <footer>
-
-    <p>
+<footer>
+<p>
       OnlineToolCollection — Tools for every task. All in one place.
     </p>
+<p style="margin-top:10px">
+<a href="../../index.html">Home</a>
+<a href="#">Privacy Policy</a>
+</p>
+</footer>
 
-    <p style="margin-top:10px">
-      <a href="../../index.html">Home</a>
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms</a>
-    </p>
-
-  </footer>
-
-  <script>
-
-    // Small decorative background: static stars (no animation or external library)
-
+<script>
+    // Small decorative background: static stars
     const background = document.getElementById("background");
 
     for (let i = 0; i < 48; i++) {
@@ -904,7 +860,6 @@
     }
 
     // Elements
-
     const uploadArea = document.getElementById("uploadArea");
     const fileInput = document.getElementById("fileInput");
     const browseButton = document.getElementById("browseButton");
@@ -919,7 +874,6 @@
     let splitting = false;
 
     // Messages
-
     function showError(message) {
       errorMessage.textContent = message;
       errorMessage.classList.add("visible");
@@ -940,10 +894,8 @@
     }
 
     // File picker
-
     function openFilePicker() {
       if (splitting) return;
-
       fileInput.value = "";
       fileInput.click();
     }
@@ -960,7 +912,6 @@
     });
 
     // Keyboard accessibility
-
     uploadArea.addEventListener("keydown", (event) => {
       if (
         event.target === uploadArea &&
@@ -975,15 +926,12 @@
       if (event.target.files && event.target.files.length) {
         handleFile(event.target.files[0]);
       }
-
       fileInput.value = "";
     });
 
     // Validate selected file
-
     function handleFile(file) {
       clearMessages();
-
       if (!file) return;
 
       if (
@@ -1001,25 +949,20 @@
     }
 
     // Remove selected file
-
     removeFileBtn.addEventListener("click", () => {
       if (splitting) return;
-
       selectedFile = null;
       fileInput.value = "";
 
       fileStatusContainer.classList.remove("visible");
       uploadArea.style.display = "block";
-
       clearMessages();
     });
 
     // Drag and Drop
-
     ["dragenter", "dragover"].forEach((name) => {
       uploadArea.addEventListener(name, (event) => {
         event.preventDefault();
-
         if (!splitting) {
           uploadArea.classList.add("dragover");
         }
@@ -1055,10 +998,7 @@
     });
 
     // Split PDF submission
-    // Existing backend endpoint and field names are preserved.
-
     splitButton.addEventListener("click", async () => {
-
       if (!selectedFile || splitting) {
         if (!selectedFile) {
           showError("Please select a PDF file first.");
@@ -1067,7 +1007,6 @@
       }
 
       clearMessages();
-
       splitting = true;
 
       splitButton.disabled = true;
@@ -1077,54 +1016,40 @@
       removeFileBtn.disabled = true;
 
       const formData = new FormData();
-
       formData.append("pdfFile", selectedFile);
       formData.append("mode", "all");
 
       try {
-
         const response = await fetch("/split", {
           method: "POST",
           body: formData
         });
 
         if (!response.ok) {
-
           let message = "Failed to split PDF. Please try again.";
-
           try {
             const errData = await response.json();
-
             if (errData && errData.error) {
               message = errData.error;
             }
           } catch (_) {}
-
           throw new Error(message);
         }
 
         // Get download filename from server response
-
         let downloadFilename = "split-documents.zip";
-
         const disposition = response.headers.get("content-disposition");
 
         if (disposition && disposition.includes("filename=")) {
-
-          const match =
-            /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(disposition);
-
+          const match = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(disposition);
           if (match && match[1]) {
             downloadFilename = match[1].replace(/['"]/g, "");
           }
         }
 
         // Download ZIP file
-
         const blob = await response.blob();
-
         const url = URL.createObjectURL(blob);
-
         const anchor = document.createElement("a");
 
         anchor.href = url;
@@ -1135,20 +1060,12 @@
         anchor.remove();
 
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-
         showSuccess("PDF successfully split. Your ZIP download has started.");
 
       } catch (error) {
-
         console.error("Split PDF error:", error);
-
-        showError(
-          error.message ||
-          "An error occurred while splitting your PDF."
-        );
-
+        showError(error.message || "An error occurred while splitting your PDF.");
       } finally {
-
         splitting = false;
 
         splitButton.disabled = false;
@@ -1157,10 +1074,7 @@
         browseButton.disabled = false;
         removeFileBtn.disabled = false;
       }
-
     });
-
   </script>
-
 </body>
 </html>

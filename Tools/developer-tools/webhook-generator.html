@@ -464,6 +464,26 @@ footer a:hover { color: #60a5fa; }
     </div>
 
     <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
+
+<section class="seo-help-content" aria-labelledby="webhook-help-title">
+  <h2 id="webhook-help-title">How to Generate a Sample Webhook Payload</h2>
+  <ol>
+    <li>Choose one of the available event templates or the custom JSON option.</li>
+    <li>Use the controls to generate or adjust the example payload.</li>
+    <li>Review the sample fields and copy the JSON for your test or documentation.</li>
+    <li>Use a separate webhook receiver or test environment if you need to simulate delivery of an event.</li>
+  </ol>
+  <h2>Webhook Generator FAQs</h2>
+  <h3>Does this tool send a real webhook request?</h3>
+  <p>This page generates example payload content. Generating a payload is not the same as sending an HTTP request to a webhook endpoint.</p>
+  <h3>Can I use the generated payload to test my application?</h3>
+  <p>Yes, you can use the sample JSON as test input in your development environment. Check the fields and event structure against your integration's requirements.</p>
+  <h3>Are the generated examples real payment, repository, or store events?</h3>
+  <p>No. The selected templates create mock examples for testing and learning; they do not represent actual transactions or live service events.</p>
+  <h2>Related Developer Tools</h2>
+  <p>Inspect or edit the payload with the <a href="json-formatter.html">JSON Formatter</a>, check syntax using the <a href="json-validator.html">JSON Validator</a>, or explore <a href="../sample-files/sample-json.html">sample JSON files</a>.</p>
+</section>
+
 </main>
 
 <!-- Informational SEO Section (~400 words) -->
@@ -533,7 +553,6 @@ footer a:hover { color: #60a5fa; }
     <p style="margin-top:10px;">
         <a href="../../index.html">Home</a>
         <a href="#">Privacy Policy</a>
-        <a href="#">Terms</a>
     </p>
 </footer>
 

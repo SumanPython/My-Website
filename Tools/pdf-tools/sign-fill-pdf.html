@@ -1,17 +1,18 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080d1b">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#080d1b" name="theme-color"/>
 <title>Sign &amp; Fill PDF Online Free — Add Signature and Text | OnlineToolCollection</title>
-<meta name="description" content="Sign and fill PDF files online for free. Draw your signature or add text to PDF documents in your browser. No uploads, private client-side processing, and easy download.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://onlinetoolcollection.com/Tools/pdf-tools/sign-fill-pdf.html" />
-<meta property="og:title" content="Sign &amp; Fill PDF Online Free | OnlineToolCollection">
-<meta property="og:description" content="Draw a signature or add text to your PDF directly in your browser. Your documents stay on your device.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://allinone-utilities.com/Tools/pdf-tools/sign-fill-pdf.html">
+<meta content="Sign and fill PDF files online for free. Draw your signature or add text to PDF documents in your browser. No uploads, private client-side processing, and easy download." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<link href="https://onlinetoolcollection.com/Tools/pdf-tools/sign-fill-pdf.html" rel="canonical"/>
+<meta content="Sign &amp; Fill PDF Online Free | OnlineToolCollection" property="og:title"/>
+<meta content="Draw a signature or add text to your PDF directly in your browser. Your documents stay on your device." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://allinone-utilities.com/Tools/pdf-tools/sign-fill-pdf.html" property="og:url"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do I sign a PDF online?","acceptedAnswer":{"@type":"Answer","text":"Upload your PDF, draw your signature in the signature box, click Add Signature, then click the page where you want it placed. Download the signed PDF when finished."}},
@@ -89,41 +90,40 @@ footer a{color:#9aabc4;text-decoration:none;margin:0 10px}
 <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
 <nav><a href="../../index.html#category-boxes-section">Categories</a></nav></div></header>
 <main class="container">
-<div class="badge" role="note">🔒 No Upload &bull; Client-Side Processing</div>
+<div class="badge" role="note">🔒 No Upload • Client-Side Processing</div>
 <h1>Sign &amp; Fill PDF Online</h1>
 <p class="subtitle">Add a drawn signature or place text on your PDF pages directly in your browser. Your document stays on your device.</p>
-<div class="upload-box" id="uploadBox" tabindex="0" role="button" aria-label="Choose a PDF file">
+<div aria-label="Choose a PDF file" class="upload-box" id="uploadBox" role="button" tabindex="0">
 <div class="upload-icon">✍️</div><h2>Drop a PDF here or click to browse</h2><p>PDF files only. Choose a document to begin signing or filling.</p>
-<input type="file" id="pdfInput" accept=".pdf,application/pdf">
+<input accept=".pdf,application/pdf" id="pdfInput" type="file"/>
 </div>
-<input type="file" id="anotherPdfInput" accept=".pdf,application/pdf" style="display:none">
-<div id="status" class="status" role="status" aria-live="polite"></div>
+<input accept=".pdf,application/pdf" id="anotherPdfInput" style="display:none" type="file"/>
+<div aria-live="polite" class="status" id="status" role="status"></div>
 <div class="editor" id="editor">
-
 <div class="toolbar">
 <div class="group"><label for="toolSelect">Placement mode</label><select id="toolSelect"><option value="signature">Add Signature</option><option value="text">Add Text</option></select></div>
-<div class="group" id="textControls" style="display:none"><label for="textInput">Text</label><input type="text" id="textInput" maxlength="120" placeholder="Enter text to place on PDF"><label for="fontSize">Size</label><input type="number" id="fontSize" min="8" max="72" value="16" style="width:80px"></div>
+<div class="group" id="textControls" style="display:none"><label for="textInput">Text</label><input id="textInput" maxlength="120" placeholder="Enter text to place on PDF" type="text"/><label for="fontSize">Size</label><input id="fontSize" max="72" min="8" style="width:80px" type="number" value="16"/></div>
 <div class="group"><button class="secondary" id="prevPage" type="button">← Previous</button><span id="pageLabel" style="color:#9aabc4;font-size:14px">Page 1 / 1</span><button class="secondary" id="nextPage" type="button">Next →</button></div>
 </div>
 <div class="page-tools">
-<button class="primary" type="button" id="addSignatureCurrent">Add Signature</button>
-<button class="primary" type="button" id="addSignatureAll">Add Signature to All Pages</button>
-<button class="primary" type="button" id="addTextCurrent">Add Text</button>
-<button class="primary" type="button" id="addTextAll">Add Text to All Pages</button>
-<button class="secondary" type="button" id="clearPlacements">Clear placed items on this page</button>
-
+<button class="primary" id="addSignatureCurrent" type="button">Add Signature</button>
+<button class="primary" id="addSignatureAll" type="button">Add Signature to All Pages</button>
+<button class="primary" id="addTextCurrent" type="button">Add Text</button>
+<button class="primary" id="addTextAll" type="button">Add Text to All Pages</button>
+<button class="secondary" id="clearPlacements" type="button">Clear placed items on this page</button>
 </div>
 <div class="panel-hint" id="placementHint">Draw your signature or enter text, choose a placement action, then click/tap the PDF page to place it.</div>
-<div class="canvas-wrap"><div class="canvas-stage" id="canvasStage"><canvas id="pdfCanvas" aria-label="PDF page preview; click to place selected item"></canvas><div id="placementPreview"></div></div></div>
-<div class="action-row preview-action-row" id="previewActions"><button class="primary" type="button" id="downloadPdfBottom">Download Signed / Filled PDF</button><button class="secondary" type="button" id="addAnotherPdfBottom">+ Add Another PDF</button></div>
-<div class="signature-panel" id="signaturePanel"><h3>Draw your signature</h3><canvas id="signaturePad" width="560" height="160" aria-label="Signature drawing area"></canvas><p class="panel-hint">Use your mouse or finger to draw. Then choose Add Signature and tap/click the PDF page where you want it placed.</p><div class="action-row"><button class="secondary" type="button" id="clearSignature">Clear signature</button></div></div>
+<div class="canvas-wrap"><div class="canvas-stage" id="canvasStage"><canvas aria-label="PDF page preview; click to place selected item" id="pdfCanvas"></canvas><div id="placementPreview"></div></div></div>
+<div class="action-row preview-action-row" id="previewActions"><button class="primary" id="downloadPdfBottom" type="button">Download Signed / Filled PDF</button><button class="secondary" id="addAnotherPdfBottom" type="button">+ Add Another PDF</button></div>
+<div class="signature-panel" id="signaturePanel"><h3>Draw your signature</h3><canvas aria-label="Signature drawing area" height="160" id="signaturePad" width="560"></canvas><p class="panel-hint">Use your mouse or finger to draw. Then choose Add Signature and tap/click the PDF page where you want it placed.</p><div class="action-row"><button class="secondary" id="clearSignature" type="button">Clear signature</button></div></div>
 </div>
 </main>
 <section class="info-section">
 <h2>Sign and Fill PDF Documents Online for Free</h2>
 <p>Need to sign a contract, complete a form, or add a short note to a PDF without printing it? This free <strong>Sign &amp; Fill PDF</strong> tool lets you place a handwritten signature or text directly onto your document. Open your PDF in the browser, choose a placement mode, and click or tap the page to add your content. It is designed for quick document updates on desktop, tablet, and mobile devices.</p>
 <p>For privacy, your PDF is processed locally in your browser. The document is not uploaded to our website, so you can edit it without sending it to a server. You control where the signature or text appears and can download a new PDF when you are ready. Review the document carefully before sharing it, especially if it contains official, legal, or financial information.</p>
-<h3>Key Features</h3><ul>
+<h3>Key Features</h3>
+<ul>
 <li><strong>Draw a signature:</strong> Use a mouse, stylus, or touchscreen to draw a signature on the signature pad.</li>
 <li><strong>Add text to PDF:</strong> Type names, dates, short notes, or form responses and place them on the page.</li>
 <li><strong>Page navigation:</strong> Move through multi-page PDFs and place items on the page you need.</li>
@@ -135,19 +135,38 @@ footer a{color:#9aabc4;text-decoration:none;margin:0 10px}
 <h3>Use It for Common PDF Tasks</h3>
 <p>This browser-based PDF signer can help with everyday documents such as application forms, acknowledgement pages, simple agreements, school paperwork, and business forms that need a signature or a few typed entries. It is intended for basic annotation-style signing and filling. It does not validate the legal identity of the signer or create a certificate-based digital signature.</p>
 </section>
-<section class="card-section"><h2>Related PDF Tools</h2><div class="related-tools">
+<section class="card-section">
+<h2>Related PDF Utilities</h2>
+<div class="related-tools">
 <a class="related-link" href="protect-pdf.html"><strong>Protect PDF →</strong><span>Add password protection to documents.</span></a>
 <a class="related-link" href="unlock-pdf.html"><strong>Unlock PDF →</strong><span>Remove supported PDF restrictions.</span></a>
 <a class="related-link" href="ocr-text-extraction.html"><strong>OCR Text Extraction →</strong><span>Extract text from scanned PDFs and images.</span></a>
-</div></section>
-<section class="card-section"><h2>Frequently Asked Questions</h2>
-<div class="faq-item"><h3>1. How do I sign a PDF online?</h3><p>Upload your PDF, draw your signature in the signature area, choose Add Signature, and click or tap the document to place it. Download your updated PDF when done.</p></div>
-<div class="faq-item"><h3>2. Can I type text into a PDF?</h3><p>Yes. Select Add Text, enter your text, set the font size, then click the page to place it. Repeat to add multiple text entries.</p></div>
-<div class="faq-item"><h3>3. Are my documents uploaded or stored?</h3><p>No. The PDF is processed locally in your browser and is not uploaded to our website. Download the updated file to keep your copy.</p></div>
-<div class="faq-item"><h3>4. Can I use this on my phone?</h3><p>Yes. The page is responsive, and the signature pad accepts touch input. Tap the PDF preview to place signature or text items.</p></div>
-<div class="faq-item"><h3>5. Does this create a certified digital signature?</h3><p>No. It adds a visible signature image or text to the PDF. It does not create cryptographic signing, identity verification, or certificate validation.</p></div>
+</div>
 </section>
-<footer><p>&copy; <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</p><p style="margin-top:10px"><a href="../../index.html">Home</a><a href="#">Privacy Policy</a><a href="#">Terms</a></p></footer>
+<section class="card-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item">
+<h3>1. How do I sign a PDF online?</h3>
+<p>Upload your PDF, draw your signature in the signature area, choose Add Signature, and click or tap the document to place it. Download your updated PDF when done.</p>
+</div>
+<div class="faq-item">
+<h3>2. Can I type text into a PDF?</h3>
+<p>Yes. Select Add Text, enter your text, set the font size, then click the page to place it. Repeat to add multiple text entries.</p>
+</div>
+<div class="faq-item">
+<h3>3. Are my documents uploaded or stored?</h3>
+<p>No. The PDF is processed locally in your browser and is not uploaded to our website. Download the updated file to keep your copy.</p>
+</div>
+<div class="faq-item">
+<h3>4. Can I use this on my phone?</h3>
+<p>Yes. The page is responsive, and the signature pad accepts touch input. Tap the PDF preview to place signature or text items.</p>
+</div>
+<div class="faq-item">
+<h3>5. Does this create a certified digital signature?</h3>
+<p>No. It adds a visible signature image or text to the PDF. It does not create cryptographic signing, identity verification, or certificate validation.</p>
+</div>
+</section>
+<footer><p>© <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</p><p style="margin-top:10px"><a href="../../index.html">Home</a><a href="#">Privacy Policy</a></p></footer>
 <script>
 "use strict";
 const bg=document.getElementById("background");for(let i=0;i<45;i++){const star=document.createElement("div");star.className="star";star.style.left=Math.random()*100+"%";star.style.top=Math.random()*100+"%";bg.appendChild(star)}

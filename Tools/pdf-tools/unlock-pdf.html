@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#080d1b">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#080d1b" name="theme-color"/>
 <title>Unlock PDF Online — Remove PDF Restrictions | OnlineToolCollection</title>
-<meta name="description" content="Unlock a PDF file you are authorized to modify. Remove supported PDF restrictions using a simple online tool. Upload your PDF and download the unlocked copy.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://onlinetoolcollection.com/Tools/pdf-tools/unlock-pdf.html" />
-
+<meta content="Unlock a PDF file you are authorized to modify. Remove supported PDF restrictions using a simple online tool. Upload your PDF and download the unlocked copy." name="description"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<link href="https://onlinetoolcollection.com/Tools/pdf-tools/unlock-pdf.html" rel="canonical"/>
 <!-- Open Graph SEO Meta Tags -->
-<meta property="og:title" content="Unlock PDF Online | OnlineToolCollection">
-<meta property="og:description" content="Remove supported PDF restrictions from a document you are authorized to modify.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://allinone-utilities.com//Tools/pdf-tools/unlock-pdf.html">
-
+<meta content="Unlock PDF Online | OnlineToolCollection" property="og:title"/>
+<meta content="Remove supported PDF restrictions from a document you are authorized to modify." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://allinone-utilities.com//Tools/pdf-tools/unlock-pdf.html" property="og:url"/>
 <!-- FAQ Rich Snippet Schema for Google SEO -->
 <script type="application/ld+json">
 {
@@ -56,7 +54,6 @@
   ]
 }
 </script>
-
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
@@ -178,7 +175,7 @@ nav { display: flex; gap: 24px; }
 nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 600; }
 nav a:hover, footer a:hover { color: #60a5fa; }
 
-/* Single Outer Container matching index.html */
+/* Main Container matching index.html */
 .container {
     max-width: 1150px;
     width: 100%;
@@ -207,8 +204,8 @@ nav a:hover, footer a:hover { color: #60a5fa; }
 }
 .breadcrumb a:hover { color: #66a2ff; }
 
-/* Inner Sections matching index.html card styling */
-.tool-card, .info-section {
+/* Tool Card Box */
+.tool-card {
     background: #18253c;
     border: 1px solid #304968;
     border-radius: 18px;
@@ -216,7 +213,19 @@ nav a:hover, footer a:hover { color: #60a5fa; }
     margin-bottom: 24px;
     width: 100%;
 }
-.info-section:last-child { margin-bottom: 0; }
+
+/* Standalone Info / FAQ Sections matching exact outer container width */
+.info-section {
+    max-width: 1150px;
+    width: calc(100% - 32px);
+    margin: 24px auto;
+    padding: 35px;
+    background: #101b30;
+    border: 1px solid #263a5c;
+    border-radius: 24px;
+    position: relative;
+    z-index: 2;
+}
 
 .badge {
     display: flex;
@@ -414,8 +423,8 @@ footer a:hover { color: #60a5fa; }
 }
 @media(max-width: 750px) {
     .brand-tagline { display: none; }
-    .container { margin: 15px; padding: 16px 20px 20px 20px; width: calc(100% - 30px); }
-    .tool-card, .info-section { padding: 20px; }
+    .container, .info-section { margin: 15px auto; padding: 20px; width: calc(100% - 30px); }
+    .tool-card { padding: 20px; }
     .header-inner { padding: 20px; }
     h1 { font-size: 26px; }
     .back-to-top-btn {
@@ -429,140 +438,126 @@ footer a:hover { color: #60a5fa; }
     .brand-name { display: none; }
     .brand-short { font-size: 27px; }
     .btn-group button { width: 100%; }
+    .container, .info-section { width: calc(100% - 20px); padding: 18px; margin: 16px auto; }
 }
 </style>
 </head>
 <body>
-
 <div aria-hidden="true" class="ambient-glow"></div>
 <div aria-hidden="true" class="background" id="background"></div>
-
 <header class="site-header">
 <div class="header-inner">
 <a class="brand" href="../../index.html">
-    <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
-    <span class="brand-name">Online Tool Collection</span>
-    <span class="brand-tagline">Tools for every task. All in one place.</span>
+<span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+<span class="brand-name">Online Tool Collection</span>
+<span class="brand-tagline">Tools for every task. All in one place.</span>
 </a>
 <nav><a href="../../index.html#category-boxes-section">Categories</a></nav>
 </div>
 </header>
-
 <main class="container">
-    <div class="breadcrumb">
-        <a href="../../index.html">← Home</a>
-        <span>/</span>
-        <a href="../../index.html#pdf-tools">PDF Tools</a>
-        <span>/</span>
-        <span>Unlock PDF</span>
-    </div>
-
-    <section class="tool-card" aria-labelledby="page-title">
-        <div class="badge">🔒 Server-Side PDF Processing</div>
-        <h1 id="page-title">Unlock PDF</h1>
-        <p class="subtitle">Remove supported PDF security restrictions from a file you are authorized to modify. Upload your document and download an unlocked copy.</p>
-
-        <div class="drop-area" id="dropArea" tabindex="0" role="button" aria-label="Select PDF file">
-            <div class="file-icon">🔓</div>
-            <h2>Drag &amp; Drop a PDF here</h2>
-            <p>or click to browse from your device</p>
-            <input type="file" id="fileInput" accept=".pdf,application/pdf">
-        </div>
-
-        <div class="selected-file" id="selectedFile"></div>
-
-        <div class="password-wrap">
-            <label for="passwordInput">PDF opening password (if required)</label>
-            <input type="password" id="passwordInput" autocomplete="off" placeholder="Enter the password you know (optional)">
-            <p class="password-help">If your PDF requires a password to open, you must enter the correct password. This tool does not crack unknown passwords.</p>
-        </div>
-
-        <div class="btn-group">
-            <button class="action-btn btn-primary" id="unlockBtn" type="button" disabled>🔓 Unlock PDF</button>
-            <button class="action-btn btn-secondary" id="resetBtn" type="button">Choose Another File</button>
-        </div>
-
-        <div class="status" id="status" role="status" aria-live="polite"></div>
-    </section>
-
-    <section class="info-section">
-        <h2>Unlock PDF Files Online</h2>
-        <p>A PDF can contain security settings that limit actions such as printing, copying text, or editing pages. If you have permission to modify the document, Unlock PDF can help create an unlocked copy by removing supported restrictions. The process is designed to be straightforward: choose a PDF, provide its opening password when necessary, and start processing. When the file is processed successfully, your browser receives a new PDF to save.</p>
-        
-        <h3>How to unlock a PDF</h3>
-        <ul>
-            <li>Select or drag your PDF into the upload area.</li>
-            <li>If the file requires an opening password, enter the password you already know.</li>
-            <li>Click Unlock PDF and wait while the server processes your document.</li>
-            <li>Download the unlocked copy when processing completes.</li>
-        </ul>
-
-        <h3>What PDF restrictions can be removed?</h3>
-        <p>Some PDF files include permission settings that control printing, copying, or modification. This tool attempts to remove supported restrictions from files you are authorized to change. PDF encryption varies by file and software, so processing may not succeed for every document. A file that requires an opening password cannot be opened without the correct password. This page is not a password-cracking service and will not guess or bypass unknown passwords.</p>
-
-        <h3>Server processing and privacy</h3>
-        <p>Unlock PDF is a server-side utility, so the selected document is uploaded temporarily for processing. Avoid uploading confidential, sensitive, or private documents unless you are comfortable using this service. Temporary input and output files are scheduled for deletion after processing or download completes. Do not use this page for documents you do not have permission to modify.</p>
-
-        <h3>Why might unlocking fail?</h3>
-        <p>The PDF may be damaged, use an encryption method that the processing software cannot handle, or require a password that was not supplied or is incorrect. Very large documents may also take longer to process. If a download does not appear, try a valid copy of the PDF and confirm the opening password. A successful result is a new file; your original document is not modified.</p>
-
-        <h3>Unlock PDF on desktop or mobile</h3>
-        <p>The page layout adapts to different screen sizes. You can select a PDF from a desktop, laptop, tablet, or phone browser. For larger files, a stable internet connection can help because the document is sent to the server and returned after processing. Use the downloaded file to confirm that the permissions you need are available before sharing or relying on it.</p>
-
-        <h3>Use PDFs responsibly</h3>
-        <p>PDF security may protect an author's rights, confidential information, or document integrity. Remove restrictions only when you own the file or have permission from its owner. If you need access to a protected document, asking its creator for an authorized copy is the best option. This tool is intended for legitimate document management and does not guarantee that every protected PDF can be unlocked.</p>
-    </section>
-
-    <section class="info-section">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-item">
-            <h3>Do I need an opening password?</h3>
-            <p>Only if the PDF asks for a password to open. Enter the password you already know in the password field.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Can I unlock a PDF without knowing its password?</h3>
-            <p>No. Unknown opening passwords are not cracked or bypassed by this tool.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Are files processed in my browser?</h3>
-            <p>No. Unlocking uses server-side processing. Files are temporarily uploaded, so don't submit sensitive documents.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Will the unlocked PDF be identical?</h3>
-            <p>The tool aims to preserve the document while removing supported restrictions, but verify the output before use. Not every PDF is compatible.</p>
-        </div>
-    </section>
-
-    <section class="info-section">
-        <h2>Related PDF Tools</h2>
-        <div class="related-tools">
-            <a class="related-link" href="merge.html">
-                <strong>Merge PDF &rarr;</strong>
-                <span>Combine multiple PDF files into one document.</span>
-            </a>
-            <a class="related-link" href="protect-pdf.html">
-                <strong>Protect PDF &rarr;</strong>
-                <span>Add password protection and secure your PDF documents.</span>
-            </a>
-            <a class="related-link" href="split.html">
-                <strong>Split PDF &rarr;</strong>
-                <span>Extract specific pages or split large documents.</span>
-            </a>
-        </div>
-    </section>
+<div class="breadcrumb">
+<a href="../../index.html">← Home</a>
+<span>/</span>
+<a href="../../index.html#pdf-tools">PDF Tools</a>
+<span>/</span>
+<span>Unlock PDF</span>
+</div>
+<section aria-labelledby="page-title" class="tool-card">
+<div class="badge">🔒 Server-Side PDF Processing</div>
+<h1 id="page-title">Unlock PDF</h1>
+<p class="subtitle">Remove supported PDF security restrictions from a file you are authorized to modify. Upload your document and download an unlocked copy.</p>
+<div aria-label="Select PDF file" class="drop-area" id="dropArea" role="button" tabindex="0">
+<div class="file-icon">🔓</div>
+<h2>Drag &amp; Drop a PDF here</h2>
+<p>or click to browse from your device</p>
+<input accept=".pdf,application/pdf" id="fileInput" type="file"/>
+</div>
+<div class="selected-file" id="selectedFile"></div>
+<div class="password-wrap">
+<label for="passwordInput">PDF opening password (if required)</label>
+<input autocomplete="off" id="passwordInput" placeholder="Enter the password you know (optional)" type="password"/>
+<p class="password-help">If your PDF requires a password to open, you must enter the correct password. This tool does not crack unknown passwords.</p>
+</div>
+<div class="btn-group">
+<button class="action-btn btn-primary" disabled="" id="unlockBtn" type="button">🔓 Unlock PDF</button>
+<button class="action-btn btn-secondary" id="resetBtn" type="button">Choose Another File</button>
+</div>
+<div aria-live="polite" class="status" id="status" role="status"></div>
+</section>
 </main>
 
+<section class="info-section">
+<h2>Unlock PDF Files Online</h2>
+<p>A PDF can contain security settings that limit actions such as printing, copying text, or editing pages. If you have permission to modify the document, Unlock PDF can help create an unlocked copy by removing supported restrictions. The process is designed to be straightforward: choose a PDF, provide its opening password when necessary, and start processing. When the file is processed successfully, your browser receives a new PDF to save.</p>
+<h3>How to unlock a PDF</h3>
+<ul>
+<li>Select or drag your PDF into the upload area.</li>
+<li>If the file requires an opening password, enter the password you already know.</li>
+<li>Click Unlock PDF and wait while the server processes your document.</li>
+<li>Download the unlocked copy when processing completes.</li>
+</ul>
+<h3>What PDF restrictions can be removed?</h3>
+<p>Some PDF files include permission settings that control printing, copying, or modification. This tool attempts to remove supported restrictions from files you are authorized to change. PDF encryption varies by file and software, so processing may not succeed for every document. A file that requires an opening password cannot be opened without the correct password. This page is not a password-cracking service and will not guess or bypass unknown passwords.</p>
+<h3>Server processing and privacy</h3>
+<p>Unlock PDF is a server-side utility, so the selected document is uploaded temporarily for processing. Avoid uploading confidential, sensitive, or private documents unless you are comfortable using this service. Temporary input and output files are scheduled for deletion after processing or download completes. Do not use this page for documents you do not have permission to modify.</p>
+<h3>Why might unlocking fail?</h3>
+<p>The PDF may be damaged, use an encryption method that the processing software cannot handle, or require a password that was not supplied or is incorrect. Very large documents may also take longer to process. If a download does not appear, try a valid copy of the PDF and confirm the opening password. A successful result is a new file; your original document is not modified.</p>
+<h3>Unlock PDF on desktop or mobile</h3>
+<p>The page layout adapts to different screen sizes. You can select a PDF from a desktop, laptop, tablet, or phone browser. For larger files, a stable internet connection can help because the document is sent to the server and returned after processing. Use the downloaded file to confirm that the permissions you need are available before sharing or relying on it.</p>
+<h3>Use PDFs responsibly</h3>
+<p>PDF security may protect an author's rights, confidential information, or document integrity. Remove restrictions only when you own the file or have permission from its owner. If you need access to a protected document, asking its creator for an authorized copy is the best option. This tool is intended for legitimate document management and does not guarantee that every protected PDF can be unlocked.</p>
+</section>
+
+<section class="info-section">
+<h2>Related PDF Utilities</h2>
+<div class="related-tools">
+<a class="related-link" href="merge.html">
+<strong>Merge PDF &rarr;</strong>
+<span>Combine multiple PDF files into one document.</span>
+</a>
+<a class="related-link" href="protect-pdf.html">
+<strong>Protect PDF &rarr;</strong>
+<span>Add password protection and secure your PDF documents.</span>
+</a>
+<a class="related-link" href="split.html">
+<strong>Split PDF &rarr;</strong>
+<span>Extract specific pages or split large documents.</span>
+</a>
+</div>
+</section>
+
+<section class="info-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item">
+<h3>1. Do I need an opening password?</h3>
+<p>Only if the PDF asks for a password to open. Enter the password you already know in the password field.</p>
+</div>
+<div class="faq-item">
+<h3>2. Can I unlock a PDF without knowing its password?</h3>
+<p>No. Unknown opening passwords are not cracked or bypassed by this tool.</p>
+</div>
+<div class="faq-item">
+<h3>3. Are files processed in my browser?</h3>
+<p>No. Unlocking uses server-side processing. Files are temporarily uploaded, so don't submit sensitive documents.</p>
+</div>
+<div class="faq-item">
+<h3>4. Will the unlocked PDF be identical?</h3>
+<p>The tool aims to preserve the document while removing supported restrictions, but verify the output before use. Not every PDF is compatible.</p>
+</div>
+</section>
+
 <!-- Floating Move to Top Button -->
-<button class="back-to-top-btn" id="backToTopBtn" type="button" aria-label="Move to top of page">
-    <span>↑</span> Move to Top
+<button aria-label="Move to top of page" class="back-to-top-btn" id="backToTopBtn" type="button">
+<span>↑</span> Move to Top
 </button>
 
 <footer>
-    <div>Online Tool Collection — Fast, secure document tools.</div>
-    <p style="margin-top:10px">
-        <a href="../../index.html">Home</a>
-        <a href="../../index.html#category-boxes-section">Categories</a>
-    </p>
+<div>Online Tool Collection — Fast, secure document tools.</div>
+<p style="margin-top:10px">
+<a href="../../index.html">Home</a>
+<a href="../../index.html#category-boxes-section">Categories</a>
+</p>
 </footer>
 
 <script>

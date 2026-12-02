@@ -490,6 +490,26 @@ footer a:hover { color: #60a5fa; }
     </div>
 
     <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
+
+<section class="seo-help-content" aria-labelledby="cron-help-title">
+  <h2 id="cron-help-title">How to Build and Check a Cron Schedule</h2>
+  <ol>
+    <li>Choose the schedule fields or a preset that matches when you want a task to run.</li>
+    <li>Review the generated cron expression and its plain-language description.</li>
+    <li>Check the upcoming run times shown by the tool, paying attention to the displayed timezone.</li>
+    <li>Copy the expression and confirm it works in the cron implementation where you plan to use it.</li>
+  </ol>
+  <h2>Cron Generator FAQs</h2>
+  <h3>What are the five fields in a standard cron expression?</h3>
+  <p>They generally represent minute, hour, day of month, month, and day of week. Cron variants can add or change fields, so check the syntax used by your target scheduler.</p>
+  <h3>Does a cron expression work the same in every system?</h3>
+  <p>Not always. Different schedulers support different cron dialects, special characters, and timezone rules. Verify the expression in the system that will run it.</p>
+  <h3>Are the upcoming times shown in my local timezone?</h3>
+  <p>Use the timezone indicated by the generator's display and compare it with the timezone configured in your actual scheduler before relying on a run time.</p>
+  <h2>Related Developer Tools</h2>
+  <p>Use the <a href="webhook-generator.html">Webhook Payload Generator</a> to prepare test event data, or validate structured configuration with the <a href="json-validator.html">JSON Validator</a> and <a href="yaml-to-json.html">YAML to JSON Converter</a>.</p>
+</section>
+
 </main>
 
 <!-- Informational SEO Section -->
@@ -559,7 +579,6 @@ footer a:hover { color: #60a5fa; }
     <p style="margin-top:10px;">
         <a href="../../index.html">Home</a>
         <a href="#">Privacy Policy</a>
-        <a href="#">Terms</a>
     </p>
 </footer>
 

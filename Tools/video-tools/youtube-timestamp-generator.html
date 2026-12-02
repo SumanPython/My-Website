@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Timestamp Link &amp; Embed Code Generator Free | OnlineToolCollection</title>
-    <meta name="description" content="Generate shareable YouTube timestamp links (?t=), short youtu.be start-time URLs, and responsive HTML iframe embed snippets 100% client-side in your browser.">
-    <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YouTube Timestamp Link &amp; Embed Code Generator Free | OnlineToolCollection</title>
+<meta content="Generate shareable YouTube timestamp links (?t=), short youtu.be start-time URLs, and responsive HTML iframe embed snippets 100% client-side in your browser." name="description"/>
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -37,8 +38,8 @@
       ]
     }
     </script>
-    <script src="/shared/header.js" defer></script>
-    <style>
+<script defer="" src="/shared/header.js"></script>
+<style>
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -296,125 +297,121 @@
             h1 { font-size: 1.65rem; }
         }
     </style>
-<link rel="canonical" href="https://onlinetoolcollection.com/Tools/video-tools/youtube-timestamp-generator.html" />
+<link href="https://onlinetoolcollection.com/Tools/video-tools/youtube-timestamp-generator.html" rel="canonical"/>
 </head>
 <body>
-    <main class="container">
-        <div class="tool-card">
-            <div class="hero">
-                <div class="otc-private-pill">🔒 100% Browser-Based &bull; Zero Server Calls</div>
-                <h1>YouTube Timestamp &amp; Embed Code Generator</h1>
-                <p class="hero-sub">Create shareable YouTube start-time links (<code>?t=</code>), short <code>youtu.be</code> URLs, and responsive HTML iframe embed snippets in seconds.</p>
-            </div>
-
-            <div class="work-box">
-                <div class="top-grid">
-                    <div class="field-group">
-                        <label for="ytUrlInput">YouTube Video URL or 11-Character Video ID</label>
-                        <input type="text" id="ytUrlInput" value="https://www.youtube.com/watch?v=fzvAHLLaFyc" placeholder="Paste watch link, youtu.be, or video ID">
-                    </div>
-
-                    <div class="field-group">
-                        <label>Start Timestamp (Hours : Minutes : Seconds)</label>
-                        <div class="time-inputs">
-                            <div>
-                                <input type="number" id="startHours" min="0" max="99" value="0">
-                                <div class="time-sub">Hours</div>
-                            </div>
-                            <div>
-                                <input type="number" id="startMinutes" min="0" max="59" value="1">
-                                <div class="time-sub">Minutes</div>
-                            </div>
-                            <div>
-                                <input type="number" id="startSeconds" min="0" max="59" value="30">
-                                <div class="time-sub">Seconds</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="options-row">
-                    <label class="check-label">
-                        <input type="checkbox" id="noCookieCheck" checked>
+<main class="container">
+<div class="tool-card">
+<div class="hero">
+<div class="otc-private-pill">🔒 100% Browser-Based • Zero Server Calls</div>
+<h1>YouTube Timestamp &amp; Embed Code Generator</h1>
+<p class="hero-sub">Create shareable YouTube start-time links (<code>?t=</code>), short <code>youtu.be</code> URLs, and responsive HTML iframe embed snippets in seconds.</p>
+</div>
+<div class="work-box">
+<div class="top-grid">
+<div class="field-group">
+<label for="ytUrlInput">YouTube Video URL or 11-Character Video ID</label>
+<input id="ytUrlInput" placeholder="Paste watch link, youtu.be, or video ID" type="text" value="https://www.youtube.com/watch?v=fzvAHLLaFyc"/>
+</div>
+<div class="field-group">
+<label>Start Timestamp (Hours : Minutes : Seconds)</label>
+<div class="time-inputs">
+<div>
+<input id="startHours" max="99" min="0" type="number" value="0"/>
+<div class="time-sub">Hours</div>
+</div>
+<div>
+<input id="startMinutes" max="59" min="0" type="number" value="1"/>
+<div class="time-sub">Minutes</div>
+</div>
+<div>
+<input id="startSeconds" max="59" min="0" type="number" value="30"/>
+<div class="time-sub">Seconds</div>
+</div>
+</div>
+</div>
+</div>
+<div class="options-row">
+<label class="check-label">
+<input checked="" id="noCookieCheck" type="checkbox"/>
                         Privacy-Enhanced Embed (<code>youtube-nocookie.com</code>)
                     </label>
-                    <label class="check-label">
-                        <input type="checkbox" id="autoplayCheck">
+<label class="check-label">
+<input id="autoplayCheck" type="checkbox"/>
                         Autoplay on Load
                     </label>
-                    <label class="check-label">
-                        <input type="checkbox" id="relCheck" checked>
+<label class="check-label">
+<input checked="" id="relCheck" type="checkbox"/>
                         Limit Related Videos to Same Channel (<code>rel=0</code>)
                     </label>
-                </div>
+</div>
+<div class="status-msg hidden" id="statusMsg">Please paste a valid YouTube video URL or 11-character video ID.</div>
+<div id="resultsArea">
+<div class="output-card">
+<div class="output-header">
+<span class="output-title">Standard YouTube Timestamp Link</span>
+<div style="display: flex; gap: 0.45rem;">
+<a class="btn btn-secondary" href="#" id="openLinkBtn" rel="noopener noreferrer" target="_blank">Open Link ↗</a>
+<button class="btn copy-btn" data-target="standardUrlOut" type="button">📋 Copy Link</button>
+</div>
+</div>
+<div class="output-code" id="standardUrlOut"></div>
+</div>
+<div class="output-card">
+<div class="output-header">
+<span class="output-title">Short Share Link (youtu.be)</span>
+<button class="btn copy-btn" data-target="shortUrlOut" type="button">📋 Copy Short URL</button>
+</div>
+<div class="output-code" id="shortUrlOut"></div>
+</div>
+<div class="output-card">
+<div class="output-header">
+<span class="output-title">Responsive HTML5 Iframe Embed Code</span>
+<button class="btn copy-btn" data-target="embedCodeOut" type="button">📋 Copy Embed Snippet</button>
+</div>
+<div class="output-code" id="embedCodeOut"></div>
+</div>
+<div class="embed-preview-wrap">
+<div class="output-header" style="margin-bottom: 0.7rem;">
+<span class="output-title" id="previewBadge">Live Embed Preview</span>
+</div>
+<div class="iframe-ratio">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" id="ytPreviewFrame" title="YouTube Timestamp Preview"></iframe>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section class="info-card">
+<h2>Why Use a YouTube Timestamp &amp; Embed Code Generator?</h2>
+<p>Sharing a long tutorial, podcast interview, or product demo without a start timestamp forces viewers to scrub through minutes of intro before reaching the exact moment you wanted to show. Adding a <code>&amp;t=</code> parameter to a YouTube link or a <code>start=</code> parameter to an embedded iframe jumps playback straight to the exact second automatically.</p>
+<p>Online Tool Collection's free <strong>YouTube Timestamp &amp; Embed Code Generator</strong> extracts the video ID from any standard watch link, shortened <code>youtu.be</code> URL, or YouTube Shorts link, converts your hours, minutes, and seconds into total seconds, and builds ready-to-paste share URLs and responsive 16:9 HTML embed snippets 100% locally in your browser.</p>
+<h3>Key Features of Our Timestamp &amp; Embed Snippet Builder</h3>
+<ul>
+<li><strong>Supports All YouTube Link Formats:</strong> Works with standard watch URLs, short <code>youtu.be/</code> links, YouTube Shorts, and raw 11-character video IDs.</li>
+<li><strong>Privacy-Enhanced Mode (<code>youtube-nocookie.com</code>):</strong> Generates GDPR-friendly embed snippets that prevent YouTube from setting tracking cookies until a visitor clicks play.</li>
+<li><strong>Responsive 16:9 Container Markup:</strong> Outputs clean modern CSS <code>aspect-ratio: 16 / 9</code> iframe code that scales smoothly across desktop, tablet, and mobile screens.</li>
+<li><strong>Instant Live Player Preview:</strong> Test your start timestamp immediately inside the embedded preview frame before sharing or publishing.</li>
+</ul>
+</section>
+<section aria-labelledby="seo-b3-title" class="seo-help-content" id="seo-content-batch3"><h2 id="seo-b3-title">YouTube Timestamp &amp; Embed Code Generator</h2><p class="seo-howto">Paste a YouTube video URL or ID, enter the start time in hours, minutes, and seconds, then review the generated timestamp link and short URL. You can also review and copy the responsive embed snippet and preview.</p><section class="related-section" style="margin:28px 0;padding:20px;border-radius:14px;background:#0c162b;border:1px solid #263a5c;color:#e6edf7;">
+<h2 style="margin-top:0;">Related Tools</h2>
+<div class="related-tools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+<a class="related-link" href="youtube-thumbnail-downloader.html" style="display:block;padding:16px;background:#101e35;border:1px solid #263a5c;border-radius:12px;color:#e6edf7;text-decoration:none;"><strong>YouTube Thumbnail Downloader &rarr;</strong><span style="display:block;margin-top:6px;color:#9aabc4;font-size:0.92rem;">Download available YouTube thumbnail images.</span></a>
+<a class="related-link" href="video-thumbnail-maker.html" style="display:block;padding:16px;background:#101e35;border:1px solid #263a5c;border-radius:12px;color:#e6edf7;text-decoration:none;"><strong>Video Thumbnail Maker &rarr;</strong><span style="display:block;margin-top:6px;color:#9aabc4;font-size:0.92rem;">Create a thumbnail from a video.</span></a>
+<a class="related-link" href="video-info-checker.html" style="display:block;padding:16px;background:#101e35;border:1px solid #263a5c;border-radius:12px;color:#e6edf7;text-decoration:none;"><strong>Video Info Checker &rarr;</strong><span style="display:block;margin-top:6px;color:#9aabc4;font-size:0.92rem;">Inspect video details and metadata.</span></a>
+</div></section><h2 class="seo-faq-heading">FAQ</h2><div class="seo-faq-list"><div class="seo-faq-item"><h3>What input does this generator accept?</h3><p>It accepts a YouTube video URL or an 11-character video ID.</p></div><div class="seo-faq-item"><h3>Can I create a link that starts at a specific time?</h3><p>Yes. Enter the desired start time to generate a timestamp link.</p></div><div class="seo-faq-item"><h3>Can I generate an embed snippet?</h3><p>The tool provides a responsive HTML iframe embed snippet and preview.</p></div></div></section></main>
 
-                <div id="statusMsg" class="status-msg hidden">Please paste a valid YouTube video URL or 11-character video ID.</div>
+<footer>
+<div>© 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+<div class="footer-links">
+<a href="/">Home</a>
+<a href="/privacy.html">Privacy Policy</a>
+</div>
 
-                <div id="resultsArea">
-                    <div class="output-card">
-                        <div class="output-header">
-                            <span class="output-title">Standard YouTube Timestamp Link</span>
-                            <div style="display: flex; gap: 0.45rem;">
-                                <a id="openLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open Link &nearr;</a>
-                                <button type="button" class="btn copy-btn" data-target="standardUrlOut">&#128203; Copy Link</button>
-                            </div>
-                        </div>
-                        <div class="output-code" id="standardUrlOut"></div>
-                    </div>
 
-                    <div class="output-card">
-                        <div class="output-header">
-                            <span class="output-title">Short Share Link (youtu.be)</span>
-                            <button type="button" class="btn copy-btn" data-target="shortUrlOut">&#128203; Copy Short URL</button>
-                        </div>
-                        <div class="output-code" id="shortUrlOut"></div>
-                    </div>
-
-                    <div class="output-card">
-                        <div class="output-header">
-                            <span class="output-title">Responsive HTML5 Iframe Embed Code</span>
-                            <button type="button" class="btn copy-btn" data-target="embedCodeOut">&#128203; Copy Embed Snippet</button>
-                        </div>
-                        <div class="output-code" id="embedCodeOut"></div>
-                    </div>
-
-                    <div class="embed-preview-wrap">
-                        <div class="output-header" style="margin-bottom: 0.7rem;">
-                            <span class="output-title" id="previewBadge">Live Embed Preview</span>
-                        </div>
-                        <div class="iframe-ratio">
-                            <iframe id="ytPreviewFrame" title="YouTube Timestamp Preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <section class="info-card">
-            <h2>Why Use a YouTube Timestamp &amp; Embed Code Generator?</h2>
-            <p>Sharing a long tutorial, podcast interview, or product demo without a start timestamp forces viewers to scrub through minutes of intro before reaching the exact moment you wanted to show. Adding a <code>&amp;t=</code> parameter to a YouTube link or a <code>start=</code> parameter to an embedded iframe jumps playback straight to the exact second automatically.</p>
-            <p>Online Tool Collection's free <strong>YouTube Timestamp &amp; Embed Code Generator</strong> extracts the video ID from any standard watch link, shortened <code>youtu.be</code> URL, or YouTube Shorts link, converts your hours, minutes, and seconds into total seconds, and builds ready-to-paste share URLs and responsive 16:9 HTML embed snippets 100% locally in your browser.</p>
-
-            <h3>Key Features of Our Timestamp &amp; Embed Snippet Builder</h3>
-            <ul>
-                <li><strong>Supports All YouTube Link Formats:</strong> Works with standard watch URLs, short <code>youtu.be/</code> links, YouTube Shorts, and raw 11-character video IDs.</li>
-                <li><strong>Privacy-Enhanced Mode (<code>youtube-nocookie.com</code>):</strong> Generates GDPR-friendly embed snippets that prevent YouTube from setting tracking cookies until a visitor clicks play.</li>
-                <li><strong>Responsive 16:9 Container Markup:</strong> Outputs clean modern CSS <code>aspect-ratio: 16 / 9</code> iframe code that scales smoothly across desktop, tablet, and mobile screens.</li>
-                <li><strong>Instant Live Player Preview:</strong> Test your start timestamp immediately inside the embedded preview frame before sharing or publishing.</li>
-            </ul>
-        </section>
-    </main>
-
-    <footer>
-        <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
-        <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms</a>
-        </div>
-    </footer>
-
-    <script>
+</footer>
+<script>
         const ytUrlInput = document.getElementById('ytUrlInput');
         const startHours = document.getElementById('startHours');
         const startMinutes = document.getElementById('startMinutes');

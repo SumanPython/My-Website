@@ -1,327 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#060a14">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-    <!-- Primary Core SEO -->
-    <title>PDF to Word Converter Online Free — Preserve Layout &amp; Images | OnlineToolCollection</title>
-    <meta name="description" content="Convert PDF files into Microsoft Word (.docx) documents online for free. Preserve exact visual layouts, tables, and embedded screenshots, or extract editable text. 100% private client-side processing.">
-    <meta name="keywords" content="pdf to word converter online, convert pdf to docx free, preserve pdf layout in word, pdf with images to word, client-side pdf converter, allinone utilities">
-    <meta name="author" content="Online Tool Collection">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="https://onlinetoolcollection.com/Tools/pdf-tools/pdf-to-word.html" />
-
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Online Tool Collection">
-    <meta property="og:title" content="PDF to Word Converter Online Free — Preserve Layout &amp; Images | Online Tool Collection">
-    <meta property="og:description" content="Convert PDF files into Word (.docx) documents locally in your browser—preserving screenshots, tables, and formatting for free.">
-    <meta property="og:url" content="https://allinone-utilities.com/Tools/pdf-tools/pdf-word.html">
-    <meta property="og:image" content="https://allinone-utilities.com/assets/og-cover.png">
-
-    <!-- Twitter / X Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PDF to Word Converter Online Free — Preserve Layout &amp; Images | Online Tool Collection">
-    <meta name="twitter:description" content="Convert PDF files into Microsoft Word (.docx) files locally in your browser for free.">
-    <meta name="twitter:image" content="https://allinone-utilities.com/assets/og-cover.png">
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "PDF to Word Converter — AllInOne Utilities",
-      "url": "https://allinone-utilities.com/Tools/pdf-tools/pdf-word.html",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "description": "Free client-side browser tool to convert PDF documents into Microsoft Word (.docx) files preserving visual layout, images, and tables."
-    }
-    </script>
-
-    <!-- Client-Side Libraries: PDF.js & docx -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#080d1b" name="theme-color"/>
+<!-- Primary Core SEO -->
+<title>Batch PDF to Word Converter Online Free — Preserve Layout &amp; Images | OnlineToolCollection</title>
+<meta content="Convert multiple PDF files into Microsoft Word (.docx) documents online for free. Batch process several PDFs and download as a ZIP archive. 100% private client-side processing." name="description"/>
+<meta content="pdf to word converter online, batch convert pdf to docx free, preserve pdf layout in word, pdf with images to word, client-side pdf converter, allinone utilities" name="keywords"/>
+<meta content="Online Tool Collection" name="author"/>
+<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
+<link href="https://onlinetoolcollection.com/Tools/pdf-tools/pdf-to-word.html" rel="canonical"/>
+<!-- Open Graph / Social Sharing -->
+<meta content="website" property="og:type"/>
+<meta content="Online Tool Collection" property="og:site_name"/>
+<meta content="Batch PDF to Word Converter Online Free — Preserve Layout &amp; Images | Online Tool Collection" property="og:title"/>
+<meta content="Convert multiple PDF files into Word (.docx) documents locally in your browser and download as a ZIP archive for free." property="og:description"/>
+<meta content="https://allinone-utilities.com/Tools/pdf-tools/pdf-word.html" property="og:url"/>
+<meta content="https://allinone-utilities.com/assets/og-cover.png" property="og:image"/>
+<!-- Twitter / X Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Batch PDF to Word Converter Online Free — Preserve Layout &amp; Images | Online Tool Collection" name="twitter:title"/>
+<meta content="Convert multiple PDF files into Microsoft Word (.docx) files locally in your browser for free." name="twitter:description"/>
+<meta content="https://allinone-utilities.com/assets/og-cover.png" name="twitter:image"/>
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF to Word Converter — OnlineToolCollection",
+  "url": "https://onlinetoolcollection.com/Tools/pdf-tools/pdf-to-word.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free client-side browser tool to batch convert PDF documents into Microsoft Word (.docx) files preserving visual layout, images, and tables with ZIP download."
+}
+</script>
+<!-- Client-Side Libraries: PDF.js, docx & JSZip -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
-:root {
-    --bg-primary: #060a14;
-    --bg-card: rgba(15, 24, 44, 0.78);
-    --border-subtle: rgba(148, 163, 184, 0.14);
-    --border-glow: rgba(96, 165, 250, 0.55);
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --accent-blue: #60a5fa;
-    --green-bg: rgba(16, 185, 129, 0.12);
-    --green-text: #34d399;
-    --green-border: rgba(52, 211, 153, 0.3);
-}
-
-* {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-html, body {
-    margin: 0;
-    padding: 0;
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
     background-color: #080d1b;
     color: #e6edf7;
     font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
 }
 
-/* Custom Scrollbar with Edge Gap */
-::-webkit-scrollbar {
-    width: 12px;
-}
-::-webkit-scrollbar-track {
-    background: rgba(6, 10, 20, 0.9);
-    border-left: 4px solid transparent;
-}
-::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.3);
-    border-radius: 6px;
-    background-clip: padding-box;
-    border: 2px solid transparent;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.5);
-    background-clip: padding-box;
-    border: 2px solid transparent;
-}
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
 
+/* Ambient Background Glow Layer */
 .ambient-glow {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    overflow: hidden;
     background:
-        radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.18), transparent 55%),
-        radial-gradient(circle at 85% 35%, rgba(99, 102, 241, 0.08), transparent 45%);
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
 }
 
-.site-header {
-    border-bottom: 1px solid #1d2940;
-    background: #080d1b;
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
     position: sticky;
     top: 0;
     z-index: 100;
 }
-
-.header-inner {
-    max-width: 1150px;
-    margin: auto;
-    padding: 20px 24px;
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 9px;
+    white-space: nowrap;
 }
-
-.brand {
-    font-size: 26px;
-    font-weight: bold;
-    color: #fff;
-    text-decoration: none;
-    letter-spacing: -0.5px;
-    display: inline-flex;
-    align-items: center;
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
 }
-.brand span {
-    color: #66a2ff;
-}
-/* OTC brand update: logo/header only */
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand .brand-short{
-    font-size:clamp(22px,3vw,30px);
-    font-weight:900;
-    letter-spacing:-1px;
-    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent!important;
-}
-.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
-.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
-.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
-
-.brand .brand-name{
-    color:#ffffff!important;
-    font-size:clamp(14px,2vw,20px);
-    font-weight:700;
-    letter-spacing:-0.35px;
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
 }
 @media(max-width:480px){
-    .brand .brand-name{display:none}
-    .brand .brand-short{font-size:27px}
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
 }
 
+nav { display: flex; gap: 24px; }
+nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+nav a:hover { color: #66a2ff; }
 
-nav {
-    display: flex;
-    gap: 24px;
-}
-
-nav a {
-    color: #cbd5e1;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    transition: 0.2s;
-}
-
-nav a:hover {
-    color: #60a5fa;
-}
-
-.container {
-    max-width: 1150px;
-    margin: 24px auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
+/* Main Container matching template dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
     position: relative;
     z-index: 2;
 }
 
-.tool-hero {
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
     text-align: center;
     margin-bottom: 28px;
 }
-.privacy-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--green-bg);
-    border: 1px solid var(--green-border);
-    color: var(--green-text);
-    font-size: 12.5px;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-.tool-hero h1 {
-    font-size: 32px;
+.tool-header h1 {
+    font-size: 38px;
     font-weight: bold;
-    margin: 10px 0;
     color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
 }
-.tool-hero p {
+.tool-header p {
     color: #9aabc4;
     font-size: 16px;
-    max-width: 620px;
-    margin: 0 auto;
     line-height: 1.6;
+    margin: 0;
 }
 
 /* Dropzone Card */
-.converter-card {
-    background: transparent;
-}
-
 .dropzone {
     border: 2px dashed #3978c9;
     border-radius: 16px;
-    padding: 40px 16px;
+    padding: 36px 20px;
     text-align: center;
-    background: #0c162b;
     cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
+    background: #0c162b;
+    transition: all 0.2s ease;
 }
 .dropzone:hover, .dropzone.dragover {
     border-color: #66a2ff;
     background: #142342;
 }
-.dropzone-icon {
-    font-size: 48px;
-    margin-bottom: 12px;
-}
-.dropzone-title {
-    font-size: 22px;
-    font-weight: bold;
-    color: #fff;
-    margin: 8px 0;
-}
-.dropzone-sub {
-    font-size: 15px;
-    color: #98a9c1;
-    margin: 8px 0;
-}
+.dropzone-icon { font-size: 40px; margin-bottom: 12px; }
+.dropzone-title { font-size: 18px; font-weight: bold; color: #ffffff; margin-bottom: 6px; }
+.dropzone-sub { color: #9aabc4; font-size: 14.5px; }
+
 .btn-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     background: #2864eb;
-    color: white;
+    color: #ffffff;
     border: none;
-    padding: 14px 28px;
-    border-radius: 10px;
-    font-size: 16px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 12px;
+    text-decoration: none;
+    transition: 0.2s;
+    min-height: 44px;
+    margin-top: 16px;
     width: 100%;
     max-width: 280px;
-    min-height: 48px;
-    transition: background 0.2s;
 }
-.btn-select:hover {
-    background: #3977ff;
+.btn-select:hover { background: #3977ff; }
+
+/* File List Container */
+.file-list-container {
+    display: none;
+    margin-top: 24px;
+}
+.file-list-container.active { display: block; }
+
+.file-list {
+    max-height: 250px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
-/* Selected File State */
-.file-status {
-    display: none;
-    padding: 16px;
-    border-radius: 14px;
-    background: #18253c;
-    border: 1px solid #304968;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 20px;
-}
-.file-details {
+.file-item {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 12px;
+    padding: 12px 16px;
     gap: 12px;
-    overflow: hidden;
-    width: 100%;
 }
-.file-name {
-    font-weight: bold;
-    font-size: 16px;
-    color: #fff;
-    word-break: break-all;
-    overflow-wrap: anywhere;
-}
-.file-size {
-    font-size: 13.5px;
-    color: #94a6bf;
-    margin-top: 4px;
-}
-.btn-clear {
+.file-item-details { overflow: hidden; }
+.file-item-name { font-weight: bold; color: #fff; font-size: 14.5px; word-break: break-all; }
+.file-item-meta { color: #9aabc4; font-size: 13px; margin-top: 2px; }
+.remove-file-item {
     background: rgba(255, 104, 104, 0.15);
     border: 1px solid rgba(255, 104, 104, 0.3);
     color: #ff6868;
-    font-size: 14px;
-    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
     cursor: pointer;
-    padding: 8px 16px;
-    border-radius: 8px;
-    min-height: 40px;
+    font-size: 13px;
+    font-weight: bold;
     flex-shrink: 0;
+    transition: 0.2s;
 }
-.btn-clear:hover { background: rgba(255, 104, 104, 0.3); color: #ff9b9b; }
+.remove-file-item:hover { background: rgba(255, 104, 104, 0.3); color: #ff9b9b; }
 
 /* Conversion Mode Selector */
 .mode-selector {
@@ -342,9 +323,7 @@ nav a:hover {
     cursor: pointer;
     transition: border-color 0.2s, background 0.2s;
 }
-.mode-option:hover {
-    border-color: #5489ff;
-}
+.mode-option:hover { border-color: #5489ff; }
 .mode-option.active {
     border: 2px solid #635bff;
     background: #172749;
@@ -355,7 +334,7 @@ nav a:hover {
     pointer-events: none;
 }
 .mode-title {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
     color: #fff;
     display: flex;
@@ -398,10 +377,7 @@ nav a:hover {
 }
 .btn-convert:hover { opacity: 0.92; }
 .btn-convert:active { transform: scale(0.99); }
-.btn-convert:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
+.btn-convert:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .status-message {
     text-align: center;
@@ -412,130 +388,87 @@ nav a:hover {
 .status-message.success { color: #56d9a9; font-weight: bold; }
 .status-message.error { color: #ff9b9b; }
 
-/* Info Note */
-.tool-note {
-    margin-top: 24px;
-    padding: 20px;
-    border-radius: 16px;
-    background: #111e33;
-    border: 1px solid #263a5c;
-    font-size: 14.5px;
-    color: #9aabc4;
-    line-height: 1.65;
+/* Informational SEO Section matching template */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
 }
-.tool-note h2 {
-    font-size: 18px;
-    color: #fff;
-    margin: 0 0 8px;
-}
-.tool-note p {
-    margin: 0;
-}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { padding-left: 18px; }
+.info-block li { margin-bottom: 6px; }
 
-/* Informational SEO Content Section */
-.info-section {
-    max-width: 1150px;
-    margin: 24px auto 0 auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
-    position: relative;
-    z-index: 2;
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
 }
-.info-section h2 {
-    font-size: 22px;
-    color: #fff;
-    margin-bottom: 14px;
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
 }
-.info-section h3 {
-    font-size: 17px;
-    color: #fff;
-    margin-top: 20px;
-    margin-bottom: 8px;
-}
-.info-section p {
-    color: #9aabc4;
-    font-size: 14.5px;
-    line-height: 1.65;
-    margin-bottom: 12px;
-}
-.info-section ul {
-    color: #9aabc4;
-    font-size: 14.5px;
-    line-height: 1.65;
-    padding-left: 18px;
-    margin-bottom: 12px;
-}
-.info-section li {
-    margin-bottom: 6px;
-}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
-.site-footer {
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
     border-top: 1px solid #1d2940;
     text-align: center;
-    padding: 24px 16px;
-    color: #94a3b8;
+    padding: 28px 20px;
+    color: #9aabc4;
     font-size: 13px;
     background: #080d1b;
     position: relative;
     z-index: 2;
-    margin-top: 40px;
+    margin-top: auto;
 }
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
 
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
 @media (min-width: 640px) {
-    .container, .info-section { margin: 35px auto; padding: 32px; }
-    .header-inner { padding: 20px 24px; }
-    .brand { font-size: 26px; }
-    .tool-hero h1 { font-size: 36px; }
     .mode-selector { grid-template-columns: 1fr 1fr; gap: 18px; }
-    .file-status { padding: 20px; }
-    .file-name { font-size: 17px; }
     .btn-convert { font-size: 20px; padding: 20px; }
-    .tool-note { padding: 25px; }
+}
+@media (max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
 }
 
-/* Related utilities and FAQ layout alignment */
-.card-section {
-    max-width: 1150px;
-    margin: 24px auto 0;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
-    position: relative;
-    z-index: 2;
-}
-.card-section h2 { color: #fff; font-size: 22px; margin: 0 0 16px; }
-.related-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.related-link {
-    display: flex; flex-direction: column; gap: 6px; padding: 20px;
-    border: 1px solid #263a5c; border-radius: 16px; background: #0d172b;
-    text-decoration: none; transition: border-color .2s, transform .2s;
-}
-.related-link:hover { border-color: #3b82f6; transform: translateY(-2px); }
-.related-link strong { color: #fff; font-size: 17px; }
-.related-link span { color: #9aabc4; font-size: 14.5px; line-height: 1.5; }
-.faq-item { padding: 14px 0; border-bottom: 1px solid #263a5c; }
-.faq-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.faq-item h3 { color: #fff; font-size: 17px; margin: 0 0 8px; }
-.faq-item p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin: 0; }
-.info-section { margin: 24px auto 0; box-sizing: border-box; width: calc(100% - 24px); max-width: 1200px; }
-@media (max-width: 760px) { .related-tools { grid-template-columns: 1fr; } .card-section { width: calc(100% - 24px); box-sizing: border-box; padding: 20px; } }
-@media (min-width: 640px) { .card-section { padding: 32px; } }
-
-/* OTC brand tagline: header-only styling */
-.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
-@media(max-width:750px){.brand-tagline{display:none}}
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
 </style>
 </head>
 <body>
 
-<div class="ambient-glow" aria-hidden="true"></div>
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
 
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">OnlineToolCollection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
         <nav class="nav">
             <a href="../../index.html#category-boxes-section">Categories</a>
         </nav>
@@ -543,384 +476,449 @@ nav a:hover {
 </header>
 
 <main class="container">
-    <section class="tool-hero">
-        <div class="privacy-pill">🔒 100% Client-Side · Zero Server Uploads</div>
-        <h1>PDF to Word Converter Online</h1>
-        <p>Convert PDF documents into Microsoft Word (<code>.docx</code>) files directly in your browser for free—preserving exact layouts, embedded screenshots, and tables.</p>
-    </section>
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#pdf-tools">PDF Tools</a>
+        <span>/</span>
+        <span>PDF to Word Converter</span>
+    </div>
 
-    <div class="converter-card">
-        <div class="dropzone" id="dropzone">
-            <div class="dropzone-icon" aria-hidden="true">📄</div>
-            <div class="dropzone-title">Drop your PDF file here</div>
-            <div class="dropzone-sub">or tap below to choose a file from your device</div>
-            <button type="button" class="btn-select" id="selectBtn">Choose PDF File</button>
-            <input type="file" id="fileInput" accept="application/pdf" hidden>
-        </div>
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
+        <h1>Batch PDF to Word Converter Online</h1>
+        <p>Convert multiple PDF documents into Microsoft Word (<code>.docx</code>) files directly in your browser for free—batch processing several documents into a single downloadable ZIP archive.</p>
+    </div>
 
-        <div class="file-status" id="fileStatus">
-            <div class="file-details">
-                <span style="font-size: 28px;">📑</span>
-                <div style="overflow: hidden;">
-                    <div class="file-name" id="fileName">document.pdf</div>
-                    <div class="file-size" id="fileSize">0 KB</div>
-                </div>
-            </div>
-            <button type="button" class="btn-clear" id="btnClear">✕ Remove</button>
-        </div>
+    <div class="dropzone" id="dropzone">
+        <div aria-hidden="true" class="dropzone-icon">📄</div>
+        <div class="dropzone-title">Drop your PDF files here</div>
+        <div class="dropzone-sub">or tap below to choose multiple files from your device</div>
+        <button class="btn-select" id="selectBtn" type="button">Choose PDF Files</button>
+        <input accept="application/pdf" hidden="" id="fileInput" multiple type="file"/>
+    </div>
 
-        <div class="action-area" id="actionArea">
-            <div class="mode-selector" role="radiogroup" aria-label="Conversion Mode">
-                <label class="mode-option active" id="modeVisualLabel">
-                    <input type="radio" name="convMode" value="visual" checked>
-                    <div class="mode-title">
-                        <span>Exact Layout + Images</span>
-                        <span class="mode-tag">Recommended</span>
-                    </div>
-                    <div class="mode-desc">Preserves 100% of screenshots, tables, fonts, and page styling as crisp high-res pages in Word.</div>
-                </label>
-
-                <label class="mode-option" id="modeTextLabel">
-                    <input type="radio" name="convMode" value="text">
-                    <div class="mode-title">
-                        <span>Editable Text Only</span>
-                    </div>
-                    <div class="mode-desc">Extracts selectable text into editable Word paragraphs (strips embedded images and tables).</div>
-                </label>
-            </div>
-
-            <button type="button" class="btn-convert" id="convertBtn">Convert to Word (.docx)</button>
-            <div class="status-message" id="statusMsg"></div>
+    <div class="file-list-container" id="fileListContainer">
+        <div class="file-list" id="fileList"></div>
+        <div style="margin-bottom: 20px;">
+            <button class="btn-select" id="addMoreBtn" type="button" style="max-width: 100%; background: #18253c; border: 1px solid #304968;">+ Add More PDFs</button>
         </div>
     </div>
 
-    <section class="tool-note">
-        <h2>Which Conversion Mode Should I Use?</h2>
+    <div class="action-area" id="actionArea">
+        <div aria-label="Conversion Mode" class="mode-selector" role="radiogroup">
+            <label class="mode-option active" id="modeVisualLabel">
+                <input checked="" name="convMode" type="radio" value="visual"/>
+                <div class="mode-title">
+                    <span>Exact Layout + Images</span>
+                    <span class="mode-tag">Recommended</span>
+                </div>
+                <div class="mode-desc">Preserves 100% of screenshots, tables, fonts, and page styling as crisp high-res pages in Word.</div>
+            </label>
+            <label class="mode-option" id="modeTextLabel">
+                <input name="convMode" type="radio" value="text"/>
+                <div class="mode-title">
+                    <span>Editable Text Only</span>
+                </div>
+                <div class="mode-desc">Extracts selectable text into editable Word paragraphs (strips embedded images and tables).</div>
+            </label>
+        </div>
+        <button class="btn-convert" id="convertBtn" type="button">Convert &amp; Download ZIP Archive</button>
+        <div class="status-message" id="statusMsg"></div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Convert PDF Documents to Word Format Online?</h2>
+        <p>PDF files are invaluable for locking down document formatting and ensuring universal presentation across operating systems. However, when you need to edit content, update clauses in a contract, revise a resume, or repurpose text for a new project, working directly inside a locked PDF becomes a major bottleneck. Converting your PDF documents into editable Microsoft Word (.docx) format restores complete flexibility, allowing you to rephrase paragraphs, adjust formatting, and integrate new sections effortlessly.</p>
+        <p>Our free online PDF to Word converter bridges this gap by offering two distinct conversion pathways tailored to your specific workflow needs. Whether you need to preserve complex visual layouts and diagrams down to the exact pixel or simply extract clean, editable text blocks, our browser-based engine handles the task in seconds.</p>
+
+        <h3>Which Conversion Mode Should I Use?</h3>
         <p>Use <strong>Exact Layout + Images</strong> for formal records, email archives, receipts, or PDFs containing screenshots and tables so nothing gets lost or distorted. Use <strong>Editable Text Only</strong> when you want to freely rewrite plain text paragraphs inside Microsoft Word.</p>
-    </section>
-<section class="card-section">
- <h2>Related PDF Utilities</h2>
- <div class="related-tools">
-  <a class="related-link" href="word-to-pdf.html"><strong>Word to PDF →</strong><span>Convert Word documents into PDF files.</span></a>
-  <a class="related-link" href="rotate.html"><strong>Rotate PDF →</strong><span>Rotate PDF pages to the correct orientation.</span></a>
-  <a class="related-link" href="split.html"><strong>Split PDF →</strong><span>Separate PDF pages into individual files.</span></a>
- </div>
-</section>
 
-<section class="card-section">
- <h2>Frequently Asked Questions</h2>
- <div class="faq-item"><h3>Can every PDF be converted to Word accurately?</h3><p>Results depend on the PDF structure. Text-based PDFs generally convert more cleanly, while complex layouts, tables, and scanned pages may need manual review.</p></div>
- <div class="faq-item"><h3>Are my PDF files uploaded?</h3><p>Please review the processing information on this page to see how files are handled.</p></div>
-</section>
+        <h3>Key Advantages of Our Client-Side PDF Converter</h3>
+        <ul>
+            <li><strong>Complete Privacy &amp; Security:</strong> Unlike traditional online conversion platforms that require uploading confidential corporate files or personal paperwork to remote cloud servers, our tool runs 100% locally inside your browser sandbox. Your files never leave your device.</li>
+            <li><strong>Dual Conversion Modes:</strong> Choose <em>Exact Layout + Images</em> to maintain visual fidelity for graphical documents, or switch to <em>Editable Text Only</em> for fast text rewriting and editing.</li>
+            <li><strong>No Software Installations:</strong> Skip heavy desktop suites or paid converters. Access professional document conversion instantly across Windows, macOS, Linux, iOS, and Android web browsers.</li>
+            <li><strong>Lightning-Fast Performance:</strong> Leveraging modern browser WebAssembly and JavaScript engines, document rendering and packaging occur in seconds without artificial queue wait times.</li>
+        </ul>
 
+        <h3>Tips for Optimal PDF to Word Conversion Results</h3>
+        <p>For scanned paper documents or image-heavy certificates, the <strong>Exact Layout + Images</strong> mode ensures that every graphic and structural element remains accurately positioned. For text-heavy reports, ebooks, or essays, <strong>Editable Text Only</strong> provides clean, reflowable paragraphs ready for deep editing inside Microsoft Word, Google Docs, or LibreOffice. Once processed, your new <code>.docx</code> files download automatically packaged in a convenient ZIP archive.</p>
+    </div>
+
+    <!-- Related Tools -->
+    <div class="info-block">
+        <h2>Related PDF Utilities</h2>
+        <div class="related-tools">
+            <a class="related-link" href="word-to-pdf.html">
+                <strong>Word to PDF &rarr;</strong>
+                <span>Convert Word documents into PDF files.</span>
+            </a>
+            <a class="related-link" href="rotate.html">
+                <strong>Rotate PDF &rarr;</strong>
+                <span>Rotate PDF pages to the correct orientation.</span>
+            </a>
+            <a class="related-link" href="split.html">
+                <strong>Split PDF &rarr;</strong>
+                <span>Separate PDF pages into individual files.</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>1. Can I convert multiple PDFs at once?</h3>
+            <p>Yes. You can select multiple PDF files simultaneously, choose your conversion mode, and batch download them inside a single ZIP archive.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>2. Are my PDF files uploaded?</h3>
+            <p>No. Conversion runs 100% locally in your browser using client-side JavaScript engines with zero file uploads.</p>
+        </div>
+    </div>
 </main>
 
-<!-- Informational SEO Section (350+ words) -->
-<section class="info-section">
-    <h2>Why Convert PDF Documents to Word Format Online?</h2>
-    <p>
-        PDF files are invaluable for locking down document formatting and ensuring universal presentation across operating systems. However, when you need to edit content, update clauses in a contract, revise a resume, or repurpose text for a new project, working directly inside a locked PDF becomes a major bottleneck. Converting your PDF documents into editable Microsoft Word (.docx) format restores complete flexibility, allowing you to rephrase paragraphs, adjust formatting, and integrate new sections effortlessly.
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
     </p>
-    <p>
-        Our free online PDF to Word converter bridges this gap by offering two distinct conversion pathways tailored to your specific workflow needs. Whether you need to preserve complex visual layouts and diagrams down to the exact pixel or simply extract clean, editable text blocks, our browser-based engine handles the task in seconds.
-    </p>
-
-    <h3>Key Advantages of Our Client-Side PDF Converter</h3>
-    <ul>
-        <li><strong>Complete Privacy &amp; Security:</strong> Unlike traditional online conversion platforms that require uploading confidential corporate files or personal paperwork to remote cloud servers, our tool runs 100% locally inside your browser sandbox. Your files never leave your device.</li>
-        <li><strong>Dual Conversion Modes:</strong> Choose <em>Exact Layout + Images</em> to maintain visual fidelity for graphical documents, or switch to <em>Editable Text Only</em> for fast text rewriting and editing.</li>
-        <li><strong>No Software Installations:</strong> Skip heavy desktop suites or paid converters. Access professional document conversion instantly across Windows, macOS, Linux, iOS, and Android web browsers.</li>
-        <li><strong>Lightning-Fast Performance:</strong> Leveraging modern browser WebAssembly and JavaScript engines, document rendering and packaging occur in seconds without artificial queue wait times.</li>
-    </ul>
-
-    <h3>Tips for Optimal PDF to Word Conversion Results</h3>
-    <p>
-        For scanned paper documents or image-heavy certificates, the <strong>Exact Layout + Images</strong> mode ensures that every graphic and structural element remains accurately positioned. For text-heavy reports, ebooks, or essays, <strong>Editable Text Only</strong> provides clean, reflowable paragraphs ready for deep editing inside Microsoft Word, Google Docs, or LibreOffice. Once processed, your new <code>.docx</code> file downloads automatically with a single click.
-    </p>
-</section>
-
-<footer class="site-footer">
-    Online Tool Collection — Fast, secure document tools.
 </footer>
 
 <script>
-(function() {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    // Ambient Star Field matching template
+    const background = document.getElementById("background");
+    const starCount = window.innerWidth < 600 ? 90 : 185;
+    const starFrag = document.createDocumentFragment();
 
-    const dropzone = document.getElementById('dropzone');
-    const fileInput = document.getElementById('fileInput');
-    const selectBtn = document.getElementById('selectBtn');
-    const fileStatus = document.getElementById('fileStatus');
-    const fileNameEl = document.getElementById('fileName');
-    const fileSizeEl = document.getElementById('fileSize');
-    const btnClear = document.getElementById('btnClear');
-    const actionArea = document.getElementById('actionArea');
-    const convertBtn = document.getElementById('convertBtn');
-    const statusMsg = document.getElementById('statusMsg');
-    const modeVisualLabel = document.getElementById('modeVisualLabel');
-    const modeTextLabel = document.getElementById('modeTextLabel');
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        
+        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        
+        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+        star.style.setProperty("--min-op", minOp);
+        star.style.setProperty("--max-op", maxOp);
+        
+        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+        
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        
+        starFrag.appendChild(star);
+    }
+    background.appendChild(starFrag);
 
-    let selectedFile = null;
+    // PDF to Word Core Functionality with Multi-File & ZIP Support
+    (function() {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-    document.querySelectorAll('input[name="convMode"]').forEach(radio => {
-        radio.addEventListener('change', (e) => {
-            if (e.target.value === 'visual') {
-                modeVisualLabel.classList.add('active');
-                modeTextLabel.classList.remove('active');
-            } else {
-                modeTextLabel.classList.add('active');
-                modeVisualLabel.classList.remove('active');
-            }
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const selectBtn = document.getElementById('selectBtn');
+        const addMoreBtn = document.getElementById('addMoreBtn');
+        const fileListContainer = document.getElementById('fileListContainer');
+        const fileList = document.getElementById('fileList');
+        const actionArea = document.getElementById('actionArea');
+        const convertBtn = document.getElementById('convertBtn');
+        const statusMsg = document.getElementById('statusMsg');
+        const modeVisualLabel = document.getElementById('modeVisualLabel');
+        const modeTextLabel = document.getElementById('modeTextLabel');
+
+        let selectedFiles = [];
+
+        document.querySelectorAll('input[name="convMode"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === 'visual') {
+                    modeVisualLabel.classList.add('active');
+                    modeTextLabel.classList.remove('active');
+                } else {
+                    modeTextLabel.classList.add('active');
+                    modeVisualLabel.classList.remove('active');
+                }
+            });
         });
-    });
 
-    function formatBytes(bytes) {
-        if (bytes === 0) return '0 Bytes';
-        const k = 1024;
-        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-    }
-
-    function handleFile(file) {
-        if (!file || file.type !== 'application/pdf') {
-            statusMsg.textContent = 'Please select a valid PDF file.';
-            statusMsg.className = 'status-message error';
-            actionArea.style.display = 'flex';
-            return;
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
         }
-        selectedFile = file;
-        fileNameEl.textContent = file.name;
-        fileSizeEl.textContent = formatBytes(file.size);
-        dropzone.style.display = 'none';
-        fileStatus.style.display = 'flex';
-        actionArea.style.display = 'flex';
-        statusMsg.textContent = '';
-        statusMsg.className = 'status-message';
-    }
 
-    selectBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        fileInput.click();
-    });
-
-    dropzone.addEventListener('click', () => fileInput.click());
-
-    fileInput.addEventListener('change', (e) => {
-        if (e.target.files.length > 0) handleFile(e.target.files[0]);
-    });
-
-    dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('dragover');
-    });
-
-    dropzone.addEventListener('dragleave', () => {
-        dropzone.classList.remove('dragover');
-    });
-
-    dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('dragover');
-        if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
-    });
-
-    btnClear.addEventListener('click', () => {
-        selectedFile = null;
-        fileInput.value = '';
-        fileStatus.style.display = 'none';
-        actionArea.style.display = 'none';
-        dropzone.style.display = 'block';
-        statusMsg.textContent = '';
-    });
-
-    function dataURLToUint8Array(dataURL) {
-        const base64 = dataURL.split(',')[1];
-        const binary = atob(base64);
-        const len = binary.length;
-        const bytes = new Uint8Array(len);
-        for (let i = 0; i < len; i++) {
-            bytes[i] = binary.charCodeAt(i);
+        function addFiles(files) {
+            Array.from(files).forEach(file => {
+                if (file.type === 'application/pdf' && !selectedFiles.some(f => f.name === file.name && f.size === file.size)) {
+                    selectedFiles.push(file);
+                }
+            });
+            renderFileList();
+            if (selectedFiles.length > 0) {
+                fileListContainer.classList.add('active');
+                actionArea.style.display = 'flex';
+                statusMsg.textContent = '';
+                statusMsg.className = 'status-message';
+            }
         }
-        return bytes;
-    }
 
-    convertBtn.addEventListener('click', async () => {
-        if (!selectedFile) return;
+        function renderFileList() {
+            fileList.innerHTML = '';
+            selectedFiles.forEach((file, index) => {
+                const item = document.createElement('div');
+                item.className = 'file-item';
+                item.innerHTML = `
+                    <div class="file-item-details">
+                        <div class="file-item-name">${file.name}</div>
+                        <div class="file-item-meta">${formatBytes(file.size)}</div>
+                    </div>
+                    <button type="button" class="remove-file-item" data-index="${index}">✕ Remove</button>
+                `;
+                fileList.appendChild(item);
+            });
 
-        const mode = document.querySelector('input[name="convMode"]:checked').value;
-        convertBtn.disabled = true;
-        convertBtn.textContent = 'Converting to Word...';
-        statusMsg.className = 'status-message';
-        statusMsg.textContent = 'Loading PDF document...';
+            fileList.querySelectorAll('.remove-file-item').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = Number(e.target.dataset.index);
+                    selectedFiles.splice(idx, 1);
+                    renderFileList();
+                    if (selectedFiles.length === 0) {
+                        fileListContainer.classList.remove('active');
+                        actionArea.style.display = 'none';
+                    }
+                });
+            });
+        }
 
-        try {
-            const arrayBuffer = await selectedFile.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-            const totalPages = pdf.numPages;
+        selectBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.value = '';
+            fileInput.click();
+        });
 
-            const { Document, Packer, Paragraph, TextRun, ImageRun, HeadingLevel, PageBreak } = window.docx;
-            const docSections = [];
+        addMoreBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+        });
 
-            if (mode === 'visual') {
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
+        dropzone.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target === fileInput) return;
+            fileInput.value = '';
+            fileInput.click();
+        });
 
-                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-                    statusMsg.textContent = `Rendering page ${pageNum} of ${totalPages} at high resolution...`;
-                    const page = await pdf.getPage(pageNum);
-                    
-                    const baseViewport = page.getViewport({ scale: 1.0 });
-                    const renderScale = 2.0;
-                    const viewport = page.getViewport({ scale: renderScale });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) addFiles(e.target.files);
+        });
 
-                    canvas.width = viewport.width;
-                    canvas.height = viewport.height;
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
 
-                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('dragover');
+        });
 
-                    const imgDataUrl = canvas.toDataURL('image/jpeg', 0.92);
-                    const imgBytes = dataURLToUint8Array(imgDataUrl);
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
+        });
 
-                    const docWidthPx = Math.round(baseViewport.width * (96 / 72));
-                    const docHeightPx = Math.round(baseViewport.height * (96 / 72));
+        function dataURLToUint8Array(dataURL) {
+            const base64 = dataURL.split(',')[1];
+            const binary = atob(base64);
+            const len = binary.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes;
+        }
 
-                    const pageWidthTwips = Math.round(baseViewport.width * 20);
-                    const pageHeightTwips = Math.round(baseViewport.height * 20);
+        convertBtn.addEventListener('click', async () => {
+            if (selectedFiles.length === 0) return;
 
-                    docSections.push({
-                        properties: {
-                            page: {
-                                size: {
-                                    width: pageWidthTwips,
-                                    height: pageHeightTwips
+            const mode = document.querySelector('input[name="convMode"]:checked').value;
+            convertBtn.disabled = true;
+            convertBtn.textContent = 'Converting Files...';
+            statusMsg.className = 'status-message';
+
+            try {
+                const zip = new JSZip();
+                const { Document, Packer, Paragraph, TextRun, ImageRun, HeadingLevel, PageBreak } = window.docx;
+
+                for (let fileIdx = 0; fileIdx < selectedFiles.length; fileIdx++) {
+                    const file = selectedFiles[fileIdx];
+                    statusMsg.textContent = `Processing file ${fileIdx + 1} of ${selectedFiles.length}: ${file.name}...`;
+
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                    const totalPages = pdf.numPages;
+                    const docSections = [];
+
+                    if (mode === 'visual') {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+
+                        for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                            statusMsg.textContent = `[${fileIdx + 1}/${selectedFiles.length}] Rendering page ${pageNum}/${totalPages}...`;
+                            const page = await pdf.getPage(pageNum);
+                            
+                            const baseViewport = page.getViewport({ scale: 1.0 });
+                            const renderScale = 2.0;
+                            const viewport = page.getViewport({ scale: renderScale });
+
+                            canvas.width = viewport.width;
+                            canvas.height = viewport.height;
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+                            const imgDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                            const imgBytes = dataURLToUint8Array(imgDataUrl);
+
+                            const docWidthPx = Math.round(baseViewport.width * (96 / 72));
+                            const docHeightPx = Math.round(baseViewport.height * (96 / 72));
+
+                            const pageWidthTwips = Math.round(baseViewport.width * 20);
+                            const pageHeightTwips = Math.round(baseViewport.height * 20);
+
+                            docSections.push({
+                                properties: {
+                                    page: {
+                                        size: { width: pageWidthTwips, height: pageHeightTwips },
+                                        margin: { top: 0, right: 0, bottom: 0, left: 0 }
+                                    }
                                 },
-                                margin: {
-                                    top: 0,
-                                    right: 0,
-                                    bottom: 0,
-                                    left: 0
-                                }
-                            }
-                        },
-                        children: [
-                            new Paragraph({
-                                spacing: { before: 0, after: 0, line: 240 },
                                 children: [
-                                    new ImageRun({
-                                        data: imgBytes,
-                                        transformation: {
-                                            width: docWidthPx,
-                                            height: docHeightPx
-                                        },
-                                        type: 'jpg'
+                                    new Paragraph({
+                                        spacing: { before: 0, after: 0, line: 240 },
+                                        children: [
+                                            new ImageRun({
+                                                data: imgBytes,
+                                                transformation: { width: docWidthPx, height: docHeightPx },
+                                                type: 'jpg'
+                                            })
+                                        ]
                                     })
                                 ]
-                            })
-                        ]
-                    });
-                }
-            } else {
-                const docChildren = [];
-
-                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-                    statusMsg.textContent = `Extracting text from page ${pageNum} of ${totalPages}...`;
-                    const page = await pdf.getPage(pageNum);
-                    const textContent = await page.getTextContent();
-
-                    const linesMap = new Map();
-                    for (const item of textContent.items) {
-                        if (!item.str || item.str.trim() === '') continue;
-                        const y = Math.round(item.transform[5] / 4) * 4;
-                        const fontSize = Math.round(Math.abs(item.transform[0]));
-
-                        if (!linesMap.has(y)) linesMap.set(y, { items: [], maxFontSize: fontSize });
-                        linesMap.get(y).items.push({ x: item.transform[4], text: item.str });
-                        if (fontSize > linesMap.get(y).maxFontSize) {
-                            linesMap.get(y).maxFontSize = fontSize;
+                            });
                         }
-                    }
+                    } else {
+                        const docChildren = [];
 
-                    const sortedY = Array.from(linesMap.keys()).sort((a, b) => b - a);
+                        for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                            statusMsg.textContent = `[${fileIdx + 1}/${selectedFiles.length}] Extracting text page ${pageNum}/${totalPages}...`;
+                            const page = await pdf.getPage(pageNum);
+                            const textContent = await page.getTextContent();
 
-                    for (const y of sortedY) {
-                        const lineData = linesMap.get(y);
-                        const lineItems = lineData.items.sort((a, b) => a.x - b.x);
-                        const lineText = lineItems.map(i => i.text).join(' ').replace(/\s+/g, ' ').trim();
-                        if (!lineText) continue;
+                            const linesMap = new Map();
+                            for (const item of textContent.items) {
+                                if (!item.str || item.str.trim() === '') continue;
+                                const y = Math.round(item.transform[5] / 4) * 4;
+                                const fontSize = Math.round(Math.abs(item.transform[0]));
 
-                        if (lineData.maxFontSize >= 16) {
-                            docChildren.push(
-                                new Paragraph({
-                                    text: lineText,
-                                    heading: HeadingLevel.HEADING_1,
-                                    spacing: { before: 200, after: 100 }
-                                })
-                            );
-                        } else {
-                            docChildren.push(
-                                new Paragraph({
-                                    children: [
-                                        new TextRun({
+                                if (!linesMap.has(y)) linesMap.set(y, { items: [], maxFontSize: fontSize });
+                                linesMap.get(y).items.push({ x: item.transform[4], text: item.str });
+                                if (fontSize > linesMap.get(y).maxFontSize) {
+                                    linesMap.get(y).maxFontSize = fontSize;
+                                }
+                            }
+
+                            const sortedY = Array.from(linesMap.keys()).sort((a, b) => b - a);
+
+                            for (const y of sortedY) {
+                                const lineData = linesMap.get(y);
+                                const lineItems = lineData.items.sort((a, b) => a.x - b.x);
+                                const lineText = lineItems.map(i => i.text).join(' ').replace(/\s+/g, ' ').trim();
+                                if (!lineText) continue;
+
+                                if (lineData.maxFontSize >= 16) {
+                                    docChildren.push(
+                                        new Paragraph({
                                             text: lineText,
-                                            size: 22,
-                                            font: 'Calibri'
+                                            heading: HeadingLevel.HEADING_1,
+                                            spacing: { before: 200, after: 100 }
                                         })
-                                    ],
-                                    spacing: { after: 80 }
+                                    );
+                                } else {
+                                    docChildren.push(
+                                        new Paragraph({
+                                            children: [
+                                                new TextRun({
+                                                    text: lineText,
+                                                    size: 22,
+                                                    font: 'Calibri'
+                                                })
+                                            ],
+                                            spacing: { after: 80 }
+                                        })
+                                    );
+                                }
+                            }
+
+                            if (pageNum < totalPages) {
+                                docChildren.push(new Paragraph({ children: [new PageBreak()] }));
+                            }
+                        }
+
+                        if (docChildren.length === 0) {
+                            docChildren.push(
+                                new Paragraph({
+                                    children: [new TextRun({ text: '[No selectable text found. Try Exact Layout + Images mode instead.]', italics: true })]
                                 })
                             );
                         }
+
+                        docSections.push({
+                            properties: {},
+                            children: docChildren
+                        });
                     }
 
-                    if (pageNum < totalPages) {
-                        docChildren.push(new Paragraph({ children: [new PageBreak()] }));
-                    }
+                    const doc = new Document({ sections: docSections });
+                    const docBlob = await Packer.toBlob(doc);
+                    const outputName = file.name.replace(/\.pdf$/i, '') + '.docx';
+                    zip.file(outputName, docBlob);
                 }
 
-                if (docChildren.length === 0) {
-                    docChildren.push(
-                        new Paragraph({
-                            children: [new TextRun({ text: '[No selectable text found. Try Exact Layout + Images mode instead.]', italics: true })]
-                        })
-                    );
-                }
+                statusMsg.textContent = 'Packaging ZIP archive...';
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                const url = URL.createObjectURL(zipBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'converted-word-documents.zip';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
 
-                docSections.push({
-                    properties: {},
-                    children: docChildren
-                });
+                statusMsg.textContent = `✓ Successfully converted ${selectedFiles.length} file(s) and downloaded ZIP archive!`;
+                statusMsg.className = 'status-message success';
+            } catch (err) {
+                console.error(err);
+                statusMsg.textContent = 'Error converting PDFs. Ensure files are not password-protected or corrupted.';
+                statusMsg.className = 'status-message error';
+            } finally {
+                convertBtn.disabled = false;
+                convertBtn.textContent = 'Convert & Download ZIP Archive';
             }
-
-            statusMsg.textContent = 'Packaging Word (.docx) file...';
-            const doc = new Document({ sections: docSections });
-            const blob = await Packer.toBlob(doc);
-            const outputName = selectedFile.name.replace(/\.pdf$/i, '') + '.docx';
-
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = outputName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            statusMsg.textContent = `✓ Converted ${totalPages} page(s) to ${outputName}!`;
-            statusMsg.className = 'status-message success';
-        } catch (err) {
-            console.error(err);
-            statusMsg.textContent = 'Error converting PDF. Ensure the file is not password-protected or corrupted.';
-            statusMsg.className = 'status-message error';
-        } finally {
-            convertBtn.disabled = false;
-            convertBtn.textContent = 'Convert to Word (.docx)';
-        }
-    });
-})();
+        });
+    })();
 </script>
-
 </body>
 </html>

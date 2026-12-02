@@ -1,887 +1,766 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rotate PDF Online Free – Rotate Pages 90°, 180° or 270° | OnlineToolCollection</title>
-    <meta name="description" content="Rotate PDF pages online for free. Turn individual pages or an entire document 90°, 180°, or 270° in your browser. Private, mobile-friendly PDF rotation with no upload.">
-    <link rel="canonical" href="https://onlinetoolcollection.com/Tools/pdf-tools/rotate.html" />
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#080d1b">
-    <meta property="og:url" content="https://alltoocollection.com/Tools/pdf-tools/rotate.html">
-    <meta property="og:site_name" content="OnlineToolCollection">
-
-    <!-- Open Graph SEO Meta Tags -->
-    <meta property="og:title" content="Rotate PDF Online Free | OnlineToolCollection">
-    <meta property="og:description" content="Rotate individual PDF pages or the whole document online for free. Private browser-based processing.">
-    <meta property="og:type" content="website">
-
-    <!-- PDF-LIB: PDF editing and rotation -->
-    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-
-    <!-- PDF.js: page preview rendering -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
-    <script type="application/ld+json">
-    {
-      "@context":"https://schema.org",
-      "@type":"WebApplication",
-      "name":"Rotate PDF Online",
-      "url":"https://alltoocollection.com/Tools/pdf-tools/rotate.html",
-      "applicationCategory":"UtilitiesApplication",
-      "operatingSystem":"Any",
-      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-      "description":"Rotate PDF pages in your browser by 90, 180, or 270 degrees."
-    }
-    </script>
-
-    <!-- FAQ Rich Snippet Schema for Google SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is it safe to rotate confidential PDFs here?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. AllInOne processes your documents locally inside your device's browser memory. Your files are never uploaded to any external server."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I rotate individual pages instead of the whole document?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes! You can rotate individual pages separately or apply a rotation angle to all or selected pages simultaneously."
-          }
-        }
-      ]
-    }
-    </script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #080d1b;
-            color: #e6edf7;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        button,
-        input,
-        select {
-            font: inherit;
-        }
-
-        /* Background Stars */
-        .background {
-            position: fixed;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .star {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: #ffffff;
-            opacity: 0.35;
-            border-radius: 50%;
-        }
-
-        /* Header */
-        .site-header {
-            border-bottom: 1px solid #1d2940;
-            background: #080d1b;
-        }
-
-        .header-inner {
-            max-width: 1150px;
-            margin: auto;
-            padding: 24px 30px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
-            font-size: 28px;
-            font-weight: bold;
-            color: #fff;
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-
-        .brand span {
-            color: #66a2ff;
-        }
-/* OTC brand update: logo/header only */
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand .brand-short{
-    font-size:clamp(22px,3vw,30px);
-    font-weight:900;
-    letter-spacing:-1px;
-    background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent!important;
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#080d1b" name="theme-color"/>
+<title>Rotate PDF Online Free – Rotate Pages 90°, 180° or 270° | OnlineToolCollection</title>
+<meta content="Rotate PDF pages online for free. Turn individual pages or an entire document 90°, 180°, or 270° in your browser. Private, mobile-friendly PDF rotation with no upload." name="description"/>
+<link href="https://onlinetoolcollection.com/Tools/pdf-tools/rotate.html" rel="canonical"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="https://onlinetoolcollection.com/Tools/pdf-tools/rotate.html" property="og:url"/>
+<meta content="Online Tool Collection" property="og:site_name"/>
+<!-- Open Graph SEO Meta Tags -->
+<meta content="Rotate PDF Online Free | OnlineToolCollection" property="og:title"/>
+<meta content="Rotate individual PDF pages or the whole document online for free. Private browser-based processing." property="og:description"/>
+<meta content="website" property="og:type"/>
+<!-- PDF-LIB: PDF editing and rotation -->
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<!-- PDF.js: page preview rendering -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rotate PDF Online",
+  "url": "https://onlinetoolcollection.com/Tools/pdf-tools/rotate.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Rotate PDF pages in your browser by 90, 180, or 270 degrees."
 }
-.brand .brand-o{color:#ff8c24!important;background:none!important;-webkit-text-fill-color:#ff8c24}
-.brand .brand-t{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff}
-.brand .brand-c{color:#22c55e!important;background:none!important;-webkit-text-fill-color:#22c55e}
+</script>
+<!-- FAQ Rich Snippet Schema for Google SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe to rotate confidential PDFs here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All processing happens locally inside your device's browser memory[cite: 17]. Your files are never uploaded to any external server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rotate individual pages instead of the whole document?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! You can rotate individual pages separately or apply a rotation angle to all or selected pages simultaneously[cite: 17]."
+      }
+    }
+  ]
+}
+</script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+    background-color: #080d1b;
+    color: #e6edf7;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
 
-.brand .brand-name{
-    color:#ffffff!important;
-    font-size:clamp(14px,2vw,20px);
-    font-weight:700;
-    letter-spacing:-0.35px;
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+/* Ambient Background Glow Layer */
+.ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
+    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-18px) translateX(6px); }
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
+    border-radius: 50%;
+    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 24px 35px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand .brand-short {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+.brand .brand-o { color: #ff8c24 !important; }
+.brand .brand-t { color: #ffffff !important; }
+.brand .brand-c { color: #22c55e !important; }
+.brand .brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
 }
 @media(max-width:480px){
-    .brand .brand-name{display:none}
-    .brand .brand-short{font-size:27px}
+    .brand .brand-name { display: none; }
+    .brand .brand-short { font-size: 27px; }
 }
 
-
-        nav {
-            display: flex;
-            gap: 32px;
-        }
-
-        nav a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-
-        nav a:hover {
-            color: #60a5fa;
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 1150px;
-            margin: 45px auto;
-            padding: 35px;
-            background: #101b30;
-            border: 1px solid #263a5c;
-            border-radius: 24px;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 38px;
-            margin: 15px 0;
-            color: #ffffff;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #9aabc4;
-            font-size: 18px;
-            line-height: 1.7;
-            margin-bottom: 35px;
-        }
-
-        .badge {
-            display: flex;
-            width: fit-content;
-            margin: 0 auto 20px auto;
-            align-items: center;
-            gap: 6px;
-            background: rgba(52, 211, 153, 0.12);
-            color: #34d399;
-            border: 1px solid rgba(52, 211, 153, 0.3);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        /* Drop Area */
-        .drop-area {
-            position: relative;
-            border: 2px dashed #3978c9;
-            border-radius: 20px;
-            padding: 55px 20px;
-            text-align: center;
-            background: #0c162b;
-            transition: .2s;
-            cursor: pointer;
-        }
-
-        .drop-area:hover,
-        .drop-area.dragging {
-            background: #142342;
-            border-color: #66a2ff;
-        }
-
-        .drop-area h3 {
-            font-size: 24px;
-            margin: 10px 0;
-            color: #fff;
-        }
-
-        .drop-area p {
-            color: #98a9c1;
-            font-size: 16px;
-            margin: 10px 0;
-        }
-
-        .choose-btn {
-            background: #2864eb;
-            color: white;
-            border: none;
-            padding: 15px 32px;
-            border-radius: 10px;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 15px;
-            transition: 0.2s;
-        }
-
-        .choose-btn:hover {
-            background: #3977ff;
-        }
-
-        #fileInput {
-            display: none;
-        }
-
-        /* File Info */
-        .file-info {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            background: #18253c;
-            border: 1px solid #304968;
-            border-radius: 12px;
-            padding: 15px 18px;
-            margin-top: 20px;
-        }
-
-        .file-info.active {
-            display: flex;
-        }
-
-        .file-name {
-            overflow-wrap: anywhere;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .file-meta {
-            color: #9aabc4;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .remove-file {
-            background: rgba(127, 29, 29, 0.3);
-            border: 1px solid rgba(248, 113, 113, 0.3);
-            color: #f87171;
-            padding: 8px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .remove-file:hover {
-            background: rgba(127, 29, 29, 0.8);
-            color: white;
-        }
-
-        /* Controls */
-        .controls {
-            display: none;
-            margin-top: 25px;
-        }
-
-        .controls.active {
-            display: block;
-        }
-
-        .control-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
-        .control-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #cbd5e1;
-        }
-
-        .control-group select {
-            width: 100%;
-            min-height: 48px;
-            padding: 12px 14px;
-            border: 1px solid #304968;
-            border-radius: 10px;
-            background: #0c162b;
-            color: #e6edf7;
-            outline: none;
-        }
-
-        .control-group select:focus {
-            border-color: #66a2ff;
-        }
-
-        .rotation-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
-
-        .action-button {
-            border: 1px solid #304968;
-            background: #18253c;
-            color: #e8efff;
-            border-radius: 10px;
-            padding: 12px 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .action-button:hover {
-            border-color: #66a2ff;
-            background: #233554;
-        }
-
-        /* Page Previews Grid */
-        .pages-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 25px 0 15px;
-            border-top: 1px solid #1d2940;
-            padding-top: 20px;
-        }
-
-        .pages-header h3 {
-            font-size: 18px;
-            color: #fff;
-            margin: 0;
-        }
-
-        .page-selection-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .small-button {
-            background: #18253c;
-            color: #60a5fa;
-            border: 1px solid #304968;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .small-button:hover {
-            background: #233554;
-            color: #fff;
-        }
-
-        .pages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 16px;
-        }
-
-        .page-card {
-            background: #0c162b;
-            border: 1px solid #263a5c;
-            border-radius: 14px;
-            padding: 14px;
-            transition: 0.2s;
-            min-width: 0;
-        }
-
-        .page-card.selected {
-            border-color: #66a2ff;
-            box-shadow: 0 0 0 1px rgba(102, 162, 255, 0.25);
-        }
-
-        .page-card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .page-checkbox {
-            width: 18px;
-            height: 18px;
-            accent-color: #2864eb;
-            cursor: pointer;
-        }
-
-        .page-number {
-            color: #9aabc4;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .page-preview {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #142342;
-            border-radius: 8px;
-            overflow: hidden;
-            min-height: 160px;
-            margin-bottom: 10px;
-            border: 1px solid #263a5c;
-        }
-
-        .page-preview canvas {
-            display: block;
-            max-width: 100%;
-            max-height: 200px;
-            height: auto;
-            object-fit: contain;
-        }
-
-        .page-rotation {
-            color: #34d399;
-            text-align: center;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .page-rotate-button {
-            width: 100%;
-            border: 1px solid #304968;
-            border-radius: 8px;
-            background: #18253c;
-            color: #e2e8f0;
-            padding: 8px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .page-rotate-button:hover {
-            background: #233554;
-            border-color: #66a2ff;
-            color: #fff;
-        }
-
-        /* Download Button */
-        .download-button {
-            width: 100%;
-            margin-top: 25px;
-            border: none;
-            border-radius: 10px;
-            padding: 15px;
-            background: #2864eb;
-            color: #ffffff;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .download-button:hover:not(:disabled) {
-            background: #3977ff;
-        }
-
-        .download-button:disabled {
-            background: #18253c;
-            color: #94a3b8;
-            border: 1px solid #304968;
-            cursor: not-allowed;
-        }
-
-        /* Status Messages */
-        .message {
-            display: none;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 10px;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .message.visible {
-            display: block;
-        }
-
-        .message.success {
-            color: #86efac;
-            background: rgba(20, 83, 45, 0.18);
-            border: 1px solid rgba(74, 222, 128, 0.2);
-        }
-
-        .message.error {
-            color: #fca5a5;
-            background: rgba(127, 29, 29, 0.18);
-            border: 1px solid rgba(248, 113, 113, 0.2);
-        }
-
-        .message.info {
-            color: #93c5fd;
-            background: rgba(30, 58, 138, 0.25);
-            border: 1px solid rgba(96, 165, 250, 0.25);
-        }
-
-        /* Card Sections for SEO and FAQs */
-        .card-section {
-            max-width: 1150px;
-            margin: 35px auto;
-            padding: 35px;
-            background: #101b30;
-            border: 1px solid #263a5c;
-            border-radius: 24px;
-        }
-
-        .card-section h2 {
-            font-size: 24px;
-            color: #fff;
-            margin-bottom: 18px;
-        }
-
-        .card-section h3 {
-            font-size: 18px;
-            color: #fff;
-            margin-top: 22px;
-            margin-bottom: 8px;
-        }
-
-        .card-section p,
-        .card-section li {
-            color: #9aabc4;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .card-section ul {
-            padding-left: 20px;
-            margin-top: 10px;
-        }
-
-        .related-tools {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .related-link {
-            display: block;
-            padding: 20px;
-            background: #0c162b;
-            border: 1px solid #263a5c;
-            border-radius: 14px;
-            color: #e6edf7;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .related-link:hover {
-            border-color: #60a5fa;
-            transform: translateY(-2px);
-        }
-
-        .related-link strong {
-            font-size: 17px;
-            color: #fff;
-        }
-
-        .related-link span {
-            display: block;
-            font-size: 14px;
-            color: #9aabc4;
-            margin-top: 6px;
-        }
-
-        .faq-item {
-            margin-bottom: 20px;
-        }
-
-        .faq-item:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid #1d2940;
-            text-align: center;
-            padding: 28px 20px;
-            color: #94a3b8;
-            font-size: 13px;
-            background: #080d1b;
-            margin-top: 55px;
-        }
-
-        footer a {
-            color: #94a3b8;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-
-        footer a:hover {
-            color: #60a5fa;
-        }
-
-        @media(max-width: 750px) {
-            .container, .card-section {
-                margin: 15px;
-                padding: 20px;
-            }
-            .header-inner {
-                padding: 20px;
-            }
-            .brand {
-                font-size: 25px;
-            }
-            h1 {
-                font-size: 30px;
-            }
-            .control-grid {
-                grid-template-columns: 1fr;
-            }
-            .rotation-actions {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-    
-/* OTC brand tagline: header-only styling */
-.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
-@media(max-width:750px){.brand-tagline{display:none}}
-
-/* Responsive/performance refinements based on the Split PDF page layout */
-html{scroll-behavior:smooth}
-.site-header{position:sticky;top:0;z-index:20}
-.container,.card-section{width:min(1150px,calc(100% - 32px));margin-left:auto;margin-right:auto}
-.container{padding:clamp(18px,4vw,35px)}
-.card-section{padding:clamp(18px,4vw,35px)}
-.pages-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
-.drop-area{padding:clamp(28px,6vw,55px) 18px}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #66a2ff;outline-offset:3px}
-@media(max-width:750px){
- .header-inner{padding:14px 16px;gap:10px}
- nav{gap:12px}
- nav a{font-size:14px}
- .container,.card-section{width:calc(100% - 24px);margin:12px auto;border-radius:16px;padding:18px}
- h1{font-size:clamp(25px,7vw,32px);line-height:1.2}
- .subtitle{font-size:15px;line-height:1.55;margin-bottom:22px}
- .control-grid{grid-template-columns:1fr}
- .rotation-actions{display:grid;grid-template-columns:1fr;gap:10px}
- .action-button,.choose-btn,.download-button{min-height:48px}
- .pages-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:12px}
- .page-card{padding:10px}
- .page-preview{min-height:125px}
- .page-preview canvas{max-height:170px}
- .pages-header{align-items:flex-start}
- .page-selection-actions{width:100%}
- .small-button{min-height:40px}
+nav { display: flex; gap: 24px; }
+nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
+nav a:hover { color: #66a2ff; }
+
+/* Main Container matching template dimensions */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
 }
-@media(max-width:390px){
- .pages-grid{grid-template-columns:1fr 1fr}
- .brand .brand-name{display:none}
- .container,.card-section{padding:15px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #9aabc4;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: #9aabc4;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.breadcrumb a:hover {
+    color: #66a2ff;
+}
+
+.privacy-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 16px auto;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.tool-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0 0 15px;
+    letter-spacing: -0.5px;
+}
+.tool-header p {
+    color: #9aabc4;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Drop Area */
+.drop-area {
+    position: relative;
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #0c162b;
+    transition: all 0.2s ease;
+}
+.drop-area:hover, .drop-area.dragging {
+    border-color: #66a2ff;
+    background: #142342;
+}
+.drop-icon { font-size: 40px; margin-bottom: 12px; }
+.drop-area h3 { font-size: 18px; font-weight: bold; color: #ffffff; margin-bottom: 6px; }
+.drop-area p { color: #9aabc4; font-size: 14.5px; }
+
+.choose-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #2864eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    min-height: 44px;
+    margin-top: 16px;
+    width: 100%;
+    max-width: 280px;
+}
+.choose-btn:hover { background: #3977ff; }
+#fileInput { display: none; }
+
+/* File Info */
+.file-info {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 20px;
+}
+.file-info.active { display: flex; }
+.file-name { overflow-wrap: anywhere; font-weight: bold; color: #fff; font-size: 15px; }
+.file-meta { color: #9aabc4; font-size: 13.5px; margin-top: 4px; }
+.remove-file {
+    background: rgba(255, 104, 104, 0.15);
+    border: 1px solid rgba(255, 104, 104, 0.3);
+    color: #ff6868;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 40px;
+    transition: 0.2s;
+}
+.remove-file:hover { background: rgba(255, 104, 104, 0.3); color: #ff9b9b; }
+
+/* Controls */
+.controls {
+    display: none;
+    margin-top: 24px;
+}
+.controls.active { display: block; }
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.control-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+.control-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px;
+    border: 1px solid #304968;
+    border-radius: 10px;
+    background: #0c162b;
+    color: #e6edf7;
+    outline: none;
+    font-size: 14.5px;
+    cursor: pointer;
+}
+.control-group select:focus { border-color: #60a5fa; }
+
+.rotation-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.action-button {
+    border: 1px solid #304968;
+    background: #18253c;
+    color: #e8efff;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14.5px;
+    transition: 0.2s;
+    min-height: 44px;
+}
+.action-button:hover { border-color: #60a5fa; background: #233554; }
+
+/* Page Previews Grid */
+.pages-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 16px;
+    border-top: 1px solid #1d2940;
+    padding-top: 20px;
+}
+.pages-header h3 { font-size: 20px; color: #fff; margin: 0; }
+.page-selection-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.small-button {
+    background: #18253c;
+    color: #60a5fa;
+    border: 1px solid #304968;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 38px;
+}
+.small-button:hover { background: #233554; color: #fff; }
+
+.pages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+.page-card {
+    background: #0c162b;
+    border: 1px solid #263a5c;
+    border-radius: 12px;
+    padding: 14px;
+    transition: 0.2s;
+    min-width: 0;
+}
+.page-card.selected {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.25);
+}
+.page-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.page-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #2864eb;
+    cursor: pointer;
+}
+.page-number { color: #9aabc4; font-size: 13.5px; font-weight: bold; }
+.page-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #142342;
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 150px;
+    margin-bottom: 10px;
+    border: 1px solid #263a5c;
+}
+.page-preview canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 180px;
+    height: auto;
+    object-fit: contain;
+}
+.page-rotation { color: #34d399; text-align: center; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.page-rotate-button {
+    width: 100%;
+    border: 1px solid #304968;
+    border-radius: 8px;
+    background: #18253c;
+    color: #e2e8f0;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+    min-height: 38px;
+}
+.page-rotate-button:hover { background: #233554; border-color: #60a5fa; color: #fff; }
+
+/* Download Button */
+.download-button {
+    width: 100%;
+    margin-top: 25px;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    background: #2864eb;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 50px;
+}
+.download-button:hover:not(:disabled) { background: #3977ff; }
+.download-button:disabled {
+    background: #18253c;
+    color: #94a3b8;
+    border: 1px solid #304968;
+    cursor: not-allowed;
+}
+
+/* Status Messages */
+.message {
+    display: none;
+    padding: 16px;
+    margin-top: 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+.message.visible { display: block; }
+.message.success { color: #56d9a9; background: #0e222e; border: 1px solid #14534b; }
+.message.error { color: #ff9b9b; background: #261b2b; border: 1px solid #63344b; }
+.message.info { color: #9fc2ff; background: rgba(75, 140, 255, 0.1); border: 1px solid rgba(75, 140, 255, 0.4); }
+
+/* Informational SEO Section matching template */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul { padding-left: 18px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1d2940;
+    text-align: center;
+    padding: 28px 20px;
+    color: #9aabc4;
+    font-size: 13px;
+    background: #080d1b;
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+}
+footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
+footer a:hover { color: #60a5fa; }
+
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 750px) {
+    .container { margin: 15px; padding: 16px 20px 20px 20px; }
+    .header-inner { padding: 20px; }
+    .tool-header h1 { font-size: 26px; }
+    .control-grid { grid-template-columns: 1fr; }
+    .rotation-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
+@media(max-width: 750px) { .brand-tagline { display: none; } }
 </style>
 </head>
-
 <body>
 
-    <div class="background" id="background"></div>
+<div aria-hidden="true" class="ambient-glow"></div>
+<div aria-hidden="true" class="background" id="background"></div>
 
-    <!-- Header -->
-    <header class="site-header">
-        <div class="header-inner">
-            <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
-            <nav class="nav">
-                <a href="../../index.html#category-boxes-section">Categories</a>
-            </nav>
-        </div>
-    </header>
+<!-- Header -->
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html">
+            <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+            <span class="brand-name">OnlineToolCollection</span>
+            <span class="brand-tagline">Tools for every task. All in one place.</span>
+        </a>
+        <nav class="nav">
+            <a href="../../index.html#category-boxes-section">Categories</a>
+        </nav>
+    </div>
+</header>
 
-    <main class="container">
-        <div class="badge">🔒 100% Private &bull; Secure Client-Side Conversion</div>
+<main class="container">
+    <div class="breadcrumb">
+        <a href="../../index.html">← Home</a>
+        <span>/</span>
+        <a href="../../index.html#pdf-tools">PDF Tools</a>
+        <span>/</span>
+        <span>Rotate PDF</span>
+    </div>
+
+    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+    
+    <div class="tool-header">
         <h1>Rotate PDF Pages Online</h1>
-        <div class="subtitle">
-            Rotate PDF pages easily for free. Fix sideways or upside-down pages by rotating individual pages or your entire PDF document by 90°, 180°, or 270°.
-        </div>
+        <p>Rotate PDF pages easily for free. Fix sideways or upside-down pages by rotating individual pages or your entire PDF document by 90°, 180°, or 270°[cite: 17].</p>
+    </div>
 
-        <!-- Upload Area -->
-        <div class="drop-area" id="dropArea">
-            <div style="font-size:54px;margin-bottom:15px">📄</div>
-            <h3>Drop your PDF file here</h3>
-            <p>or choose a PDF file from your device</p>
-            <button type="button" class="choose-btn" id="browseButton">
-                Choose PDF File
+    <!-- Upload Area -->
+    <div class="drop-area" id="dropArea">
+        <div class="drop-icon">📄</div>
+        <h3>Drop your PDF file here</h3>
+        <p>or choose a PDF file from your device[cite: 17]</p>
+        <button class="choose-btn" id="browseButton" type="button">
+            Choose PDF File
+        </button>
+        <input accept=".pdf,application/pdf" id="fileInput" type="file"/>
+    </div>
+
+    <!-- File Information -->
+    <div class="file-info" id="fileInfo">
+        <div>
+            <div class="file-name" id="fileName"></div>
+            <div class="file-meta" id="fileMeta"></div>
+        </div>
+        <button class="remove-file" id="removeFile" type="button">
+            Remove File
+        </button>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls" id="controls">
+        <div class="control-grid">
+            <div class="control-group">
+                <label for="rotationSelect">Rotation Angle</label>
+                <select id="rotationSelect">
+                    <option value="90">Rotate 90° Clockwise</option>
+                    <option value="180">Rotate 180°</option>
+                    <option value="270">Rotate 270° Clockwise</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="rotationMode">Apply Rotation To</label>
+                <select id="rotationMode">
+                    <option value="all">All PDF Pages</option>
+                    <option value="selected">Selected Pages Only</option>
+                </select>
+            </div>
+        </div>
+        <div class="rotation-actions">
+            <button class="action-button" id="rotateAllButton" type="button">
+                ↻ Rotate All Pages
             </button>
-            <input type="file" id="fileInput" accept=".pdf,application/pdf">
-        </div>
-
-        <!-- File Information -->
-        <div class="file-info" id="fileInfo">
-            <div>
-                <div class="file-name" id="fileName"></div>
-                <div class="file-meta" id="fileMeta"></div>
-            </div>
-            <button type="button" class="remove-file" id="removeFile">
-                Remove File
+            <button class="action-button" id="rotateSelectedButton" type="button">
+                ↻ Rotate Selected
             </button>
-        </div>
-
-        <!-- Controls -->
-        <div class="controls" id="controls">
-            <div class="control-grid">
-                <div class="control-group">
-                    <label for="rotationSelect">Rotation Angle</label>
-                    <select id="rotationSelect">
-                        <option value="90">Rotate 90° Clockwise</option>
-                        <option value="180">Rotate 180°</option>
-                        <option value="270">Rotate 270° Clockwise</option>
-                    </select>
-                </div>
-
-                <div class="control-group">
-                    <label for="rotationMode">Apply Rotation To</label>
-                    <select id="rotationMode">
-                        <option value="all">All PDF Pages</option>
-                        <option value="selected">Selected Pages Only</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="rotation-actions">
-                <button type="button" class="action-button" id="rotateAllButton">
-                    ↻ Rotate All Pages
-                </button>
-                <button type="button" class="action-button" id="rotateSelectedButton">
-                    ↻ Rotate Selected
-                </button>
-                <button type="button" class="action-button" id="resetButton">
-                    ↺ Reset Rotations
-                </button>
-            </div>
-
-            <!-- Page list header -->
-            <div class="pages-header">
-                <h3>PDF Page Previews</h3>
-                <div class="page-selection-actions">
-                    <button type="button" class="small-button" id="selectAllButton">Select All</button>
-                    <button type="button" class="small-button" id="deselectAllButton">Deselect All</button>
-                </div>
-            </div>
-
-            <div class="pages-grid" id="pagesGrid"></div>
-
-            <button type="button" class="download-button" id="downloadButton">
-                ⬇ Download Rotated PDF
+            <button class="action-button" id="resetButton" type="button">
+                ↺ Reset Rotations
             </button>
         </div>
+        <!-- Page list header -->
+        <div class="pages-header">
+            <h3>PDF Page Previews</h3>
+            <div class="page-selection-actions">
+                <button class="small-button" id="selectAllButton" type="button">Select All</button>
+                <button class="small-button" id="deselectAllButton" type="button">Deselect All</button>
+            </div>
+        </div>
+        <div class="pages-grid" id="pagesGrid"></div>
+        <button class="download-button" id="downloadButton" type="button">
+            ⬇ Download Rotated PDF
+        </button>
+    </div>
 
-        <div class="message" id="statusMessage" role="status" aria-live="polite"></div>
-    </main>
+    <div aria-live="polite" class="message" id="statusMessage" role="status"></div>
 
-    <!-- Related PDF Utilities -->
-    <section class="card-section">
-      <h2>Related PDF Utilities</h2>
-      <div class="related-tools">
-        <a href="merge.html" class="related-link">
-          <strong>Merge PDF &rarr;</strong>
-          <span>Combine multiple PDF files into one.</span>
-        </a>
-        <a href="split.html" class="related-link">
-          <strong>Split PDF &rarr;</strong>
-          <span>Divide documents into separate page files.</span>
-        </a>
-        <a href="compress.html" class="related-link">
-          <strong>Compress PDF &rarr;</strong>
-          <span>Reduce file size while keeping quality.</span>
-        </a>
-      </div>
-    </section>
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Rotate PDF Pages Online for Free</h2>
+        <p>Fix incorrectly oriented documents with OnlineToolCollection’s free PDF rotation tool[cite: 17]. If a scanned page is sideways, a page appears upside down, or your PDF contains mixed orientations, you can adjust its direction without installing desktop software. Rotate the whole document in one action or turn individual pages to keep the rest of the file unchanged[cite: 17].</p>
+        
+        <h3>How to Rotate PDF Pages</h3>
+        <ul>
+            <li>Choose a PDF from your device or drag and drop it into the upload area[cite: 17].</li>
+            <li>Wait for the page previews to load, then select the pages you want to adjust[cite: 17].</li>
+            <li>Choose a rotation angle of 90°, 180°, or 270°[cite: 17].</li>
+            <li>Use Rotate All Pages or Rotate Selected, or tap a page’s own rotate button[cite: 17].</li>
+            <li>Review the previews and select Download Rotated PDF to save your corrected file[cite: 17].</li>
+        </ul>
 
-    <!-- SEO & FAQ Content: 300-500 words -->
-    <section class="card-section">
-      <h2>Rotate PDF Pages Online for Free</h2>
-      <p>Fix incorrectly oriented documents with OnlineToolCollection’s free PDF rotation tool. If a scanned page is sideways, a page appears upside down, or your PDF contains mixed orientations, you can adjust its direction without installing desktop software. Rotate the whole document in one action or turn individual pages to keep the rest of the file unchanged.</p>
-      <h3>How to Rotate PDF Pages</h3>
-      <ul>
-        <li>Choose a PDF from your device or drag and drop it into the upload area.</li>
-        <li>Wait for the page previews to load, then select the pages you want to adjust.</li>
-        <li>Choose a rotation angle of 90°, 180°, or 270°.</li>
-        <li>Use Rotate All Pages or Rotate Selected, or tap a page’s own rotate button.</li>
-        <li>Review the previews and select Download Rotated PDF to save your corrected file.</li>
-      </ul>
-      <h3>Rotate One Page or the Entire PDF</h3>
-      <p>Some documents need only a small correction. Use the page checkboxes to select specific pages and rotate those pages without changing the rest. The individual page rotate control turns a page in 90-degree steps. For a document where every page needs the same adjustment, choose an angle and use the Rotate All Pages button. Reset Rotations returns the preview adjustments to their original orientation before downloading.</p>
-      <h3>Private, Browser-Based PDF Rotation</h3>
-      <p>This tool uses browser-based PDF libraries to preview pages and apply rotation. Your selected file is processed in your browser rather than sent to our server, so you can rotate personal paperwork without uploading it to a conversion website. For best performance, use a modern browser and allow enough memory for large or image-heavy PDFs. The page works on phones, tablets, laptops, and desktop computers, with responsive controls designed to fit smaller screens.</p>
-      <h2 style="margin-top:35px">Frequently Asked Questions</h2>
-      <div class="faq-item" style="margin-top:15px">
-        <h3>Can I rotate only one PDF page?</h3>
-        <p>Yes. Select the page checkbox and use Rotate Selected, or use the Rotate button on that page’s preview card. Other pages remain unchanged.</p>
-      </div>
-      <div class="faq-item" style="margin-top:15px">
-        <h3>Which rotation angles are available?</h3>
-        <p>You can rotate pages by 90°, 180°, or 270° with the angle selector. Individual page buttons turn a page 90 degrees clockwise each time.</p>
-      </div>
-      <div class="faq-item" style="margin-top:15px">
-        <h3>Is this PDF rotator free and mobile-friendly?</h3>
-        <p>Yes. It is free to use and the layout adapts to mobile and desktop screens. No app installation is required.</p>
-      </div>
-    </section>
+        <h3>Rotate One Page or the Entire PDF</h3>
+        <p>Some documents need only a small correction[cite: 17]. Use the page checkboxes to select specific pages and rotate those pages without changing the rest[cite: 17]. The individual page rotate control turns a page in 90-degree steps[cite: 17]. For a document where every page needs the same adjustment, choose an angle and use the Rotate All Pages button[cite: 17]. Reset Rotations returns the preview adjustments to their original orientation before downloading[cite: 17].</p>
 
-    <footer>
-        <p>© 2026 Online Tool Collection — Fast, secure document tools.</p>
-        <p style="margin-top:10px;">
-            <a href="../../index.html">Home</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms</a>
-        </p>
-    </footer>
+        <h3>Rotate PDF Pages</h3>
+        <p>Choose a PDF, select a rotation angle, and decide whether to apply the rotation to every page or only selected pages. Review the page previews, apply the rotation, and download the result.</p>
 
-    <script>
-        // Background Stars Animation
+        <h3>Private, Browser-Based PDF Rotation</h3>
+        <p>This tool uses browser-based PDF libraries to preview pages and apply rotation[cite: 17]. Your selected file is processed in your browser rather than sent to our server, so you can rotate personal paperwork without uploading it to a conversion website[cite: 17]. For best performance, use a modern browser and allow enough memory for large or image-heavy PDFs[cite: 17]. The page works on phones, tablets, laptops, and desktop computers, with responsive controls designed to fit smaller screens[cite: 17].</p>
+    </div>
+
+    <!-- Related Tools -->
+    <div class="info-block">
+        <h2>Related PDF Utilities</h2>
+        <div class="related-tools">
+            <a class="related-link" href="merge.html">
+                <strong>Merge PDF &rarr;</strong>
+                <span>Combine multiple PDF files into one[cite: 17].</span>
+            </a>
+            <a class="related-link" href="split.html">
+                <strong>Split PDF &rarr;</strong>
+                <span>Divide documents into separate page files[cite: 17].</span>
+            </a>
+            <a class="related-link" href="pdf-page-counter.html">
+                <strong>PDF Page Counter &rarr;</strong>
+                <span>Check PDF page count, dimensions, and orientation[cite: 17].</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>1. Can I rotate only some pages?</h3>
+            <p>Yes. Select the pages in the preview and use the selected-pages option[cite: 17].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>2. What rotation angles are available?</h3>
+            <p>The tool offers 90°, 180°, and 270° rotation options[cite: 17].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>3. Can I undo the selected rotation?</h3>
+            <p>Use the reset rotations control before downloading to clear rotation choices[cite: 17].</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>4. Is this PDF rotator free and mobile-friendly?</h3>
+            <p>Yes. It is free to use and the layout adapts to mobile and desktop screens. No app installation is required[cite: 17].</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Online Tool Collection — Fast, secure document tools[cite: 17].</p>
+    <p style="margin-top:10px;">
+        <a href="../../index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+    </p>
+</footer>
+
+<script>
+        // Background Star Field matching site design
         const background = document.getElementById("background");
-        for (let i = 0; i < 48; i++) {
+        const starCount = window.innerWidth < 600 ? 90 : 185;
+        const starFrag = document.createDocumentFragment();
+
+        for (let i = 0; i < starCount; i++) {
             const star = document.createElement("div");
             star.className = "star";
+            
+            const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            
+            const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
+            const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
+            star.style.setProperty("--min-op", minOp);
+            star.style.setProperty("--max-op", maxOp);
+            
+            star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+            star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
+            star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
+            
             star.style.left = Math.random() * 100 + "%";
             star.style.top = Math.random() * 100 + "%";
-            background.appendChild(star);
+            
+            starFrag.appendChild(star);
         }
+        background.appendChild(starFrag);
 
         pdfjsLib.GlobalWorkerOptions.workerSrc =
             "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -920,7 +799,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
             fileInput.click();
         });
 
-        dropArea.addEventListener("click", () => {
+        dropArea.addEventListener("click", (event) => {
+            if (event.target.closest("button") || event.target === fileInput) return;
             fileInput.value = "";
             fileInput.click();
         });
@@ -1246,6 +1126,5 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
             return `${(bytes / Math.pow(1024, index)).toFixed(2)} ${units[index]}`;
         }
     </script>
-
 </body>
 </html>

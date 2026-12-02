@@ -416,9 +416,9 @@
             <div id="dropZone" class="drop-zone">
                 <div class="drop-icon">🎧</div>
                 <h2>Drag &amp; Drop M4A or AAC Audio Files Here</h2>
-                <p>Supports single or batch .m4a, .aac, and .wav files — converts 100% locally in your browser</p>
-                <button type="button" class="btn" style="margin-top: 1.05rem;">Select Files</button>
-                <input type="file" id="fileInput" accept=".m4a,.aac,audio/mp4,audio/x-m4a,audio/aac,audio/*" multiple
+                <p>Supports single or batch .m4a and .aac files — converts 100% locally in your browser</p>
+                <button type="button" class="btn" id="selectFilesBtn" style="margin-top: 1.05rem;">Select Files</button>
+                <input type="file" id="fileInput" accept=".m4a,.aac,audio/mp4,audio/x-m4a,audio/aac" multiple
                     class="hidden">
             </div>
 
@@ -516,12 +516,12 @@
         <div class="footer-links">
             <a href="/">Home</a>
             <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms</a>
         </div>
     </footer>
     <script>
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('fileInput');
+        const selectFilesBtn = document.getElementById('selectFilesBtn');
         const workBox = document.getElementById('workBox');
         const queueCountLabel = document.getElementById('queueCountLabel');
         const bitrateSelect = document.getElementById('bitrateSelect');
@@ -558,9 +558,10 @@
             const left = floatTo16(audioBuffer.getChannelData(0));
             const right = numCh > 1 ? floatTo16(audioBuffer.getChannelData(1)) : left;
 
+            // Optimized fast chunk processing loops
             for (let i = 0; i < len; i += blockSize) {
-                const lChunk = left.subarray(i, i + blockSize);
-                const rChunk = right.subarray(i, i + blockSize);
+                const lChunk = left.subarray(i, Math.min(i + blockSize, len));
+                const rChunk = right.subarray(i, Math.min(i + blockSize, len));
                 const mp3Buf = numCh > 1 ? encoder.encodeBuffer(lChunk, rChunk) : encoder.encodeBuffer(lChunk);
                 if (mp3Buf.length > 0) chunks.push(mp3Buf);
             }
@@ -569,22 +570,27 @@
 
             return new Blob(chunks, { type: 'audio/mp3' });
         }
+
         async function convertSingleItem(item) {
             const subEl = item.el.querySelector('.file-sub');
             const actionsEl = item.el.querySelector('.file-actions');
             const btnEl = item.el.querySelector('.single-conv-btn');
             if (btnEl) btnEl.disabled = true;
-            subEl.textContent = 'Decoding & encoding MP3 locally...';
+            subEl.textContent = 'Processing and encoding MP3...';
 
             try {
                 if (typeof lamejs === 'undefined') {
                     throw new Error('MP3 encoder still loading—please try again in 1 second.');
                 }
+                
+                await new Promise(r => setTimeout(r, 20));
+
                 const arrayBuf = await item.file.arrayBuffer();
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 const ctx = new AudioCtx();
                 const decoded = await ctx.decodeAudioData(arrayBuf);
                 const kbps = parseInt(bitrateSelect.value, 10) || 192;
+                
                 const mp3Blob = encodeAudioBufferToMp3(decoded, kbps);
                 ctx.close();
 
@@ -605,8 +611,9 @@
         }
 
         function addFiles(fileList) {
+            // Strictly filter to accept ONLY .m4a and .aac files, ignoring MP3 and other formats
             const incoming = Array.from(fileList || []).filter(f =>
-                f.type.startsWith('audio/') || /\.(m4a|aac|mp4|wav|ogg|mp3)$/i.test(f.name)
+                /\.(m4a|aac)$/i.test(f.name)
             );
             if (!incoming.length) return;
 
@@ -637,9 +644,9 @@
         convertAllBtn.addEventListener('click', async () => {
             if (!audioQueue.length) return;
             convertAllBtn.disabled = true;
-            statusText.textContent = 'Converting to MP3 locally in your browser — larger files may take 15–30 seconds, please be patient...';
+            statusText.textContent = 'Converting audio tracks locally...';
             statusText.classList.remove('hidden');
-            await new Promise(r => setTimeout(r, 40));
+            
             for (const item of audioQueue) {
                 if (!item.converted) {
                     await convertSingleItem(item);
@@ -668,9 +675,18 @@
             dropZone.classList.remove('hidden');
         });
 
+        dropZone.addEventListener('click', (e) => {
+            if (e.target !== selectFilesBtn) {
+                fileInput.click();
+            }
+        });
+        selectFilesBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.click();
+        });
 
-        dropZone.addEventListener('click', () => fileInput.click());
         fileInput.addEventListener('change', () => addFiles(fileInput.files));
+        
         ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
             e.preventDefault();
             dropZone.classList.add('dragover');

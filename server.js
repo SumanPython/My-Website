@@ -1350,6 +1350,10 @@ const upload = multer({ dest: uploadDir });
 //     next();
 // });
 
+// Comment moderation pages require authentication and must be routed before HTML injection.
+app.get('/comments-admin', adminAuth, (req, res) => res.sendFile(path.join(__dirname, 'comments-admin.html')));
+app.get('/comments-admin.html', adminAuth, (req, res) => res.sendFile(path.join(__dirname, 'comments-admin.html')));
+
 app.use((req, res, next) => {
     if (req.method === 'GET' && (req.path === '/' || req.path.endsWith('.html'))) {
         const relPath = req.path === '/' ? 'index.html' : req.path.replace(/^\/+/, '');
@@ -1366,6 +1370,9 @@ app.use((req, res, next) => {
             if (relPath !== 'index.html' && html.includes('</body>') && !html.includes('/stars-bg.js')) {
                 html = html.replace('</body>', '    <script src="/stars-bg.js" defer></script>\n</body>');
             }
+            if (relPath === 'index.html' && html.includes('</body>') && !html.includes('/comments.js')) {
+                html = html.replace('</body>', '    <script src="/comments.js" defer></script>\n</body>');
+            }
             return res.type('html').send(html);
         }
     }
@@ -1375,6 +1382,9 @@ app.use((req, res, next) => {
 
 
 app.get('/favicon.ico', (req, res) => res.status(204).end());
+
+// Prevent direct public access to comment storage.
+app.use('/data', (req, res) => res.status(404).send('Not found'));
 
 app.use(express.static(path.join(__dirname)));
 app.use(express.json());
@@ -1922,6 +1932,104 @@ app.post('/unlock', upload.single('pdfFile'), (req, res) => {
 });
 
 // ======================================================
+// ======================================================
+// COMMUNITY COMMENTS: moderated tool-page feedback
+// ======================================================
+const crypto = require('crypto');
+const commentsFile = path.join(__dirname, 'data', 'comments.json');
+fs.mkdirSync(path.dirname(commentsFile), { recursive: true });
+if (!fs.existsSync(commentsFile)) fs.writeFileSync(commentsFile, '[]', { mode: 0o600 });
+
+const commentRate = new Map();
+const adminRate = new Map();
+function readComments() {
+    try { const data = JSON.parse(fs.readFileSync(commentsFile, 'utf8')); return Array.isArray(data) ? data : []; }
+    catch (error) { console.error('Comments store read error:', error.message); return []; }
+}
+function writeComments(data) {
+    const tempFile = commentsFile + '.tmp';
+    fs.writeFileSync(tempFile, JSON.stringify(data, null, 2), { mode: 0o600 });
+    fs.renameSync(tempFile, commentsFile);
+}
+function clientIp(req) { return req.socket?.remoteAddress || req.ip || 'unknown'; }
+function checkRateLimit(map, req, maximum, windowMs) {
+    const ip = clientIp(req), now = Date.now();
+    const recent = (map.get(ip) || []).filter(time => now - time < windowMs);
+    if (recent.length >= maximum) return false;
+    recent.push(now); map.set(ip, recent); return true;
+}
+function commentRateLimit(req, res, next) {
+    if (!checkRateLimit(commentRate, req, 5, 60 * 60 * 1000)) return res.status(429).json({ error: 'Please wait before submitting another comment.' });
+    next();
+}
+function adminAuth(req, res, next) {
+    const username = process.env.COMMENTS_ADMIN_USER, password = process.env.COMMENTS_ADMIN_PASSWORD;
+    if (!username || !password) return res.status(503).send('Moderation credentials are not configured.');
+    const ip = clientIp(req), now = Date.now();
+    const failures = (adminRate.get(ip) || []).filter(time => now - time < 15 * 60 * 1000);
+    if (failures.length >= 10) return res.status(429).send('Too many failed authentication attempts. Try again later.');
+    const header = (req.headers.authorization || '').match(/^Basic\s+(.+)$/i);
+    if (!header) { res.setHeader('WWW-Authenticate', 'Basic realm="OTC Comments Admin"'); return res.status(401).send('Authentication required.'); }
+    let decoded = ''; try { decoded = Buffer.from(header[1], 'base64').toString('utf8'); } catch (error) {}
+    const splitAt = decoded.indexOf(':');
+    const user = splitAt < 0 ? '' : decoded.slice(0, splitAt), pass = splitAt < 0 ? '' : decoded.slice(splitAt + 1);
+    const safeEqual = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y && crypto.timingSafeEqual(x, y); };
+    if (!safeEqual(user, username) || !safeEqual(pass, password)) {
+        failures.push(now); adminRate.set(ip, failures);
+        res.setHeader('WWW-Authenticate', 'Basic realm="OTC Comments Admin"');
+        return res.status(401).send('Invalid credentials.');
+    }
+    adminRate.delete(ip);
+    next();
+}
+async function verifyTurnstile(token, ip) {
+    const secret = process.env.TURNSTILE_SECRET_KEY;
+    if (!secret) return { configured: false, success: false };
+    if (!token) return { configured: true, success: false };
+    try {
+        const body = new URLSearchParams({ secret, response: token, remoteip: ip });
+        const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, signal: AbortSignal.timeout(8000) });
+        const result = await response.json(); return { configured: true, success: !!result.success };
+    } catch (error) { return { configured: true, success: false }; }
+}
+function validToolPage(page) {
+    if (typeof page !== 'string' || !page.startsWith('/Tools/') || page.startsWith('/Tools/sample-files/')) return false;
+    const resolved = path.resolve(__dirname, '.' + page), root = path.resolve(__dirname, 'Tools') + path.sep;
+    return resolved.startsWith(root) && resolved.endsWith('.html') && fs.existsSync(resolved) && fs.statSync(resolved).isFile();
+}
+app.get('/api/comments-config', (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '' }); });
+app.get('/api/comments', (req, res) => {
+    const tool = req.query.tool; if (!validToolPage(tool)) return res.status(400).json({ error: 'Invalid tool page.' });
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(readComments().filter(c => c.tool === tool && c.status === 'approved').slice(-100).reverse().map(c => ({ id: c.id, name: c.name, comment: c.comment, createdAt: c.createdAt })));
+});
+app.post('/api/comments', commentRateLimit, async (req, res) => {
+    const { tool, name, comment, website, turnstileToken } = req.body || {};
+    if (website) return res.status(400).json({ error: 'Rejected.' });
+    if (!validToolPage(tool)) return res.status(400).json({ error: 'Invalid tool page.' });
+    const cleanName = typeof name === 'string' ? name.trim().replace(/[<>]/g, '').slice(0, 60) : '';
+    const cleanComment = typeof comment === 'string' ? comment.trim() : '';
+    if (cleanComment.length < 3 || cleanComment.length > 1500) return res.status(400).json({ error: 'Comment must be between 3 and 1500 characters.' });
+    if (/https?:\/\/|www\.|\b(?:casino|crypto giveaway|buy followers|SEO service|loan offer)\b/i.test(cleanComment)) return res.status(400).json({ error: 'Links and promotional content are not allowed.' });
+    const ip = clientIp(req), captcha = await verifyTurnstile(turnstileToken, ip);
+    if (captcha.configured && !captcha.success) return res.status(400).json({ error: 'Verification failed. Please try again.' });
+    const entry = { id: crypto.randomUUID(), tool, name: cleanName, comment: cleanComment, status: 'pending', createdAt: new Date().toISOString(), ipHash: crypto.createHash('sha256').update((process.env.COMMENTS_IP_SALT || 'otc-comments-default-salt') + ip).digest('hex' ) };
+    const comments = readComments(); comments.push(entry); writeComments(comments);
+    res.status(201).json({ message: 'Thanks! Your comment is awaiting review.' });
+});
+app.get('/api/admin/comments', adminAuth, (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json(readComments().filter(c => c.status === 'pending').map(({ ipHash, ...safe }) => safe)); });
+app.post('/api/admin/comments/:id/:action', adminAuth, (req, res) => {
+    const origin = req.get('origin'); if (origin && origin !== `${req.protocol}://${req.get('host')}`) return res.status(403).json({ error: 'Cross-origin request blocked.' });
+    const { id, action } = req.params; if (!['approve', 'delete'].includes(action)) return res.status(400).json({ error: 'Invalid action.' });
+    const comments = readComments(), index = comments.findIndex(c => c.id === id); if (index < 0) return res.status(404).json({ error: 'Comment not found.' });
+    if (action === 'delete') comments.splice(index, 1); else comments[index].status = 'approved';
+    writeComments(comments); res.json({ success: true });
+});
+app.use('/comments.css', express.static(path.join(__dirname, 'comments.css')));
+app.use('/comments.js', express.static(path.join(__dirname, 'comments.js')));
+app.use('/comments-admin.css', express.static(path.join(__dirname, 'comments-admin.css')));
+app.use('/comments-admin.js', express.static(path.join(__dirname, 'comments-admin.js')));
+
 // START SERVER
 // ======================================================
 
