@@ -1,46 +1,48 @@
-name: CI Docker Build Check
+name: Build and Push OnlineToolCollection to Amazon ECR
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - otc-restored-upload
+  workflow_dispatch:
 
 permissions:
   id-token: write
   contents: read
 
+env:
+  AWS_REGION: ap-south-1
+  ECR_REPOSITORY: onlinetoolcollection
+
 jobs:
-  build-docker:
+  build-and-push:
+    name: Build Docker image and push to ECR
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v3
+      - name: Configure AWS credentials using GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::938407288167:role/GitHubActions-ECR-Role
+          aws-region: ${{ env.AWS_REGION }}
 
-    - name: Build Docker Image
-      uses: docker/build-push-action@v5
-      with:
-        context: .
-        push: false
-        tags: allinone-app:latest
-        load: true
+      - name: Log in to Amazon ECR
+        id: ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
 
-    # - name: Configure AWS Credentials
-    #   uses: aws-actions/configure-aws-credentials@v4
-    #   with:
-    #     role-to-assume: arn:aws:iam::938407288167:role/GitHubActions-ECR-Role
-    #     aws-region: ap-south-1
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-    # - name: Login to Amazon ECR
-    #   uses: aws-actions/amazon-ecr-login@v2
-
-    # - name: Build Docker Image
-    #   uses: docker/build-push-action@v5
-    #   with:
-    #     context: .
-    #     push: true # Push image to ECR
-    #     tags: 938407288167.dkr.ecr.ap-south-1.amazonaws.com/allinone-app:latest
-        
-
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ steps.ecr-login.outputs.registry }}/${{ env.ECR_REPOSITORY }}:latest
+            ${{ steps.ecr-login.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

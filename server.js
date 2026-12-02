@@ -1901,7 +1901,15 @@ app.post('/unlock', upload.single('pdfFile'), (req, res) => {
 
     qpdfArgs.push(inputPath, outputPath);
 
-    execFile('C:\\Program Files\\qpdf 12.4.2\\bin\\qpdf.exe', qpdfArgs, (error) => {
+
+
+const qpdfCommand = process.platform === 'win32'
+    ? 'C:\\Program Files\\qpdf 12.4.2\\bin\\qpdf.exe'
+    : 'qpdf';
+
+execFile(qpdfCommand, qpdfArgs, (error) => {
+
+
         if (error) {
             console.error('Unlock PDF processing failed:', error.message);
 

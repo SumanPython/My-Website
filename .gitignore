@@ -1,4 +1,8 @@
 node_modules/
 .env
+.env.*
+!.env.example
+!.env.*.example
 
+# Runtime visitor comments; do not commit live user data.
 data/comments.json
