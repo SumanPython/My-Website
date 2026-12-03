@@ -1384,7 +1384,7 @@ app.use((req, res, next) => {
 
 
 
-app.get('/favicon.ico', (req, res) => res.status(204).end());
+app.get('/favicon.ico', (req, res) => res.sendFile(path.join(__dirname, 'favicon.ico')));
 
 // Prevent direct public access to comment storage.
 app.use('/data', (req, res) => res.status(404).send('Not found'));
