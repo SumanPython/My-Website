@@ -13,7 +13,7 @@
     <meta property="og:title" content="Sample WebM Videos — Download Test Videos | OnlineToolCollection">
     <meta property="og:description" content="Download free WebM test videos (Small 360p, Medium 480p, and HD 720p) for HTML5 video player testing, video converters, upload validation, and QA testing.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://allinone-utilities.com/Tools/sample-files/sample-webm.html">
+    <meta property="og:url" content="https://onlinetoolcollection.com/Tools/sample-files/sample-webm.html">
 
     <script type="application/ld+json">
     {
@@ -296,31 +296,42 @@
         .btn:hover { background: #3977ff; }
         .btn.loading { opacity: 0.75; pointer-events: none; }
         
-        .info-card {
+        /* MP3 Template Aligned SEO & FAQ Classes */
+        .info-block {
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 1px solid #1d2940;
+        }
+        .info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+        .info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+        .info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+        .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+        .info-block li { margin-bottom: 6px; }
+
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .related-link {
+            display: block;
+            padding: 18px;
             background: #18253c;
             border: 1px solid #304968;
-            border-radius: 18px;
-            padding: 2.15rem;
-            margin-bottom: 1.75rem;
-        }
-        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
-        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #ffffff; margin: 1.35rem 0 0.45rem; }
-        .info-card p, .info-card ul { color: #9aabc4; font-size: 0.96rem; margin-bottom: 0.85rem; }
-        .info-card ul { padding-left: 1.35rem; }
-        .info-card li { margin-bottom: 0.45rem; }
-        
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0c162b;
-            border: 1px solid #263a5c;
-            border-radius: 12px;
-            padding: 1.15rem;
+            border-radius: 14px;
+            color: #e6edf7;
             text-decoration: none;
-            color: #f1f5f9;
-            display: block;
-            transition: border-color 0.2s;
+            transition: 0.2s;
         }
-        .related-item:hover { border-color: #66a2ff; }
+        .related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+        .related-link strong { font-size: 16px; color: #fff; }
+        .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+        .faq-item { margin-bottom: 16px; }
+        .faq-item:last-child { margin-bottom: 0; }
+        .faq-item h3 { font-size: 17px; margin-top: 0; margin-bottom: 6px; color: #ffffff; }
+        .faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
 
         footer {
             border-top: 1px solid #1d2940;
@@ -343,14 +354,14 @@
         .footer-links a { color: #9aabc4; text-decoration: none; }
         .footer-links a:hover { color: #60a5fa; }
 
-        @media (max-width: 900px) {
-            .samples-grid { grid-template-columns: 1fr; }
+        @media (max-width: 920px) {
+            .samples-grid, .related-tools { grid-template-columns: 1fr; }
         }
         @media (max-width: 750px) {
             .brand-tagline { display: none; }
             .container { margin: 15px; padding: 16px 20px 20px 20px; width: calc(100% - 30px); }
             .header-inner { padding: 20px; }
-            .tool-card, .info-card { padding: 1.35rem; }
+            .tool-card { padding: 1.35rem; }
             h1 { font-size: 1.65rem; }
         }
         @media (max-width: 480px) {
@@ -361,6 +372,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
     <div aria-hidden="true" class="ambient-glow"></div>
@@ -390,7 +402,7 @@
             <div class="hero">
                 <div class="otc-private-pill">🔒 100% Client-Side &bull; Zero Server Uploads</div>
                 <h1>Sample WebM Videos</h1>
-                <p class="hero-sub">Download free open-source WebM test videos for HTML5 video player testing, video converters, upload validation, QA testing, and media experiments.</p>
+                <p class="hero-sub">Download free open-source WebM test videos for HTML5 video player testing, video converters, upload validation, QA testing, and media experiments[cite: 20].</p>
             </div>
 
             <div class="samples-grid">
@@ -444,51 +456,57 @@
             </div>
         </div>
 
-        <section class="info-card">
+        <!-- Informational SEO Section -->
+        <div class="info-block">
             <h2>Why Use Sample WebM Video Files for Software Development and Testing?</h2>
-            <p><strong>WebM</strong> is an open, royalty-free multimedia container format designed specifically for the modern web, utilizing VP8 or VP9 video compression alongside Vorbis or Opus audio. Whether you are testing HTML5 <code>&lt;video&gt;</code> streaming fallbacks, validating file upload forms, benchmarking browser transcoders, or verifying screen-recording pipelines, having instant access to clean, lightweight WebM clips is essential.</p>
-            <p>Searching external repositories for short, properly formatted WebM test files can slow down your workflow. Our free sample WebM generator gives developers, QA engineers, and creators immediate access to ready-to-download WebM clips across three standard resolutions (Small 360p, Medium 480p, and HD 720p). Because each clip is synthesized directly inside your browser memory, previews and downloads start instantaneously with zero server delays.</p>
+            <p><strong>WebM</strong> is an open, royalty-free multimedia container format designed specifically for the modern web, utilizing VP8 or VP9 video compression alongside Vorbis or Opus audio. Whether you are testing HTML5 <code>&lt;video&gt;</code> streaming fallbacks, validating file upload forms, benchmarking browser transcoders, or verifying screen-recording pipelines, having instant access to clean, lightweight WebM clips is essential[cite: 20].</p>
+            <p>Searching external repositories for short, properly formatted WebM test files can slow down your workflow. Our free sample WebM generator gives developers, QA engineers, and creators immediate access to ready-to-download WebM clips across three standard resolutions (Small 360p, Medium 480p, and HD 720p)[cite: 20]. Because each clip is synthesized directly inside your browser memory, previews and downloads start instantaneously with zero server delays.</p>
 
             <h3>Key Benefits of Our Sample WebM Video Test Files</h3>
             <ul>
                 <li><strong>Standardized Web Encoding:</strong> Each test video renders crisp SMPTE color bars, live timecode overlays, and smooth motion graphics for verifying frame accuracy.</li>
-                <li><strong>Flexible Resolution Tiers:</strong> Test responsive HTML5 players and scaling layouts using Small (640&times;360), Medium (854&times;480), and HD (1280&times;720) dimensions.</li>
+                <li><strong>Flexible Resolution Tiers:</strong> Test responsive HTML5 players and scaling layouts using Small (640&times;360), Medium (854&times;480), and HD (1280&times;720) dimensions[cite: 20].</li>
                 <li><strong>Lightweight &amp; Fast:</strong> Compact file sizes keep automated test suites and upload checks fast on both desktop and mobile networks.</li>
-                <li><strong>100% Browser-Based Delivery:</strong> Instantaneous playback previews and direct one-click downloads with zero server uploads.</li>
+                <li><strong>100% Browser-Based Delivery:</strong> Instantaneous playback previews and direct one-click downloads with zero server uploads[cite: 20].</li>
             </ul>
 
             <h3>How to Use These Sample WebM Videos in Your Workflow</h3>
-            <p><strong>1. Choose Your Resolution:</strong> Pick the Small 360p clip, Medium 480p file, or HD 720p video card based on your testing requirements.</p>
-            <p><strong>2. Preview Instantly:</strong> Play back the video clip directly in your browser using the embedded HTML5 video controls.</p>
-            <p><strong>3. Download &amp; Test:</strong> Click the download button to save the <code>.webm</code> file locally for testing video players, thumbnail makers, or upload forms.</p>
-        </section>
+            <p><strong>1. Choose Your Resolution:</strong> Pick the Small 360p clip, Medium 480p file, or HD 720p video card based on your testing requirements[cite: 20].<br>
+            <strong>2. Preview Instantly:</strong> Play back the video clip directly in your browser using the embedded HTML5 video controls.<br>
+            <strong>3. Download &amp; Test:</strong> Click the download button to save the <code>.webm</code> file locally for testing video players, thumbnail makers, or upload forms.</p>
+        </div>
 
-        <section class="info-card">
+        <!-- Related Tools Section -->
+        <div class="info-block">
             <h2>Related Sample Files &amp; PDF Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/sample-files/sample-mp4.html" class="related-item">
+            <div class="related-tools">
+                <a href="/Tools/sample-files/sample-mp4.html" class="related-link">
                     <strong>Sample MP4 Videos &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download standard MP4 test clips in 360p, 480p, and 720p HD.</p>
+                    <span>Download standard MP4 test clips in 360p, 480p, and 720p HD.</span>
                 </a>
-                <a href="/Tools/sample-files/sample-mov.html" class="related-item">
+                <a href="/Tools/sample-files/sample-mov.html" class="related-link">
                     <strong>Sample MOV Videos &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download Apple QuickTime MOV test videos for converter and player checks.</p>
+                    <span>Download Apple QuickTime MOV test videos for converter checks.</span>
                 </a>
-                <a href="/Tools/pdf-tools/merge.html" class="related-item">
+                <a href="/Tools/pdf-tools/merge.html" class="related-link">
                     <strong>Merge PDF &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Combine multiple PDF documents into one unified file locally.</p>
+                    <span>Combine multiple PDF documents into one unified file locally.</span>
                 </a>
             </div>
-        </section>
+        </div>
 
-        <section class="info-card" style="width: 100% !important;">
+        <!-- FAQ Section -->
+        <div class="info-block">
             <h2>Frequently Asked Questions</h2>
-            <h3>Are these WebM sample videos free and safe to use?</h3>
-            <p>Yes! All sample WebM videos are generated locally inside your browser for immediate preview and direct download without uploading anything from your device.</p>
-
-            <h3>What resolutions and formats are available for download?</h3>
-            <p>You can download Small (640&times;360), Medium (854&times;480), and HD (1280&times;720) open-source WebM test videos ready for HTML5 players, converters, and upload testing.</p>
-        </section>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>Are these WebM sample videos free and safe to use?</h3>
+                <p>Yes! All sample WebM videos are generated locally inside your browser for immediate preview and direct download without uploading anything from your device[cite: 20].</p>
+            </div>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>What resolutions and formats are available for download?</h3>
+                <p>You can download Small (640&times;360), Medium (854&times;480), and HD (1280&times;720) open-source WebM test videos ready for HTML5 players, converters, and upload testing[cite: 20].</p>
+            </div>
+        </div>
     </main>
 
     <footer>

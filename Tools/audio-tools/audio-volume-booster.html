@@ -261,30 +261,49 @@
             color: #93c5fd;
             text-align: center;
         }
-        .info-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.15rem;
-            margin-bottom: 1.75rem;
+        
+        /* Informational SEO & Card Sections matching Speed Changer reference */
+        .info-block {
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 1px solid #1d2940;
         }
-        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
-        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
-        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
-        .info-card ul { padding-left: 1.35rem; }
-        .info-card li { margin-bottom: 0.45rem; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
+        .info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+        .info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+        .info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+        .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+        .info-block li { margin-bottom: 6px; }
+        .info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .related-link {
             display: block;
-            transition: border-color 0.2s;
+            padding: 18px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
         }
-        .related-item:hover { border-color: #3b82f6; }
+        .related-link:hover { 
+            border-color: #c084fc !important; 
+            background: #18253c !important; 
+            transform: translateY(-2px); 
+        }
+        .related-link strong { font-size: 16px; color: #fff; }
+        .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+        .faq-item { margin-bottom: 16px; }
+        .faq-item:last-child { margin-bottom: 0; }
+        .faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; margin-top: 0; }
+        .faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
+
         footer {
             border-top: 1px solid #1e293b;
             padding: 2rem 1.5rem;
@@ -301,10 +320,14 @@
         }
         .footer-links a { color: #94a3b8; text-decoration: none; }
         .footer-links a:hover { color: #ffffff; }
+
+        @media (max-width: 920px) {
+            .related-tools { grid-template-columns: 1fr; }
+        }
         @media (max-width: 640px) {
             body { padding-top: 62px; }
             .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
-            .tool-card, .info-card { padding: 1.35rem; }
+            .tool-card { padding: 1.35rem; }
             h1 { font-size: 1.65rem; }
             .export-group, .export-group .btn, .export-group select { width: 100%; }
         }
@@ -313,6 +336,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
     <main class="container">
@@ -326,7 +350,7 @@
             <div id="dropZone" class="drop-zone">
                 <div class="drop-icon">🔊</div>
                 <h2>Drag &amp; Drop an Audio File Here</h2>
-                <p>Supports MP3, WAV, and M4 — processes 100% locally in your browser</p>
+                <p>Supports MP3, WAV, and M4 &mdash; processes 100% locally in your browser</p>
                 <button type="button" class="btn" style="margin-top: 1.05rem;">Select Audio File</button>
                 <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" class="hidden">
             </div>
@@ -381,7 +405,8 @@
                 </div>
             </div>
         </div>
-        <section class="info-card">
+
+        <div class="info-block">
             <h2>How to Increase Audio Volume Online Without Distortion</h2>
             <p>Voice memos recorded from across a room, quiet podcast interviews, lecture captures, and low-volume background tracks often sound barely audible on laptop or phone speakers. Simply multiplying digital audio samples without peak control can cause harsh clipping distortion on louder syllables.</p>
             <p>Online Tool Collection's free <strong>Audio Volume Booster</strong> amplifies your <strong>MP3, WAV, M4A, OGG, or FLAC</strong> tracks up to <strong>400% (+12 dB)</strong> directly inside your browser using the Web Audio API. With a real-time <code>GainNode</code> preview player and built-in soft-knee peak limiting, you can hear the exact loudness increase immediately and export a clean MP3 or WAV file with zero server uploads.</p>
@@ -393,37 +418,41 @@
                 <li><strong>High-Quality MP3 &amp; Lossless WAV Export:</strong> Save your amplified audio as a 192 kbps <code>.mp3</code> or uncompressed <code>.wav</code> file in seconds.</li>
                 <li><strong>100% Client-Side Privacy:</strong> Your audio files never leave your computer or phone.</li>
             </ul>
-        </section>
+        </div>
 
-        <section class="info-card">
-            <h2>Related Audio &amp; Document Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/audio-tools/audio-speed-changer.html" class="related-item">
+        <div class="info-block">
+            <h2>Related Audio Utilities</h2>
+            <div class="related-tools">
+                <a href="/Tools/audio-tools/audio-speed-changer.html" class="related-link">
                     <strong>Audio Speed Changer &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Speed up or slow down MP3 and WAV audio tracks without changing voice pitch.</p>
+                    <span>Speed up or slow down MP3 and WAV audio tracks without changing voice pitch.</span>
                 </a>
-                <a href="/Tools/audio-tools/ringtone-maker.html" class="related-item">
+                <a href="/Tools/audio-tools/ringtone-maker.html" class="related-link">
                     <strong>MP3 Cutter &amp; Ringtone Maker &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Trim audio files with visual waveform selection and export MP3 or WAV clips.</p>
+                    <span>Trim audio files with visual waveform selection and export MP3 or WAV clips.</span>
                 </a>
-                <a href="/Tools/audio-tools/mp4-to-mp3.html" class="related-item">
+                <a href="/Tools/audio-tools/mp4-to-mp3.html" class="related-link">
                     <strong>MP4 to MP3 Converter &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Extract audio from MP4 video files.</p>
+                    <span>Extract audio from MP4 video files.</span>
                 </a>
             </div>
-        </section>
+        </div>
 
-        <section class="info-card" style="width: 100% !important;">
+        <div class="info-block">
             <h2>Frequently Asked Questions</h2>
-            <h3>How do I increase the volume of an MP3 or WAV audio file online?</h3>
-            <p>Upload any MP3, WAV, M4A, or OGG audio file, adjust the volume boost slider or preset (150%, 200%, 300%, or 400%), listen to the real-time boosted preview, and click <strong>Boost &amp; Download Audio</strong>.</p>
-
-            <h3>How does Anti-Clipping Protection keep boosted audio from distorting?</h3>
-            <p>When <strong>Anti-Clipping Soft Limiter</strong> is enabled, peaks that exceed 0 dBFS are smoothly compressed instead of harshly clipped, preventing static distortion on loud speech or music.</p>
-
-            <h3>Are my audio files uploaded to any server?</h3>
-            <p>No. Web Audio gain amplification, peak limiting, and MP3/WAV encoding run 100% locally inside your browser with zero server uploads.</p>
-        </section>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>How do I increase the volume of an MP3 or WAV audio file online?</h3>
+                <p>Upload any MP3, WAV, M4A, or OGG audio file, adjust the volume boost slider or preset (150%, 200%, 300%, or 400%), listen to the real-time boosted preview, and click <strong>Boost &amp; Download Audio</strong>.</p>
+            </div>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>How does Anti-Clipping Protection keep boosted audio from distorting?</h3>
+                <p>When <strong>Anti-Clipping Soft Limiter</strong> is enabled, peaks that exceed 0 dBFS are smoothly compressed instead of harshly clipped, preventing static distortion on loud speech or music.</p>
+            </div>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>Are my audio files uploaded to any server?</h3>
+                <p>No. Web Audio gain amplification, peak limiting, and MP3/WAV encoding run 100% locally inside your browser with zero server uploads.</p>
+            </div>
+        </div>
     </main>
 
     <footer>
@@ -493,7 +522,7 @@
 
         function encodeWav(channels, sampleRate) {
             const numCh = channels.length;
-            const len = channels.at(0).length;
+            const len = channels[0].length;
             const dataBytes = len * numCh * 2;
             const buf = new ArrayBuffer(44 + dataBytes);
             const view = new DataView(buf);
@@ -528,7 +557,7 @@
 
         function encodeMp3(channels, sampleRate) {
             const numCh = Math.min(2, channels.length);
-            const len = channels.at(0).length;
+            const len = channels[0].length;
             const encoder = new lamejs.Mp3Encoder(numCh, sampleRate, 192);
             const mp3Chunks = [];
             const blockSize = 1152;
@@ -542,8 +571,8 @@
                 return i16;
             }
 
-            const left = floatTo16(channels.at(0));
-            const right = numCh > 1 ? floatTo16(channels.at(1)) : left;
+            const left = floatTo16(channels[0]);
+            const right = numCh > 1 ? floatTo16(channels[1]) : left;
 
             for (let i = 0; i < len; i += blockSize) {
                 const lChunk = left.subarray(i, i + blockSize);

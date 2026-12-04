@@ -1,0 +1,30 @@
+/*
+ * OnlineToolCollection — global readability overrides
+ * Visual-only: typography and text colours for FAQ and SEO information sections.
+ * Does not alter layout, controls, scripts, processing, or page content.
+ */
+:where(.faq-item, .seo-faq-item) > p,
+:where(.seo-faq-list, .seo-help-content) :where(.faq-answer, p) {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: #b8c5d9 !important;
+}
+
+:where(.faq-item, .seo-faq-item) > h3,
+:where(.seo-faq-heading) {
+    color: #ffffff !important;
+    font-size: 17px !important;
+    line-height: 1.45 !important;
+}
+
+:where(.info-block, .info-section, .seo-help-content, .seo-howto) p,
+:where(.info-block, .info-section, .seo-help-content, .seo-howto) li {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+}
+
+/* Justified alignment for SEO and FAQ text */
+:where(.info-block, .info-section, .seo-help-content, .seo-howto, .card-section) p {
+    text-align: justify !important;
+    text-justify: inter-word;
+}

@@ -128,6 +128,23 @@
             color: #fda4af;
             word-break: break-all;
         }
+        .player-header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+        .btn-download {
+            background: #059669;
+            color: #ffffff;
+            border: 1px solid #10b981;
+        }
+        .btn-download:hover { background: #047857; }
+        .btn:focus-visible {
+            outline: 3px solid #fbbf24;
+            outline-offset: 2px;
+        }
         .video-stage {
             background: #000000;
             border: 1px solid #1e293b;
@@ -308,18 +325,40 @@
         .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
         .info-card ul { padding-left: 1.35rem; }
         .info-card li { margin-bottom: 0.45rem; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
-            display: block;
-            transition: border-color 0.2s;
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
         }
-        .related-item:hover { border-color: #3b82f6; }
+        .related-link {
+            display: block;
+            padding: 18px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+        .related-link strong { font-size: 16px; color: #fff; }
+        .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+        .related-section {
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 1px solid #1d2940;
+        }
+        .related-section h2 {
+            color: #ffffff;
+            font-size: 1.42rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0 0 14px;
+        }
+        @media (max-width: 920px) {
+            .related-tools { grid-template-columns: 1fr; }
+        }
         footer {
             border-top: 1px solid #1e293b;
             padding: 2rem 1.5rem;
@@ -336,6 +375,83 @@
         }
         .footer-links a { color: #94a3b8; text-decoration: none; }
         .footer-links a:hover { color: #ffffff; }
+
+        /* SEO copy and FAQ typography aligned with the site's info-card design */
+        .seo-content h2,
+        .faq-section > h2 {
+            color: #ffffff;
+            font-size: 1.42rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 0.9rem;
+        }
+        .seo-content h3 {
+            color: #f1f5f9;
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.45;
+            margin: 1.45rem 0 0.5rem;
+        }
+        .seo-content p,
+        .seo-content ul {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.7;
+            margin: 0 0 0.9rem;
+        }
+        .seo-content ul { padding-left: 1.4rem; }
+        .seo-content li { margin-bottom: 0.45rem; }
+        /* Match the FAQ panel's outer edges to the Related section above. */
+        main.container > section.info-card.faq-section {
+            display: block !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            justify-self: stretch !important;
+            align-self: stretch !important;
+            left: auto !important;
+            right: auto !important;
+            transform: none !important;
+        }
+        .faq-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.35rem;
+            margin-top: 1.5rem;
+        }
+        /* Plain FAQ rows inside one shared FAQ panel. */
+        .faq-item {
+            width: 100%;
+            min-width: 0;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            text-align: left;
+        }
+        .faq-item h3 {
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.45;
+            margin: 0 0 0.45rem;
+            padding: 0;
+            text-align: left;
+        }
+        .faq-item p {
+            color: #cbd5e1;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 400;
+            line-height: 1.65;
+            margin: 0;
+            padding: 0;
+            text-align: left;
+        }
         @media (max-width: 820px) {
             .controls-grid { grid-template-columns: 1fr; }
         }
@@ -344,12 +460,15 @@
             .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
             .tool-card, .info-card { padding: 1.35rem; }
             h1 { font-size: 1.65rem; }
+            .player-header-actions { width: 100%; }
+            .player-header-actions .btn { flex: 1; }
         }
     </style>
 <link rel="canonical" href="https://onlinetoolcollection.com/Tools/video-tools/video-speed-previewer.html" />
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
     <main class="container">
@@ -372,7 +491,10 @@
                 <div id="playerArea" class="hidden">
                     <div class="player-header">
                         <span class="file-badge" id="fileNameBadge">video.mp4</span>
-                        <button type="button" id="changeVideoBtn" class="btn btn-secondary">Change Video</button>
+                        <div class="player-header-actions">
+                            <a href="#" id="downloadOriginalBtn" class="btn btn-download" download>⬇ Download Original</a>
+                            <button type="button" id="changeVideoBtn" class="btn btn-secondary">Change Video</button>
+                        </div>
                     </div>
 
                     <div class="video-stage">
@@ -450,47 +572,112 @@
             </div>
         </div>
 
-        <section class="info-card">
-            <h2>Why Use a Browser-Based Video Speed &amp; Loop Player?</h2>
-            <p>Whether you are practicing choreography, transcribing an interview, analyzing sports form in slow motion, or reviewing a screen recording at 2.5&times; speed, standard desktop media players often lack fine-grained speed sliders and quick A&ndash;B section loopers.</p>
-            <p>Online Tool Collection's free <strong>Video Speed &amp; Loop Player</strong> opens any local video file directly inside your browser with zero uploads, giving you instant playback rates from <strong>0.25&times; to 4.00&times;</strong>, pitch preservation, frame-by-frame stepping, horizontal mirroring, and precision A&ndash;B clip looping.</p>
+        <section class="info-card seo-content" aria-labelledby="seo-main-title">
+            <h2 id="seo-main-title">Free Online Video Speed Controller and A–B Loop Player</h2>
+            <p>Use the Online Tool Collection Video Speed &amp; Loop Player to review a video at a pace that suits your task. Load a video from your device, slow playback down for closer inspection, speed it up to review familiar material quickly, or repeat a selected section with the A–B loop controls. The player also includes pitch preservation, frame stepping and horizontal mirroring. These controls are useful when studying movement, following a tutorial, reviewing a recording or checking a particular moment in a clip.</p>
+            <p>The tool works with the browser's built-in HTML5 video player. Your selected file is opened locally in the page using a temporary browser object URL; it is not sent to an Online Tool Collection upload server by this page. Playback and supported controls depend on the video format and codecs that your browser can play.</p>
 
-            <h3>Key Features</h3>
+            <h3>Adjust video playback speed from 0.25× to 4×</h3>
+            <p>Changing playback speed makes it easier to match a video to the way you want to learn or review it. Slow playback can help you observe a sequence of movements, while faster playback can save time when you are revisiting material you already understand. Choose one of the speed presets for a quick change, or use the slider to select a rate between 0.25× and 4× in small increments. The current playback rate is shown beside the slider.</p>
             <ul>
-                <li><strong>Precision Speed Control (0.25&times; to 4.00&times;):</strong> Switch between one-click speed presets or drag the fine-tuning slider in 0.05&times; increments.</li>
-                <li><strong>A&ndash;B Section Looper:</strong> Mark exact start (Point A) and end (Point B) timestamps to automatically repeat a specific segment indefinitely.</li>
-                <li><strong>Frame-by-Frame Stepping &amp; Mirroring:</strong> Pause and step forward or backward one frame at a time (~1/30s) or flip video horizontally for dance and tutorial practice.</li>
+                <li><strong>0.25× and 0.5×:</strong> Slow down a clip when you need more time to observe an action or follow a demonstration.</li>
+                <li><strong>0.75×:</strong> Use a modest reduction when normal playback feels slightly too fast.</li>
+                <li><strong>1×:</strong> Return to the video's normal playback rate.</li>
+                <li><strong>1.25× and 1.5×:</strong> Review lessons, presentations and recordings at a quicker pace.</li>
+                <li><strong>2×, 3× and 4×:</strong> Move through familiar sections more quickly when you do not need to inspect every moment.</li>
             </ul>
+
+            <h3>Repeat an exact section with the A–B video looper</h3>
+            <p>The A–B loop feature repeats a chosen part of the video instead of making you replay the entire file. Point A marks the beginning of the section and Point B marks its end. You can enter the start and end times in seconds, or use the Set A and Set B buttons to capture the video's current playback position. Turn on Enable A–B Loop to repeat the selected interval. Use Jump to Point A to return to the start, or Reset A–B to clear the loop and restore the default range.</p>
+            <p>This can be helpful when practising a dance move, reviewing a sports technique, repeating a language pronunciation, following a short software demonstration or studying one part of a training video. Choose an end time that is later than the start time and keep both points within the video's duration for a useful loop.</p>
+
+            <h3>Use frame-by-frame controls for closer inspection</h3>
+            <p>Pause the video and use the frame buttons to move backward or forward in small steps. This can help you inspect a transition, identify the moment an action begins, or find a particular visual detail. The page uses a nominal one-thirtieth-of-a-second step; the exact displayed frame movement depends on the source video's frame rate and browser playback behavior. Frame stepping is intended for visual review, not frame-accurate video editing or export.</p>
+
+            <h3>Preserve audio pitch while changing speed</h3>
+            <p>When playback speed changes, audio may sound higher or lower depending on how the browser handles the altered rate. The Preserve Pitch option asks the browser to maintain a more consistent audio pitch while the video plays faster or slower. Support can vary by browser, so the result may not be identical on every device. You can switch the option off if you prefer to hear the natural pitch change associated with the selected playback speed.</p>
+
+            <h3>Mirror a video horizontally</h3>
+            <p>The Mirror Horizontal control flips the video preview from left to right. This can be useful for dance practice, exercise demonstrations, gesture review and tutorials where seeing a mirrored movement is more convenient. Select the control again to return to the normal orientation. Mirroring changes the on-screen preview only; it does not modify or save a new copy of the original video.</p>
+
+            <h3>How to use the Video Speed &amp; Loop Player</h3>
+            <ul>
+                <li><strong>Choose a video:</strong> Select the upload area or drag a video file into it. The file must use a format and codec supported by your browser.</li>
+                <li><strong>Start playback:</strong> Use the standard video controls to play, pause and move through the clip.</li>
+                <li><strong>Set the speed:</strong> Select a preset or move the speed slider. The displayed rate updates as you change it.</li>
+                <li><strong>Create a loop:</strong> Set Point A and Point B, then enable A–B Loop to repeat that interval.</li>
+                <li><strong>Inspect the video:</strong> Pause and use the frame-step buttons, or toggle horizontal mirroring if it helps your review.</li>
+                <li><strong>Load another clip:</strong> Choose Change Video and select a different file from your device.</li>
+            </ul>
+
+            <h3>Supported video formats and browser compatibility</h3>
+            <p>The file picker accepts video files, but accepting a file does not guarantee that every browser can decode it. MP4, WebM and MOV files are common examples, yet playback depends on the codecs inside the file and the browser and operating system in use. Some MKV or other container files may not play in a particular browser even if the file can be selected. If a video does not load or show a picture, try a browser-compatible copy of the video. Very large files may also use significant device memory while they are open.</p>
+
+            <h3>Privacy and local video playback</h3>
+            <p>This page uses a browser object URL to let the HTML5 video element read the file selected on your device. The page's player code does not upload the selected video to an Online Tool Collection server. The temporary object URL is used for playback in the current browser page; it is not a permanent hosted link. Keep your original file on your device if you need to retain it, because this tool is a playback utility and does not export an edited video.</p>
+
+            <h3>Who can use an online video speed controller?</h3>
+            <p>Students can slow down recorded lessons, language learners can repeat a phrase, presenters can review a practice recording, and athletes or dancers can study movement at a reduced speed. People following a software tutorial can repeat a short sequence until each step is clear. Anyone reviewing a long recording can use faster playback to move through familiar sections and return to normal speed when more detail is needed.</p>
         </section>
 
-        <section class="info-card">
-            <h2>Related Video &amp; Audio Utilities</h2>
-            <div class="related-grid">
-                <a href="/Tools/video-tools/video-to-images.html" class="related-item">
+        <section class="info-block related-section">
+            <h2>Related Sample Files &amp; Tools</h2>
+            <div class="related-tools">
+                <a href="/Tools/video-tools/video-to-images.html" class="related-link">
                     <strong>Video to Images (Frame Extractor) &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Extract individual video frames or full image sequences as PNG/JPG files.</p>
+                    <span>Extract individual video frames or full image sequences as PNG/JPG files.</span>
                 </a>
-                <a href="/Tools/video-tools/video-info-checker.html" class="related-item">
+                <a href="/Tools/video-tools/video-info-checker.html" class="related-link">
                     <strong>Video Info &amp; Resolution Checker &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Inspect resolution, aspect ratio, duration, and file metadata locally.</p>
+                    <span>Inspect resolution, aspect ratio, duration, and file metadata locally.</span>
                 </a>
-                <a href="/Tools/audio-tools/audio-speed-changer.html" class="related-item">
+                <a href="/Tools/audio-tools/audio-speed-changer.html" class="related-link">
                     <strong>Audio Speed Changer &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Speed up or slow down MP3 and WAV audio files directly in your browser.</p>
+                    <span>Speed up or slow down MP3 and WAV audio files directly in your browser.</span>
                 </a>
             </div>
         </section>
 
-        <section class="info-card">
-            <h2>Frequently Asked Questions</h2>
-            <h3>How do I loop a specific section of a video?</h3>
-            <p>Load your video file, scrub to where you want the loop to begin and click <strong>Set A</strong>, then scrub to the end point and click <strong>Set B</strong>. Check <strong>Enable A&ndash;B Loop</strong> to automatically repeat that exact clip.</p>
-
-            <h3>What playback speeds are supported?</h3>
-            <p>You can choose quick presets from 0.25&times; slow motion up to 4.0&times; fast forward, or fine-tune any custom playback rate using the speed slider.</p>
-
-            <h3>Are my video files uploaded to any server?</h3>
-            <p>No. Your video is loaded directly into your browser's local HTML5 video player via an object URL. Zero bytes are uploaded to any server.</p>
+        <section class="info-card faq-section" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <article class="faq-item">
+                    <h3>How can I change the playback speed of a video?</h3>
+                    <p>Load a video, then choose one of the speed presets or move the slider. You can select a playback rate from 0.25× to 4×. The speed readout shows the rate currently selected.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>How do I loop only part of a video?</h3>
+                    <p>Move to the point where the repeat should begin and select Set A. Move to the end of the section and select Set B. Turn on Enable A–B Loop to repeat the section between those two points.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>Can I use a custom playback speed?</h3>
+                    <p>Yes. Use the speed slider to choose a value between 0.25× and 4×. The slider changes in 0.05× increments, so you can select a rate between the one-click presets.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>What does Preserve Pitch do?</h3>
+                    <p>Preserve Pitch asks the browser to keep the audio pitch more consistent when playback is faster or slower. Browser support varies, so the audible result can differ between devices.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>Can I move through a video one frame at a time?</h3>
+                    <p>Yes. Pause the video and use the backward or forward frame buttons. The tool uses a nominal one-thirtieth-of-a-second step; exact frame movement depends on the video's frame rate and browser behavior.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>Does horizontal mirroring change my original video?</h3>
+                    <p>No. The Mirror Horizontal button flips the preview on screen only. It does not edit, overwrite or export a changed version of your source file.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>Which video formats can I open?</h3>
+                    <p>The file picker accepts video files, but actual playback depends on the codecs supported by your browser and operating system. MP4, WebM and MOV are common formats; some files, including certain MKV videos, may not play in every browser.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>Are my videos uploaded to a server?</h3>
+                    <p>No upload is performed by this page's player code. The selected file is opened locally in the browser using a temporary object URL for playback.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>Can I download the slowed-down or looped video?</h3>
+                    <p>This tool changes playback controls and the on-screen preview. It does not render or export a new video file. Keep your original video and use a video editor if you need to save a permanently slowed, mirrored or trimmed copy.</p>
+                </article>
+            </div>
         </section>
     </main>
 
@@ -507,6 +694,7 @@
         const dropZone = document.getElementById('dropZone');
         const playerArea = document.getElementById('playerArea');
         const fileNameBadge = document.getElementById('fileNameBadge');
+        const downloadOriginalBtn = document.getElementById('downloadOriginalBtn');
         const changeVideoBtn = document.getElementById('changeVideoBtn');
         const videoPlayer = document.getElementById('videoPlayer');
 
@@ -545,6 +733,9 @@
             currentObjectUrl = URL.createObjectURL(file);
 
             videoPlayer.src = currentObjectUrl;
+            downloadOriginalBtn.href = currentObjectUrl;
+            downloadOriginalBtn.download = file.name;
+            downloadOriginalBtn.setAttribute('aria-label', `Download original video ${file.name}`);
             fileNameBadge.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
             dropZone.classList.add('hidden');
             playerArea.classList.remove('hidden');

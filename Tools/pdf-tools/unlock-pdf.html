@@ -12,7 +12,7 @@
 <meta content="Unlock PDF Online | OnlineToolCollection" property="og:title"/>
 <meta content="Remove supported PDF restrictions from a document you are authorized to modify." property="og:description"/>
 <meta content="website" property="og:type"/>
-<meta content="https://allinone-utilities.com//Tools/pdf-tools/unlock-pdf.html" property="og:url"/>
+<meta content="https://onlinetoolcollection.com/Tools/pdf-tools/unlock-pdf.html" property="og:url"/>
 <!-- FAQ Rich Snippet Schema for Google SEO -->
 <script type="application/ld+json">
 {
@@ -57,9 +57,11 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #080d1b;
-    color: #e6edf7;
+    background: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -73,60 +75,21 @@ body {
 ::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: #3978c9; }
 
-/* Ambient Background Glow Layer */
-.ambient-glow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
-        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
-}
-
-.background {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
-    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
-}
-
-@keyframes drift {
-    0%, 100% { transform: translateY(0px) translateX(0px); }
-    50% { transform: translateY(-18px) translateX(6px); }
-}
-
-.star {
-    position: absolute;
-    background: #ffffff;
-    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
-    border-radius: 50%;
-    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-
 .site-header {
     border-bottom: 1px solid #1d2940;
     background: #080d1b;
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 100;
+    left: 0;
     width: 100%;
+    z-index: 100;
 }
 
 .header-inner {
     max-width: 1150px;
     width: 100%;
     margin: auto;
-    padding: 24px 35px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -155,9 +118,9 @@ body {
     color: transparent;
 }
 
-.brand-o { color: #ff8c24 !important; }
-.brand-t { color: #fff !important; }
-.brand-c { color: #22c55e !important; }
+.brand-o { color: #ff8c24 !important; background: none !important; -webkit-text-fill-color: #ff8c24; }
+.brand-t { color: #fff !important; background: none !important; -webkit-text-fill-color: #fff; }
+.brand-c { color: #22c55e !important; background: none !important; -webkit-text-fill-color: #22c55e; }
 .brand-name {
     font-size: clamp(14px, 2vw, 20px);
     font-weight: 700;
@@ -167,15 +130,16 @@ body {
 .brand-tagline {
     color: #a9b7cf;
     font-size: 12px;
+    font-weight: 500;
     margin-left: 5px;
     white-space: nowrap;
 }
 
 nav { display: flex; gap: 24px; }
-nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 600; }
+nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; }
 nav a:hover, footer a:hover { color: #60a5fa; }
 
-/* Main Container matching index.html */
+/* Main Container matching template dimensions */
 .container {
     max-width: 1150px;
     width: 100%;
@@ -206,11 +170,12 @@ nav a:hover, footer a:hover { color: #60a5fa; }
 
 /* Tool Card Box */
 .tool-card {
-    background: #18253c;
-    border: 1px solid #304968;
-    border-radius: 18px;
-    padding: 28px;
-    margin-bottom: 24px;
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
     width: 100%;
 }
 
@@ -228,38 +193,37 @@ nav a:hover, footer a:hover { color: #60a5fa; }
 }
 
 .badge {
-    display: flex;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto 16px;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153,.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153,.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #e2e8f0;
+    font-size: 0.85rem;
     font-weight: 600;
+    padding: 0.38rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
     text-align: center;
 }
 
 h1 {
     text-align: center;
-    font-size: 38px;
-    margin: 10px 0 15px;
+    font-size: 2.2rem;
+    margin: 10px 0 0.6rem;
     color: #fff;
     letter-spacing: -0.5px;
-    font-weight: bold;
+    font-weight: 800;
 }
 
 .subtitle {
     text-align: center;
-    color: #9aabc4;
-    font-size: 16px;
+    color: #cbd5e1;
+    font-size: 1.02rem;
     line-height: 1.6;
-    max-width: 760px;
-    margin: 0 auto 28px;
+    max-width: 740px;
+    margin: 0 auto 1.75rem auto;
 }
 
 .drop-area {
@@ -321,7 +285,7 @@ button.action-btn {
 }
 button.action-btn:hover:not(:disabled) { opacity: .92; transform: translateY(-1px); }
 button.action-btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-primary { background: linear-gradient(100deg,#2864eb,#673de9); }
+.btn-primary { background: linear-gradient(100deg,#2563eb,#673de9); }
 .btn-secondary { background: #0c162b; border: 1px solid #304968 !important; color: #cbd5e1; }
 .btn-secondary:hover { background: #142342; color: #fff; border-color: #66a2ff !important; }
 
@@ -363,9 +327,13 @@ button.action-btn:disabled { opacity: .5; cursor: not-allowed; }
     border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
-    transition: 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #0c162b !important; 
+    transform: translateY(-2px); 
+}
 .related-link strong { font-size: 16px; color: #fff; }
 .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
@@ -404,19 +372,26 @@ button.action-btn:disabled { opacity: .5; cursor: not-allowed; }
 }
 
 footer {
-    border-top: 1px solid #1d2940;
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
     text-align: center;
-    padding: 28px 20px;
-    color: #9aabc4;
-    font-size: 13px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
     background: #080d1b;
     margin-top: auto;
     position: relative;
     z-index: 2;
     width: 100%;
 }
-footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
 
 @media(max-width: 920px) {
     .related-tools { grid-template-columns: 1fr; }
@@ -424,9 +399,9 @@ footer a:hover { color: #60a5fa; }
 @media(max-width: 750px) {
     .brand-tagline { display: none; }
     .container, .info-section { margin: 15px auto; padding: 20px; width: calc(100% - 30px); }
-    .tool-card { padding: 20px; }
-    .header-inner { padding: 20px; }
-    h1 { font-size: 26px; }
+    .tool-card { padding: 1.35rem; }
+    .header-inner { padding: 16px 20px; }
+    h1 { font-size: 1.65rem; }
     .back-to-top-btn {
         bottom: 20px;
         right: 20px;
@@ -444,10 +419,9 @@ footer a:hover { color: #60a5fa; }
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
-<div aria-hidden="true" class="ambient-glow"></div>
-<div aria-hidden="true" class="background" id="background"></div>
 <header class="site-header">
 <div class="header-inner">
 <a class="brand" href="../../index.html">
@@ -467,7 +441,9 @@ footer a:hover { color: #60a5fa; }
 <span>Unlock PDF</span>
 </div>
 <section aria-labelledby="page-title" class="tool-card">
+<div style="text-align: center;">
 <div class="badge">🔒 Server-Side PDF Processing</div>
+</div>
 <h1 id="page-title">Unlock PDF</h1>
 <p class="subtitle">Remove supported PDF security restrictions from a file you are authorized to modify. Upload your document and download an unlocked copy.</p>
 <div aria-label="Select PDF file" class="drop-area" id="dropArea" role="button" tabindex="0">
@@ -556,44 +532,18 @@ footer a:hover { color: #60a5fa; }
 </button>
 
 <footer>
-<div>Online Tool Collection — Fast, secure document tools.</div>
-<p style="margin-top:10px">
+<div>&copy; <span id="year"></span> Online Tool Collection — Fast, secure document tools.</div>
+<div class="footer-links">
 <a href="../../index.html">Home</a>
 <a href="../../index.html#category-boxes-section">Categories</a>
-</p>
+</div>
 </footer>
 
 <script>
-    // 1. Ambient Star Field
-    const background = document.getElementById("background");
-    const starCount = window.innerWidth < 600 ? 90 : 185;
-    const starFrag = document.createDocumentFragment();
+    "use strict";
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        
-        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        
-        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
-        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
-        star.style.setProperty("--min-op", minOp);
-        star.style.setProperty("--max-op", maxOp);
-        
-        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
-        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
-        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
-        
-        star.style.left = Math.random() * 100 + "%";
-        star.style.top = Math.random() * 100 + "%";
-        
-        starFrag.appendChild(star);
-    }
-    background.appendChild(starFrag);
-
-    // 2. Floating Move to Top Logic
+    // 1. Floating Move to Top Logic
     const backToTopBtn = document.getElementById('backToTopBtn');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 300) {
@@ -606,7 +556,7 @@ footer a:hover { color: #60a5fa; }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 3. Unlock PDF Logic
+    // 2. Unlock PDF Logic
     const fileInput = document.getElementById('fileInput');
     const dropArea = document.getElementById('dropArea');
     const selectedFile = document.getElementById('selectedFile');
@@ -714,3 +664,4 @@ footer a:hover { color: #60a5fa; }
 </script>
 </body>
 </html>
+```[cite: 22]

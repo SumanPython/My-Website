@@ -14,7 +14,7 @@
 <meta property="og:title" content="Sample PNG Images — Download Test Photos | Online Tool Collection">
 <meta property="og:description" content="Download free PNG test images including transparent alpha channel graphics instantly in your browser for testing and development.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://allinone-utilities.com/Tools/sample-files/sample-png.html">
+<meta property="og:url" content="https://onlinetoolcollection.com/Tools/sample-files/sample-png.html">
 
 <!-- FAQ Rich Snippet Schema for Google SEO -->
 <script type="application/ld+json">
@@ -53,73 +53,43 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
-    background-color: #080d1b;
-    color: #e6edf7;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
 }
 
-/* Ambient Background Glow Layer (matching index.html) */
-.ambient-glow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
-        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
-}
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #080d1b; }
+::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3978c9; }
 
-.background {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
-    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
-}
-
-@keyframes drift {
-    0%, 100% { transform: translateY(0px) translateX(0px); }
-    50% { transform: translateY(-18px) translateX(6px); }
-}
-
-.star {
-    position: absolute;
-    background: #ffffff;
-    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
-    border-radius: 50%;
-    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-
-/* Header matching exact layout */
+/* Header matching standardized template */
 .site-header { 
     border-bottom: 1px solid #1d2940; 
     background: #080d1b; 
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 100;
 }
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 24px 35px; 
+    padding: 16px 24px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
 }
 .brand { 
-    font-size: 28px; 
+    font-size: 26px; 
     font-weight: bold; 
     color: #fff; 
     text-decoration: none; 
@@ -138,9 +108,9 @@ body {
     background-clip: text;
     color: transparent !important;
 }
-.brand .brand-o { color: #ff8c24 !important; }
-.brand .brand-t { color: #ffffff !important; }
-.brand .brand-c { color: #22c55e !important; }
+.brand .brand-o { color: #ff8c24 !important; background: none !important; -webkit-text-fill-color: #ff8c24; }
+.brand .brand-t { color: #ffffff !important; background: none !important; -webkit-text-fill-color: #ffffff; }
+.brand .brand-c { color: #22c55e !important; background: none !important; -webkit-text-fill-color: #22c55e; }
 .brand .brand-name {
     color: #ffffff !important;
     font-size: clamp(14px, 2vw, 20px);
@@ -152,20 +122,31 @@ body {
     .brand .brand-short { font-size: 27px; }
 }
 
+.brand-tagline {
+    display: inline-block;
+    color: #a9b7cf;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .1px;
+    margin-left: 5px;
+    white-space: nowrap;
+}
+@media(max-width: 750px) { .brand-tagline { display: none; } }
+
 nav {
     display: flex;
     gap: 24px;
 }
 nav a { 
-    color: #e6edf7; 
+    color: #cbd5e1; 
     text-decoration: none; 
     font-size: 15px; 
-    font-weight: 600;
+    font-weight: 500;
     transition: 0.2s; 
 }
-nav a:hover { color: #66a2ff; }
+nav a:hover { color: #60a5fa; }
 
-/* Main Container matching index.html exact dimensions */
+/* Main Container */
 .container { 
     max-width: 1150px; 
     width: 100%; 
@@ -178,38 +159,48 @@ nav a:hover { color: #66a2ff; }
     z-index: 2;
 }
 
+.tool-card {
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
+}
+
 .privacy-badge {
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 16px auto;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153, 0.12);
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
     color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
+    font-size: 0.85rem;
     font-weight: 600;
+    padding: 0.38rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
 }
 
 /* Tool Header */
 .tool-header {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 1.75rem;
 }
 .tool-header h1 {
-    font-size: 38px;
-    font-weight: bold;
+    font-size: 2.2rem;
+    font-weight: 800;
     color: #fff;
-    margin: 0 0 15px;
+    margin: 0 0 0.6rem;
     letter-spacing: -0.5px;
 }
 .tool-header p {
-    color: #9aabc4;
-    font-size: 16px;
+    color: #cbd5e1;
+    font-size: 1.02rem;
     line-height: 1.6;
-    margin: 0;
+    max-width: 740px;
+    margin: 0 auto;
 }
 
 /* Breadcrumb */
@@ -236,7 +227,7 @@ nav a:hover { color: #66a2ff; }
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
-    margin-bottom: 25px;
+    margin-bottom: 10px;
 }
 
 /* Sample Card */
@@ -244,7 +235,7 @@ nav a:hover { color: #66a2ff; }
     background: #18253c;
     border: 1px solid #304968;
     border-radius: 18px;
-    padding: 22px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -296,19 +287,20 @@ nav a:hover { color: #66a2ff; }
     border-radius: 12px;
     font-size: 14px;
     font-weight: bold;
-    background: #2864eb;
+    background: linear-gradient(100deg, #2563eb, #673de9);
     color: white;
-    border: 1px solid #3978c9;
+    border: none;
     cursor: pointer;
     text-decoration: none;
     text-align: center;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.15s, transform 0.15s;
+    transition: opacity 0.2s, transform 0.15s;
 }
 .download-btn:hover {
-    background: #3977ff;
+    opacity: 0.92;
+    transform: translateY(-1px);
 }
 .download-btn:active {
     transform: scale(0.99);
@@ -325,7 +317,9 @@ nav a:hover { color: #66a2ff; }
 .info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
 .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
 .info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
 
+/* 3-Column Related Tools Grid */
 .related-tools {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -340,64 +334,70 @@ nav a:hover { color: #66a2ff; }
     border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
-    transition: 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #18253c !important; 
+    transform: translateY(-2px); 
+}
 .related-link strong { font-size: 16px; color: #fff; }
 .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
 .faq-item { margin-bottom: 16px; }
 .faq-item:last-child { margin-bottom: 0; }
-.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
-.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; margin-top: 0; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
 
 /* Footer */
 footer {
-    border-top: 1px solid #1d2940;
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
     text-align: center;
-    padding: 28px 20px;
-    color: #9aabc4;
-    font-size: 13px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
     background: #080d1b;
-    position: relative;
-    z-index: 2;
+    margin-top: auto;
 }
-footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
 
 @media(max-width: 1024px) {
     .samples-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+@media(max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+
 @media(max-width: 640px) {
-    .samples-grid, .related-tools { grid-template-columns: 1fr; }
+    body { padding-top: 62px; }
+    .samples-grid { grid-template-columns: 1fr; }
+    .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+    .tool-card { padding: 1.35rem; }
+    .tool-header h1 { font-size: 1.65rem; }
 }
-
-@media(max-width: 750px) {
-    .container { margin: 15px; padding: 16px 20px 20px 20px; }
-    .header-inner { padding: 20px; }
-    .brand { font-size: 25px; }
-    .tool-header h1 { font-size: 26px; }
-}
-
-.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
-@media(max-width:750px){.brand-tagline{display:none}}
 </style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 
 <body>
-
-<div aria-hidden="true" class="ambient-glow"></div>
-<div aria-hidden="true" class="background" id="background"></div>
 
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="../../index.html">
             <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
-            <span class="brand-name">Online Tool Collection</span>
+            <span class="brand-name">OnlineToolCollection</span>
             <span class="brand-tagline">Tools for every task. All in one place.</span>
         </a>
         <nav>
@@ -415,68 +415,72 @@ footer a:hover { color: #60a5fa; }
         <span>Sample PNG Images</span>
     </div>
 
-    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
-    
-    <div class="tool-header">
-        <h1>Sample PNG Images</h1>
-        <p>Download free PNG test images including transparent alpha channel graphics in multiple resolutions for testing image converters, upload forms, compressors, and UI layouts.</p>
-    </div>
-
-    <div class="samples-grid">
-        <!-- TRANSPARENT PNG -->
-        <div class="sample-card">
-            <div>
-                <canvas id="previewTransparent" class="sample-preview" width="300" height="200"></canvas>
-                <div class="sample-title">Transparent PNG</div>
-                <div class="sample-meta">
-                    Resolution: 800 &times; 600 px<br>
-                    Format: Alpha Channel PNG<br>
-                    <span style="color:#c084fc; font-weight:600;">Approx. Size: ~35 KB</span>
-                </div>
-            </div>
-            <button type="button" class="download-btn" onclick="downloadPng('transparent')">&#11015; Download Transparent</button>
+    <div class="tool-card">
+        <div style="text-align: center;">
+            <div class="privacy-badge">🔒 100% Browser-Based &bull; Instant Download</div>
+        </div>
+        
+        <div class="tool-header">
+            <h1>Sample PNG Images</h1>
+            <p>Download free PNG test images including transparent alpha channel graphics in multiple resolutions for testing image converters, upload forms, compressors, and UI layouts.</p>
         </div>
 
-        <!-- SMALL PNG -->
-        <div class="sample-card">
-            <div>
-                <canvas id="previewSmall" class="sample-preview" width="300" height="200"></canvas>
-                <div class="sample-title">Small Test PNG</div>
-                <div class="sample-meta">
-                    Resolution: 640 &times; 480 px<br>
-                    Format: image/png<br>
-                    <span style="color:#38bdf8; font-weight:600;">Approx. Size: ~40 KB</span>
+        <div class="samples-grid">
+            <!-- TRANSPARENT PNG -->
+            <div class="sample-card">
+                <div>
+                    <canvas id="previewTransparent" class="sample-preview" width="300" height="200"></canvas>
+                    <div class="sample-title">Transparent PNG</div>
+                    <div class="sample-meta">
+                        Resolution: 800 &times; 600 px<br>
+                        Format: Alpha Channel PNG<br>
+                        <span style="color:#c084fc; font-weight:600;">Approx. Size: ~35 KB</span>
+                    </div>
                 </div>
+                <button type="button" class="download-btn" onclick="downloadPng('transparent')">&#11015; Download Transparent</button>
             </div>
-            <button type="button" class="download-btn" onclick="downloadPng('small')">&#11015; Download Small PNG</button>
-        </div>
 
-        <!-- MEDIUM PNG -->
-        <div class="sample-card">
-            <div>
-                <canvas id="previewMed" class="sample-preview" width="300" height="200"></canvas>
-                <div class="sample-title">Medium Test PNG</div>
-                <div class="sample-meta">
-                    Resolution: 1920 &times; 1080 px (FHD)<br>
-                    Format: image/png<br>
-                    <span style="color:#818cf8; font-weight:600;">Approx. Size: ~250 KB</span>
+            <!-- SMALL PNG -->
+            <div class="sample-card">
+                <div>
+                    <canvas id="previewSmall" class="sample-preview" width="300" height="200"></canvas>
+                    <div class="sample-title">Small Test PNG</div>
+                    <div class="sample-meta">
+                        Resolution: 640 &times; 480 px<br>
+                        Format: image/png<br>
+                        <span style="color:#38bdf8; font-weight:600;">Approx. Size: ~40 KB</span>
+                    </div>
                 </div>
+                <button type="button" class="download-btn" onclick="downloadPng('small')">&#11015; Download Small PNG</button>
             </div>
-            <button type="button" class="download-btn" onclick="downloadPng('medium')">&#11015; Download Medium PNG</button>
-        </div>
 
-        <!-- 4K PNG -->
-        <div class="sample-card">
-            <div>
-                <canvas id="preview4k" class="sample-preview" width="300" height="200"></canvas>
-                <div class="sample-title">4K UHD Test PNG</div>
-                <div class="sample-meta">
-                    Resolution: 3840 &times; 2160 px (4K)<br>
-                    Format: image/png<br>
-                    <span style="color:#34d399; font-weight:600;">Approx. Size: ~800 KB</span>
+            <!-- MEDIUM PNG -->
+            <div class="sample-card">
+                <div>
+                    <canvas id="previewMed" class="sample-preview" width="300" height="200"></canvas>
+                    <div class="sample-title">Medium Test PNG</div>
+                    <div class="sample-meta">
+                        Resolution: 1920 &times; 1080 px (FHD)<br>
+                        Format: image/png<br>
+                        <span style="color:#818cf8; font-weight:600;">Approx. Size: ~250 KB</span>
+                    </div>
                 </div>
+                <button type="button" class="download-btn" onclick="downloadPng('medium')">&#11015; Download Medium PNG</button>
             </div>
-            <button type="button" class="download-btn" onclick="downloadPng('4k')">&#11015; Download 4K PNG</button>
+
+            <!-- 4K PNG -->
+            <div class="sample-card">
+                <div>
+                    <canvas id="preview4k" class="sample-preview" width="300" height="200"></canvas>
+                    <div class="sample-title">4K UHD Test PNG</div>
+                    <div class="sample-meta">
+                        Resolution: 3840 &times; 2160 px (4K)<br>
+                        Format: image/png<br>
+                        <span style="color:#34d399; font-weight:600;">Approx. Size: ~800 KB</span>
+                    </div>
+                </div>
+                <button type="button" class="download-btn" onclick="downloadPng('4k')">&#11015; Download 4K PNG</button>
+            </div>
         </div>
     </div>
 
@@ -526,59 +530,33 @@ footer a:hover { color: #60a5fa; }
     <div class="info-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-item" style="margin-top: 14px;">
-            <h3>Are these test PNG images generated locally?</h3>
+            <h3>1. Are these test PNG images generated locally?</h3>
             <p>Yes! All sample PNG images are rendered client-side using browser canvas elements and downloaded directly without any server uploads.</p>
         </div>
         <div class="faq-item" style="margin-top: 14px;">
-            <h3>What resolutions are available for download?</h3>
+            <h3>2. What resolutions are available for download?</h3>
             <p>You can download Transparent Alpha Channel, Small (640x480), Medium Full HD (1920x1080), and 4K UHD (3840x2160) test image resolutions in PNG format.</p>
         </div>
         <div class="faq-item" style="margin-top: 14px;">
-            <h3>Do these sample PNG files support transparency (alpha channel)?</h3>
+            <h3>3. Do these sample PNG files support transparency (alpha channel)?</h3>
             <p>Yes! Our transparent sample PNG features a checkerboard preview with a centered badge and transparent corners, specifically built to test alpha channel transparency and UI rendering.</p>
         </div>
     </div>
 </main>
 
 <footer>
-    <p>&copy; 2026 Online Tool Collection &mdash; Fast, secure document tools.</p>
-    <p style="margin-top:10px;">
+    <div>&copy; <span id="year"></span> OnlineToolCollection &mdash; Fast, secure document tools.</div>
+    <div class="footer-links">
         <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
-    </p>
+        <a href="../../privacy.html">Privacy Policy</a>
+    </div>
 </footer>
 
 <script>
-    // 1. Ambient Star Field (matching index.html)
-    const background = document.getElementById("background");
-    const starCount = window.innerWidth < 600 ? 90 : 185;
-    const starFrag = document.createDocumentFragment();
+    "use strict";
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        
-        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        
-        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
-        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
-        star.style.setProperty("--min-op", minOp);
-        star.style.setProperty("--max-op", maxOp);
-        
-        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
-        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
-        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
-        
-        star.style.left = Math.random() * 100 + "%";
-        star.style.top = Math.random() * 100 + "%";
-        
-        starFrag.appendChild(star);
-    }
-    background.appendChild(starFrag);
-
-    // 2. Original PNG Generator & Preview Functionality
+    // PNG Generator & Preview Functionality
     function drawCheckerboard(ctx, width, height) {
         const size = 16;
         for (let x = 0; x < width; x += size) {

@@ -236,18 +236,40 @@
         .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
         .info-card ul { padding-left: 1.35rem; }
         .info-card li { margin-bottom: 0.45rem; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
-            display: block;
-            transition: border-color 0.2s;
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
         }
-        .related-item:hover { border-color: #3b82f6; }
+        .related-link {
+            display: block;
+            padding: 18px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+        .related-link strong { font-size: 16px; color: #fff; }
+        .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+        .related-section {
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 1px solid #1d2940;
+        }
+        .related-section h2 {
+            color: #ffffff;
+            font-size: 1.42rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0 0 14px;
+        }
+        @media (max-width: 920px) {
+            .related-tools { grid-template-columns: 1fr; }
+        }
         footer {
             border-top: 1px solid #1e293b;
             padding: 2rem 1.5rem;
@@ -280,6 +302,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
     <main class="container">
@@ -374,23 +397,23 @@
             <p>Click <strong>Select Video File</strong> (or drag and drop any video into the box above). Your video's resolution, aspect ratio, duration, bitrate, and playable preview appear immediately, ready to copy or download as a JSON report.</p>
         </section>
 
-        <section class="info-card">
-            <h2>Related Video &amp; Document Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/video-tools/video-aspect-ratio-calculator.html" class="related-item">
+        <div class="info-block related-section">
+            <h2>Related Sample Files &amp; Tools</h2>
+            <div class="related-tools">
+                <a href="/Tools/video-tools/video-aspect-ratio-calculator.html" class="related-link">
                     <strong>Video Aspect Ratio Converter &amp; Calculator &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Change any video to 9:16, 16:9, 4:5, or 1:1 with blurred bars or crop and download locally.</p>
+                    <span>Change any video to 9:16, 16:9, 4:5, or 1:1 with blurred bars or crop and download locally.</span>
                 </a>
-                <a href="/Tools/video-tools/video-thumbnail-maker.html" class="related-item">
+                <a href="/Tools/video-tools/video-thumbnail-maker.html" class="related-link">
                     <strong>Video Thumbnail Maker &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Capture full-resolution JPG or PNG cover frames from MP4, MOV, and WebM videos.</p>
+                    <span>Capture full-resolution JPG or PNG cover frames from MP4, MOV, and WebM videos.</span>
                 </a>
-                <a href="/Tools/pdf-tools/pdf-page-counter.html" class="related-item">
+                <a href="/Tools/pdf-tools/pdf-page-counter.html" class="related-link">
                     <strong>PDF Page Counter &amp; Size Checker &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Inspect PDF page counts, paper dimensions, and portrait/landscape orientation.</p>
+                    <span>Inspect PDF page counts, paper dimensions, and portrait/landscape orientation.</span>
                 </a>
             </div>
-        </section>
+        </div>
 
         <section class="info-card" style="width: 100% !important;">
             <h2>Frequently Asked Questions</h2>

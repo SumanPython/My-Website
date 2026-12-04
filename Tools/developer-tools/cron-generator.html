@@ -13,7 +13,6 @@
 <meta property="og:title" content="Cron Expression Generator &amp; Tester — Free &amp; Secure | OnlineToolCollection">
 <meta property="og:description" content="Build cron schedules visually, preview upcoming execution times, and test expressions instantly in your browser without uploading data to external servers.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://allinone-utilities.com/Tools/developer-tools/cron-generator.html">
 
 <!-- FAQ Rich Snippet Schema for Google SEO -->
 <script type="application/ld+json">
@@ -31,18 +30,26 @@
     },
     {
       "@type": "Question",
-      "name": "What cron formats are supported by this generator?",
+      "name": "What are the five fields in a standard cron expression?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool supports standard 5-part cron expressions (Minute, Hour, Day of Month, Month, Day of Week) with support for wildcards, step values, lists, and ranges."
+        "text": "They represent Minute (0–59), Hour (0–23), Day of Month (1–31), Month (1–12), and Day of Week (0–6). Some cron variants add optional seconds or year fields, so always check the syntax used by your target scheduler."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I view upcoming execution run times instantly?",
+      "name": "Does a cron expression work the same in every system?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. As you select schedule parameters or edit your cron string, the tool instantly evaluates the expression and displays the next upcoming execution timestamps accurately in local time."
+        "text": "Not always. Different schedulers support different cron dialects, special characters (like L, W, or #), and timezone rules (UTC vs. local time). Verify the expression in the system that will run it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the upcoming times shown in my local timezone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The generator calculates and displays the next upcoming execution timestamps in your browser's local timezone. Compare this with the timezone configured in your actual server or cloud scheduler before relying on a run time."
       }
     }
   ]
@@ -52,15 +59,11 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
-    background-color: #080d1b;
-    background-image:
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
-        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
-    color: #e6edf7;
-    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -71,14 +74,16 @@ body {
 .site-header { 
     border-bottom: 1px solid #1d2940; 
     background: #080d1b; 
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 100;
 }
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 20px 24px; 
+    padding: 16px 24px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
@@ -143,42 +148,52 @@ nav { display: flex; gap: 24px; }
 .container { 
     max-width: 1150px; 
     width: 100%; 
-    margin: 24px auto; 
-    padding: 24px; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
     background: #101b30; 
     border: 1px solid #263a5c; 
-    border-radius: 20px; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+.tool-card {
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
 }
 .privacy-badge {
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 16px auto;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #e2e8f0;
+    font-size: 0.85rem;
     font-weight: 600;
+    padding: 0.38rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
 }
 
 .tool-header {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 1.75rem;
 }
 .tool-header h1 {
-    font-size: 32px;
-    font-weight: bold;
-    color: #fff;
-    margin: 10px 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
 }
 .tool-header p {
-    color: #9aabc4;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 0;
+    color: #cbd5e1;
+    font-size: 1.02rem;
+    max-width: 740px;
+    margin: 0 auto;
 }
 
 /* Toolbar */
@@ -222,11 +237,11 @@ button:hover {
     color: #fff;
 }
 .choose-btn { 
-    background: #2864eb; 
+    background: #2563eb; 
     color: white; 
     border: none; 
 }
-.choose-btn:hover { background: #3977ff; }
+.choose-btn:hover { background: #1d4ed8; }
 
 /* Cron Builder UI */
 .cron-display-box {
@@ -330,6 +345,7 @@ input[type="text"]:focus {
 /* Result Box */
 .result-box {
     margin-top: 18px;
+    margin-bottom: 28px;
     padding: 15px 18px;
     border-radius: 12px;
     font-size: 14.5px;
@@ -363,68 +379,80 @@ input[type="text"]:focus {
     word-break: break-word;
 }
 
-/* Informational SEO & Card Sections */
-.card-section, .info-section {
-    max-width: 1150px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
+/* Informational SEO & Card Sections matching template */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
 }
-.card-section h2, .info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
-.info-section h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-section p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
-.info-section li { margin-bottom: 6px; }
-.info-section code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul, .info-block ol { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
 
 .related-tools {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
     margin-top: 16px;
 }
 .related-link {
     display: block;
     padding: 18px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 12px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
-    transition: 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #18253c !important; 
+    transform: translateY(-2px); 
+}
 .related-link strong { font-size: 16px; color: #fff; }
 .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
 .faq-item { margin-bottom: 16px; }
 .faq-item:last-child { margin-bottom: 0; }
-.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
-.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; margin-top: 0; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
 
 /* Footer */
 footer {
-    border-top: 1px solid #1d2940;
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
     text-align: center;
-    padding: 24px 16px;
-    color: #94a3b8;
-    font-size: 13px;
-    background: #080d1b;
-    margin-top: auto;
+    color: #cbd5e1;
+    font-size: 0.9rem;
 }
-footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
 
-@media(min-width: 640px) {
-    .related-tools { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    body { padding-top: 62px; }
+    .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+    .tool-card { padding: 1.35rem; }
+    .tool-header h1 { font-size: 1.65rem; }
 }
 </style>
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
 
@@ -438,151 +466,136 @@ footer a:hover { color: #60a5fa; }
 </header>
 
 <main class="container">
-    <div class="privacy-badge" role="note">
-        <span>🔒</span> 100% Private &amp; Secure — Client-Side Processing Only
+    <div class="tool-card">
+        <div style="text-align: center;">
+            <div class="privacy-badge" role="note">
+                <span>🔒</span> 100% Private &amp; Secure — Client-Side Processing Only
+            </div>
+        </div>
+
+        <div class="tool-header">
+            <h1>Cron Expression Generator &amp; Tester</h1>
+            <p>Build cron schedules visually, preview upcoming execution times in your local timezone, and test expressions instantly.</p>
+        </div>
+
+        <div class="cron-display-box">
+            <div id="cronString" class="cron-output-string">0 * * * *</div>
+            <div id="cronDesc" class="cron-description">Every hour at minute 0</div>
+        </div>
+
+        <div class="toolbar">
+            <div class="btn-group">
+                <button type="button" class="choose-btn" onclick="copyCronExpression()">📋 Copy Cron Expression</button>
+                <button type="button" onclick="loadPreset('every_minute')">⚡ Every Minute</button>
+                <button type="button" onclick="loadPreset('hourly')">🕒 Hourly</button>
+                <button type="button" onclick="loadPreset('daily')">📅 Daily (Midnight)</button>
+                <button type="button" onclick="loadPreset('weekly')">📆 Weekly</button>
+            </div>
+        </div>
+
+        <div class="cron-grid">
+            <div class="cron-field-group">
+                <label class="cron-field-label">Minute <span>(0 - 59)</span></label>
+                <input type="text" id="cronMinute" value="0" oninput="updateCronFromInputs()">
+            </div>
+            <div class="cron-field-group">
+                <label class="cron-field-label">Hour <span>(0 - 23)</span></label>
+                <input type="text" id="cronHour" value="*" oninput="updateCronFromInputs()">
+            </div>
+            <div class="cron-field-group">
+                <label class="cron-field-label">Day of Month <span>(1 - 31)</span></label>
+                <input type="text" id="cronDayMonth" value="*" oninput="updateCronFromInputs()">
+            </div>
+            <div class="cron-field-group">
+                <label class="cron-field-label">Month <span>(1 - 12)</span></label>
+                <input type="text" id="cronMonth" value="*" oninput="updateCronFromInputs()">
+            </div>
+            <div class="cron-field-group">
+                <label class="cron-field-label">Day of Week <span>(0 - 6)</span></label>
+                <input type="text" id="cronDayWeek" value="*" oninput="updateCronFromInputs()">
+            </div>
+        </div>
+
+        <div class="runs-box">
+            <h3>⏱️ Next Upcoming Execution Times (Local Time)</h3>
+            <ul id="runsList" class="runs-list">
+                <!-- Calculated runs appear here -->
+            </ul>
+        </div>
+
+        <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
     </div>
 
-    <div class="tool-header">
-        <h1>Cron Expression Generator &amp; Tester</h1>
-        <p>Build cron schedules visually, preview upcoming execution times in your local timezone, and test expressions instantly.</p>
-    </div>
+    <!-- Informational SEO & Step-by-Step Section -->
+    <div class="info-block">
+        <h2>Why Use an Online Cron Expression Generator &amp; Tester?</h2>
+        <p>Cron expressions are the backbone of automated task scheduling in Linux, Kubernetes CronJobs, AWS Lambda triggers, CI/CD pipelines, and backend microservices. However, remembering cron syntax intricacies—such as distinguishing between day-of-month and day-of-week parameters, or structuring wildcard intervals—can be frustrating and prone to costly scheduling mistakes. A misconfigured cron expression can cause critical database backups to fail, notification jobs to spam users, or background workers to misfire.</p>
+        <p>Our free online Cron Expression Generator and Tester provides developers, system administrators, and DevOps engineers with an intuitive visual schedule builder and instant execution previewer. As you adjust minutes, hours, days, and months, our client-side engine accurately evaluates cron rules, generates human-readable descriptions, and calculates upcoming run times in your local timezone. Best of all, because everything runs 100% locally inside your browser sandbox, your server schedules, infrastructure configurations, and automation parameters remain entirely secure.</p>
 
-    <div class="cron-display-box">
-        <div id="cronString" class="cron-output-string">0 * * * *</div>
-        <div id="cronDesc" class="cron-description">Every hour at minute 0</div>
-    </div>
+        <h3>How to Build and Check a Cron Schedule</h3>
+        <ol>
+            <li><strong>Configure Schedule Fields:</strong> Choose the schedule parameters (Minute, Hour, Day of Month, Month, Day of Week) or select a preset that matches when you want a task to run.</li>
+            <li><strong>Verify Description &amp; Syntax:</strong> Review the generated cron expression and its plain-language description to confirm accuracy.</li>
+            <li><strong>Check Upcoming Run Times:</strong> Inspect the next upcoming execution timestamps shown by the tool, paying attention to your displayed local timezone.</li>
+            <li><strong>Copy &amp; Deploy:</strong> Click "Copy Cron Expression" and confirm it works in the target cron implementation or cloud scheduler where you plan to use it.</li>
+        </ol>
 
-    <div class="toolbar">
-        <div class="btn-group">
-            <button type="button" class="choose-btn" onclick="copyCronExpression()">📋 Copy Cron Expression</button>
-            <button type="button" onclick="loadPreset('every_minute')">⚡ Every Minute</button>
-            <button type="button" onclick="loadPreset('hourly')">🕒 Hourly</button>
-            <button type="button" onclick="loadPreset('daily')">📅 Daily (Midnight)</button>
-            <button type="button" onclick="loadPreset('weekly')">📆 Weekly</button>
-        </div>
-    </div>
-
-    <div class="cron-grid">
-        <div class="cron-field-group">
-            <label class="cron-field-label">Minute <span>(0 - 59)</span></label>
-            <input type="text" id="cronMinute" value="0" oninput="updateCronFromInputs()">
-        </div>
-        <div class="cron-field-group">
-            <label class="cron-field-label">Hour <span>(0 - 23)</span></label>
-            <input type="text" id="cronHour" value="*" oninput="updateCronFromInputs()">
-        </div>
-        <div class="cron-field-group">
-            <label class="cron-field-label">Day of Month <span>(1 - 31)</span></label>
-            <input type="text" id="cronDayMonth" value="*" oninput="updateCronFromInputs()">
-        </div>
-        <div class="cron-field-group">
-            <label class="cron-field-label">Month <span>(1 - 12)</span></label>
-            <input type="text" id="cronMonth" value="*" oninput="updateCronFromInputs()">
-        </div>
-        <div class="cron-field-group">
-            <label class="cron-field-label">Day of Week <span>(0 - 6)</span></label>
-            <input type="text" id="cronDayWeek" value="*" oninput="updateCronFromInputs()">
-        </div>
-    </div>
-
-    <div class="runs-box">
-        <h3>⏱️ Next Upcoming Execution Times (Local Time)</h3>
-        <ul id="runsList" class="runs-list">
-            <!-- Calculated runs appear here -->
+        <h3>Key Features of Our Cron Tool</h3>
+        <ul>
+            <li><strong>Visual Schedule Builder:</strong> Easily configure minutes, hours, days, months, and weekdays without memorizing syntax rules.</li>
+            <li><strong>Instant Human-Readable Description:</strong> Get immediate feedback explaining exactly when your scheduled task will execute.</li>
+            <li><strong>Upcoming Execution Preview:</strong> View real-time calculations of the next upcoming run timestamps displayed instantly in your local timezone.</li>
+            <li><strong>Absolute Privacy &amp; Security:</strong> Zero server uploads guarantee that your scheduling parameters and environment details remain confidential.</li>
         </ul>
     </div>
 
-    <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
+    <!-- Consolidated Related Developer Tools -->
+    <div class="info-block">
+        <h2>Related Developer Utilities</h2>
+        <div class="related-tools">
+            <a href="webhook-generator.html" class="related-link">
+                <strong>Webhook Payload Generator &rarr;</strong>
+                <span>Prepare test event data and mock webhook payloads.</span>
+            </a>
+            <a href="json-validator.html" class="related-link">
+                <strong>JSON Validator &rarr;</strong>
+                <span>Validate structured configuration files and spot syntax errors.</span>
+            </a>
+            <a href="yaml-to-json.html" class="related-link">
+                <strong>YAML to JSON Converter &rarr;</strong>
+                <span>Convert Kubernetes and CI/CD configuration formats cleanly.</span>
+            </a>
+        </div>
+    </div>
 
-<section class="seo-help-content" aria-labelledby="cron-help-title">
-  <h2 id="cron-help-title">How to Build and Check a Cron Schedule</h2>
-  <ol>
-    <li>Choose the schedule fields or a preset that matches when you want a task to run.</li>
-    <li>Review the generated cron expression and its plain-language description.</li>
-    <li>Check the upcoming run times shown by the tool, paying attention to the displayed timezone.</li>
-    <li>Copy the expression and confirm it works in the cron implementation where you plan to use it.</li>
-  </ol>
-  <h2>Cron Generator FAQs</h2>
-  <h3>What are the five fields in a standard cron expression?</h3>
-  <p>They generally represent minute, hour, day of month, month, and day of week. Cron variants can add or change fields, so check the syntax used by your target scheduler.</p>
-  <h3>Does a cron expression work the same in every system?</h3>
-  <p>Not always. Different schedulers support different cron dialects, special characters, and timezone rules. Verify the expression in the system that will run it.</p>
-  <h3>Are the upcoming times shown in my local timezone?</h3>
-  <p>Use the timezone indicated by the generator's display and compare it with the timezone configured in your actual scheduler before relying on a run time.</p>
-  <h2>Related Developer Tools</h2>
-  <p>Use the <a href="webhook-generator.html">Webhook Payload Generator</a> to prepare test event data, or validate structured configuration with the <a href="json-validator.html">JSON Validator</a> and <a href="yaml-to-json.html">YAML to JSON Converter</a>.</p>
-</section>
-
+    <!-- Consolidated FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Is it safe to test confidential cron schedules here?</h3>
+            <p>Yes. All cron parsing, schedule calculations, and testing happen 100% client-side inside your browser memory. Your cron expressions and job configurations are never uploaded to any external server.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>What are the five fields in a standard cron expression?</h3>
+            <p>They represent Minute (0–59), Hour (0–23), Day of Month (1–31), Month (1–12), and Day of Week (0–6). Some cron variants add optional seconds or year fields, so always check the syntax used by your target scheduler.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Does a cron expression work the same in every system?</h3>
+            <p>Not always. Different schedulers support different cron dialects, special characters (like <code>L</code>, <code>W</code>, or <code>#</code>), and timezone rules (UTC vs. local time). Verify the expression in the system that will run it.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Are the upcoming times shown in my local timezone?</h3>
+            <p>Yes. The generator calculates and displays the next upcoming execution timestamps in your browser's local timezone. Compare this with the timezone configured in your actual server or cloud scheduler before relying on a run time.</p>
+        </div>
+    </div>
 </main>
 
-<!-- Informational SEO Section -->
-<section class="info-section">
-    <h2>Why Use an Online Cron Expression Generator &amp; Tester?</h2>
-    <p>
-        Cron expressions are the backbone of automated task scheduling in Linux, Kubernetes CronJobs, AWS Lambda triggers, CI/CD pipelines, and backend microservices. However, remembering cron syntax intricacies—such as distinguishing between day-of-month and day-of-week parameters, or structuring wildcard intervals—can be frustrating and prone to costly scheduling mistakes. A misconfigured cron expression can cause critical database backups to fail, notification jobs to spam users, or background workers to misfire.
-    </p>
-    <p>
-        Our free online Cron Expression Generator and Tester provides developers, system administrators, and DevOps engineers with an intuitive visual schedule builder and instant execution previewer. As you adjust minutes, hours, days, and months, our client-side engine accurately evaluates cron rules, generates human-readable descriptions, and calculates upcoming run times in your local timezone. Best of all, because everything runs 100% locally inside your browser sandbox, your server schedules, infrastructure configurations, and automation parameters remain entirely secure.
-    </p>
-
-    <h3>Key Features of Our Cron Tool</h3>
-    <ul>
-        <li><strong>Visual Schedule Builder:</strong> Easily configure minutes, hours, days, months, and weekdays without memorizing syntax rules.</li>
-        <li><strong>Instant Human-Readable Description:</strong> Get immediate feedback explaining exactly when your scheduled task will execute.</li>
-        <li><strong>Upcoming Execution Preview:</strong> View real-time calculations of the next upcoming run timestamps displayed instantly in your local timezone.</li>
-        <li><strong>Absolute Privacy &amp; Security:</strong> Zero server uploads guarantee that your scheduling parameters and environment details remain confidential.</li>
-    </ul>
-
-    <h3>How to Build and Test Cron Expressions in 3 Simple Steps</h3>
-    <p>
-        <strong>1. Configure Schedule Parameters:</strong> Adjust the minute, hour, day, and month fields visually or select one of our pre-built presets.<br>
-        <strong>2. Verify Human Description:</strong> Review the generated description and upcoming run times to confirm the schedule aligns with your automation goals.<br>
-        <strong>3. Copy &amp; Deploy:</strong> Click "Copy Cron Expression" to grab your clean cron string for your server crontab, Kubernetes manifest, or cloud scheduler.
-    </p>
-</section>
-
-<!-- Internal Cross-Linking for SEO -->
-<section class="card-section">
-  <h2>Related Developer Utilities</h2>
-  <div class="related-tools">
-    <a href="json-formatter.html" class="related-link">
-      <strong>JSON Formatter &rarr;</strong>
-      <span>Beautify and minify JSON payloads.</span>
-    </a>
-    <a href="json-validator.html" class="related-link">
-      <strong>JSON Validator &rarr;</strong>
-      <span>Check syntax and spot errors.</span>
-    </a>
-    <a href="base64.html" class="related-link">
-      <strong>Base64 Encoder &rarr;</strong>
-      <span>Encode and decode text payloads.</span>
-    </a>
-  </div>
-</section>
-
-<!-- SEO & FAQ Content -->
-<section class="card-section">
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-item">
-        <h3>Is it safe to test confidential cron schedules here?</h3>
-        <p>Yes. All cron parsing, schedule calculations, and testing happen 100% client-side inside your browser memory. Your cron expressions and job configurations are never uploaded to any external server.</p>
-    </div>
-    <div class="faq-item">
-        <h3>What cron formats are supported by this generator?</h3>
-        <p>The tool supports standard 5-part cron expressions (Minute, Hour, Day of Month, Month, Day of Week) with support for wildcards, step values, lists, and ranges.</p>
-    </div>
-    <div class="faq-item">
-        <h3>Can I view upcoming execution run times instantly?</h3>
-        <p>Yes. As you select schedule parameters or edit your cron string, the tool instantly evaluates the expression and displays the next upcoming execution timestamps accurately in your local timezone.</p>
-    </div>
-</section>
-
 <footer>
-    <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
-    <p style="margin-top:10px;">
+    <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+    <div class="footer-links">
         <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
-    </p>
+        <a href="../../privacy.html">Privacy Policy</a>
+    </div>
 </footer>
 
 <script>
@@ -694,20 +707,18 @@ footer a:hover { color: #60a5fa; }
 
         let runs = [];
         let cursor = new Date();
-        // Snap to next full second (00 ms) and zero out seconds for clean minute-level precision
         cursor.setMilliseconds(0);
         cursor.setSeconds(0);
         cursor.setMinutes(cursor.getMinutes() + 1);
 
         let safety = 0;
-        // Search for next 5 matching dates (max 100,000 iterations for safety)
         while (runs.length < 5 && safety < 100000) {
             safety++;
             let m = cursor.getMinutes();
             let h = cursor.getHours();
             let dm = cursor.getDate();
-            let mo = cursor.getMonth() + 1; // 1-12
-            let dw = cursor.getDay(); // 0 (Sun) - 6 (Sat)
+            let mo = cursor.getMonth() + 1;
+            let dw = cursor.getDay();
 
             if (months.includes(mo) && daysM.includes(dm) && (daysW.includes(dw) || (dw === 0 && daysW.includes(7))) && hours.includes(h) && minutes.includes(m)) {
                 runs.push(new Date(cursor).toLocaleString(undefined, {
@@ -769,3 +780,4 @@ footer a:hover { color: #60a5fa; }
 
 </body>
 </html>
+```[cite: 17]

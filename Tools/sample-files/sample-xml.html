@@ -2,9 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sample XML Files — Download Test XML Data | OnlineToolCollection Utilities</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#080d1b">
+    <title>Sample XML Files — Download Test XML Data | OnlineToolCollection</title>
     <meta name="description" content="Download free sample XML payloads in small, medium, and large sizes. Use valid XML test data for SOAP/REST API testing, XML validators, parsers, and QA testing.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://onlinetoolcollection.com/Tools/sample-files/sample-xml.html" />
+
+    <!-- Open Graph SEO Meta Tags -->
+    <meta property="og:title" content="Sample XML Files — Download Test XML Data | OnlineToolCollection">
+    <meta property="og:description" content="Download free sample XML payloads in small, medium, and large sizes for API and parser testing.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlinetoolcollection.com/Tools/sample-files/sample-xml.html">
+
+    <!-- FAQ Rich Snippet Schema for Google SEO -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -29,33 +40,110 @@
       ]
     }
     </script>
-    <script src="/shared/header.js" defer></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             background: #0a0f1c;
             color: #f1f5f9;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.65;
             padding-top: 78px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
         }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #080d1b; }
+        ::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3978c9; }
+
+        .site-header { 
+            border-bottom: 1px solid #1d2940; 
+            background: #080d1b; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        .header-inner { 
+            max-width: 1150px; 
+            margin: auto; 
+            padding: 16px 24px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+        }
+        .brand { 
+            font-size: 26px; 
+            font-weight: bold; 
+            color: #fff; 
+            text-decoration: none; 
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+        }
+        .brand-short {
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .brand-o { color: #ff8c24 !important; background: none !important; -webkit-text-fill-color: #ff8c24; }
+        .brand-t { color: #ffffff !important; background: none !important; -webkit-text-fill-color: #ffffff; }
+        .brand-c { color: #22c55e !important; background: none !important; -webkit-text-fill-color: #22c55e; }
+        .brand-name {
+            color: #ffffff !important;
+            font-size: clamp(14px, 2vw, 20px);
+            font-weight: 700;
+            letter-spacing: -0.35px;
+        }
+        .brand-tagline {
+            display: inline-block;
+            color: #a9b7cf;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .1px;
+            margin-left: 5px;
+            white-space: nowrap;
+        }
+        @media(max-width:750px) { .brand-tagline { display: none; } }
+
+        nav { display: flex; gap: 24px; }
+        nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.2s; }
+        nav a:hover { color: #60a5fa; }
+
         .container {
             max-width: 1150px;
             width: 100%;
-            padding: 0 35px;
-            margin: 2.25rem auto;
+            margin: 30px auto;
+            padding: 16px 35px 35px 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
         }
         .breadcrumb {
             font-size: 0.88rem;
-            color: #94a3b8;
-            margin-bottom: 1.15rem;
+            color: #9aabc4;
+            margin-bottom: 20px;
             display: flex;
             flex-wrap: wrap;
             gap: 0.45rem;
             align-items: center;
         }
-        .breadcrumb a { color: #60a5fa; text-decoration: none; }
-        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb a { color: #9aabc4; text-decoration: none; transition: color 0.15s; }
+        .breadcrumb a:hover { color: #66a2ff; }
+
         .tool-card {
             background: #131c31;
             border: 1px solid #1e293b;
@@ -64,7 +152,7 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
             margin-bottom: 2rem;
         }
-        .hero { text-align: center; margin-bottom: 2rem; }
+        .hero { text-align: center; margin-bottom: 1.75rem; }
         .otc-private-pill {
             display: inline-flex;
             align-items: center;
@@ -72,19 +160,20 @@
             gap: 0.45rem;
             background: rgba(16, 185, 129, 0.12);
             border: 1px solid rgba(52, 211, 153, 0.35);
-            color: #e2e8f0;
+            color: #34d399;
             font-size: 0.85rem;
             font-weight: 600;
             padding: 0.38rem 1rem;
             border-radius: 999px;
             margin-bottom: 1rem;
         }
-        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
         .hero-sub {
             color: #cbd5e1;
             font-size: 1.02rem;
-            max-width: 720px;
+            max-width: 740px;
             margin: 0 auto;
+            line-height: 1.6;
         }
         .samples-grid {
             display: grid;
@@ -92,17 +181,17 @@
             gap: 1.25rem;
         }
         .sample-box {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
             padding: 1.25rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
             min-width: 0;
         }
-        .sample-box:hover { border-color: #3b82f6; }
+        .sample-box:hover { border-color: #c084fc; transform: translateY(-2px); }
         .sample-box h2 {
             font-size: 1.15rem;
             font-weight: 700;
@@ -111,12 +200,13 @@
         }
         .sample-desc {
             font-size: 0.88rem;
-            color: #94a3b8;
+            color: #9aabc4;
             margin-bottom: 0.85rem;
+            line-height: 1.5;
         }
         .code-preview {
-            background: #020617;
-            border: 1px solid #1e293b;
+            background: #080d1b;
+            border: 1px solid #263a5c;
             border-radius: 8px;
             padding: 0.75rem;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -136,61 +226,90 @@
         }
         .spec-list li {
             padding: 0.28rem 0;
-            border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+            border-bottom: 1px solid rgba(48, 73, 104, 0.5);
             display: flex;
             justify-content: space-between;
             gap: 0.5rem;
         }
         .spec-list li:last-child { border-bottom: none; }
-        .spec-list strong { color: #94a3b8; font-weight: 600; }
+        .spec-list strong { color: #9aabc4; font-weight: 600; }
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
             width: 100%;
-            background: #2563eb;
+            background: linear-gradient(100deg,#2563eb,#673de9);
             color: #ffffff;
             border: none;
             padding: 0.72rem 1.1rem;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.92rem;
-            font-weight: 600;
+            font-weight: bold;
             cursor: pointer;
             text-decoration: none;
-            transition: background 0.2s;
+            transition: opacity 0.2s, transform 0.15s;
         }
-        .btn:hover { background: #1d4ed8; }
-        .info-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.15rem;
-            margin-bottom: 1.75rem;
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        
+        .info-section {
+            max-width: 1150px;
+            width: calc(100% - 32px);
+            margin: 24px auto;
+            padding: 35px;
+            background: #101b30;
+            border: 1px solid #263a5c;
+            border-radius: 24px;
+            position: relative;
+            z-index: 2;
         }
-        .info-card h2 { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 0.85rem; }
-        .info-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin: 1.35rem 0 0.45rem; }
-        .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
-        .info-card ul { padding-left: 1.35rem; }
-        .info-card li { margin-bottom: 0.45rem; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
+        .info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+        .info-section h3 { font-size: 17px; color: #fff; margin: 20px 0 8px; }
+        .info-section p, .info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+        .info-section ul { padding-left: 20px; }
+        .info-section li { margin-bottom: 6px; }
+        .info-section code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .related-link {
             display: block;
-            transition: border-color 0.2s;
+            padding: 18px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
         }
-        .related-item:hover { border-color: #3b82f6; }
+        .related-link:hover { 
+            border-color: #c084fc !important; 
+            background: #18253c !important; 
+            transform: translateY(-2px); 
+        }
+        .related-link strong { font-size: 16px; color: #fff; }
+        .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+        .faq-item { margin-bottom: 16px; border-top: 1px solid #263a5c; padding-top: 16px; }
+        .faq-item:first-of-type { border-top: none; padding-top: 0; }
+        .faq-item h3 { font-size: 17px; margin: 0 0 6px; color: #fff; }
+        .faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
+
         footer {
             border-top: 1px solid #1e293b;
             padding: 2rem 1.5rem;
             text-align: center;
             color: #cbd5e1;
             font-size: 0.9rem;
+            background: #080d1b;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+            width: 100%;
         }
         .footer-links {
             margin-top: 0.65rem;
@@ -201,26 +320,38 @@
         }
         .footer-links a { color: #94a3b8; text-decoration: none; }
         .footer-links a:hover { color: #ffffff; }
-        @media (max-width: 900px) {
-            .samples-grid { grid-template-columns: 1fr; }
+
+        @media (max-width: 920px) {
+            .samples-grid, .related-tools { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
             body { padding-top: 62px; }
-            .container { padding: 0 20px; }
-            .tool-card, .info-card { padding: 1.35rem; }
+            .container, .info-section { padding: 16px 20px 24px 20px; margin: 16px auto; width: calc(100% - 32px); }
+            .tool-card { padding: 1.35rem; }
             h1 { font-size: 1.65rem; }
         }
     </style>
-<link rel="canonical" href="https://onlinetoolcollection.com/Tools/sample-files/sample-xml.html" />
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../../index.html">
+                <span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span>
+                <span class="brand-name">OnlineToolCollection</span>
+                <span class="brand-tagline">Tools for every task. All in one place.</span>
+            </a>
+            <nav><a href="../../index.html#category-boxes-section">Categories</a></nav>
+        </div>
+    </header>
+
     <main class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a> <span>/</span>
-            <a href="/#sample-files">Sample Files</a> <span>/</span>
+            <a href="../../index.html">← Home</a> <span>/</span>
+            <a href="../../index.html#sample-files">Sample Files</a> <span>/</span>
             <span>Sample XML Files</span>
         </nav>
 
@@ -275,61 +406,69 @@
                 </div>
             </div>
         </div>
-        <section class="info-card">
-            <h2>Why Use Sample XML Files for Development and Testing?</h2>
-            <p>Extensible Markup Language (<strong>XML</strong>) remains a foundational data interchange standard across enterprise ERP systems, SOAP web services, RSS/Atom feeds, banking integrations, and configuration pipelines. Whether you are building backend XML parsers, testing XSD schema validators, or verifying data ingestion workflows, having clean, well-formed, and predictable XML test files is critical to ensuring reliable software behavior.</p>
-            <p>Writing nested XML tags manually can be tedious and prone to unclosed-tag or escaping mistakes. Our free sample XML repository gives developers, QA engineers, and integration specialists instant access to properly structured XML payloads across multiple volume tiers. Because every XML document is synthesized dynamically right inside your browser memory, your testing workflows run with complete privacy and zero server latency.</p>
-
-            <h3>Key Benefits of Our Sample XML Test Datasets</h3>
-            <ul>
-                <li><strong>Standardized Hierarchical Schema:</strong> Each XML payload includes an <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code> declaration, root wrapper, attributes, and nested employee/order elements.</li>
-                <li><strong>Flexible Volume Tiers:</strong> Choose between Small (5 records for rapid unit tests), Medium (25 records for feed parsing), and Large (100 records for bulk ingestion benchmarks).</li>
-                <li><strong>100% Well-Formed XML Syntax:</strong> Every generated file strictly follows W3C XML 1.0 specifications so it passes any XML validator or parser out of the box.</li>
-                <li><strong>100% Client-Side Generation:</strong> Instant file creation directly in your browser with zero server uploads or waiting queues.</li>
-            </ul>
-
-            <h3>How to Use These Sample XML Files in Your Workflow</h3>
-            <p><strong>1. Select Your Dataset Size:</strong> Decide whether your test case needs a lightweight 5-record sample or a 100-record batch.</p>
-            <p><strong>2. Inspect the Live Preview:</strong> Review the XML elements, attributes, and indentation directly inside the card preview windows before downloading.</p>
-            <p><strong>3. Download &amp; Integrate:</strong> Click the download button to save the <code>.xml</code> file locally for use in your API tests, integration pipelines, or XML validators.</p>
-        </section>
-
-        <section class="info-card">
-            <h2>Related Sample Files &amp; PDF Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/sample-files/sample-json.html" class="related-item">
-                    <strong>Sample JSON Files &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download structured mock JSON payloads in 5, 25, and 100 record sizes.</p>
-                </a>
-                <a href="/Tools/sample-files/sample-yml.html" class="related-item">
-                    <strong>Sample YAML Configs &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download Docker Compose and Kubernetes YAML test configurations.</p>
-                </a>
-                <a href="/Tools/pdf-tools/pdf-to-text.html" class="related-item">
-                    <strong>PDF to Text Extractor &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Extract raw searchable text from PDF documents locally in your browser.</p>
-                </a>
-            </div>
-        </section>
-
-        <section class="info-card" style="width: 100% !important;">
-            <h2>Frequently Asked Questions</h2>
-            <h3>Are these XML sample payloads generated locally?</h3>
-            <p>Yes! All sample XML test files are generated 100% client-side inside your browser memory with zero server uploads.</p>
-
-            <h3>What XML dataset sizes are available for testing?</h3>
-            <p>You can download Small (5 records), Medium (25 records), and Large (100 records) well-formed XML test datasets for API, parser, and QA experiments.</p>
-        </section>
     </main>
 
+    <section class="info-section">
+        <h2>Why Use Sample XML Files for Development and Testing?</h2>
+        <p>Extensible Markup Language (<strong>XML</strong>) remains a foundational data interchange standard across enterprise ERP systems, SOAP web services, RSS/Atom feeds, banking integrations, and configuration pipelines. Whether you are building backend XML parsers, testing XSD schema validators, or verifying data ingestion workflows, having clean, well-formed, and predictable XML test files is critical to ensuring reliable software behavior.</p>
+        <p>Writing nested XML tags manually can be tedious and prone to unclosed-tag or escaping mistakes. Our free sample XML repository gives developers, QA engineers, and integration specialists instant access to properly structured XML payloads across multiple volume tiers. Because every XML document is synthesized dynamically right inside your browser memory, your testing workflows run with complete privacy and zero server latency[cite: 20].</p>
+
+        <h3>Key Benefits of Our Sample XML Test Datasets</h3>
+        <ul>
+            <li><strong>Standardized Hierarchical Schema:</strong> Each XML payload includes an <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code> declaration, root wrapper, attributes, and nested employee/order elements.</li>
+            <li><strong>Flexible Volume Tiers:</strong> Choose between Small (5 records for rapid unit tests), Medium (25 records for feed parsing), and Large (100 records for bulk ingestion benchmarks)[cite: 20].</li>
+            <li><strong>100% Well-Formed XML Syntax:</strong> Every generated file strictly follows W3C XML 1.0 specifications so it passes any XML validator or parser out of the box.</li>
+            <li><strong>100% Client-Side Generation:</strong> Instant file creation directly in your browser with zero server uploads or waiting queues[cite: 20].</li>
+        </ul>
+
+        <h3>How to Use These Sample XML Files in Your Workflow</h3>
+        <p><strong>1. Select Your Dataset Size:</strong> Decide whether your test case needs a lightweight 5-record sample or a 100-record batch.</p>
+        <p><strong>2. Inspect the Live Preview:</strong> Review the XML elements, attributes, and indentation directly inside the card preview windows before downloading.</p>
+        <p><strong>3. Download &amp; Integrate:</strong> Click the download button to save the <code>.xml</code> file locally for use in your API tests, integration pipelines, or XML validators.</p>
+    </section>
+
+    <section class="info-section">
+        <h2>Related Sample Files &amp; Tools</h2>
+        <div class="related-tools">
+            <a href="sample-json.html" class="related-link">
+                <strong>Sample JSON Files &rarr;</strong>
+                <span>Download structured mock JSON payloads in 5, 25, and 100 record sizes.</span>
+            </a>
+            <a href="sample-yml.html" class="related-link">
+                <strong>Sample YAML Configs &rarr;</strong>
+                <span>Download Docker Compose and Kubernetes YAML test configurations.</span>
+            </a>
+            <a href="../pdf-tools/pdf-to-text.html" class="related-link">
+                <strong>PDF to Text Extractor &rarr;</strong>
+                <span>Extract raw searchable text from PDF documents locally.</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <h3>1. Are these XML sample payloads generated locally?</h3>
+            <p>Yes! All sample XML test files are generated 100% client-side inside your browser memory with zero server uploads[cite: 20].</p>
+        </div>
+        <div class="faq-item">
+            <h3>2. What XML dataset sizes are available for testing?</h3>
+            <p>You can download Small (5 records), Medium (25 records), and Large (100 records) well-formed XML test datasets for API, parser, and QA experiments[cite: 20].</p>
+        </div>
+    </section>
+
     <footer>
-        <div>&copy; 2026 Online Tool Collection — Fast, secure document tools.</div>
+        <div>&copy; <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</div>
         <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="/privacy.html">Privacy Policy</a>
+            <a href="../../index.html">Home</a>
+            <a href="../../privacy.html">Privacy Policy</a>
         </div>
     </footer>
+
     <script>
+        "use strict";
+        document.getElementById("year").textContent = new Date().getFullYear();
+
         const FIRST_NAMES = ['Aarav', 'Maya', 'Liam', 'Sophia', 'Noah', 'Priya', 'Ethan', 'Elena', 'Lucas', 'Ananya'];
         const LAST_NAMES = ['Sharma', 'Patel', 'Johnson', 'Williams', 'Chen', 'Garcia', 'Reddy', 'Kim', 'Miller', 'Nair'];
         const ROLES = ['Software Engineer', 'QA Analyst', 'Product Manager', 'DevOps Specialist', 'Data Architect'];
@@ -371,6 +510,7 @@
             lines.push('</organization>');
             return lines.join('\n');
         }
+
         document.querySelectorAll('.sample-box').forEach(card => {
             const count = parseInt(card.dataset.count, 10);
             const filename = card.dataset.filename;
