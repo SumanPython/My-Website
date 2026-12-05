@@ -253,6 +253,115 @@
         }
         .footer-links a { color: #94a3b8; text-decoration: none; }
         .footer-links a:hover { color: #ffffff; }
+
+        /* SEO content and FAQ typography: consistent with the converter page */
+        .seo-help-content {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+        .seo-help-content > h2 {
+            color: #ffffff;
+            font-size: 1.42rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 2rem 0 0.85rem;
+        }
+        .seo-help-content > h2:first-child { margin-top: 0; }
+        .seo-help-content h3 {
+            color: #ffffff;
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 1.35rem 0 0.55rem;
+        }
+        .seo-help-content p {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.7;
+            margin: 0 0 0.9rem;
+        }
+        .seo-help-content ul {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.7;
+            margin: 0 0 1rem;
+            padding-left: 1.4rem;
+        }
+        .seo-help-content li { margin-bottom: 0.45rem; }
+        .seo-help-content .seo-faq-heading { margin-top: 1.8rem; }
+        .faq-section {
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .faq-section > h2 {
+            color: #ffffff;
+            font-size: 1.42rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0 0 0.85rem;
+        }
+        .seo-faq-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.35rem;
+            margin-top: 1.5rem;
+        }
+        .seo-faq-item {
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            padding: 0;
+        }
+        .seo-faq-item h3 {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.45;
+            margin: 0 0 0.45rem;
+        }
+        .seo-faq-item p {
+            color: #cbd5e1;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .related-link {
+            display: block;
+            padding: 18px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+        .related-link strong { font-size: 16px; color: #fff; }
+        .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+        .related-section {
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 1px solid #1d2940;
+        }
+        .related-section h2 {
+            color: #ffffff;
+            font-size: 1.42rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0 0 14px;
+        }
+        @media (max-width: 920px) {
+            .related-tools { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 860px) {
             .studio-grid { grid-template-columns: 1fr; }
         }
@@ -267,6 +376,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
 <main class="container">
@@ -281,8 +391,9 @@
 <h2>Drag &amp; Drop your MOV file here, or browse files</h2>
 <p>Supports Apple QuickTime .MOV &amp; iPhone Camera Clips — 100% local</p>
 <button class="btn" style="width: auto; margin-top: 1.05rem;" type="button">Select MOV Video</button>
-<input accept="video/quicktime,.mov,video/*" class="hidden" id="fileInput" type="file"/>
+<input accept=".mov,video/quicktime" class="hidden" id="fileInput" type="file"/>
 </div>
+<p id="fileError" class="hidden" role="alert" aria-live="polite" style="margin-top:0.8rem;padding:0.75rem 1rem;border:1px solid #f87171;border-radius:10px;background:rgba(127,29,29,.2);color:#fecaca;font-size:.9rem;text-align:center;"></p>
 <div class="work-box hidden" id="workBox">
 <div class="file-header-bar">
 <div>
@@ -320,13 +431,70 @@
 </div>
 </div>
 </div>
-<section aria-labelledby="seo-b3-title" class="seo-help-content" id="seo-content-batch3"><h2 id="seo-b3-title">MOV to MP4 Video Converter</h2><p class="seo-howto">Select a MOV video and review the conversion status. When conversion completes, use the download control to save the MP4 output. This page describes browser-based processing; confirm that the resulting file plays correctly in your target player before relying on it.</p><section class="related-section" style="margin:28px 0;padding:20px;border-radius:14px;background:#0c162b;border:1px solid #263a5c;color:#e6edf7;">
-<h2 style="margin-top:0;">Related Tools</h2>
-<div class="related-tools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
-<a class="related-link" href="video-info-checker.html" style="display:block;padding:16px;background:#101e35;border:1px solid #263a5c;border-radius:12px;color:#e6edf7;text-decoration:none;"><strong>Video Info Checker &rarr;</strong><span style="display:block;margin-top:6px;color:#9aabc4;font-size:0.92rem;">Inspect video details and metadata.</span></a>
-<a class="related-link" href="video-to-images.html" style="display:block;padding:16px;background:#101e35;border:1px solid #263a5c;border-radius:12px;color:#e6edf7;text-decoration:none;"><strong>Video to Images &rarr;</strong><span style="display:block;margin-top:6px;color:#9aabc4;font-size:0.92rem;">Extract frames or images from video.</span></a>
-<a class="related-link" href="../sample-files/sample-mov.html" style="display:block;padding:16px;background:#101e35;border:1px solid #263a5c;border-radius:12px;color:#e6edf7;text-decoration:none;"><strong>Sample MOV &rarr;</strong><span style="display:block;margin-top:6px;color:#9aabc4;font-size:0.92rem;">Download a sample MOV file for testing.</span></a>
-</div></section><h2 class="seo-faq-heading">FAQ</h2><div class="seo-faq-list"><div class="seo-faq-item"><h3>Does the tool upload my video?</h3><p>The page indicates that processing runs locally in the browser without server uploads.</p></div><div class="seo-faq-item"><h3>Does it re-encode the video?</h3><p>The page describes repackaging the stream into an MP4 container; it may not re-encode video or audio. Compatibility can depend on the codecs inside the source MOV file.</p></div><div class="seo-faq-item"><h3>Why might the MP4 not play everywhere?</h3><p>Changing the container does not guarantee that the source codecs are supported by every player. Test the output in the intended playback environment.</p></div></div></section></main>
+<section aria-labelledby="seo-b3-title" class="seo-help-content" id="seo-content-batch3">
+<h2 id="seo-b3-title">Convert MOV to MP4 Online</h2>
+<p>Need to use an Apple QuickTime MOV video in an app, website, presentation, or device that works best with MP4? This MOV to MP4 converter page lets you select a .mov file from your device, view the source video, and create an MP4-named output in your browser. It is designed for people working with iPhone recordings, QuickTime clips, and other videos saved in the MOV container format.</p>
+
+<h3>What is the difference between MOV and MP4?</h3>
+<p>MOV is a media container commonly associated with Apple QuickTime and is frequently used by Apple devices and video applications. MP4 is another widely supported container format used for sharing, storing, and playing video across computers, phones, browsers, and media platforms. Both containers can hold video, audio, subtitles, and metadata. The container name alone does not tell you which video or audio codec is inside the file. Codec compatibility is an important part of whether a video will play in a particular application.</p>
+
+<h3>How to use this MOV to MP4 page</h3>
+<ul>
+<li><strong>Select a MOV video:</strong> Click the selection area to browse for a .mov file, or drag a supported video file into the drop zone.</li>
+<li><strong>Check the source preview:</strong> After selecting a file, review its name, file size, and preview to make sure you chose the intended recording.</li>
+<li><strong>Start the browser process:</strong> Select the convert button and wait for the page to finish its local processing step.</li>
+<li><strong>Save the output:</strong> When the result panel appears, use the download button to save the output file to your device.</li>
+<li><strong>Test the result:</strong> Open the downloaded file in the player or application where you plan to use it. Check both video and audio playback before deleting your original.</li>
+</ul>
+
+<h3>When might you need to convert a MOV video?</h3>
+<p>You may receive MOV recordings from an iPhone, export a QuickTime clip from a Mac, or get a video from a colleague that needs to be used in a different workflow. An MP4 file can be more convenient when an application specifically requests an .mp4 extension or when you are organizing video assets for a website, document, or presentation. Keeping a copy in the original format is a good practice until you have confirmed that the output works as expected.</p>
+
+<h3>Understand container and codec compatibility</h3>
+<p>Changing a file's extension or container label does not automatically change the video and audio codecs stored inside it. Some MOV files contain codecs that are already supported by the target MP4 player, while others may require a true re-encoding process to become broadly compatible. This page's current browser process packages the selected file data with an MP4 MIME type; it does not decode and re-encode the video streams. As a result, the downloaded output may not be a valid MP4 for every source file or player. If playback fails, use a converter that explicitly supports remuxing or re-encoding and select a widely supported video and audio codec.</p>
+
+<h3>Privacy and local file handling</h3>
+<p>The page is designed to process the selected file in your browser rather than sending it to an OnlineToolCollection upload service. Your video is selected from your own device and handled by the page's client-side code. For sensitive recordings, keep the original file in a safe location and verify the browser's behavior in your own environment. Do not close the page before saving any output you want to keep.</p>
+
+<h3>Tips for better results</h3>
+<ul>
+<li>Use a modern browser and make sure it has enough available memory for the size of your video.</li>
+<li>Try a short, non-sensitive MOV clip first to understand how the output behaves.</li>
+<li>Keep the original MOV file until the downloaded file has been tested successfully.</li>
+<li>Check that the output contains both picture and sound, and that its duration is correct.</li>
+<li>For files that need guaranteed broad compatibility, choose a tool that can re-encode to H.264 video with AAC audio in an MP4 container.</li>
+</ul>
+
+<div class="info-block related-section">
+    <h2>Related Sample Files &amp; Tools</h2>
+    <div class="related-tools">
+        <a href="video-info-checker.html" class="related-link">
+            <strong>Video Info Checker &rarr;</strong>
+            <span>Inspect video details and metadata.</span>
+        </a>
+        <a href="video-to-images.html" class="related-link">
+            <strong>Video to Images &rarr;</strong>
+            <span>Extract frames or images from video.</span>
+        </a>
+        <a href="../sample-files/sample-mov.html" class="related-link">
+            <strong>Sample MOV &rarr;</strong>
+            <span>Download a sample MOV file for testing.</span>
+        </a>
+    </div>
+</div>
+
+<div class="info-card faq-section">
+<h2>Frequently Asked Questions</h2>
+<div class="seo-faq-list">
+<div class="seo-faq-item"><h3>How do I convert a MOV video to MP4 online?</h3><p>Select your MOV file, review the source preview, and click the convert button. If the page creates an output, download it and test it in your intended video player. The current page does not re-encode the video streams, so compatibility is not guaranteed for every MOV file.</p></div>
+<div class="seo-faq-item"><h3>Are my MOV video files uploaded to a server?</h3><p>The page's current workflow uses browser-side file handling and does not include an upload request to an OnlineToolCollection conversion server. Your browser must remain open while you select and process the file.</p></div>
+<div class="seo-faq-item"><h3>Does this tool re-encode MOV video into MP4?</h3><p>No. The current JavaScript wraps the selected file data in a Blob labelled as video/mp4. It does not convert the underlying codecs or perform a true MP4 remux. Some resulting files may therefore fail to play or may not be recognized as valid MP4 files.</p></div>
+<div class="seo-faq-item"><h3>Why does the downloaded MP4 sometimes not play?</h3><p>An MP4 extension or MIME type does not change the actual media streams. If the source MOV uses codecs or container structures that are not compatible with MP4, the output may not play. Use a converter that performs a genuine remux or re-encoding when needed.</p></div>
+<div class="seo-faq-item"><h3>Will converting MOV to MP4 reduce the video size?</h3><p>Not with the current page implementation. It does not compress or re-encode the video, so you should not expect a smaller file. File size reduction depends on the codec, quality settings, resolution, and bitrate used by a real encoding process.</p></div>
+<div class="seo-faq-item"><h3>Should I delete my original MOV file after conversion?</h3><p>Keep the original until you have opened the downloaded output and confirmed that the video, audio, duration, and playback quality are correct in your target application.</p></div>
+</div>
+</div>
+</section></main>
 
 <footer>
 <div>© 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
@@ -366,10 +534,30 @@
             return `${(bytes / Math.pow(1024, i)).toFixed(2)} ${units[i]}`;
         }
 
+        const fileError = document.getElementById('fileError');
+
+        function showFileError(message) {
+            fileError.textContent = message;
+            fileError.classList.remove('hidden');
+        }
+
+        function clearFileError() {
+            fileError.textContent = '';
+            fileError.classList.add('hidden');
+        }
+
         function handleFile(fileList) {
             const file = Array.from(fileList || []).shift();
             if (!file) return;
 
+            // This converter accepts MOV files only, including when files are dragged in.
+            if (!/\.mov$/i.test(file.name)) {
+                showFileError('Please select a MOV file (.mov) only. Other video formats are not supported by this converter.');
+                fileInput.value = '';
+                return;
+            }
+
+            clearFileError();
             selectedFile = file;
             if (currentSourceUrl) URL.revokeObjectURL(currentSourceUrl);
             currentSourceUrl = URL.createObjectURL(file);
@@ -419,10 +607,11 @@
 
         changeVideoBtn.addEventListener('click', () => {
             fileInput.value = '';
+            clearFileError();
             fileInput.click();
         });
 
-        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('click', () => { clearFileError(); fileInput.click(); });
         fileInput.addEventListener('change', () => handleFile(fileInput.files));
         ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
             e.preventDefault();

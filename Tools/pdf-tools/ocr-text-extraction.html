@@ -11,7 +11,7 @@
 <meta content="OCR Text Extraction Online Free — Scanned PDF &amp; Image to Text | OnlineToolCollection" property="og:title"/>
 <meta content="Convert scanned PDFs, photos, and screenshots into editable, copyable text directly in your browser with zero uploads." property="og:description"/>
 <meta content="website" property="og:type"/>
-<meta content="https://allinone-utilities.com" property="og:url"/>
+<meta content="https://onlinetoolcollection.com/Tools/pdf-tools/ocr-text-extraction.html" property="og:url"/>
 <!-- Safe Dynamic Loader for Tesseract.js & pdf.js -->
 <script>
     (function() {
@@ -34,26 +34,26 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I extract text from a scanned PDF or image online?",
+      "name": "Can I extract text from a multi-page scanned PDF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Upload any scanned PDF, photo, receipt, or screenshot into the drop zone, choose the document language, and click Extract Text (OCR). You can then copy the extracted text or download it as a .txt file."
+        "text": "Yes! When you upload a PDF, the tool renders each page at high resolution in your browser and runs OCR page-by-page, clearly labeling each page in the extracted text output."
       }
     },
     {
       "@type": "Question",
-      "name": "Which file types and languages are supported?",
+      "name": "Why does the first scan take a few extra seconds?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It supports multi-page PDF documents as well as JPG, PNG, WebP, and BMP images across multiple languages including English, Hindi, Spanish, French, German, and Arabic."
+        "text": "On your first run for a selected language, your browser downloads the compact OCR language training model directly from Cloudflare's CDN and caches it locally for faster subsequent scans."
       }
     },
     {
       "@type": "Question",
-      "name": "Are my scanned documents uploaded to a server?",
+      "name": "Are my files uploaded to a server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Optical character recognition runs 100% client-side inside your browser using WebAssembly. Your files never leave your device."
+        "text": "No. All PDF rendering and OCR text recognition happen 100% locally in your browser with zero file uploads."
       }
     }
   ]
@@ -62,79 +62,37 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
-    background-color: #080d1b;
-    color: #e6edf7;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #080d1b; }
-::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
-::-webkit-scrollbar-thumb:hover { background: #3978c9; }
-
-/* Ambient Background Glow Layer */
-.ambient-glow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
-        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
-}
-
-.background {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
-    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
-}
-
-@keyframes drift {
-    0%, 100% { transform: translateY(0px) translateX(0px); }
-    50% { transform: translateY(-18px) translateX(6px); }
-}
-
-.star {
-    position: absolute;
-    background: #ffffff;
-    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
-    border-radius: 50%;
-    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-
 /* Header */
 .site-header { 
     border-bottom: 1px solid #1d2940; 
     background: #080d1b; 
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 100;
 }
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 24px 35px; 
+    padding: 16px 24px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
 }
 .brand { 
-    font-size: 28px; 
+    font-size: 26px; 
     font-weight: bold; 
     color: #fff; 
     text-decoration: none; 
@@ -153,9 +111,9 @@ body {
     background-clip: text;
     color: transparent !important;
 }
-.brand .brand-o { color: #ff8c24 !important; }
-.brand .brand-t { color: #ffffff !important; }
-.brand .brand-c { color: #22c55e !important; }
+.brand .brand-o { color: #ff8c24 !important; background: none !important; -webkit-text-fill-color: #ff8c24; }
+.brand .brand-t { color: #ffffff !important; background: none !important; -webkit-text-fill-color: #ffffff; }
+.brand .brand-c { color: #22c55e !important; background: none !important; -webkit-text-fill-color: #22c55e; }
 .brand .brand-name {
     color: #ffffff !important;
     font-size: clamp(14px, 2vw, 20px);
@@ -167,11 +125,22 @@ body {
     .brand .brand-short { font-size: 27px; }
 }
 
-nav { display: flex; gap: 24px; }
-nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
-nav a:hover { color: #66a2ff; }
+.brand-tagline {
+    display: inline-block;
+    color: #a9b7cf;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .1px;
+    margin-left: 5px;
+    white-space: nowrap;
+}
+@media(max-width: 750px) { .brand-tagline { display: none; } }
 
-/* Main Container matching template dimensions */
+nav { display: flex; gap: 24px; }
+nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.2s; }
+nav a:hover { color: #60a5fa; }
+
+/* Main Container */
 .container { 
     max-width: 1150px; 
     width: 100%; 
@@ -182,6 +151,14 @@ nav a:hover { color: #66a2ff; }
     border-radius: 24px; 
     position: relative;
     z-index: 2;
+}
+.tool-card {
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
 }
 
 /* Breadcrumb */
@@ -204,36 +181,35 @@ nav a:hover { color: #66a2ff; }
 }
 
 .privacy-badge {
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 16px auto;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #e2e8f0;
+    font-size: 0.85rem;
     font-weight: 600;
+    padding: 0.38rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
 }
 
 .tool-header {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 1.75rem;
 }
 .tool-header h1 {
-    font-size: 38px;
-    font-weight: bold;
-    color: #fff;
-    margin: 0 0 15px;
-    letter-spacing: -0.5px;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
 }
 .tool-header p {
-    color: #9aabc4;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 0;
+    color: #cbd5e1;
+    font-size: 1.02rem;
+    max-width: 740px;
+    margin: 0 auto;
 }
 
 .drop-area {
@@ -244,7 +220,6 @@ nav a:hover { color: #66a2ff; }
     cursor: pointer;
     background: #0c162b;
     transition: all 0.2s ease;
-    margin-bottom: 24px;
 }
 .drop-area:hover, .drop-area.dragover {
     border-color: #66a2ff;
@@ -261,7 +236,6 @@ nav a:hover { color: #66a2ff; }
     border: 1px solid #1d2940;
     border-radius: 16px;
     padding: 20px;
-    margin-bottom: 24px;
 }
 .workspace-header {
     display: flex;
@@ -388,7 +362,7 @@ button:hover:not(:disabled) { opacity: .92; transform: translateY(-1px); }
 button:active:not(:disabled) { transform: translateY(0); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.btn-primary { background: linear-gradient(100deg, #2864eb, #673de9); }
+.btn-primary { background: linear-gradient(100deg, #2563eb, #673de9); }
 .btn-secondary {
     background: #18253c;
     border: 1px solid #304968;
@@ -409,7 +383,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .status.error { display: block; color: #ff9b9b; background: #261b2b; border: 1px solid #63344b; }
 .status.info { display: block; background: rgba(75, 140, 255, .1); border: 1px solid rgba(75, 140, 255, .4); color: #9fc2ff; }
 
-/* Informational SEO Section matching template */
+/* Informational SEO & Card Sections matching template */
 .info-block {
     margin-top: 35px;
     padding-top: 24px;
@@ -417,9 +391,10 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 .info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
 .info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-block ul { padding-left: 18px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul, .info-block ol { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
 .info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
 
 .related-tools {
     display: grid;
@@ -435,53 +410,56 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
     border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
-    transition: 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #18253c !important; 
+    transform: translateY(-2px); 
+}
 .related-link strong { font-size: 16px; color: #fff; }
 .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
 .faq-item { margin-bottom: 16px; }
 .faq-item:last-child { margin-bottom: 0; }
-.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
-.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; margin-top: 0; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
 
 /* Footer */
 footer {
-    border-top: 1px solid #1d2940;
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
     text-align: center;
-    padding: 28px 20px;
-    color: #9aabc4;
-    font-size: 13px;
-    background: #080d1b;
-    position: relative;
-    z-index: 2;
-    margin-top: auto;
+    color: #cbd5e1;
+    font-size: 0.9rem;
 }
-footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
 
 @media (max-width: 920px) {
     .related-tools { grid-template-columns: 1fr; }
 }
-@media (max-width: 750px) {
-    .container { margin: 15px; padding: 16px 20px 20px 20px; }
-    .header-inner { padding: 20px; }
-    .tool-header h1 { font-size: 26px; }
+@media (max-width: 640px) {
+    body { padding-top: 62px; }
+    .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+    .tool-card { padding: 1.35rem; }
+    .tool-header h1 { font-size: 1.65rem; }
     .btn-group button { width: 100%; }
 }
-
-.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
-@media(max-width: 750px) { .brand-tagline { display: none; } }
 </style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
-
-<div aria-hidden="true" class="ambient-glow"></div>
-<div aria-hidden="true" class="background" id="background"></div>
 
 <header class="site-header">
     <div class="header-inner">
@@ -505,83 +483,87 @@ footer a:hover { color: #60a5fa; }
         <span>OCR Text Extraction</span>
     </div>
 
-    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
-    
-    <div class="tool-header">
-        <h1>OCR Text Extraction</h1>
-        <p>Extract selectable and searchable text from scanned PDF documents, photos, receipts, or screenshots directly in your browser[cite: 15].</p>
-    </div>
+    <div class="tool-card">
+        <div style="text-align: center;">
+            <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
+        </div>
+        
+        <div class="tool-header">
+            <h1>OCR Text Extraction</h1>
+            <p>Extract selectable and searchable text from scanned PDF documents, photos, receipts, or screenshots directly in your browser.</p>
+        </div>
 
-    <div class="drop-area" id="dropArea">
-        <div class="file-icon">🔍</div>
-        <h2>Drag &amp; Drop a Scanned PDF or Image here</h2>
-        <p>Supports .pdf, .jpg, .jpeg, .png, .webp — or click to browse[cite: 15]</p>
-        <input accept=".pdf,application/pdf,image/*" id="fileInput" type="file"/>
-    </div>
+        <div class="drop-area" id="dropArea">
+            <div class="file-icon">🔍</div>
+            <h2>Drag &amp; Drop a Scanned PDF or Image here</h2>
+            <p>Supports .pdf, .jpg, .jpeg, .png, .webp — or click to browse</p>
+            <input accept=".pdf,application/pdf,image/*" id="fileInput" type="file"/>
+        </div>
 
-    <div class="workspace-container" id="workspaceContainer">
-        <div class="workspace-header">
-            <div class="file-meta">
-                <strong id="fileNameDisplay">document.pdf</strong>
-                <span id="fileStatsDisplay">Ready to scan</span>
+        <div class="workspace-container" id="workspaceContainer">
+            <div class="workspace-header">
+                <div class="file-meta">
+                    <strong id="fileNameDisplay">document.pdf</strong>
+                    <span id="fileStatsDisplay">Ready to scan</span>
+                </div>
+                <button class="btn-secondary" id="resetBtn" style="padding: 10px 16px; min-height: 40px; font-size: 13.5px;" type="button">Change File</button>
             </div>
-            <button class="btn-secondary" id="resetBtn" style="padding: 10px 16px; min-height: 40px; font-size: 13.5px;" type="button">Change File</button>
-        </div>
-        <div class="controls-bar">
-            <div class="control-group">
-                <label for="langSelect">Document Language:</label>
-                <select id="langSelect">
-                    <option selected="" value="eng">English (eng)</option>
-                    <option value="hin">Hindi (hin)</option>
-                    <option value="tel">Telugu (tel)</option>
-                    <option value="tam">Tamil (tam)</option>
-                    <option value="spa">Spanish (spa)</option>
-                    <option value="fra">French (fra)</option>
-                    <option value="deu">German (deu)</option>
-                    <option value="ara">Arabic (ara)</option>
-                </select>
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label for="langSelect">Document Language:</label>
+                    <select id="langSelect">
+                        <option selected="" value="eng">English (eng)</option>
+                        <option value="hin">Hindi (hin)</option>
+                        <option value="tel">Telugu (tel)</option>
+                        <option value="tam">Tamil (tam)</option>
+                        <option value="spa">Spanish (spa)</option>
+                        <option value="fra">French (fra)</option>
+                        <option value="deu">German (deu)</option>
+                        <option value="ara">Arabic (ara)</option>
+                    </select>
+                </div>
+                <button class="btn-primary" id="runOcrBtn" style="padding: 11px 22px; min-height: 42px;" type="button">🔍 Run OCR Extraction</button>
             </div>
-            <button class="btn-primary" id="runOcrBtn" style="padding: 11px 22px; min-height: 42px;" type="button">🔍 Run OCR Extraction</button>
-        </div>
-        <div class="progress-wrap" id="progressWrap">
-            <div class="progress-top">
-                <span id="progressLabel">Initializing OCR engine...</span>
-                <span id="progressPercent">0%</span>
+            <div class="progress-wrap" id="progressWrap">
+                <div class="progress-top">
+                    <span id="progressLabel">Initializing OCR engine...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
             </div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBarFill"></div>
+            <div class="output-wrap">
+                <div class="output-toolbar">
+                    <span>Extracted Text Output</span>
+                    <span id="wordCountLabel">0 words &bull; 0 characters</span>
+                </div>
+                <textarea id="outputText" placeholder="Click 'Run OCR Extraction' to scan your document and extract editable text here..."></textarea>
+            </div>
+            <div class="btn-group">
+                <button class="btn-secondary" id="copyBtn" type="button">📋 Copy Text</button>
+                <button class="btn-primary" id="downloadTxtBtn" type="button">⬇️ Download .TXT File</button>
             </div>
         </div>
-        <div class="output-wrap">
-            <div class="output-toolbar">
-                <span>Extracted Text Output</span>
-                <span id="wordCountLabel">0 words &bull; 0 characters</span>
-            </div>
-            <textarea id="outputText" placeholder="Click 'Run OCR Extraction' to scan your document and extract editable text here..."></textarea>
-        </div>
-        <div class="btn-group">
-            <button class="btn-secondary" id="copyBtn" type="button">📋 Copy Text</button>
-            <button class="btn-primary" id="downloadTxtBtn" type="button">⬇️ Download .TXT File</button>
-        </div>
-    </div>
 
-    <div aria-live="polite" class="status" id="status" role="status"></div>
+        <div aria-live="polite" class="status" id="status" role="status"></div>
+    </div>
 
     <!-- Informational SEO Section -->
     <div class="info-block">
         <h2>Free Online OCR Text Extraction — Convert Scanned PDFs &amp; Images to Text</h2>
-        <p>Have a scanned PDF contract, photographed receipt, book page, or screenshot where you cannot highlight or copy the words? Our <strong>OCR Text Extraction</strong> tool uses Optical Character Recognition (OCR) to read text inside images and scanned documents and turn it into clean, editable, searchable text in seconds[cite: 15].</p>
-        <p>Everything runs <strong>100% client-side inside your web browser</strong> using WebAssembly. Your sensitive invoices, IDs, academic notes, and scanned PDFs are never uploaded to any external server[cite: 15].</p>
+        <p>Have a scanned PDF contract, photographed receipt, book page, or screenshot where you cannot highlight or copy the words? Our <strong>OCR Text Extraction</strong> tool uses Optical Character Recognition (OCR) to read text inside images and scanned documents and turn it into clean, editable, searchable text in seconds.</p>
+        <p>Everything runs <strong>100% client-side inside your web browser</strong> using WebAssembly. Your sensitive invoices, IDs, academic notes, and scanned PDFs are never uploaded to any external server.</p>
 
         <h3>Key Features</h3>
         <ul>
-            <li><strong>Supports Both Scanned PDFs &amp; Images:</strong> Upload multi-page PDF documents or standard image formats (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>)[cite: 15].</li>
-            <li><strong>Multi-Language Recognition:</strong> Extract text accurately across English, Hindi, Telugu, Tamil, Spanish, French, German, and Arabic[cite: 15].</li>
-            <li><strong>Instant Copy &amp; Export:</strong> Edit the recognized text right inside the workspace, copy it to your clipboard with one click, or download it as a <code>.txt</code> file[cite: 15].</li>
+            <li><strong>Supports Both Scanned PDFs &amp; Images:</strong> Upload multi-page PDF documents or standard image formats (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>).</li>
+            <li><strong>Multi-Language Recognition:</strong> Extract text accurately across English, Hindi, Telugu, Tamil, Spanish, French, German, and Arabic.</li>
+            <li><strong>Instant Copy &amp; Export:</strong> Edit the recognized text right inside the workspace, copy it to your clipboard with one click, or download it as a <code>.txt</code> file.</li>
         </ul>
 
         <h3>How to Extract Text Using OCR</h3>
-        <p>Drop your scanned PDF or image into the upload box above, pick the matching document language, and click <strong>Run OCR Extraction</strong>. Once complete, copy the extracted text or save it as a plain text file[cite: 15].</p>
+        <p>Drop your scanned PDF or image into the upload box above, pick the matching document language, and click <strong>Run OCR Extraction</strong>. Once complete, copy the extracted text or save it as a plain text file.</p>
     </div>
 
     <!-- Related Tools -->
@@ -590,12 +572,15 @@ footer a:hover { color: #60a5fa; }
         <div class="related-tools">
             <a href="extract-images.html" class="related-link">
                 <strong>Extract Images from PDF &rarr;</strong>
-                <span>Pull embedded photos and graphics out of any PDF file[cite: 15].</span>
+                <span>Pull embedded photos and graphics out of any PDF file.</span>
             </a>
-            
             <a href="pdf-to-text.html" class="related-link">
                 <strong>PDF to Text &rarr;</strong>
-                <span>Extract selectable text from digital PDFs[cite: 15].</span>
+                <span>Extract selectable text from digital PDFs.</span>
+            </a>
+            <a href="merge.html" class="related-link">
+                <strong>Merge PDF &rarr;</strong>
+                <span>Combine multiple PDF files into a single unified document.</span>
             </a>
         </div>
     </div>
@@ -605,304 +590,276 @@ footer a:hover { color: #60a5fa; }
         <h2>Frequently Asked Questions</h2>
         <div class="faq-item" style="margin-top: 14px;">
             <h3>1. Can I extract text from a multi-page scanned PDF?</h3>
-            <p>Yes! When you upload a PDF, the tool renders each page at high resolution in your browser and runs OCR page-by-page, clearly labeling each page in the extracted text output[cite: 15].</p>
+            <p>Yes! When you upload a PDF, the tool renders each page at high resolution in your browser and runs OCR page-by-page, clearly labeling each page in the extracted text output.</p>
         </div>
         <div class="faq-item" style="margin-top: 14px;">
             <h3>2. Why does the first scan take a few extra seconds?</h3>
-            <p>On your first run for a selected language, your browser downloads the compact OCR language training model directly from Cloudflare's CDN and caches it locally for faster subsequent scans[cite: 15].</p>
+            <p>On your first run for a selected language, your browser downloads the compact OCR language training model directly from Cloudflare's CDN and caches it locally for faster subsequent scans.</p>
         </div>
         <div class="faq-item" style="margin-top: 14px;">
             <h3>3. Are my files uploaded to a server?</h3>
-            <p>No. All PDF rendering and OCR text recognition happen 100% locally in your browser with zero file uploads[cite: 15].</p>
+            <p>No. All PDF rendering and OCR text recognition happen 100% locally in your browser with zero file uploads.</p>
         </div>
     </div>
 </main>
 
 <footer>
-    <p>&copy; <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</p>
-    <p style="margin-top:10px;">
+    <div>&copy; <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</div>
+    <div class="footer-links">
         <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
-    </p>
+        <a href="../../privacy.html">Privacy Policy</a>
+    </div>
 </footer>
 
 <script>
-    // Ambient Star Field matching template
-    const background = document.getElementById("background");
-    const starCount = window.innerWidth < 600 ? 90 : 185;
-    const starFrag = document.createDocumentFragment();
+"use strict";
 
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        
-        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        
-        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
-        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
-        star.style.setProperty("--min-op", minOp);
-        star.style.setProperty("--max-op", maxOp);
-        
-        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
-        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
-        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
-        
-        star.style.left = Math.random() * 100 + "%";
-        star.style.top = Math.random() * 100 + "%";
-        
-        starFrag.appendChild(star);
-    }
-    background.appendChild(starFrag);
+document.getElementById("year").textContent = new Date().getFullYear();
 
-    // OCR Text Extraction Core Functionality
-    "use strict";
+// OCR Text Extraction Core Functionality
+const dropArea = document.getElementById("dropArea");
+const fileInput = document.getElementById("fileInput");
+const workspaceContainer = document.getElementById("workspaceContainer");
+const fileNameDisplay = document.getElementById("fileNameDisplay");
+const fileStatsDisplay = document.getElementById("fileStatsDisplay");
+const langSelect = document.getElementById("langSelect");
+const runOcrBtn = document.getElementById("runOcrBtn");
+const progressWrap = document.getElementById("progressWrap");
+const progressLabel = document.getElementById("progressLabel");
+const progressPercent = document.getElementById("progressPercent");
+const progressBarFill = document.getElementById("progressBarFill");
+const outputText = document.getElementById("outputText");
+const wordCountLabel = document.getElementById("wordCountLabel");
+const copyBtn = document.getElementById("copyBtn");
+const downloadTxtBtn = document.getElementById("downloadTxtBtn");
+const resetBtn = document.getElementById("resetBtn");
+const statusBox = document.getElementById("status");
 
-    const dropArea = document.getElementById("dropArea");
-    const fileInput = document.getElementById("fileInput");
-    const workspaceContainer = document.getElementById("workspaceContainer");
-    const fileNameDisplay = document.getElementById("fileNameDisplay");
-    const fileStatsDisplay = document.getElementById("fileStatsDisplay");
-    const langSelect = document.getElementById("langSelect");
-    const runOcrBtn = document.getElementById("runOcrBtn");
-    const progressWrap = document.getElementById("progressWrap");
-    const progressLabel = document.getElementById("progressLabel");
-    const progressPercent = document.getElementById("progressPercent");
-    const progressBarFill = document.getElementById("progressBarFill");
-    const outputText = document.getElementById("outputText");
-    const wordCountLabel = document.getElementById("wordCountLabel");
-    const copyBtn = document.getElementById("copyBtn");
-    const downloadTxtBtn = document.getElementById("downloadTxtBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const statusBox = document.getElementById("status");
+let selectedFile = null;
+let baseFileName = "extracted-text";
 
-    let selectedFile = null;
-    let baseFileName = "extracted-text";
+function showStatus(message, type) {
+    statusBox.className = "status " + type;
+    statusBox.textContent = message;
+}
 
-    function showStatus(message, type) {
-        statusBox.className = "status " + type;
-        statusBox.textContent = message;
-    }
+function clearStatus() {
+    statusBox.className = "status";
+    statusBox.textContent = "";
+}
 
-    function clearStatus() {
-        statusBox.className = "status";
-        statusBox.textContent = "";
-    }
+function updateProgress(label, pct) {
+    progressWrap.style.display = "block";
+    progressLabel.textContent = label;
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    progressPercent.textContent = clamped + "%";
+    progressBarFill.style.width = clamped + "%";
+}
 
-    function updateProgress(label, pct) {
-        progressWrap.style.display = "block";
-        progressLabel.textContent = label;
-        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-        progressPercent.textContent = clamped + "%";
-        progressBarFill.style.width = clamped + "%";
-    }
+function updateWordCount() {
+    const text = outputText.value.trim();
+    const chars = outputText.value.length;
+    const words = text ? text.split(/\s+/).length : 0;
+    wordCountLabel.textContent = `${words} ${words === 1 ? "word" : "words"} • ${chars} ${chars === 1 ? "character" : "characters"}`;
+}
 
-    function updateWordCount() {
-        const text = outputText.value.trim();
-        const chars = outputText.value.length;
-        const words = text ? text.split(/\s+/).length : 0;
-        wordCountLabel.textContent = `${words} ${words === 1 ? "word" : "words"} • ${chars} ${chars === 1 ? "character" : "characters"}`;
-    }
+outputText.addEventListener("input", updateWordCount);
 
-    outputText.addEventListener("input", updateWordCount);
+dropArea.addEventListener("click", () => fileInput.click());
 
-    dropArea.addEventListener("click", () => fileInput.click());
+["dragenter", "dragover"].forEach(eventName => {
+    dropArea.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropArea.classList.add("dragover");
+    }, false);
+});
 
-    ["dragenter", "dragover"].forEach(eventName => {
-        dropArea.addEventListener(eventName, (e) => {
-            e.preventDefault();
-            dropArea.classList.add("dragover");
-        }, false);
-    });
+["dragleave", "drop"].forEach(eventName => {
+    dropArea.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropArea.classList.remove("dragover");
+    }, false);
+});
 
-    ["dragleave", "drop"].forEach(eventName => {
-        dropArea.addEventListener(eventName, (e) => {
-            e.preventDefault();
-            dropArea.classList.remove("dragover");
-        }, false);
-    });
+dropArea.addEventListener("drop", (e) => {
+    const files = e.dataTransfer.files;
+    if (files.length) handleFile(files.item(0));
+});
 
-    dropArea.addEventListener("drop", (e) => {
-        const files = e.dataTransfer.files;
-        if (files.length) handleFile(files.item(0));
-    });
+fileInput.addEventListener("change", (e) => {
+    if (e.target.files.length) handleFile(e.target.files.item(0));
+});
 
-    fileInput.addEventListener("change", (e) => {
-        if (e.target.files.length) handleFile(e.target.files.item(0));
-    });
+function formatFileSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
 
-    function formatFileSize(bytes) {
-        if (bytes < 1024) return bytes + " B";
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+function handleFile(file) {
+    clearStatus();
+    const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
+    const isImage = file.type.startsWith("image/") || /\.(jpe?g|png|webp|bmp|gif)$/i.test(file.name);
+
+    if (!isPdf && !isImage) {
+        showStatus("Please upload a valid PDF or image file (.pdf, .jpg, .png, .webp).", "error");
+        return;
     }
 
-    function handleFile(file) {
-        clearStatus();
-        const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
-        const isImage = file.type.startsWith("image/") || /\.(jpe?g|png|webp|bmp|gif)$/i.test(file.name);
+    selectedFile = file;
+    baseFileName = file.name.replace(/\.[^/.]+$/, "");
+    fileNameDisplay.textContent = file.name;
+    fileStatsDisplay.textContent = `${isPdf ? "PDF Document" : "Image File"} • ${formatFileSize(file.size)}`;
+    outputText.value = "";
+    updateWordCount();
+    progressWrap.style.display = "none";
 
-        if (!isPdf && !isImage) {
-            showStatus("Please upload a valid PDF or image file (.pdf, .jpg, .png, .webp).", "error");
-            return;
-        }
+    dropArea.style.display = "none";
+    workspaceContainer.style.display = "block";
+    showStatus("File ready. Choose the document language and click 'Run OCR Extraction'.", "info");
+}
 
-        selectedFile = file;
-        baseFileName = file.name.replace(/\.[^/.]+$/, "");
-        fileNameDisplay.textContent = file.name;
-        fileStatsDisplay.textContent = `${isPdf ? "PDF Document" : "Image File"} • ${formatFileSize(file.size)}`;
-        outputText.value = "";
-        updateWordCount();
-        progressWrap.style.display = "none";
+async function renderPdfPageToCanvas(pdf, pageNum) {
+    const page = await pdf.getPage(pageNum);
+    const viewport = page.getViewport({ scale: 2.0 });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    return canvas;
+}
 
-        dropArea.style.display = "none";
-        workspaceContainer.style.display = "block";
-        showStatus("File ready. Choose the document language and click 'Run OCR Extraction'.", "info");
+runOcrBtn.addEventListener("click", async () => {
+    if (!selectedFile) return;
+
+    if (!window.Tesseract) {
+        showStatus("OCR engine is still loading. Please wait 2 seconds and try again.", "error");
+        return;
     }
 
-    async function renderPdfPageToCanvas(pdf, pageNum) {
-        const page = await pdf.getPage(pageNum);
-        const viewport = page.getViewport({ scale: 2.0 });
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        await page.render({ canvasContext: ctx, viewport }).promise;
-        return canvas;
+    const isPdf = selectedFile.name.toLowerCase().endsWith(".pdf") || selectedFile.type === "application/pdf";
+    if (isPdf && !window.pdfjsLib) {
+        showStatus("PDF engine is still loading. Please wait 2 seconds and try again.", "error");
+        return;
     }
 
-    runOcrBtn.addEventListener("click", async () => {
-        if (!selectedFile) return;
+    runOcrBtn.disabled = true;
+    resetBtn.disabled = true;
+    clearStatus();
+    outputText.value = "";
+    updateWordCount();
 
-        if (!window.Tesseract) {
-            showStatus("OCR engine is still loading. Please wait 2 seconds and try again.", "error");
-            return;
-        }
+    const lang = langSelect.value;
+    let worker = null;
 
-        const isPdf = selectedFile.name.toLowerCase().endsWith(".pdf") || selectedFile.type === "application/pdf";
-        if (isPdf && !window.pdfjsLib) {
-            showStatus("PDF engine is still loading. Please wait 2 seconds and try again.", "error");
-            return;
-        }
-
-        runOcrBtn.disabled = true;
-        resetBtn.disabled = true;
-        clearStatus();
-        outputText.value = "";
-        updateWordCount();
-
-        const lang = langSelect.value;
-        let worker = null;
-
-        try {
-            updateProgress("Loading OCR language model...", 5);
-            worker = await window.Tesseract.createWorker(lang, 1, {
-                logger: (m) => {
-                    if (m.status === "recognizing text" && typeof m.progress === "number") {
-                        updateProgress("Recognizing text...", 10 + m.progress * 85);
-                    }
+    try {
+        updateProgress("Loading OCR language model...", 5);
+        worker = await window.Tesseract.createWorker(lang, 1, {
+            logger: (m) => {
+                if (m.status === "recognizing text" && typeof m.progress === "number") {
+                    updateProgress("Recognizing text...", 10 + m.progress * 85);
                 }
-            });
+            }
+        });
 
-            if (isPdf) {
-                window.pdfjsLib.GlobalWorkerOptions.workerSrc = [
-                    "https:/",
-                    "cdnjs" + ".cloudflare.com",
-                    "ajax",
-                    "libs",
-                    "pdf.js/3.11.174/pdf.worker.min.js"
-                ].join("/");
+        if (isPdf) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = [
+                "https:/",
+                "cdnjs" + ".cloudflare.com",
+                "ajax",
+                "libs",
+                "pdf.js/3.11.174/pdf.worker.min.js"
+            ].join("/");
 
-                const arrayBuffer = await selectedFile.arrayBuffer();
-                const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-                const numPages = pdf.numPages;
-                const pageTexts = [];
+            const arrayBuffer = await selectedFile.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const numPages = pdf.numPages;
+            const pageTexts = [];
 
-                for (let pageNum = 1; pageNum <= numPages; pageNum++) {
-                    const basePct = ((pageNum - 1) / numPages) * 100;
-                    updateProgress(`Scanning page ${pageNum} of ${numPages}...`, basePct + 5);
-                    const canvas = await renderPdfPageToCanvas(pdf, pageNum);
-                    const { data } = await worker.recognize(canvas);
-                    const cleaned = (data.text || "").trim();
-                    pageTexts.push(`--- Page ${pageNum} ---\n${cleaned || "[No text detected on this page]"}`);
-                    outputText.value = pageTexts.join("\n\n");
-                    updateWordCount();
-                }
-
-                updateProgress("Completed!", 100);
-                showStatus(`✓ OCR complete across ${numPages} ${numPages === 1 ? "page" : "pages"}!`, "success");
-            } else {
-                updateProgress("Scanning image for text...", 15);
-                const { data } = await worker.recognize(selectedFile);
-                outputText.value = (data.text || "").trim();
+            for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+                const basePct = ((pageNum - 1) / numPages) * 100;
+                updateProgress(`Scanning page ${pageNum} of ${numPages}...`, basePct + 5);
+                const canvas = await renderPdfPageToCanvas(pdf, pageNum);
+                const { data } = await worker.recognize(canvas);
+                const cleaned = (data.text || "").trim();
+                pageTexts.push(`--- Page ${pageNum} ---\n${cleaned || "[No text detected on this page]"}`);
+                outputText.value = pageTexts.join("\n\n");
                 updateWordCount();
-                updateProgress("Completed!", 100);
-
-                if (outputText.value.length > 0) {
-                    showStatus("✓ Text extracted successfully! You can copy or download it below.", "success");
-                } else {
-                    showStatus("No readable text was detected in this image.", "info");
-                }
             }
-        } catch (err) {
-            showStatus("Error during OCR extraction: " + err.message, "error");
-        } finally {
-            if (worker) {
-                try { await worker.terminate(); } catch (e) {}
+
+            updateProgress("Completed!", 100);
+            showStatus(`✓ OCR complete across ${numPages} ${numPages === 1 ? "page" : "pages"}!`, "success");
+        } else {
+            updateProgress("Scanning image for text...", 15);
+            const { data } = await worker.recognize(selectedFile);
+            outputText.value = (data.text || "").trim();
+            updateWordCount();
+            updateProgress("Completed!", 100);
+
+            if (outputText.value.length > 0) {
+                showStatus("✓ Text extracted successfully! You can copy or download it below.", "success");
+            } else {
+                showStatus("No readable text was detected in this image.", "info");
             }
-            runOcrBtn.disabled = false;
-            resetBtn.disabled = false;
         }
-    });
+    } catch (err) {
+        showStatus("Error during OCR extraction: " + err.message, "error");
+    } finally {
+        if (worker) {
+            try { await worker.terminate(); } catch (e) {}
+        }
+        runOcrBtn.disabled = false;
+        resetBtn.disabled = false;
+    }
+});
 
-    copyBtn.addEventListener("click", async () => {
-        const text = outputText.value;
-        if (!text.trim()) {
-            showStatus("There is no extracted text to copy yet.", "info");
-            return;
-        }
-        try {
-            await navigator.clipboard.writeText(text);
-            showStatus("✓ Extracted text copied to clipboard!", "success");
-        } catch (err) {
-            outputText.select();
-            document.execCommand("copy");
-            showStatus("✓ Extracted text copied to clipboard!", "success");
-        }
-    });
+copyBtn.addEventListener("click", async () => {
+    const text = outputText.value;
+    if (!text.trim()) {
+        showStatus("There is no extracted text to copy yet.", "info");
+        return;
+    }
+    try {
+        await navigator.clipboard.writeText(text);
+        showStatus("✓ Extracted text copied to clipboard!", "success");
+    } catch (err) {
+        outputText.select();
+        document.execCommand("copy");
+        showStatus("✓ Extracted text copied to clipboard!", "success");
+    }
+});
 
-    downloadTxtBtn.addEventListener("click", () => {
-        const text = outputText.value;
-        if (!text.trim()) {
-            showStatus("There is no extracted text to download yet.", "info");
-            return;
-        }
-        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${baseFileName}_ocr.txt`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showStatus(`✓ Downloaded ${baseFileName}_ocr.txt!`, "success");
-    });
+downloadTxtBtn.addEventListener("click", () => {
+    const text = outputText.value;
+    if (!text.trim()) {
+        showStatus("There is no extracted text to download yet.", "info");
+        return;
+    }
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${baseFileName}_ocr.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showStatus(`✓ Downloaded ${baseFileName}_ocr.txt!`, "success");
+});
 
-    resetBtn.addEventListener("click", () => {
-        fileInput.value = "";
-        selectedFile = null;
-        outputText.value = "";
-        updateWordCount();
-        progressWrap.style.display = "none";
-        workspaceContainer.style.display = "none";
-        dropArea.style.display = "block";
-        clearStatus();
-    });
+resetBtn.addEventListener("click", () => {
+    fileInput.value = "";
+    selectedFile = null;
+    outputText.value = "";
+    updateWordCount();
+    progressWrap.style.display = "none";
+    workspaceContainer.style.display = "none";
+    dropArea.style.display = "block";
+    clearStatus();
+});
 </script>
 </body>
 </html>
-```[cite: 14, 15]

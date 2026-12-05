@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -12,7 +11,7 @@
 <meta content="Sign &amp; Fill PDF Online Free | OnlineToolCollection" property="og:title"/>
 <meta content="Draw a signature or add text to your PDF directly in your browser. Your documents stay on your device." property="og:description"/>
 <meta content="website" property="og:type"/>
-<meta content="https://allinone-utilities.com/Tools/pdf-tools/sign-fill-pdf.html" property="og:url"/>
+<meta content="https://onlinetoolcollection.com/Tools/pdf-tools/sign-fill-pdf.html" property="og:url"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do I sign a PDF online?","acceptedAnswer":{"@type":"Answer","text":"Upload your PDF, draw your signature in the signature box, click Add Signature, then click the page where you want it placed. Download the signed PDF when finished."}},
@@ -22,37 +21,173 @@
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:Arial,Helvetica,sans-serif;background:#080d1b;color:#e6edf7;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
-.background{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-.star{position:absolute;width:2px;height:2px;background:#fff;opacity:.3;border-radius:50%}
-.site-header{border-bottom:1px solid #1d2940;background:#080d1b;position:sticky;top:0;z-index:50}
-.header-inner{max-width:1150px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:25px;font-weight:bold;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand-short{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-1px;background:linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-o{color:#ff8c24}.brand-t{color:#fff}.brand-c{color:#22c55e}
-.brand-name{color:#fff;font-size:clamp(14px,2vw,20px);font-weight:700;letter-spacing:-.35px}
-.brand-tagline{color:#a9b7cf;font-size:12px;margin-left:5px;white-space:nowrap}
-nav a{color:#cbd5e1;text-decoration:none;font-size:15px}nav a:hover,footer a:hover{color:#60a5fa}
-.container,.info-section,.card-section{max-width:1150px;width:calc(100% - 32px);margin:24px auto;padding:24px;background:#101b30;border:1px solid #263a5c;border-radius:20px}
-.badge{width:fit-content;max-width:100%;margin:0 auto 15px;display:flex;align-items:center;gap:6px;background:rgba(52,211,153,.12);color:#34d399;border:1px solid rgba(52,211,153,.3);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;text-align:center}
-h1{text-align:center;font-size:clamp(26px,4vw,36px);margin:10px 0;color:#fff;line-height:1.25}
-.subtitle{text-align:center;color:#9aabc4;font-size:16px;line-height:1.6;max-width:760px;margin:0 auto 25px}
-.upload-box{border:2px dashed #3978c9;border-radius:16px;padding:36px 18px;text-align:center;background:#0c162b;cursor:pointer;margin-bottom:18px}
-.upload-box:hover,.upload-box.dragover{border-color:#66a2ff;background:#142342}
-.upload-icon{font-size:45px;margin-bottom:10px}.upload-box h2{font-size:19px;color:white;margin-bottom:8px}.upload-box p{color:#98a9c1;font-size:14px}
+body{
+    background: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Header */
+.site-header { 
+    border-bottom: 1px solid #1d2940; 
+    background: #080d1b; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+.header-inner { 
+    max-width: 1150px; 
+    margin: auto; 
+    padding: 16px 24px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.brand { 
+    font-size: 26px; 
+    font-weight: bold; 
+    color: #fff; 
+    text-decoration: none; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+.brand-short {
+    font-size: clamp(22px,3vw,30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(110deg,#22d3ee,#4f66ff,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.brand-o { color: #ff8c24 !important; background: none !important; -webkit-text-fill-color: #ff8c24; }
+.brand-t { color: #ffffff !important; background: none !important; -webkit-text-fill-color: #ffffff; }
+.brand-c { color: #22c55e !important; background: none !important; -webkit-text-fill-color: #22c55e; }
+.brand-name {
+    color: #ffffff !important;
+    font-size: clamp(14px,2vw,20px);
+    font-weight: 700;
+    letter-spacing: -0.35px;
+}
+.brand-tagline {
+    display: inline-block;
+    color: #a9b7cf;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .1px;
+    margin-left: 5px;
+    white-space: nowrap;
+}
+@media(max-width:750px) { .brand-tagline { display: none; } }
+
+nav { display: flex; gap: 24px; }
+nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.2s; }
+nav a:hover { color: #60a5fa; }
+
+/* Main Container */
+.container { 
+    max-width: 1150px; 
+    width: 100%; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
+    background: #101b30; 
+    border: 1px solid #263a5c; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+.tool-card {
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.38rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
+}
+.subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 1.02rem;
+    max-width: 740px;
+    margin: 0 auto 1.75rem auto;
+}
+
+.upload-box {
+    border: 2px dashed #3978c9;
+    border-radius: 16px;
+    padding: 36px 18px;
+    text-align: center;
+    background: #0c162b;
+    cursor: pointer;
+    margin-bottom: 18px;
+    transition: all 0.2s ease;
+}
+.upload-box:hover, .upload-box.dragover {
+    border-color: #66a2ff;
+    background: #142342;
+}
+.upload-icon { font-size: 45px; margin-bottom: 10px; }
+.upload-box h2 { font-size: 18px; font-weight: bold; color: white; margin-bottom: 6px; }
+.upload-box p { color: #98a9c1; font-size: 14.5px; }
 input[type=file]{display:none}
-.status{display:none;padding:13px;border-radius:12px;font-size:14px;line-height:1.6;text-align:center;margin:12px 0}
+
+.status {display:none;padding:13px;border-radius:12px;font-size:14px;line-height:1.6;text-align:center;margin:12px 0}
 .status.show{display:block}.status.info{background:rgba(75,140,255,.1);border:1px solid rgba(75,140,255,.4);color:#9fc2ff}.status.error{background:#261b2b;border:1px solid #63344b;color:#ff9b9b}.status.success{background:#0e222e;border:1px solid #14534b;color:#56d9a9}
+
 .editor{display:none;margin-top:16px}.editor.active{display:block}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px;background:#0c162b;border:1px solid #1f3150;border-radius:12px;margin-bottom:14px}
 .group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 label{color:#cbd5e1;font-size:13px;font-weight:600}
 select,input[type=text],input[type=number]{background:#101b30;color:#fff;border:1px solid #304968;border-radius:8px;padding:9px 10px;font-size:14px;min-height:40px;max-width:100%}
 input[type=text]{width:min(100%,360px)}input:focus,select:focus{outline:2px solid #60a5fa;outline-offset:1px}
+
 button{border:none;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;color:#fff;font-size:14px;font-weight:bold;transition:opacity .2s,transform .15s}
 button:hover:not(:disabled){opacity:.92;transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed}
-.primary{background:linear-gradient(100deg,#2864eb,#673de9)}.secondary{background:#18253c;border:1px solid #304968;color:#cbd5e1}.secondary:hover:not(:disabled){border-color:#66a2ff;background:#233554}
-.page-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}.page-tools button{padding:8px 12px;min-height:38px;font-size:13px}.document-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.document-tab{padding:7px 10px;min-height:36px;font-size:13px}.document-tab.active{outline:2px solid #60a5fa;outline-offset:1px}.doc-remove{padding:6px 9px;min-height:32px;font-size:12px}.add-doc-btn{padding:7px 11px;min-height:36px;font-size:13px}.placement-preview-item{position:absolute;pointer-events:none;z-index:3;white-space:pre-wrap;max-width:80%;overflow-wrap:anywhere;text-align:left}.placement-preview-item img{width:150px;max-width:32vw;height:auto;display:block}.placement-preview-item.text-item{color:#111;background:rgba(255,255,255,.7);padding:2px 4px}
+.primary{background:linear-gradient(100deg,#2563eb,#673de9)}
+.secondary{background:#18253c;border:1px solid #304968;color:#cbd5e1}
+.secondary:hover:not(:disabled){border-color:#66a2ff;background:#233554}
+
+.page-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.page-tools button{padding:8px 12px;min-height:38px;font-size:13px}
+
+.placement-preview-item{position:absolute;pointer-events:none;z-index:3;white-space:pre-wrap;max-width:80%;overflow-wrap:anywhere;text-align:left}
+.placement-preview-item img{width:150px;max-width:32vw;height:auto;display:block}
+.placement-preview-item.text-item{color:#111;background:rgba(255,255,255,.7);padding:2px 4px}
+
 .canvas-wrap{background:#080d1b;border:1px solid #263a5c;border-radius:12px;padding:12px;overflow:auto;text-align:center;min-height:200px}
 .canvas-stage{position:relative;display:inline-block;max-width:100%;vertical-align:top}
 #placementPreview{position:absolute;display:none;pointer-events:none;left:0;top:0;transform:translate(-5%,-90%);padding:5px 8px;border:1px dashed #3b82f6;background:rgba(255,255,255,.8);color:#142033;white-space:nowrap;z-index:4;font-size:16px;max-width:80%;overflow:hidden}
@@ -68,111 +203,196 @@ button:hover:not(:disabled){opacity:.92;transform:translateY(-1px)}button:disabl
 .action-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .preview-action-row{margin:14px 0 18px}
 .preview-action-row button{min-height:42px;padding:10px 16px}
-.info-section h2,.card-section h2{font-size:22px;color:#fff;margin-bottom:14px}
-.info-section h3{font-size:17px;color:#fff;margin:20px 0 8px}
-.info-section p,.info-section ul{color:#9aabc4;font-size:14.5px;line-height:1.7;margin-bottom:12px}
-.info-section ul{padding-left:20px}.info-section li{margin-bottom:6px}
-.faq-item{margin-bottom:15px;border-top:1px solid #263a5c;padding-top:15px}.faq-item:first-of-type{border-top:0;padding-top:0}
-.faq-item h3{font-size:16px;color:#fff;margin:0 0 7px}.faq-item p{margin:0}
-.related-tools{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
-.related-link{display:block;padding:17px;background:#0c162b;border:1px solid #263a5c;border-radius:12px;color:#e6edf7;text-decoration:none;transition:.2s}
-.related-link:hover{border-color:#60a5fa;transform:translateY(-2px)}
-.related-link strong{font-size:16px;color:#fff}.related-link span{display:block;font-size:13.5px;color:#9aabc4;margin-top:4px}
-footer{border-top:1px solid #1d2940;text-align:center;padding:24px 16px;color:#9aabc4;font-size:13px;background:#080d1b;margin-top:auto}
-footer a{color:#9aabc4;text-decoration:none;margin:0 10px}
-@media(max-width:480px){.preview-action-row button{flex:1 1 100%}.brand-name{display:none}.brand-short{font-size:27px}.container,.info-section,.card-section{width:calc(100% - 20px);padding:17px;border-radius:15px;margin:16px auto}.upload-box{padding:27px 12px}.toolbar{align-items:stretch}.toolbar>.group{width:100%}.toolbar button{width:100%}#signaturePad{height:145px}.action-row button{flex:1 1 100%}}
-@media(min-width:640px){.container,.info-section,.card-section{padding:30px;margin:30px auto}.related-tools{grid-template-columns:repeat(3,1fr);gap:17px}}
+
+/* Informational SEO & Card Sections matching template */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
+}
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul, .info-block ol { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #18253c !important; 
+    transform: translateY(-2px); 
+}
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.faq-item { margin-bottom: 16px; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; margin-top: 0; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
+
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    body { padding-top: 62px; }
+    .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+    .tool-card { padding: 1.35rem; }
+    .tool-header h1 { font-size: 1.65rem; }
+}
 </style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
-<div class="background" id="background"></div>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
-<nav><a href="../../index.html#category-boxes-section">Categories</a></nav></div></header>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">OnlineToolCollection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
+        <nav><a href="../../index.html#category-boxes-section">Categories</a></nav>
+    </div>
+</header>
+
 <main class="container">
-<div class="badge" role="note">🔒 No Upload • Client-Side Processing</div>
-<h1>Sign &amp; Fill PDF Online</h1>
-<p class="subtitle">Add a drawn signature or place text on your PDF pages directly in your browser. Your document stays on your device.</p>
-<div aria-label="Choose a PDF file" class="upload-box" id="uploadBox" role="button" tabindex="0">
-<div class="upload-icon">✍️</div><h2>Drop a PDF here or click to browse</h2><p>PDF files only. Choose a document to begin signing or filling.</p>
-<input accept=".pdf,application/pdf" id="pdfInput" type="file"/>
-</div>
-<input accept=".pdf,application/pdf" id="anotherPdfInput" style="display:none" type="file"/>
-<div aria-live="polite" class="status" id="status" role="status"></div>
-<div class="editor" id="editor">
-<div class="toolbar">
-<div class="group"><label for="toolSelect">Placement mode</label><select id="toolSelect"><option value="signature">Add Signature</option><option value="text">Add Text</option></select></div>
-<div class="group" id="textControls" style="display:none"><label for="textInput">Text</label><input id="textInput" maxlength="120" placeholder="Enter text to place on PDF" type="text"/><label for="fontSize">Size</label><input id="fontSize" max="72" min="8" style="width:80px" type="number" value="16"/></div>
-<div class="group"><button class="secondary" id="prevPage" type="button">← Previous</button><span id="pageLabel" style="color:#9aabc4;font-size:14px">Page 1 / 1</span><button class="secondary" id="nextPage" type="button">Next →</button></div>
-</div>
-<div class="page-tools">
-<button class="primary" id="addSignatureCurrent" type="button">Add Signature</button>
-<button class="primary" id="addSignatureAll" type="button">Add Signature to All Pages</button>
-<button class="primary" id="addTextCurrent" type="button">Add Text</button>
-<button class="primary" id="addTextAll" type="button">Add Text to All Pages</button>
-<button class="secondary" id="clearPlacements" type="button">Clear placed items on this page</button>
-</div>
-<div class="panel-hint" id="placementHint">Draw your signature or enter text, choose a placement action, then click/tap the PDF page to place it.</div>
-<div class="canvas-wrap"><div class="canvas-stage" id="canvasStage"><canvas aria-label="PDF page preview; click to place selected item" id="pdfCanvas"></canvas><div id="placementPreview"></div></div></div>
-<div class="action-row preview-action-row" id="previewActions"><button class="primary" id="downloadPdfBottom" type="button">Download Signed / Filled PDF</button><button class="secondary" id="addAnotherPdfBottom" type="button">+ Add Another PDF</button></div>
-<div class="signature-panel" id="signaturePanel"><h3>Draw your signature</h3><canvas aria-label="Signature drawing area" height="160" id="signaturePad" width="560"></canvas><p class="panel-hint">Use your mouse or finger to draw. Then choose Add Signature and tap/click the PDF page where you want it placed.</p><div class="action-row"><button class="secondary" id="clearSignature" type="button">Clear signature</button></div></div>
-</div>
+    <div class="tool-card">
+        <div style="text-align: center;">
+            <div class="badge" role="note">🔒 No Upload • Client-Side Processing</div>
+        </div>
+        
+        <h1>Sign &amp; Fill PDF Online</h1>
+        <p class="subtitle">Add a drawn signature or place text on your PDF pages directly in your browser. Your document stays on your device.</p>
+        
+        <div aria-label="Choose a PDF file" class="upload-box" id="uploadBox" role="button" tabindex="0">
+            <div class="upload-icon">✍️</div>
+            <h2>Drop a PDF here or click to browse</h2>
+            <p>PDF files only. Choose a document to begin signing or filling.</p>
+            <input accept=".pdf,application/pdf" id="pdfInput" type="file"/>
+        </div>
+        
+        <input accept=".pdf,application/pdf" id="anotherPdfInput" style="display:none" type="file"/>
+        <div aria-live="polite" class="status" id="status" role="status"></div>
+        
+        <div class="editor" id="editor">
+            <div class="toolbar">
+                <div class="group"><label for="toolSelect">Placement mode</label><select id="toolSelect"><option value="signature">Add Signature</option><option value="text">Add Text</option></select></div>
+                <div class="group" id="textControls" style="display:none"><label for="textInput">Text</label><input id="textInput" maxlength="120" placeholder="Enter text to place on PDF" type="text"/><label for="fontSize">Size</label><input id="fontSize" max="72" min="8" style="width:80px" type="number" value="16"/></div>
+                <div class="group"><button class="secondary" id="prevPage" type="button">← Previous</button><span id="pageLabel" style="color:#9aabc4;font-size:14px">Page 1 / 1</span><button class="secondary" id="nextPage" type="button">Next →</button></div>
+            </div>
+            <div class="page-tools">
+                <button class="primary" id="addSignatureCurrent" type="button">Add Signature</button>
+                <button class="primary" id="addSignatureAll" type="button">Add Signature to All Pages</button>
+                <button class="primary" id="addTextCurrent" type="button">Add Text</button>
+                <button class="primary" id="addTextAll" type="button">Add Text to All Pages</button>
+                <button class="secondary" id="clearPlacements" type="button">Clear placed items on this page</button>
+            </div>
+            <div class="panel-hint" id="placementHint">Draw your signature or enter text, choose a placement action, then click/tap the PDF page to place it.</div>
+            <div class="canvas-wrap"><div class="canvas-stage" id="canvasStage"><canvas aria-label="PDF page preview; click to place selected item" id="pdfCanvas"></canvas><div id="placementPreview"></div></div></div>
+            <div class="action-row preview-action-row" id="previewActions"><button class="primary" id="downloadPdfBottom" type="button">Download Signed / Filled PDF</button><button class="secondary" id="addAnotherPdfBottom" type="button">+ Add Another PDF</button></div>
+            <div class="signature-panel" id="signaturePanel"><h3>Draw your signature</h3><canvas aria-label="Signature drawing area" height="160" id="signaturePad" width="560"></canvas><p class="panel-hint">Use your mouse or finger to draw. Then choose Add Signature and tap/click the PDF page where you want it placed.</p><div class="action-row"><button class="secondary" id="clearSignature" type="button">Clear signature</button></div></div>
+        </div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Sign and Fill PDF Documents Online for Free</h2>
+        <p>Need to sign a contract, complete a form, or add a short note to a PDF without printing it? This free <strong>Sign &amp; Fill PDF</strong> tool lets you place a handwritten signature or text directly onto your document. Open your PDF in the browser, choose a placement mode, and click or tap the page to add your content. It is designed for quick document updates on desktop, tablet, and mobile devices.</p>
+        <p>For privacy, your PDF is processed locally in your browser. The document is not uploaded to our website, so you can edit it without sending it to a server. You control where the signature or text appears and can download a new PDF when you are ready. Review the document carefully before sharing it, especially if it contains official, legal, or financial information.</p>
+
+        <h3>Key Features</h3>
+        <ul>
+            <li><strong>Draw a signature:</strong> Use a mouse, stylus, or touchscreen to draw a signature on the signature pad.</li>
+            <li><strong>Add text to PDF:</strong> Type names, dates, short notes, or form responses and place them on the page.</li>
+            <li><strong>Page navigation:</strong> Move through multi-page PDFs and place items on the page you need.</li>
+            <li><strong>Private processing:</strong> The editing process runs in your browser, with no PDF upload to our server.</li>
+            <li><strong>Mobile-friendly controls:</strong> Responsive layout and touch-enabled signature drawing make it usable on smaller screens.</li>
+        </ul>
+
+        <h3>How to Sign or Fill a PDF</h3>
+        <p>Choose a PDF from your device to load the preview. Draw your signature in the signature area, select <strong>Add Signature</strong>, then click or tap the page to place it. To fill a form, switch to <strong>Add Text</strong>, enter your text, adjust its size, and click the desired location. Use the page controls to edit other pages. When you finish, select <strong>Download Signed / Filled PDF</strong> to save your updated document. The original file remains unchanged.</p>
+
+        <h3>Use It for Common PDF Tasks</h3>
+        <p>This browser-based PDF signer can help with everyday documents such as application forms, acknowledgement pages, simple agreements, school paperwork, and business forms that need a signature or a few typed entries. It is intended for basic annotation-style signing and filling. It does not validate the legal identity of the signer or create a certificate-based digital signature.</p>
+    </div>
+
+    <!-- Related Utilities -->
+    <div class="info-block">
+        <h2>Related PDF Utilities</h2>
+        <div class="related-tools">
+            <a class="related-link" href="protect-pdf.html"><strong>Protect PDF &rarr;</strong><span>Add password protection to documents.</span></a>
+            <a class="related-link" href="unlock-pdf.html"><strong>Unlock PDF &rarr;</strong><span>Remove supported PDF restrictions.</span></a>
+            <a class="related-link" href="ocr-text-extraction.html"><strong>OCR Text Extraction &rarr;</strong><span>Extract text from scanned PDFs and images.</span></a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>1. How do I sign a PDF online?</h3>
+            <p>Upload your PDF, draw your signature in the signature area, choose Add Signature, and click or tap the document to place it. Download your updated PDF when done.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>2. Can I type text into a PDF?</h3>
+            <p>Yes. Select Add Text, enter your text, set the font size, then click the page to place it. Repeat to add multiple text entries.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>3. Are my documents uploaded or stored?</h3>
+            <p>No. The PDF is processed locally in your browser and is not uploaded to our website. Download the updated file to keep your copy.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>4. Can I use this on my phone?</h3>
+            <p>Yes. The page is responsive, and the signature pad accepts touch input. Tap the PDF preview to place signature or text items.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>5. Does this create a certified digital signature?</h3>
+            <p>No. It adds a visible signature image or text to the PDF. It does not create cryptographic signing, identity verification, or certificate validation.</p>
+        </div>
+    </div>
 </main>
-<section class="info-section">
-<h2>Sign and Fill PDF Documents Online for Free</h2>
-<p>Need to sign a contract, complete a form, or add a short note to a PDF without printing it? This free <strong>Sign &amp; Fill PDF</strong> tool lets you place a handwritten signature or text directly onto your document. Open your PDF in the browser, choose a placement mode, and click or tap the page to add your content. It is designed for quick document updates on desktop, tablet, and mobile devices.</p>
-<p>For privacy, your PDF is processed locally in your browser. The document is not uploaded to our website, so you can edit it without sending it to a server. You control where the signature or text appears and can download a new PDF when you are ready. Review the document carefully before sharing it, especially if it contains official, legal, or financial information.</p>
-<h3>Key Features</h3>
-<ul>
-<li><strong>Draw a signature:</strong> Use a mouse, stylus, or touchscreen to draw a signature on the signature pad.</li>
-<li><strong>Add text to PDF:</strong> Type names, dates, short notes, or form responses and place them on the page.</li>
-<li><strong>Page navigation:</strong> Move through multi-page PDFs and place items on the page you need.</li>
-<li><strong>Private processing:</strong> The editing process runs in your browser, with no PDF upload to our server.</li>
-<li><strong>Mobile-friendly controls:</strong> Responsive layout and touch-enabled signature drawing make it usable on smaller screens.</li>
-</ul>
-<h3>How to Sign or Fill a PDF</h3>
-<p>Choose a PDF from your device to load the preview. Draw your signature in the signature area, select <strong>Add Signature</strong>, then click or tap the page to place it. To fill a form, switch to <strong>Add Text</strong>, enter your text, adjust its size, and click the desired location. Use the page controls to edit other pages. When you finish, select <strong>Download Signed / Filled PDF</strong> to save your updated document. The original file remains unchanged.</p>
-<h3>Use It for Common PDF Tasks</h3>
-<p>This browser-based PDF signer can help with everyday documents such as application forms, acknowledgement pages, simple agreements, school paperwork, and business forms that need a signature or a few typed entries. It is intended for basic annotation-style signing and filling. It does not validate the legal identity of the signer or create a certificate-based digital signature.</p>
-</section>
-<section class="card-section">
-<h2>Related PDF Utilities</h2>
-<div class="related-tools">
-<a class="related-link" href="protect-pdf.html"><strong>Protect PDF →</strong><span>Add password protection to documents.</span></a>
-<a class="related-link" href="unlock-pdf.html"><strong>Unlock PDF →</strong><span>Remove supported PDF restrictions.</span></a>
-<a class="related-link" href="ocr-text-extraction.html"><strong>OCR Text Extraction →</strong><span>Extract text from scanned PDFs and images.</span></a>
-</div>
-</section>
-<section class="card-section">
-<h2>Frequently Asked Questions</h2>
-<div class="faq-item">
-<h3>1. How do I sign a PDF online?</h3>
-<p>Upload your PDF, draw your signature in the signature area, choose Add Signature, and click or tap the document to place it. Download your updated PDF when done.</p>
-</div>
-<div class="faq-item">
-<h3>2. Can I type text into a PDF?</h3>
-<p>Yes. Select Add Text, enter your text, set the font size, then click the page to place it. Repeat to add multiple text entries.</p>
-</div>
-<div class="faq-item">
-<h3>3. Are my documents uploaded or stored?</h3>
-<p>No. The PDF is processed locally in your browser and is not uploaded to our website. Download the updated file to keep your copy.</p>
-</div>
-<div class="faq-item">
-<h3>4. Can I use this on my phone?</h3>
-<p>Yes. The page is responsive, and the signature pad accepts touch input. Tap the PDF preview to place signature or text items.</p>
-</div>
-<div class="faq-item">
-<h3>5. Does this create a certified digital signature?</h3>
-<p>No. It adds a visible signature image or text to the PDF. It does not create cryptographic signing, identity verification, or certificate validation.</p>
-</div>
-</section>
-<footer><p>© <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</p><p style="margin-top:10px"><a href="../../index.html">Home</a><a href="#">Privacy Policy</a></p></footer>
+
+<footer>
+    <div>&copy; <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</div>
+    <div class="footer-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+</footer>
+
 <script>
 "use strict";
-const bg=document.getElementById("background");for(let i=0;i<45;i++){const star=document.createElement("div");star.className="star";star.style.left=Math.random()*100+"%";star.style.top=Math.random()*100+"%";bg.appendChild(star)}
 document.getElementById("year").textContent=new Date().getFullYear();
 const uploadBox=document.getElementById("uploadBox"),pdfInput=document.getElementById("pdfInput"),anotherPdfInput=document.getElementById("anotherPdfInput"),editor=document.getElementById("editor"),status=document.getElementById("status"),pdfCanvas=document.getElementById("pdfCanvas"),ctx=pdfCanvas.getContext("2d"),sigCanvas=document.getElementById("signaturePad"),sigCtx=sigCanvas.getContext("2d"),toolSelect=document.getElementById("toolSelect"),textControls=document.getElementById("textControls"),signaturePanel=document.getElementById("signaturePanel"),textInput=document.getElementById("textInput"),fontSize=document.getElementById("fontSize"),pageLabel=document.getElementById("pageLabel"),canvasStage=document.getElementById("canvasStage"),placementPreview=document.getElementById("placementPreview");
 let documents=[],activeDocId=null,signatureDrawn=false,drawing=false,placementMode=null,previewData=null,renderSequence=0;
@@ -182,6 +402,9 @@ function hideStatus(){status.className="status";status.textContent=""}
 function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error("Unable to load PDF libraries. Check your connection and try again."));document.head.appendChild(s)})}
 async function loadLibraries(){if(!window.pdfjsLib)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");if(!window.PDFLib)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}
 function resetPlacement(){placementMode=null;previewData=null;canvasStage.classList.remove("placement-active");placementPreview.style.display="none";placementPreview.innerHTML=""}
+async function clearSignaturePad(){sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height);signatureDrawn=false;}
+uploadBox.addEventListener("click",e=>{if(e.target!==pdfInput)pdfInput.click()});uploadBox.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pdfInput.click()}});
+["dragenter","dragover"].forEach(ev=>uploadBox.addEventListener(ev,e=>{e.preventDefault();uploadBox.classList.add("dragover")}));["dragleave","drop"].forEach(ev=>uploadBox.addEventListener(ev,e=>{e.preventDefault();uploadBox.classList.remove("dragover")}));uploadBox.addEventListener("drop",e=>{if(e.dataTransfer.files.length)loadPdfFiles(e.dataTransfer.files)});pdfInput.addEventListener("change",e=>{if(e.target.files.length)loadPdfFiles(e.target.files)});anotherPdfInput.addEventListener("change",e=>{if(e.target.files.length)loadPdfFiles(e.target.files)});document.getElementById("addAnotherPdfBottom").addEventListener("click",()=>anotherPdfInput.click());
 async function loadPdfFiles(files){
   const chosen=[...files].filter(f=>f&&((f.type&&f.type.includes("pdf"))||f.name.toLowerCase().endsWith(".pdf")));
   if(!chosen.length){showStatus("Please select a valid PDF file.","error");return;}
@@ -197,7 +420,6 @@ async function loadPdfFiles(files){
     renderSequence++;
     resetPlacement();
     clearSignaturePad();
-    // Reset document-specific input state only after the new PDF has loaded successfully.
     toolSelect.value="signature";
     textInput.value="";
     textControls.style.display="none";
@@ -210,9 +432,7 @@ async function loadPdfFiles(files){
   }catch(err){showStatus("Could not open "+file.name+": "+(err.message||"unknown error"),"error");}
   pdfInput.value="";anotherPdfInput.value="";
 }
-function clearSignaturePad(){sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height);signatureDrawn=false;}
-uploadBox.addEventListener("click",e=>{if(e.target!==pdfInput)pdfInput.click()});uploadBox.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pdfInput.click()}});
-["dragenter","dragover"].forEach(ev=>uploadBox.addEventListener(ev,e=>{e.preventDefault();uploadBox.classList.add("dragover")}));["dragleave","drop"].forEach(ev=>uploadBox.addEventListener(ev,e=>{e.preventDefault();uploadBox.classList.remove("dragover")}));uploadBox.addEventListener("drop",e=>{if(e.dataTransfer.files.length)loadPdfFiles(e.dataTransfer.files)});pdfInput.addEventListener("change",e=>{if(e.target.files.length)loadPdfFiles(e.target.files)});anotherPdfInput.addEventListener("change",e=>{if(e.target.files.length)loadPdfFiles(e.target.files)});document.getElementById("addAnotherPdfBottom").addEventListener("click",()=>anotherPdfInput.click());
+
 async function renderPage(){const doc=activeDoc();if(!doc)return;const renderId=++renderSequence,docId=doc.id,pageNumberSnapshot=doc.page;resetPlacement();const page=await doc.pdfDoc.getPage(pageNumberSnapshot);if(renderId!==renderSequence||activeDocId!==docId)return;const viewport=page.getViewport({scale:1.4});pdfCanvas.width=Math.floor(viewport.width);pdfCanvas.height=Math.floor(viewport.height);pdfCanvas.style.width="100%";pdfCanvas.style.maxWidth=Math.min(viewport.width,900)+"px";pdfCanvas.style.height="auto";await page.render({canvasContext:ctx,viewport}).promise;if(renderId!==renderSequence||activeDocId!==docId||doc.page!==pageNumberSnapshot)return;pageLabel.textContent=`${doc.name} — Page ${pageNumberSnapshot} / ${doc.pdfDoc.numPages}`;document.getElementById("prevPage").disabled=pageNumberSnapshot===1;document.getElementById("nextPage").disabled=pageNumberSnapshot===doc.pdfDoc.numPages;drawPlacedItems()}
 function drawPlacedItems(){const doc=activeDoc();if(!doc)return;canvasStage.querySelectorAll(".placement-preview-item").forEach(el=>el.remove());const items=doc.placements[doc.page]||[];for(const item of items){const el=document.createElement("div");el.className="placement-preview-item";el.style.left=(item.x*pdfCanvas.width)+"px";el.style.top=(item.y*pdfCanvas.height)+"px";if(item.type==="signature"){const img=document.createElement("img");img.src=item.data;img.alt="Placed signature";el.appendChild(img)}else{el.classList.add("text-item");el.textContent=item.text;el.style.fontSize=item.size+"px"}canvasStage.appendChild(el)}}
 document.getElementById("prevPage").addEventListener("click",async()=>{const d=activeDoc();if(d&&d.page>1){d.page--;await renderPage()}});document.getElementById("nextPage").addEventListener("click",async()=>{const d=activeDoc();if(d&&d.page<d.pdfDoc.numPages){d.page++;await renderPage()}});

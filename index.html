@@ -402,6 +402,11 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
     letter-spacing: -0.3px;
 }
 
+
+/* Popular Tools uses the existing tool-card design and hover interactions. */
+.popular-tools-block { margin: 0 0 30px; }
+.popular-tools-grid { margin-top: 0; }
+
 /* Category Cards Grid */
 .categories-overview-block { margin-bottom: 15px; }
 
@@ -700,6 +705,7 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
 <div aria-hidden="true" class="ambient-glow"></div>
@@ -749,6 +755,179 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="search-dropdown" id="searchDropdown" role="listbox"></div>
 </div>
 </section>
+<!-- Popular Tools: 15 existing utilities, using the same cards and hover behaviour -->
+<section aria-labelledby="popular-tools-heading" class="popular-tools-block" id="popular-tools">
+<div class="section-header">
+<h2 id="popular-tools-heading">Popular Tools</h2>
+</div>
+<div class="tools-grid popular-tools-grid">
+<a class="tool-card theme-pdf" data-name="merge pdf" href="/Tools/pdf-tools/merge.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔀</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Merge PDF</div>
+<div class="tool-desc">Combine multiple PDF files into a single unified document with custom sorting.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-pdf" data-name="split pdf" href="/Tools/pdf-tools/split.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✂️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Split PDF</div>
+<div class="tool-desc">Extract specific pages or split a large document into separate standalone files.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-pdf" data-name="pdf to jpg" href="Tools/pdf-tools/pdf-to-jpg.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🖼️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">PDF to JPG</div>
+<div class="tool-desc">Extract and convert every page of your PDF document into high-res JPG images.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-pdf" data-name="jpg to pdf" href="Tools/pdf-tools/jpg-to-pdf.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📄</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JPG to PDF</div>
+<div class="tool-desc">Convert multiple image files into clean individual or bundled PDF documents.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-pdf" data-name="pdf to word" href="Tools/pdf-tools/pdf-to-word.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📝</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">PDF to Word</div>
+<div class="tool-desc">Convert static PDF files into fully editable Microsoft Word DOCX format.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-dev" data-name="json formatter" href="Tools/developer-tools/json-formatter.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">{ }</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JSON Formatter</div>
+<div class="tool-desc">Beautify, minify, and clean up messy JSON payloads for readability.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-dev" data-name="json validator" href="Tools/developer-tools/json-validator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✓</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JSON Validator</div>
+<div class="tool-desc">Check your JSON syntax, spot structural errors, and debug API payloads instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-dev" data-name="base64 encoder / decoder" href="Tools/developer-tools/base64.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔐</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Base64 Encoder / Decoder</div>
+<div class="tool-desc">Encode or decode text and binary payloads instantly for inspecting API headers and data URIs.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-image" data-name="heic to jpg converter" href="Tools/image-tools/heic-to-jpg.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📸</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">HEIC to JPG Converter</div>
+<div class="tool-desc">Convert iPhone HEIC photos into widely supported JPG format instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-image" data-name="webp ↔ jpg converter" href="Tools/image-tools/webp-jpg-converter.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🌐</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">WebP ↔ JPG Converter</div>
+<div class="tool-desc">Convert WebP images to JPG and JPG images to WebP in one tool.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-image" data-name="png ↔ jpg converter" href="Tools/image-tools/png-jpg-converter.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🧩</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">PNG ↔ JPG Converter</div>
+<div class="tool-desc">Convert between PNG and JPG image formats.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-audio" data-name="m4a to mp3 converter" href="Tools/audio-tools/m4a-to-mp3.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎵</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">M4A to MP3 Converter</div>
+<div class="tool-desc">Convert M4A audio files to MP3 format instantly with high quality in your browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-audio" data-name="mp4 to mp3 converter" href="Tools/audio-tools/mp4-to-mp3.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎧</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">MP4 to MP3 Converter</div>
+<div class="tool-desc">Extract high-quality MP3 audio tracks from MP4 video files instantly in your browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-audio" data-name="audio volume booster" href="Tools/audio-tools/audio-volume-booster.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔊</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Audio Volume Booster</div>
+<div class="tool-desc">Increase or adjust the volume and loudness of your audio tracks securely in the browser.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+<a class="tool-card theme-video" data-name="mov to mp4 converter" href="Tools/video-tools/mov-to-mp4.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎞️</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">MOV to MP4 Converter</div>
+<div class="tool-desc">Convert iPhone and QuickTime MOV videos into universal MP4 format instantly.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Available</span>
+</a>
+</div>
+</section>
 <!-- Categories Overview Section -->
 <section aria-labelledby="categories-heading" class="categories-overview-block" id="category-boxes-section">
 <div class="section-header">
@@ -775,7 +954,7 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-name">Developer Tools</div>
 <div class="tool-desc">Validate JSON/XML payloads, encode Base64, debug JWT tokens, and test cron schedules.</div>
 </div>
-<span class="tool-badge badge-cat"><span class="badge-dot"></span>9 Tools</span>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>12 Tools</span>
 </a><a class="category-box-card theme-image" href="#image-tools">
 <div>
 <div class="tool-top">
@@ -943,7 +1122,21 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Encode or decode text and binary payloads instantly for inspecting API headers and data URIs.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><a class="tool-card" data-name="cron expression generator tester schedule job" data-tool-name="Cron Expression Generator &amp; Tester" href="Tools/developer-tools/cron-generator.html">
+</a>
+
+<a class="tool-card" data-name="bulk qr code generator csv to zip qr code batch generate" href="Tools/developer-tools/bulk-qr-code-generator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">▦</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Bulk QR Code Generator (CSV to ZIP)</div>
+<div class="tool-desc">Generate multiple QR code PNG images from a CSV file and download them together in one ZIP.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="cron expression generator tester schedule job" data-tool-name="Cron Expression Generator &amp; Tester" href="Tools/developer-tools/cron-generator.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">⏱️</div>
@@ -953,7 +1146,21 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Build cron schedules visually, preview upcoming run times, and test expressions locally.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><a class="tool-card" data-name="json formatter beautify minify pretty print sort keys" href="Tools/developer-tools/json-formatter.html">
+</a>
+
+<a class="tool-card" data-name="json diff compare difference added removed changed nested objects arrays" href="Tools/developer-tools/json-diff-compare.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🔀</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">JSON Diff &amp; Compare</div>
+<div class="tool-desc">Compare two JSON documents and identify added, removed, and changed values, including nested data.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="json formatter beautify minify pretty print sort keys" href="Tools/developer-tools/json-formatter.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">✨</div>
@@ -963,7 +1170,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Beautify, minify, and clean up messy JSON payloads for readability.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><a class="tool-card" data-name="json to yaml converter docker kubernetes" href="Tools/developer-tools/json-to-yaml.html">
+</a>
+
+<a class="tool-card" data-name="json to yaml converter docker kubernetes" href="Tools/developer-tools/json-to-yaml.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">📄</div>
@@ -973,7 +1182,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Convert JSON objects and API responses into clean YAML configuration structures.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><a class="tool-card" data-name="json validator syntax check error parser" href="Tools/developer-tools/json-validator.html">
+</a>
+
+<a class="tool-card" data-name="json validator syntax check error parser" href="Tools/developer-tools/json-validator.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🔍</div>
@@ -983,7 +1194,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Check your JSON syntax, spot structural errors, and debug API payloads instantly.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><a class="tool-card" data-name="jwt decoder decode jwt debugger oauth tokens session authentication browser based" href="Tools/developer-tools/jwt-decoder.html">
+</a>
+
+<a class="tool-card" data-name="jwt decoder decode jwt debugger oauth tokens session authentication browser based" href="Tools/developer-tools/jwt-decoder.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🔑</div>
@@ -993,7 +1206,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Debug login sessions, OAuth tokens, and API authentication 100% locally in your browser.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><a class="tool-card" data-name="webhook payload generator mock api event test" data-tool-name="Webhook Payload Generator" href="Tools/developer-tools/webhook-generator.html">
+</a>
+
+<a class="tool-card" data-name="webhook payload generator mock api event test" data-tool-name="Webhook Payload Generator" href="Tools/developer-tools/webhook-generator.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">📡</div>
@@ -1003,7 +1218,21 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Generate realistic mock JSON and event payloads for testing webhook endpoints and integrations.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><a class="tool-card" data-name="xml validator syntax parse structure check" data-tool-name="XML Validator" href="Tools/developer-tools/xml-validator.html">
+</a>
+
+<a class="tool-card" data-name="wifi qr code generator wireless network ssid password offline private" href="Tools/developer-tools/wifi-qr-code-generator.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📶</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Wi-Fi QR Code Generator</div>
+<div class="tool-desc">Create a private Wi-Fi QR code so guests can scan and connect without typing the password.</div>
+</div>
+<span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
+</a>
+
+<a class="tool-card" data-name="xml validator syntax parse structure check" data-tool-name="XML Validator" href="Tools/developer-tools/xml-validator.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">📋</div>
@@ -1013,7 +1242,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Validate XML markup syntax, check element nesting, and troubleshoot SOAP/RSS feeds.</div>
 </div>
 <span class="tool-badge badge-available"><span class="badge-dot"></span>Client-Side</span>
-</a><a class="tool-card" data-name="yaml to json converter docker kubernetes" data-tool-name="YAML to JSON Converter" href="Tools/developer-tools/yaml-to-json.html">
+</a>
+
+<a class="tool-card" data-name="yaml to json converter docker kubernetes" data-tool-name="YAML to JSON Converter" href="Tools/developer-tools/yaml-to-json.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">⚙️</div>
@@ -1269,7 +1500,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Valid Summary, Issue Type, Priority, and Description CSV datasets for PMs and QA testers.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-cyan" data-name="salesforce lead contact csv enterprise crm test file" href="Tools/sample-files/salesforce-lead-csv.html">
+</a>
+
+<a class="tool-card theme-cyan" data-name="salesforce lead contact csv enterprise crm test file" href="Tools/sample-files/salesforce-lead-csv.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">☁️</div>
@@ -1279,7 +1512,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Enterprise CRM lead and contact sample dataset for data migration and ingestion tests.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-image" data-name="sample heic iphone photo download test file" href="Tools/sample-files/sample-heic.html">
+</a>
+
+<a class="tool-card theme-image" data-name="sample heic iphone photo download test file" href="Tools/sample-files/sample-heic.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">📸</div>
@@ -1289,7 +1524,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download sample Apple iPhone HEIC/HEIF test photos for converter tools.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-orange" data-name="sample jpg image photo download test file" href="Tools/sample-files/sample-jpg.html">
+</a>
+
+<a class="tool-card theme-orange" data-name="sample jpg image photo download test file" href="Tools/sample-files/sample-jpg.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🖼️</div>
@@ -1299,7 +1536,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download small, medium, and 4K high-resolution JPEG test photos under 1 MB.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-dev" data-name="sample json data api payload test file" href="Tools/sample-files/sample-json.html">
+</a>
+
+<a class="tool-card theme-dev" data-name="sample json data api payload test file" href="Tools/sample-files/sample-json.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">📋</div>
@@ -1309,7 +1548,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download structured mock JSON data files for API testing and formatters.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-video" data-name="sample mov video quicktime test file" href="Tools/sample-files/sample-mov.html">
+</a>
+
+<a class="tool-card theme-video" data-name="sample mov video quicktime test file" href="Tools/sample-files/sample-mov.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🎬</div>
@@ -1319,47 +1560,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download lightweight Apple QuickTime MOV sample video for testing video converters and players.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-video" data-name="sample mp4 video h264 test file" href="Tools/sample-files/sample-mp4.html">
-<div>
-<div class="tool-top">
-<div aria-hidden="true" class="tool-icon">🎥</div>
-<span aria-hidden="true" class="tool-arrow">→</span>
-</div>
-<div class="tool-name">Sample MP4 Video File</div>
-<div class="tool-desc">Download standard MP4 test video files in multiple resolutions for player and uploader QA.</div>
-</div>
-<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-sample" data-name="sample ndjson jsonl files ai ml data engineering test file" href="Tools/sample-files/sample-ndjson.html">
-<div>
-<div class="tool-top">
-<div aria-hidden="true" class="tool-icon">🤖</div>
-<span aria-hidden="true" class="tool-arrow">→</span>
-</div>
-<div class="tool-name">Sample NDJSON / JSONL Files</div>
-<div class="tool-desc">Line-delimited JSON datasets optimized for AI/ML training pipelines and data engineers.</div>
-</div>
-<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-pdf" data-name="sample pdf document download test file" href="Tools/sample-files/sample-pdf.html">
-<div>
-<div class="tool-top">
-<div aria-hidden="true" class="tool-icon">📄</div>
-<span aria-hidden="true" class="tool-arrow">→</span>
-</div>
-<div class="tool-name">Sample PDF Documents</div>
-<div class="tool-desc">Download single-page and multi-page PDF test files for compressors and viewers.</div>
-</div>
-<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-image" data-name="sample png image transparency download test file" href="Tools/sample-files/sample-png.html">
-<div>
-<div class="tool-top">
-<div aria-hidden="true" class="tool-icon">✨</div>
-<span aria-hidden="true" class="tool-arrow">→</span>
-</div>
-<div class="tool-name">Sample PNG Images</div>
-<div class="tool-desc">Download transparent PNG images in various sizes for testing tools.</div>
-</div>
-<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-audio" data-name="sample mp3 audio music download test file playback converter" href="Tools/sample-files/sample-mp3.html">
+</a>
+
+<a class="tool-card theme-audio" data-name="sample mp3 audio music download test file playback converter" href="Tools/sample-files/sample-mp3.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🎵</div>
@@ -1369,7 +1572,57 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download sample MP3 audio files for testing audio players, converters, uploaders, and playback.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-audio" data-name="sample uncompressed wav audio arraybuffer test file" href="Tools/sample-files/sample-wav.html">
+</a>
+
+<a class="tool-card theme-video" data-name="sample mp4 video h264 test file" href="Tools/sample-files/sample-mp4.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🎥</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample MP4 Video File</div>
+<div class="tool-desc">Download standard MP4 test video files in multiple resolutions for player and uploader QA.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a>
+
+<a class="tool-card theme-sample" data-name="sample ndjson jsonl files ai ml data engineering test file" href="Tools/sample-files/sample-ndjson.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">🤖</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample NDJSON / JSONL Files</div>
+<div class="tool-desc">Line-delimited JSON datasets optimized for AI/ML training pipelines and data engineers.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a>
+
+<a class="tool-card theme-pdf" data-name="sample pdf document download test file" href="Tools/sample-files/sample-pdf.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">📄</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample PDF Documents</div>
+<div class="tool-desc">Download single-page and multi-page PDF test files for compressors and viewers.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a>
+
+<a class="tool-card theme-image" data-name="sample png image transparency download test file" href="Tools/sample-files/sample-png.html">
+<div>
+<div class="tool-top">
+<div aria-hidden="true" class="tool-icon">✨</div>
+<span aria-hidden="true" class="tool-arrow">→</span>
+</div>
+<div class="tool-name">Sample PNG Images</div>
+<div class="tool-desc">Download transparent PNG images in various sizes for testing tools.</div>
+</div>
+<span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
+</a>
+
+<a class="tool-card theme-audio" data-name="sample uncompressed wav audio arraybuffer test file" href="Tools/sample-files/sample-wav.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🎵</div>
@@ -1379,7 +1632,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Uncompressed PCM WAV audio generated 100% in browser via JS for converter testing.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-video" data-name="sample webm video vp9 html5 test file" href="Tools/sample-files/sample-webm.html">
+</a>
+
+<a class="tool-card theme-video" data-name="sample webm video vp9 html5 test file" href="Tools/sample-files/sample-webm.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🌐</div>
@@ -1389,7 +1644,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download lightweight browser-ready WebM sample video for testing HTML5 players and converters.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-dev" data-name="sample xml files payload data interchange soap rest test file" href="Tools/sample-files/sample-xml.html">
+</a>
+
+<a class="tool-card theme-dev" data-name="sample xml files payload data interchange soap rest test file" href="Tools/sample-files/sample-xml.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">📋</div>
@@ -1399,7 +1656,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download valid small, medium, and large XML test datasets for SOAP/REST APIs and parsers.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-dev" data-name="sample yml yaml docker kubernetes config test file" href="Tools/sample-files/sample-yml.html">
+</a>
+
+<a class="tool-card theme-dev" data-name="sample yml yaml docker kubernetes config test file" href="Tools/sample-files/sample-yml.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">⚙️</div>
@@ -1409,7 +1668,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download Docker Compose and Kubernetes YAML configurations for parser tests.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-emerald" data-name="sample servicenow change request table csv dataset itsm cab test file" href="Tools/sample-files/servicenow-change-csv.html">
+</a>
+
+<a class="tool-card theme-emerald" data-name="sample servicenow change request table csv dataset itsm cab test file" href="Tools/sample-files/servicenow-change-csv.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">🔄</div>
@@ -1419,7 +1680,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download OOTB ServiceNow change_request mock CSV data with sys_id, change type, risk, state, and schedule fields.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-emerald" data-name="sample servicenow incident table csv dataset itsm test file" href="Tools/sample-files/servicenow-incident-csv.html">
+</a>
+
+<a class="tool-card theme-emerald" data-name="sample servicenow incident table csv dataset itsm test file" href="Tools/sample-files/servicenow-incident-csv.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">📊</div>
@@ -1429,7 +1692,9 @@ body{margin:0;background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-
 <div class="tool-desc">Download OOTB ServiceNow incident table mock CSV data (sample test records, not real incidents) with sys_id, states, and priorities.</div>
 </div>
 <span class="tool-badge badge-cat"><span class="badge-dot"></span>Instant Download</span>
-</a><a class="tool-card theme-emerald" data-name="sample servicenow problem table csv dataset itsm test file" href="Tools/sample-files/servicenow-problem-csv.html">
+</a>
+
+<a class="tool-card theme-emerald" data-name="sample servicenow problem table csv dataset itsm test file" href="Tools/sample-files/servicenow-problem-csv.html">
 <div>
 <div class="tool-top">
 <div aria-hidden="true" class="tool-icon">📋</div>

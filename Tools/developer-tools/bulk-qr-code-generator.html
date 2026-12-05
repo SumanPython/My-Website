@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Bulk QR Code Generator — CSV to ZIP Online | OnlineToolCollection</title>
+<meta name="description" content="Generate multiple QR codes from a CSV file and download them together as a ZIP. Free, private, and browser-based.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://onlinetoolcollection.com/Tools/developer-tools/bulk-qr-code-generator.html">
+<meta property="og:title" content="Bulk QR Code Generator — CSV to ZIP | OnlineToolCollection">
+<meta property="og:description" content="Create multiple QR code PNG images from a CSV file and download them in one ZIP.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onlinetoolcollection.com/Tools/developer-tools/bulk-qr-code-generator.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/global-readability.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#080d1b;color:#e6edf7;font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#080d1b}::-webkit-scrollbar-thumb{background:#263a5c;border-radius:5px}::-webkit-scrollbar-thumb:hover{background:#3978c9}
+.ambient-glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:radial-gradient(circle at 50% -10%,rgba(102,162,255,.12),transparent 55%),radial-gradient(circle at 85% 35%,rgba(103,61,233,.06),transparent 45%),radial-gradient(circle at 15% 75%,rgba(45,212,191,.06),transparent 45%)}
+.background{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+@keyframes twinkle{0%,100%{opacity:var(--min-op,.22);transform:scale(.95)}50%{opacity:var(--max-op,.9);transform:scale(1.15)}}
+@keyframes drift{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-18px) translateX(6px)}}
+.star{position:absolute;background:#fff;box-shadow:0 0 5px rgba(230,237,247,.75),0 0 10px rgba(102,162,255,.3);border-radius:50%;animation:twinkle var(--twinkle-dur,2s) ease-in-out infinite,drift var(--drift-dur,4s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+.site-header{border-bottom:1px solid #1d2940;background:#080d1b;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1150px;margin:auto;padding:24px 35px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:28px;font-weight:bold;color:#fff;text-decoration:none;letter-spacing:-.5px;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand .brand-short{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-1px}
+.brand .brand-o{color:#ff8c24}.brand .brand-t{color:#fff}.brand .brand-c{color:#22c55e}
+.brand .brand-name{color:#fff;font-size:clamp(14px,2vw,20px);font-weight:700;letter-spacing:-.35px}
+.brand-tagline{display:inline-block;color:#a9b7cf;font-size:12px;font-weight:500;letter-spacing:.1px;margin-left:5px;white-space:nowrap}
+nav{display:flex;gap:24px}.nav a{color:#e6edf7;text-decoration:none;font-size:15px;font-weight:600;transition:.2s}.nav a:hover{color:#66a2ff}
+.container{max-width:1150px;width:100%;margin:30px auto;padding:16px 35px 35px;background:#101b30;border:1px solid #263a5c;border-radius:24px;position:relative;z-index:2}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#9aabc4;margin-bottom:20px;flex-wrap:wrap}
+.breadcrumb a{color:#9aabc4;text-decoration:none;transition:color .15s}.breadcrumb a:hover{color:#66a2ff}
+.privacy-badge{display:flex;width:fit-content;margin:0 auto 16px;align-items:center;gap:6px;background:rgba(52,211,153,.12);color:#34d399;border:1px solid rgba(52,211,153,.3);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.tool-header{text-align:center;margin-bottom:28px}.tool-header h1{font-size:38px;font-weight:bold;color:#fff;margin:0 0 15px;letter-spacing:-.5px}.tool-header p{color:#9aabc4;font-size:16px;line-height:1.6}
+.panel{padding:18px;background:#18253c;border:1px solid #304968;border-radius:14px;margin-bottom:18px}
+.panel h2{font-size:17px;color:#fff;margin-bottom:8px}.panel p,.hint{color:#9aabc4;font-size:13.5px;line-height:1.6}
+.upload-area{border:2px dashed #3978c9;border-radius:16px;background:#0c162b;padding:28px 18px;text-align:center;transition:.2s}
+.upload-area.dragover{border-color:#66a2ff;background:#142342}
+.upload-area strong{display:block;color:#fff;font-size:16px;margin-bottom:7px}
+.upload-area p{color:#9aabc4;font-size:13.5px;margin-bottom:14px}
+input[type=file]{display:none}
+button,.file-label{font-family:inherit;font-size:14.5px;font-weight:bold;padding:12px 18px;border-radius:12px;border:1px solid #304968;background:#18253c;color:#e2e8f0;cursor:pointer;transition:.2s;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.file-label:hover{border-color:#66a2ff;background:#233554;color:#fff}
+.primary{background:#2864eb;color:#fff;border-color:#2864eb}.primary:hover{background:#3977ff;border-color:#3977ff}
+.button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.options-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13.5px;color:#cbd5e1;font-weight:bold}
+.field input,.field select{width:100%;padding:11px 12px;background:#0c162b;border:1px solid #304968;border-radius:10px;color:#e6edf7;font:14px Arial;outline:none}
+.field input:focus,.field select:focus{border-color:#66a2ff}
+.status{display:none;margin-top:18px;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.6}
+.status.success{display:block;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.35);color:#34d399}
+.status.error{display:block;background:rgba(239,68,68,.14);border:1px solid rgba(248,113,113,.35);color:#f87171}
+.status.info{display:block;background:rgba(59,130,246,.12);border:1px solid rgba(96,165,250,.3);color:#93c5fd}
+.table-wrap{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #304968;vertical-align:top}
+th{color:#cbd5e1;background:#0c162b}td{color:#9aabc4}td:first-child{color:#e6edf7;font-weight:600}
+.preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.qr-card{background:#0c162b;border:1px solid #304968;border-radius:12px;padding:13px;text-align:center;min-width:0}
+.qr-card img{display:block;width:150px;height:150px;max-width:100%;object-fit:contain;background:#fff;padding:7px;border-radius:6px;margin:0 auto 10px}
+.qr-card strong{display:block;color:#e6edf7;font-size:13px;overflow-wrap:anywhere;margin-bottom:4px}
+.qr-card span{display:block;color:#8fa2bd;font-size:11.5px;overflow-wrap:anywhere}
+.info-block{margin-top:35px;padding-top:24px;border-top:1px solid #1d2940}
+.info-block h2{font-size:22px;color:#fff;margin-bottom:14px}.info-block h3{font-size:17px;color:#fff;margin:20px 0 8px}
+.info-block p,.info-block ul{color:#9aabc4;font-size:14.5px;line-height:1.65;margin-bottom:12px}
+.info-block ul{padding-left:18px}.info-block li{margin-bottom:6px}
+.related-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+}
+.related-link {
+    display: block;
+    padding: 18px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
+    color: #e6edf7;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link strong { font-size: 16px; color: #fff; }
+.related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+
+.info-block code{background:#0c162b;padding:2px 6px;border-radius:5px;color:#cbd5e1;font-family:monospace}
+.faq-item{margin-bottom:16px}.faq-item h3{font-size:17px;margin-bottom:6px;color:#fff}.faq-item p{font-size:14.5px;color:#9aabc4;line-height:1.6}
+footer{border-top:1px solid #1d2940;text-align:center;padding:28px 20px;color:#9aabc4;font-size:13px;background:#080d1b;position:relative;z-index:2}
+footer a{color:#9aabc4;text-decoration:none;margin:0 10px}footer a:hover{color:#60a5fa}
+@media(max-width:800px){.preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.options-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:750px){.container{margin:15px;padding:16px 20px 20px}.header-inner{padding:20px}.tool-header h1{font-size:27px}.brand-tagline{display:none}}
+@media(max-width:480px){.brand .brand-name{display:none}.preview-grid{grid-template-columns:1fr 1fr}.options-grid{grid-template-columns:1fr}.qr-card img{width:125px;height:125px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What columns should my CSV contain?","acceptedAnswer":{"@type":"Answer","text":"Use two columns named filename and data. The filename column supplies the PNG name and the data column contains the text or URL encoded in the QR code."}},
+{"@type":"Question","name":"Are my CSV data uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. CSV parsing and QR code generation happen in your browser. Your CSV data is not sent to OnlineToolCollection."}},
+{"@type":"Question","name":"How do I download all QR codes?","acceptedAnswer":{"@type":"Answer","text":"Generate the QR codes, review the previews, and select Download ZIP to save all PNG images together."}}
+]}
+</script>
+</head>
+<body>
+<div class="ambient-glow" aria-hidden="true"></div><div class="background" id="background" aria-hidden="true"></div>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="../../index.html"><span class="brand-short"><span class="brand-o">O</span><span class="brand-t">T</span><span class="brand-c">C</span></span><span class="brand-name">Online Tool Collection</span><span class="brand-tagline">Tools for every task. All in one place.</span></a>
+<nav class="nav"><a href="../../index.html#category-boxes-section">Categories</a></nav>
+</div></header>
+<main class="container">
+<div class="breadcrumb"><a href="../../index.html">← Home</a><span>/</span><a href="../../index.html#developer-tools">Developer Tools</a><span>/</span><span>Bulk QR Code Generator</span></div>
+<div class="privacy-badge">🔒 100% Browser-Based • Zero Server Uploads</div>
+<div class="tool-header"><h1>Bulk QR Code Generator</h1><p>Upload a CSV file, generate multiple QR codes, and download all PNG images together in one ZIP file.</p></div>
+
+<section class="panel">
+<h2>1. Upload your CSV file</h2>
+<p>Your CSV should contain two columns: <code>filename</code> and <code>data</code>. Each non-empty row creates one QR code.</p>
+<div class="upload-area" id="dropArea">
+<strong>📄 Drop your CSV file here</strong><p>or choose a CSV file from your device</p>
+<label class="file-label primary" for="csvInput">Choose CSV File</label>
+<input type="file" id="csvInput" accept=".csv,text/csv">
+<div class="button-row" style="justify-content:center"><button type="button" id="sampleBtn">Load Sample</button><button type="button" id="templateBtn">Download CSV Template</button></div>
+</div>
+<div id="fileStatus" class="status"></div>
+<div class="table-wrap" id="dataTableWrap" style="display:none"><table><thead><tr><th>#</th><th>Filename</th><th>QR content</th></tr></thead><tbody id="dataTableBody"></tbody></table></div>
+<div class="options-grid">
+<div class="field"><label for="qrSize">QR image size</label><select id="qrSize"><option value="200">200 × 200 px</option><option value="300" selected>300 × 300 px</option><option value="500">500 × 500 px</option><option value="800">800 × 800 px</option></select></div>
+<div class="field"><label for="errorLevel">Error correction</label><select id="errorLevel"><option value="L">Low (L)</option><option value="M" selected>Medium (M)</option><option value="Q">Quartile (Q)</option><option value="H">High (H)</option></select></div>
+<div class="field"><label for="zipName">ZIP file name</label><input id="zipName" type="text" value="QR-Codes" maxlength="60"></div>
+</div>
+<div class="button-row"><button type="button" class="primary" id="generateBtn">⚡ Generate QR Codes</button><button type="button" id="clearBtn">Clear</button></div>
+<div id="resultStatus" class="status" role="status" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="previewSection" style="display:none">
+<h2>2. QR Code Preview</h2><p id="previewSummary">Review your generated QR codes below.</p>
+<div class="preview-grid" id="previewGrid"></div>
+<div class="button-row"><button type="button" class="primary" id="downloadZipBtn">⬇ Download All as ZIP</button></div>
+</section>
+
+<div class="info-block">
+<h2>How to Use the Bulk QR Code Generator</h2>
+<p>This free bulk QR code generator creates individual QR code images from rows in a CSV spreadsheet. It is useful when you need QR codes for websites, products, contact details, Wi-Fi information, event links, or inventory labels.</p>
+<h3>CSV format</h3>
+<p>Prepare a CSV file with these two column headers: <code>filename</code> and <code>data</code>. The <code>filename</code> value becomes the PNG image name, while <code>data</code> is the text or URL stored inside the QR code.</p>
+<h3>Key features</h3>
+<ul><li><strong>Bulk generation:</strong> Create multiple QR codes from one CSV file.</li><li><strong>PNG downloads:</strong> Each QR code is generated as an individual PNG image.</li><li><strong>ZIP packaging:</strong> Download all generated images together in one ZIP file.</li><li><strong>Custom image size:</strong> Choose 200, 300, 500, or 800 pixel output.</li><li><strong>Privacy-focused:</strong> CSV parsing and QR generation happen locally in your browser.</li><li><strong>Input validation:</strong> Empty rows are skipped and duplicate filenames are made unique.</li></ul>
+<h3>Privacy and security</h3>
+<p>Your CSV contents are processed in your browser and are not uploaded to OnlineToolCollection. The QR and ZIP libraries are loaded from public CDNs, so an internet connection is required to use this tool.</p>
+</div>
+<div class="info-block">
+<h2>Related Developer Utilities</h2>
+<div class="related-tools">
+<a href="json-formatter.html" class="related-link"><strong>JSON Formatter &rarr;</strong><span>Format and beautify JSON data for easier reading.</span></a>
+<a href="base64.html" class="related-link"><strong>Base64 Encoder &amp; Decoder &rarr;</strong><span>Encode and decode text and data locally.</span></a>
+<a href="json-validator.html" class="related-link"><strong>JSON Validator &rarr;</strong><span>Validate JSON syntax and identify formatting errors.</span></a>
+</div>
+</div>
+
+<div class="info-block">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>What columns should my CSV contain?</h3><p>Use <code>filename</code> and <code>data</code>. The first is used for the PNG filename and the second is encoded in the QR code.</p></div>
+<div class="faq-item"><h3>Can I generate QR codes for website URLs?</h3><p>Yes. Put each URL in the <code>data</code> column. You can also encode plain text, phone numbers, email addresses, and supported Wi-Fi configuration strings.</p></div>
+<div class="faq-item"><h3>What happens if a row is empty?</h3><p>Rows with no filename or no data are skipped. The tool displays how many valid QR codes will be generated.</p></div>
+<div class="faq-item"><h3>Can I use duplicate filenames?</h3><p>Yes. The tool automatically adds a number to duplicate filenames so that no generated image overwrites another.</p></div>
+<div class="faq-item"><h3>Are my files uploaded?</h3><p>No. The CSV is read locally in your browser. QR images and the ZIP archive are created on your device.</p></div>
+</div>
+</main>
+<footer><p>© 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</p><p style="margin-top:10px"><a href="../../index.html">Home</a><a href="../../privacy.html">Privacy Policy</a></p></footer>
+
+<!-- QRCode.js creates QR codes in the browser. JSZip packages the PNG files. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const csvInput = $("csvInput"), dropArea = $("dropArea");
+let records = [], generated = [];
+
+const background = $("background");
+const starFrag = document.createDocumentFragment();
+const starCount = window.innerWidth < 600 ? 90 : 185;
+for (let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    const size = (Math.random() * 1.8 + 1.2).toFixed(1);
+    star.style.width = size + "px"; star.style.height = size + "px";
+    star.style.setProperty("--min-op", (0.12 + (size / 3.5) * 0.12).toFixed(2));
+    star.style.setProperty("--max-op", (0.50 + (size / 3.5) * 0.40).toFixed(2));
+    star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
+    star.style.setProperty("--drift-dur", (Math.random() * 4 + 2.5) + "s");
+    star.style.setProperty("--delay", (Math.random() * 3) + "s");
+    star.style.left = Math.random() * 100 + "%"; star.style.top = Math.random() * 100 + "%";
+    starFrag.appendChild(star);
+}
+background.appendChild(starFrag);
+
+function showStatus(target, type, message) {
+    target.className = "status " + type;
+    target.textContent = message;
+}
+function clearStatus(target) { target.className = "status"; target.textContent = ""; }
+
+function parseCSV(text) {
+    // Small CSV parser supporting quoted values, commas, escaped quotes and newlines.
+    const rows = []; let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (quoted) {
+            if (ch === '"' && next === '"') { field += '"'; i++; }
+            else if (ch === '"') quoted = false;
+            else field += ch;
+        } else {
+            if (ch === '"' && field.length === 0) quoted = true;
+            else if (ch === ",") { row.push(field); field = ""; }
+            else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+            else if (ch !== "\r") field += ch;
+        }
+    }
+    row.push(field);
+    if (row.some(v => v.trim() !== "")) rows.push(row);
+    if (!rows.length) throw new Error("The CSV file is empty.");
+    const headers = rows.shift().map(h => h.trim().replace(/^\uFEFF/, "").toLowerCase());
+    const filenameIndex = headers.indexOf("filename");
+    const dataIndex = headers.indexOf("data");
+    if (filenameIndex < 0 || dataIndex < 0) throw new Error('CSV headers must include "filename" and "data".');
+    const output = [];
+    rows.forEach((r, index) => {
+        const filename = (r[filenameIndex] || "").trim();
+        const data = (r[dataIndex] || "").trim();
+        if (!filename && !data) return;
+        if (!filename || !data) return;
+        output.push({ filename, data, rowNumber: index + 2 });
+    });
+    if (!output.length) throw new Error("No usable rows found. Check that each row has both filename and data.");
+    return output;
+}
+function safeFilename(name) {
+    return name.replace(/[<>:"/\\|?*\x00-\x1F]/g, "_").replace(/[. ]+$/g, "").trim().slice(0, 90) || "QR-Code";
+}
+function uniqueRecords(items) {
+    const used = new Set();
+    return items.map(item => {
+        const base = safeFilename(item.filename);
+        let name = base, n = 2;
+        while (used.has(name.toLowerCase())) name = `${base}-${n++}`;
+        used.add(name.toLowerCase());
+        return { ...item, outputName: name };
+    });
+}
+function renderTable() {
+    const wrap = $("dataTableWrap"), body = $("dataTableBody");
+    body.innerHTML = "";
+    records.forEach((r, i) => {
+        const tr = document.createElement("tr");
+        [String(i + 1), r.filename, r.data].forEach(value => {
+            const td = document.createElement("td"); td.textContent = value; tr.appendChild(td);
+        });
+        body.appendChild(tr);
+    });
+    wrap.style.display = "block";
+}
+function loadCSVText(text, name) {
+    try {
+        records = uniqueRecords(parseCSV(text));
+        generated = [];
+        $("previewSection").style.display = "none";
+        renderTable();
+        showStatus($("fileStatus"), "success", `${name}: loaded ${records.length} valid row(s). Empty rows and incomplete rows were ignored.`);
+        clearStatus($("resultStatus"));
+    } catch (err) {
+        records = []; generated = []; $("dataTableWrap").style.display = "none";
+        showStatus($("fileStatus"), "error", err.message);
+    }
+}
+csvInput.addEventListener("change", async e => {
+    const file = e.target.files[0]; if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { showStatus($("fileStatus"), "error", "Please choose a CSV file smaller than 5 MB."); csvInput.value = ""; return; }
+    loadCSVText(await file.text(), file.name); csvInput.value = "";
+});
+["dragenter", "dragover"].forEach(evt => dropArea.addEventListener(evt, e => { e.preventDefault(); dropArea.classList.add("dragover"); }));
+["dragleave", "drop"].forEach(evt => dropArea.addEventListener(evt, e => { e.preventDefault(); dropArea.classList.remove("dragover"); }));
+dropArea.addEventListener("drop", e => {
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    if (!/\.csv$/i.test(file.name)) { showStatus($("fileStatus"), "error", "Please drop a .csv file."); return; }
+    if (file.size > 5 * 1024 * 1024) { showStatus($("fileStatus"), "error", "Please choose a CSV file smaller than 5 MB."); return; }
+    file.text().then(text => loadCSVText(text, file.name));
+});
+$("sampleBtn").addEventListener("click", () => {
+    const sample = `filename,data\nGoogle,https://www.google.com\nOnlineToolCollection,https://onlinetoolcollection.com\nYouTube,https://www.youtube.com\nWebsite,https://onlinetoolcollection.com\n`;
+    loadCSVText(sample, "Sample CSV");
+});
+$("templateBtn").addEventListener("click", () => {
+    const blob = new Blob(["filename,data\nExample Website,https://example.com\n"], {type:"text/csv;charset=utf-8"});
+    downloadBlob(blob, "qr-data-template.csv");
+});
+function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function makeQR(text, size, level) {
+    return new Promise((resolve, reject) => {
+        const holder = document.createElement("div");
+        holder.style.cssText = "position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden";
+        document.body.appendChild(holder);
+        try {
+            new QRCode(holder, { text, width:size, height:size, colorDark:"#000000", colorLight:"#ffffff",
+                correctLevel: QRCode.CorrectLevel[level] || QRCode.CorrectLevel.M });
+            const canvas = holder.querySelector("canvas");
+            const img = holder.querySelector("img");
+            const finish = () => {
+                try {
+                    if (canvas) canvas.toBlob(blob => { holder.remove(); blob ? resolve(blob) : reject(new Error("Could not export a QR image.")); }, "image/png");
+                    else if (img && img.src) fetch(img.src).then(r => r.blob()).then(blob => { holder.remove(); resolve(blob); }).catch(err => { holder.remove(); reject(err); });
+                    else { holder.remove(); reject(new Error("QR image could not be created.")); }
+                } catch (err) { holder.remove(); reject(err); }
+            };
+            if (canvas) finish();
+            else if (img && img.complete) finish();
+            else if (img) { img.onload = finish; img.onerror = () => { holder.remove(); reject(new Error("QR image rendering failed.")); }; }
+            else { holder.remove(); reject(new Error("QR image rendering failed.")); }
+        } catch (err) { holder.remove(); reject(err); }
+    });
+}
+$("generateBtn").addEventListener("click", async () => {
+    if (!records.length) { showStatus($("resultStatus"), "error", "Upload a valid CSV file or select Load Sample first."); return; }
+    if (typeof QRCode === "undefined" || typeof JSZip === "undefined") {
+        showStatus($("resultStatus"), "error", "QR or ZIP library could not load. Check your internet connection and refresh the page."); return;
+    }
+    const btn = $("generateBtn"); btn.disabled = true; btn.textContent = "Generating...";
+    generated = []; $("previewGrid").innerHTML = ""; $("previewSection").style.display = "none";
+    const size = Number($("qrSize").value), level = $("errorLevel").value;
+    try {
+        for (let i = 0; i < records.length; i++) {
+            showStatus($("resultStatus"), "info", `Generating QR code ${i + 1} of ${records.length}...`);
+            const blob = await makeQR(records[i].data, size, level);
+            generated.push({ name: records[i].outputName + ".png", blob, data: records[i].data });
+        }
+        generated.forEach(item => {
+            const card = document.createElement("div"); card.className = "qr-card";
+            const img = document.createElement("img"); img.alt = "QR code for " + item.name; img.src = URL.createObjectURL(item.blob);
+            const title = document.createElement("strong"); title.textContent = item.name;
+            const detail = document.createElement("span"); detail.textContent = item.data.length > 65 ? item.data.slice(0, 62) + "..." : item.data;
+            card.append(img, title, detail); $("previewGrid").appendChild(card);
+        });
+        $("previewSummary").textContent = `${generated.length} QR code(s) generated successfully. Review the previews and download them as a ZIP.`;
+        $("previewSection").style.display = "block";
+        showStatus($("resultStatus"), "success", `Successfully generated ${generated.length} QR code PNG image(s).`);
+        $("previewSection").scrollIntoView({behavior:"smooth", block:"start"});
+    } catch (err) {
+        showStatus($("resultStatus"), "error", "Generation failed: " + err.message);
+    } finally {
+        btn.disabled = false; btn.textContent = "⚡ Generate QR Codes";
+    }
+});
+$("downloadZipBtn").addEventListener("click", async () => {
+    if (!generated.length) { showStatus($("resultStatus"), "error", "Generate QR codes before downloading."); return; }
+    if (typeof JSZip === "undefined") { showStatus($("resultStatus"), "error", "ZIP library is unavailable. Refresh the page and try again."); return; }
+    const btn = $("downloadZipBtn"); btn.disabled = true; btn.textContent = "Preparing ZIP...";
+    try {
+        const zip = new JSZip();
+        generated.forEach(item => zip.file(item.name, item.blob));
+        const blob = await zip.generateAsync({type:"blob", compression:"DEFLATE", compressionOptions:{level:6}});
+        const zipName = safeFilename($("zipName").value || "QR-Codes");
+        downloadBlob(blob, zipName + ".zip");
+        showStatus($("resultStatus"), "success", `Downloaded ${zipName}.zip containing ${generated.length} PNG image(s).`);
+    } catch (err) {
+        showStatus($("resultStatus"), "error", "Could not create ZIP: " + err.message);
+    } finally {
+        btn.disabled = false; btn.textContent = "⬇ Download All as ZIP";
+    }
+});
+$("clearBtn").addEventListener("click", () => {
+    records = []; generated = [];
+    $("dataTableBody").innerHTML = ""; $("dataTableWrap").style.display = "none";
+    $("previewGrid").innerHTML = ""; $("previewSection").style.display = "none";
+    clearStatus($("fileStatus")); clearStatus($("resultStatus"));
+    document.querySelectorAll(".qr-card img").forEach(img => { if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src); });
+});
+})();
+</script>
+</body>
+</html>

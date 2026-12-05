@@ -13,7 +13,7 @@
 <meta property="og:title" content="Webhook Payload Generator &amp; Tester — Free &amp; Secure | OnlineToolCollection">
 <meta property="og:description" content="Generate realistic mock JSON and event payloads instantly in your browser without uploading data to external servers.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://allinone-utilities.com/Tools/developer-tools/webhook-generator.html">
+<meta property="og:url" content="https://onlinetoolcollection.com/Tools/developer-tools/webhook-generator.html">
 
 <!-- FAQ Rich Snippet Schema for Google SEO -->
 <script type="application/ld+json">
@@ -44,6 +44,14 @@
         "@type": "Answer",
         "text": "Yes. You can edit any field in the JSON editor, randomize IDs and timestamps, and copy or simulate sending webhook requests instantly."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool send a real webhook request?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page generates example payload content. Generating a payload is not the same as sending an HTTP request to a webhook endpoint."
+      }
     }
   ]
 }
@@ -52,15 +60,11 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
-    background-color: #080d1b;
-    background-image:
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
-        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
-    color: #e6edf7;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -71,14 +75,16 @@ body {
 .site-header { 
     border-bottom: 1px solid #1d2940; 
     background: #080d1b; 
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 100;
 }
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 20px 24px; 
+    padding: 16px 24px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
@@ -143,42 +149,52 @@ nav { display: flex; gap: 24px; }
 .container { 
     max-width: 1150px; 
     width: 100%; 
-    margin: 24px auto; 
-    padding: 24px; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
     background: #101b30; 
     border: 1px solid #263a5c; 
-    border-radius: 20px; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+.tool-card {
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
 }
 .privacy-badge {
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 16px auto;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #e2e8f0;
+    font-size: 0.85rem;
     font-weight: 600;
+    padding: 0.38rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
 }
 
 .tool-header {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 1.75rem;
 }
 .tool-header h1 {
-    font-size: 32px;
-    font-weight: bold;
-    color: #fff;
-    margin: 10px 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
 }
 .tool-header p {
-    color: #9aabc4;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 0;
+    color: #cbd5e1;
+    font-size: 1.02rem;
+    max-width: 740px;
+    margin: 0 auto;
 }
 
 /* Toolbar & Controls */
@@ -222,11 +238,11 @@ button:hover {
     color: #fff;
 }
 .choose-btn { 
-    background: #2864eb; 
+    background: #2563eb; 
     color: white; 
     border: none; 
 }
-.choose-btn:hover { background: #3977ff; }
+.choose-btn:hover { background: #1d4ed8; }
 
 .control-row {
     display: grid;
@@ -314,6 +330,7 @@ textarea:focus { border-color: #66a2ff; }
 /* Result Box */
 .result-box {
     margin-top: 18px;
+    margin-bottom: 28px;
     padding: 15px 18px;
     border-radius: 12px;
     font-size: 14.5px;
@@ -347,68 +364,80 @@ textarea:focus { border-color: #66a2ff; }
     word-break: break-word;
 }
 
-/* Informational SEO & Card Sections */
-.card-section, .info-section {
-    max-width: 1150px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
+/* Informational SEO & Card Sections matching template */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
 }
-.card-section h2, .info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
-.info-section h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-section p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
-.info-section li { margin-bottom: 6px; }
-.info-section code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul, .info-block ol { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
 
 .related-tools {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
     margin-top: 16px;
 }
 .related-link {
     display: block;
     padding: 18px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 12px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
-    transition: 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #18253c !important; 
+    transform: translateY(-2px); 
+}
 .related-link strong { font-size: 16px; color: #fff; }
 .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
 .faq-item { margin-bottom: 16px; }
 .faq-item:last-child { margin-bottom: 0; }
-.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
-.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; margin-top: 0; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
 
 /* Footer */
 footer {
-    border-top: 1px solid #1d2940;
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
     text-align: center;
-    padding: 24px 16px;
-    color: #94a3b8;
-    font-size: 13px;
-    background: #080d1b;
-    margin-top: auto;
+    color: #cbd5e1;
+    font-size: 0.9rem;
 }
-footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
 
-@media(min-width: 640px) {
-    .related-tools { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    body { padding-top: 62px; }
+    .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+    .tool-card { padding: 1.35rem; }
+    .tool-header h1 { font-size: 1.65rem; }
 }
 </style>
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
 
@@ -422,141 +451,126 @@ footer a:hover { color: #60a5fa; }
 </header>
 
 <main class="container">
-    <div class="privacy-badge" role="note">
-        <span>🔒</span> 100% Private &amp; Secure — Client-Side Processing Only
-    </div>
-
-    <div class="tool-header">
-        <h1>Webhook Payload Generator</h1>
-        <p>Generate realistic mock JSON and event payloads for testing webhook endpoints and integrations.</p>
-    </div>
-
-    <div class="control-row">
-        <div class="field-group">
-            <label class="field-label">Template Preset <span>Select service schema</span></label>
-            <select id="templateSelect" onchange="loadTemplate()">
-                <option value="stripe">💳 Stripe (payment_intent.succeeded)</option>
-                <option value="github">🐙 GitHub (push event)</option>
-                <option value="shopify">🛍️ Shopify (orders/create)</option>
-                <option value="custom">⚙️ Custom Generic JSON</option>
-            </select>
-        </div>
-        <div class="field-group">
-            <label class="field-label">Action Controls <span>Quick tools</span></label>
-            <div style="display: flex; gap: 8px;">
-                <button type="button" onclick="randomizePayload()" style="padding: 10px;">🎲 Randomize IDs</button>
-                <button type="button" onclick="formatJSON()" style="padding: 10px;">✨ Format JSON</button>
+    <div class="tool-card">
+        <div style="text-align: center;">
+            <div class="privacy-badge" role="note">
+                <span>🔒</span> 100% Private &amp; Secure — Client-Side Processing Only
             </div>
         </div>
-    </div>
 
-    <div class="editor-container">
-        <div class="editor-header">
-            <div class="editor-title">📝 Webhook JSON Payload</div>
-            <span id="jsonStatus" style="font-size: 12px; color: #34d399;">Valid JSON</span>
+        <div class="tool-header">
+            <h1>Webhook Payload Generator</h1>
+            <p>Generate realistic mock JSON and event payloads for testing webhook endpoints and integrations.</p>
         </div>
-        <textarea id="jsonPayload" oninput="validateJSON()"></textarea>
+
+        <div class="control-row">
+            <div class="field-group">
+                <label class="field-label">Template Preset <span>Select service schema</span></label>
+                <select id="templateSelect" onchange="loadTemplate()">
+                    <option value="stripe">💳 Stripe (payment_intent.succeeded)</option>
+                    <option value="github">🐙 GitHub (push event)</option>
+                    <option value="shopify">🛍️ Shopify (orders/create)</option>
+                    <option value="custom">⚙️ Custom Generic JSON</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label class="field-label">Action Controls <span>Quick tools</span></label>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" onclick="randomizePayload()" style="padding: 10px;">🎲 Randomize IDs</button>
+                    <button type="button" onclick="formatJSON()" style="padding: 10px;">✨ Format JSON</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="editor-container">
+            <div class="editor-header">
+                <div class="editor-title">📝 Webhook JSON Payload</div>
+                <span id="jsonStatus" style="font-size: 12px; color: #34d399;">Valid JSON</span>
+            </div>
+            <textarea id="jsonPayload" oninput="validateJSON()"></textarea>
+        </div>
+
+        <div class="toolbar">
+            <div class="btn-group">
+                <button type="button" class="choose-btn" onclick="copyPayload()">📋 Copy Payload</button>
+                <button type="button" onclick="downloadJSON()">💾 Download JSON File</button>
+                <button type="button" onclick="simulateTest()">🚀 Simulate Webhook Dispatch</button>
+            </div>
+        </div>
+
+        <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
     </div>
 
-    <div class="toolbar">
-        <div class="btn-group">
-            <button type="button" class="choose-btn" onclick="copyPayload()">📋 Copy Payload</button>
-            <button type="button" onclick="downloadJSON()">💾 Download JSON File</button>
-            <button type="button" onclick="simulateTest()">🚀 Simulate Webhook Dispatch</button>
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use an Online Webhook Payload Generator?</h2>
+        <p>Building and testing webhook integrations requires reliable event payloads that mirror production data structures from providers like Stripe, GitHub, Shopify, and custom backend services. Manually crafting JSON objects with accurate event IDs, timestamps, and nested properties can be tedious and prone to formatting errors. A malformed webhook payload can break receiver endpoints, cause silent integration failures, and complicate debugging during development cycles.</p>
+        <p>Our free online Webhook Payload Generator gives developers, backend engineers, and QA testers an immediate way to generate, customize, and validate realistic JSON event payloads. Whether you are testing webhook receiver handlers, configuring serverless functions, or setting up CI/CD pipeline triggers, our tool provides pre-built templates for popular platforms. Because all processing runs 100% locally inside your browser sandbox, your test credentials, endpoints, and data payloads remain entirely secure and private.</p>
+
+        <h3>How to Generate a Sample Webhook Payload</h3>
+        <ol>
+            <li><strong>Choose Template Preset:</strong> Choose one of the available event templates or the custom JSON option from the dropdown menu.</li>
+            <li><strong>Customize &amp; Edit:</strong> Use the controls to generate, format, or adjust the example JSON payload.</li>
+            <li><strong>Review &amp; Copy:</strong> Review the sample fields and copy the JSON for your test or documentation.</li>
+            <li><strong>Simulate Dispatch:</strong> Use a separate webhook receiver or test environment if you need to simulate delivery of an event.</li>
+        </ol>
+
+        <h3>Key Features of Our Webhook Tool</h3>
+        <ul>
+            <li><strong>Popular Service Templates:</strong> Instantly load pre-configured schema templates for Stripe, GitHub, Shopify, and generic REST APIs.</li>
+            <li><strong>Real-Time JSON Validator:</strong> Instantly catch syntax errors, mismatched brackets, and trailing commas as you edit payloads.</li>
+            <li><strong>Randomizer &amp; Formatter:</strong> Quickly randomize unique identifiers and timestamps or beautify dense JSON structures with a single click.</li>
+            <li><strong>Absolute Privacy &amp; Security:</strong> Zero server uploads guarantee that your mock data and integration secrets never leave your device.</li>
+        </ul>
+    </div>
+
+    <!-- Internal Cross-Linking for SEO (3-Column Grid Cards) -->
+    <div class="info-block">
+        <h2>Related Developer Tools</h2>
+        <div class="related-tools">
+            <a href="json-formatter.html" class="related-link">
+                <strong>JSON Formatter &rarr;</strong>
+                <span>Beautify and minify JSON payloads.</span>
+            </a>
+            <a href="json-validator.html" class="related-link">
+                <strong>JSON Validator &rarr;</strong>
+                <span>Check syntax and spot errors.</span>
+            </a>
+            <a href="base64.html" class="related-link">
+                <strong>Base64 Encoder &rarr;</strong>
+                <span>Encode and decode text payloads.</span>
+            </a>
         </div>
     </div>
 
-    <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
-
-<section class="seo-help-content" aria-labelledby="webhook-help-title">
-  <h2 id="webhook-help-title">How to Generate a Sample Webhook Payload</h2>
-  <ol>
-    <li>Choose one of the available event templates or the custom JSON option.</li>
-    <li>Use the controls to generate or adjust the example payload.</li>
-    <li>Review the sample fields and copy the JSON for your test or documentation.</li>
-    <li>Use a separate webhook receiver or test environment if you need to simulate delivery of an event.</li>
-  </ol>
-  <h2>Webhook Generator FAQs</h2>
-  <h3>Does this tool send a real webhook request?</h3>
-  <p>This page generates example payload content. Generating a payload is not the same as sending an HTTP request to a webhook endpoint.</p>
-  <h3>Can I use the generated payload to test my application?</h3>
-  <p>Yes, you can use the sample JSON as test input in your development environment. Check the fields and event structure against your integration's requirements.</p>
-  <h3>Are the generated examples real payment, repository, or store events?</h3>
-  <p>No. The selected templates create mock examples for testing and learning; they do not represent actual transactions or live service events.</p>
-  <h2>Related Developer Tools</h2>
-  <p>Inspect or edit the payload with the <a href="json-formatter.html">JSON Formatter</a>, check syntax using the <a href="json-validator.html">JSON Validator</a>, or explore <a href="../sample-files/sample-json.html">sample JSON files</a>.</p>
-</section>
-
+    <!-- SEO & FAQ Content -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Is it safe to test confidential webhook payloads here?</h3>
+            <p>Yes. All webhook payload generation, JSON formatting, and customization happen 100% client-side inside your browser memory. Your event data and endpoint structures are never uploaded to any external server.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>What webhook event types are supported?</h3>
+            <p>The tool supports multiple pre-built mock event templates including Stripe payment events, GitHub push events, Shopify order events, and custom JSON payloads.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I customize the generated webhook payload?</h3>
+            <p>Yes. You can edit any field in the JSON editor, randomize IDs and timestamps, and copy or simulate sending webhook requests instantly.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Does this tool send a real webhook request?</h3>
+            <p>This page generates example payload content. Generating a payload is not the same as sending an HTTP request to a webhook endpoint.</p>
+        </div>
+    </div>
 </main>
 
-<!-- Informational SEO Section (~400 words) -->
-<section class="info-section">
-    <h2>Why Use an Online Webhook Payload Generator?</h2>
-    <p>
-        Building and testing webhook integrations requires reliable event payloads that mirror production data structures from providers like Stripe, GitHub, Shopify, and custom backend services. Manually crafting JSON objects with accurate event IDs, timestamps, and nested properties can be tedious and prone to formatting errors. A malformed webhook payload can break receiver endpoints, cause silent integration failures, and complicate debugging during development cycles.
-    </p>
-    <p>
-        Our free online Webhook Payload Generator gives developers, backend engineers, and QA testers an immediate way to generate, customize, and validate realistic JSON event payloads. Whether you are testing webhook receiver handlers, configuring serverless functions, or setting up CI/CD pipeline triggers, our tool provides pre-built templates for popular platforms. Because all processing runs 100% locally inside your browser sandbox, your test credentials, endpoints, and data payloads remain entirely secure and private.
-    </p>
-
-    <h3>Key Features of Our Webhook Tool</h3>
-    <ul>
-        <li><strong>Popular Service Templates:</strong> Instantly load pre-configured schema templates for Stripe, GitHub, Shopify, and generic REST APIs.</li>
-        <li><strong>Real-Time JSON Validator:</strong> Instantly catch syntax errors, mismatched brackets, and trailing commas as you edit payloads.</li>
-        <li><strong>Randomizer &amp; Formatter:</strong> Quickly randomize unique identifiers and timestamps or beautify dense JSON structures with a single click.</li>
-        <li><strong>Absolute Privacy &amp; Security:</strong> Zero server uploads guarantee that your mock data and integration secrets never leave your device.</li>
-    </ul>
-
-    <h3>How to Test Webhook Endpoints in 3 Simple Steps</h3>
-    <p>
-        <strong>1. Choose a Template:</strong> Select your target service template from the dropdown menu (e.g., Stripe payment event or GitHub push webhook).<br>
-        <strong>2. Customize &amp; Validate:</strong> Edit properties, randomize event IDs, or paste your own JSON structure with real-time syntax validation.<br>
-        <strong>3. Copy or Dispatch:</strong> Copy your formatted JSON payload to your clipboard or download it as a file for local testing with cURL, Postman, or webhook debugging proxies.
-    </p>
-</section>
-
-<!-- Internal Cross-Linking for SEO -->
-<section class="card-section">
-  <h2>Related Developer Utilities</h2>
-  <div class="related-tools">
-    <a href="json-formatter.html" class="related-link">
-      <strong>JSON Formatter &rarr;</strong>
-      <span>Beautify and minify JSON payloads.</span>
-    </a>
-    <a href="json-validator.html" class="related-link">
-      <strong>JSON Validator &rarr;</strong>
-      <span>Check syntax and spot errors.</span>
-    </a>
-    <a href="base64.html" class="related-link">
-      <strong>Base64 Encoder &rarr;</strong>
-      <span>Encode and decode text payloads.</span>
-    </a>
-  </div>
-</section>
-
-<!-- SEO & FAQ Content -->
-<section class="card-section">
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-item">
-        <h3>Is it safe to test confidential webhook payloads here?</h3>
-        <p>Yes. All webhook payload generation, JSON formatting, and customization happen 100% client-side inside your browser memory. Your event data and endpoint structures are never uploaded to any external server.</p>
-    </div>
-    <div class="faq-item">
-        <h3>What webhook event types are supported?</h3>
-        <p>The tool supports multiple pre-built mock event templates including Stripe payment events, GitHub push events, Shopify order events, and custom JSON payloads.</p>
-    </div>
-    <div class="faq-item">
-        <h3>Can I customize the generated webhook payload?</h3>
-        <p>Yes. You can edit any field in the JSON editor, randomize IDs and timestamps, and copy or simulate sending webhook requests instantly.</p>
-    </div>
-</section>
-
 <footer>
-    <p>&copy; 2026 OnlineToolCollection — Fast, secure developer tools.</p>
-    <p style="margin-top:10px;">
+    <div>&copy; 2026 Online Tool Collection — Fast, secure developer &amp; document tools.</div>
+    <div class="footer-links">
         <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
-    </p>
+        <a href="../../privacy.html">Privacy Policy</a>
+    </div>
 </footer>
 
 <script>
@@ -815,3 +829,4 @@ footer a:hover { color: #60a5fa; }
 
 </body>
 </html>
+```[cite: 18]

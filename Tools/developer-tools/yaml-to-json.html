@@ -13,7 +13,7 @@
 <meta property="og:title" content="YAML to JSON Converter Online — Free &amp; Secure | OnlineToolCollection">
 <meta property="og:description" content="Convert YAML configuration files into clean, formatted JSON structures instantly in your browser without uploading files to external servers.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://allinone-utilities.com/Tools/developer-tools/yaml-to-json.html">
+<meta property="og:url" content="https://onlinetoolcollection.com/Tools/developer-tools/yaml-to-json.html">
 
 <!-- FAQ Rich Snippet Schema for Google SEO -->
 <script type="application/ld+json">
@@ -44,6 +44,14 @@
         "@type": "Answer",
         "text": "Yes. Click Load YAML File to import local .yaml or .yml files, then copy the formatted JSON output or download it as a .json file."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does YAML indentation matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YAML uses indentation to define nested structures. Incorrect spacing can change the meaning of a document or make it invalid."
+      }
     }
   ]
 }
@@ -52,15 +60,11 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
-    background-color: #080d1b;
-    background-image:
-        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
-        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
-        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
-    color: #e6edf7;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -71,14 +75,16 @@ body {
 .site-header { 
     border-bottom: 1px solid #1d2940; 
     background: #080d1b; 
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 100;
 }
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 20px 24px; 
+    padding: 16px 24px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
@@ -143,42 +149,52 @@ nav { display: flex; gap: 24px; }
 .container { 
     max-width: 1150px; 
     width: 100%; 
-    margin: 24px auto; 
-    padding: 24px; 
+    margin: 30px auto; 
+    padding: 16px 35px 35px 35px; 
     background: #101b30; 
     border: 1px solid #263a5c; 
-    border-radius: 20px; 
+    border-radius: 24px; 
+    position: relative;
+    z-index: 2;
+}
+.tool-card {
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
 }
 .privacy-badge {
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 16px auto;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #e2e8f0;
+    font-size: 0.85rem;
     font-weight: 600;
+    padding: 0.38rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
 }
 
 .tool-header {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 1.75rem;
 }
 .tool-header h1 {
-    font-size: 32px;
-    font-weight: bold;
-    color: #fff;
-    margin: 10px 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
 }
 .tool-header p {
-    color: #9aabc4;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 0;
+    color: #cbd5e1;
+    font-size: 1.02rem;
+    max-width: 740px;
+    margin: 0 auto;
 }
 
 /* Toolbar */
@@ -188,7 +204,7 @@ nav { display: flex; gap: 24px; }
     gap: 12px;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
 }
 .btn-group {
     display: flex;
@@ -214,7 +230,7 @@ button {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    white-space: nowrap; /* Prevents button text wrapping */
+    white-space: nowrap;
 }
 button:hover {
     border-color: #66a2ff;
@@ -222,11 +238,11 @@ button:hover {
     color: #fff;
 }
 .choose-btn { 
-    background: #2864eb; 
+    background: #2563eb; 
     color: white; 
     border: none; 
 }
-.choose-btn:hover { background: #3977ff; }
+.choose-btn:hover { background: #1d4ed8; }
 #fileInput { display: none; }
 
 /* Editor Grid */
@@ -278,6 +294,7 @@ textarea::placeholder { color: #64748b; }
 /* Result Box */
 .result-box {
     margin-top: 18px;
+    margin-bottom: 10px;
     padding: 15px 18px;
     border-radius: 12px;
     font-size: 14.5px;
@@ -311,68 +328,80 @@ textarea::placeholder { color: #64748b; }
     word-break: break-word;
 }
 
-/* Informational SEO & Card Sections */
-.card-section, .info-section {
-    max-width: 1150px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 24px;
-    background: #101b30;
-    border: 1px solid #263a5c;
-    border-radius: 20px;
+/* Informational SEO & Card Sections matching template */
+.info-block {
+    margin-top: 35px;
+    padding-top: 24px;
+    border-top: 1px solid #1d2940;
 }
-.card-section h2, .info-section h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
-.info-section h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-section p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-section ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
-.info-section li { margin-bottom: 6px; }
-.info-section code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
+.info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
+.info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul, .info-block ol { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
+.info-block li { margin-bottom: 6px; }
+.info-block code { background: #0c162b; padding: 2px 6px; border-radius: 5px; color: #cbd5e1; font-family: monospace; }
 
 .related-tools {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
     margin-top: 16px;
 }
 .related-link {
     display: block;
     padding: 18px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
-    border-radius: 12px;
+    background: #18253c;
+    border: 1px solid #304968;
+    border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
-    transition: 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #18253c !important; 
+    transform: translateY(-2px); 
+}
 .related-link strong { font-size: 16px; color: #fff; }
 .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
 .faq-item { margin-bottom: 16px; }
 .faq-item:last-child { margin-bottom: 0; }
-.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
-.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; margin-top: 0; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
 
 /* Footer */
 footer {
-    border-top: 1px solid #1d2940;
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
     text-align: center;
-    padding: 24px 16px;
-    color: #94a3b8;
-    font-size: 13px;
-    background: #080d1b;
-    margin-top: auto;
+    color: #cbd5e1;
+    font-size: 0.9rem;
 }
-footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
 
-@media(min-width: 640px) {
-    .related-tools { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 920px) {
+    .related-tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    body { padding-top: 62px; }
+    .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+    .tool-card { padding: 1.35rem; }
+    .tool-header h1 { font-size: 1.65rem; }
 }
 </style>
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
 
@@ -386,137 +415,122 @@ footer a:hover { color: #60a5fa; }
 </header>
 
 <main class="container">
-    <div class="privacy-badge" role="note">
-        <span>🔒</span> 100% Private &amp; Secure — Client-Side Processing Only
-    </div>
-
-    <div class="tool-header">
-        <h1>YAML to JSON Converter</h1>
-        <p>Transform Docker Compose, Kubernetes, and configuration YAML files into valid, clean JSON instantly.</p>
-    </div>
-
-    <div class="toolbar">
-        <div class="btn-group">
-            <button type="button" class="choose-btn" onclick="document.getElementById('fileInput').click()">📁 Load YAML File</button>
-            <input type="file" id="fileInput" accept=".yaml,.yml,text/yaml" onchange="loadYamlFile(event)">
-            <button type="button" onclick="loadSampleYaml()">📋 Load Sample</button>
-            <button type="button" onclick="convertYamlToJson()">⚡ Convert to JSON</button>
-            <button type="button" onclick="copyJsonOutput()">📋 Copy JSON</button>
-            <button type="button" onclick="downloadJsonFile()">💾 Download JSON</button>
-            <button type="button" onclick="clearAllEditors()">🗑️ Clear</button>
-        </div>
-    </div>
-
-    <div class="dual-editor-grid">
-        <div class="pane-group">
-            <div class="pane-label">
-                Input YAML <span>Paste or load YAML below</span>
-            </div>
-            <div class="editor-wrap">
-                <textarea id="yamlInput" placeholder="version: '3.8'&#10;services:&#10;  web:&#10;    image: nginx:latest&#10;    ports:&#10;      - &quot;80:80&quot;" oninput="convertYamlToJson()"></textarea>
+    <div class="tool-card">
+        <div style="text-align: center;">
+            <div class="privacy-badge" role="note">
+                <span>🔒</span> 100% Private &amp; Secure — Client-Side Processing Only
             </div>
         </div>
 
-        <div class="pane-group">
-            <div class="pane-label">
-                Formatted JSON Output <span>Generated result</span>
+        <div class="tool-header">
+            <h1>YAML to JSON Converter</h1>
+            <p>Transform Docker Compose, Kubernetes, and configuration YAML files into valid, clean JSON instantly.</p>
+        </div>
+
+        <div class="toolbar">
+            <div class="btn-group">
+                <button type="button" class="choose-btn" onclick="document.getElementById('fileInput').click()">📁 Load YAML File</button>
+                <input type="file" id="fileInput" accept=".yaml,.yml,text/yaml" onchange="loadYamlFile(event)">
+                <button type="button" onclick="loadSampleYaml()">📋 Load Sample</button>
+                <button type="button" onclick="convertYamlToJson()">⚡ Convert to JSON</button>
+                <button type="button" onclick="copyJsonOutput()">📋 Copy JSON</button>
+                <button type="button" onclick="downloadJsonFile()">💾 Download JSON</button>
+                <button type="button" onclick="clearAllEditors()">🗑️ Clear</button>
             </div>
-            <div class="editor-wrap">
-                <textarea id="jsonOutput" placeholder="Converted JSON will appear here..." readonly></textarea>
+        </div>
+
+        <div class="dual-editor-grid">
+            <div class="pane-group">
+                <div class="pane-label">
+                    Input YAML <span>Paste or load YAML below</span>
+                </div>
+                <div class="editor-wrap">
+                    <textarea id="yamlInput" placeholder="version: '3.8'&#10;services:&#10;  web:&#10;    image: nginx:latest&#10;    ports:&#10;      - &quot;80:80&quot;" oninput="convertYamlToJson()"></textarea>
+                </div>
             </div>
+
+            <div class="pane-group">
+                <div class="pane-label">
+                    Formatted JSON Output <span>Generated result</span>
+                </div>
+                <div class="editor-wrap">
+                    <textarea id="jsonOutput" placeholder="Converted JSON will appear here..." readonly></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- Informational SEO Section -->
+    <div class="info-block">
+        <h2>Why Use an Online YAML to JSON Converter?</h2>
+        <p>YAML (YAML Ain't Markup Language) has become the gold standard for configuration files, Docker Compose deployment manifests, Kubernetes orchestration scripts, and CI/CD pipelines due to its clean indentation and human-readable syntax. However, modern APIs, frontend web applications, microservices, and database parsers frequently require standard JSON (JavaScript Object Notation) formats. Bridging this gap manually can be tedious and prone to indentation errors, missing quotes, or syntax mismatches.</p>
+        <p>Our free online YAML to JSON converter provides developers, cloud architects, and system administrators with a lightning-fast, secure client-side utility. As you type, paste, or upload your configuration scripts, our parsing engine evaluates multi-level indentation, arrays, booleans, and nested objects in real-time, instantly converting them into properly structured and formatted JSON. Best of all, because all conversions happen 100% locally inside your browser sandbox, your confidential infrastructure secrets and environment files never leave your device.</p>
+
+        <h3>How to Convert YAML to JSON</h3>
+        <ol>
+            <li><strong>Input Your YAML:</strong> Paste your configuration code into the left editor box, click "Load Sample" for a template, or upload a local YAML file.</li>
+            <li><strong>Convert &amp; Inspect:</strong> The engine validates and translates your syntax instantly, displaying formatted JSON on the right.</li>
+            <li><strong>Export &amp; Deploy:</strong> Copy your converted JSON payload to your clipboard or save it as a file for your application or deployment pipeline.</li>
+        </ol>
+
+        <h3>Key Features of Our Conversion Tool</h3>
+        <ul>
+            <li><strong>Real-Time Live Translation:</strong> Watch your YAML structures translate into cleanly formatted JSON instantly as you type or edit.</li>
+            <li><strong>Local File Support:</strong> Import local <code>.yaml</code> or <code>.yml</code> files directly from your computer with a single click.</li>
+            <li><strong>One-Click Actions:</strong> Easily copy your generated JSON payload to your clipboard or download it directly as a <code>.json</code> file.</li>
+            <li><strong>Absolute Privacy &amp; Security:</strong> Zero server uploads guarantee that your sensitive API keys, database credentials, and production configurations remain entirely private.</li>
+        </ul>
+    </div>
+
+    <!-- Internal Cross-Linking for SEO (3-Column Grid Cards) -->
+    <div class="info-block">
+        <h2>Related Developer Tools</h2>
+        <div class="related-tools">
+            <a href="json-formatter.html" class="related-link">
+                <strong>JSON Formatter &rarr;</strong>
+                <span>Beautify and minify JSON payloads.</span>
+            </a>
+            <a href="json-validator.html" class="related-link">
+                <strong>JSON Validator &rarr;</strong>
+                <span>Check syntax and spot errors.</span>
+            </a>
+            <a href="base64.html" class="related-link">
+                <strong>Base64 Encoder &rarr;</strong>
+                <span>Encode and decode text payloads.</span>
+            </a>
         </div>
     </div>
 
-    <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
-
-<section class="seo-help-content" aria-labelledby="yaml-json-help-title">
-  <h2 id="yaml-json-help-title">How to Convert YAML to JSON</h2>
-  <ol>
-    <li>Paste YAML into the input editor or load a YAML file.</li>
-    <li>Use the sample option if you want to see a basic example.</li>
-    <li>Select <strong>Convert to JSON</strong> and review the converted structure.</li>
-    <li>Copy the output or download the JSON file, then check it in the application where it will be used.</li>
-  </ol>
-  <h2>YAML to JSON FAQs</h2>
-  <h3>Why does YAML indentation matter?</h3>
-  <p>YAML uses indentation to define nested structures. Incorrect spacing can change the meaning of a document or make it invalid.</p>
-  <h3>Will YAML comments appear in the JSON output?</h3>
-  <p>JSON has no comment syntax, so YAML comments and other YAML-only features may not carry over during conversion.</p>
-  <h3>Can I convert configuration files such as Docker Compose or Kubernetes YAML?</h3>
-  <p>You can try compatible YAML input, but review the resulting JSON and confirm that the consuming application expects JSON with the same structure and values.</p>
-  
-</section>
-
+    <!-- SEO & FAQ Content -->
+    <div class="info-block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Is it safe to convert confidential YAML configuration files here?</h3>
+            <p>Yes. All YAML parsing and JSON conversion happen 100% client-side inside your browser memory. Your configuration files and secrets are never uploaded to any external server.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Does this YAML to JSON converter support nested objects, lists, and comments?</h3>
+            <p>Yes. The built-in parser accurately handles multi-level indentation, arrays, inline lists, booleans, numbers, null values, and strips YAML comments cleanly.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I upload local .yaml or .yml files and download the JSON output?</h3>
+            <p>Yes. Click Load YAML File to import local .yaml or .yml files, then copy the formatted JSON output or download it as a .json file.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Why does YAML indentation matter?</h3>
+            <p>YAML uses indentation to define nested structures. Incorrect spacing can change the meaning of a document or make it invalid.</p>
+        </div>
+    </div>
 </main>
 
-<!-- Informational SEO Section (350+ words) -->
-<section class="info-section">
-    <h2>Why Use an Online YAML to JSON Converter?</h2>
-    <p>
-        YAML (YAML Ain't Markup Language) has become the gold standard for configuration files, Docker Compose deployment manifests, Kubernetes orchestration scripts, and CI/CD pipelines due to its clean indentation and human-readable syntax. However, modern APIs, frontend web applications, microservices, and database parsers frequently require standard JSON (JavaScript Object Notation) formats. Bridging this gap manually can be tedious and prone to indentation errors, missing quotes, or syntax mismatches.
-    </p>
-    <p>
-        Our free online YAML to JSON converter provides developers, cloud architects, and system administrators with a lightning-fast, secure client-side utility. As you type, paste, or upload your configuration scripts, our parsing engine evaluates multi-level indentation, arrays, booleans, and nested objects in real-time, instantly converting them into properly structured and formatted JSON. Best of all, because all conversions happen 100% locally inside your browser sandbox, your confidential infrastructure secrets and environment files never leave your device.
-    </p>
-
-    <h3>Key Features of Our Conversion Tool</h3>
-    <ul>
-        <li><strong>Real-Time Live Translation:</strong> Watch your YAML structures translate into cleanly formatted JSON instantly as you type or edit.</li>
-        <li><strong>Local File Support:</strong> Import local <code>.yaml</code> or <code>.yml</code> files directly from your computer with a single click.</li>
-        <li><strong>One-Click Actions:</strong> Easily copy your generated JSON payload to your clipboard or download it directly as a <code>.json</code> file.</li>
-        <li><strong>Absolute Privacy &amp; Security:</strong> Zero server uploads guarantee that your sensitive API keys, database credentials, and production configurations remain entirely private.</li>
-    </ul>
-
-    <h3>How to Convert YAML to JSON in 3 Simple Steps</h3>
-    <p>
-        <strong>1. Input Your YAML:</strong> Paste your configuration code into the left editor box, click "Load Sample" for a template, or upload a local file.<br>
-        <strong>2. Convert &amp; Inspect:</strong> The engine validates and translates your syntax instantly, displaying formatted JSON on the right.<br>
-        <strong>3. Export &amp; Deploy:</strong> Copy your converted JSON payload to your clipboard or save it as a file for your application or deployment pipeline.
-    </p>
-</section>
-
-<!-- Internal Cross-Linking for SEO -->
-<section class="card-section">
-  <h2>Related Developer Utilities</h2>
-  <div class="related-tools">
-    <a href="json-formatter.html" class="related-link">
-      <strong>JSON Formatter &rarr;</strong>
-      <span>Beautify and minify JSON payloads.</span>
-    </a>
-    <a href="json-validator.html" class="related-link">
-      <strong>JSON Validator &rarr;</strong>
-      <span>Check syntax and spot errors.</span>
-    </a>
-    <a href="base64.html" class="related-link">
-      <strong>Base64 Encoder &rarr;</strong>
-      <span>Encode and decode text payloads.</span>
-    </a>
-  </div>
-</section>
-
-<!-- SEO & FAQ Content -->
-<section class="card-section">
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-item">
-        <h3>Is it safe to convert confidential YAML configuration files here?</h3>
-        <p>Yes. All YAML parsing and JSON conversion happen 100% client-side inside your browser memory. Your configuration files and secrets are never uploaded to any external server.</p>
-    </div>
-    <div class="faq-item">
-        <h3>Does this YAML to JSON converter support nested objects, lists, and comments?</h3>
-        <p>Yes. The built-in parser accurately handles multi-level indentation, arrays, inline lists, booleans, numbers, null values, and strips YAML comments cleanly.</p>
-    </div>
-    <div class="faq-item">
-        <h3>Can I upload local .yaml or .yml files and download the JSON output?</h3>
-        <p>Yes. Click Load YAML File to import local .yaml or .yml files, then copy the formatted JSON output or download it as a .json file.</p>
-    </div>
-</section>
-
 <footer>
-    <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
-    <p style="margin-top:10px;">
+    <div>&copy; 2026 OnlineToolCollection — Fast, secure developer &amp; document tools.</div>
+    <div class="footer-links">
         <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
-    </p>
+        <a href="../../privacy.html">Privacy Policy</a>
+    </div>
 </footer>
 
 <!-- Light YAML parser helper or js-yaml fallback if needed, plus main logic -->
@@ -617,3 +631,4 @@ volumes:
 
 </body>
 </html>
+```[cite: 20]

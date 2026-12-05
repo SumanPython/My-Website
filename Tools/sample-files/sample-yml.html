@@ -14,7 +14,7 @@
 <meta property="og:title" content="Sample YAML Files — Download Test Data | Online Tool Collection">
 <meta property="og:description" content="Download free YAML sample data instantly in your browser for configuration testing, pipelines, and QA validation.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://allinone-utilities.com/Tools/sample-files/sample-yml.html">
+<meta property="og:url" content="https://onlinetoolcollection.com/Tools/sample-files/sample-yml.html">
 
 <!-- FAQ Rich Snippet Schema for Google SEO -->
 <script type="application/ld+json">
@@ -302,27 +302,48 @@ nav a:hover { color: #66a2ff; }
 /* Download / Copy Buttons */
 .action-btn {
     flex: 1;
+    min-height: 48px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 7px;
     padding: 12px 10px;
     border-radius: 12px;
     font-size: 14px;
-    font-weight: bold;
-    background: rgba(129, 140, 248, 0.12);
-    color: #818cf8;
-    border: 1px solid rgba(129, 140, 248, 0.58);
+    font-weight: 700;
+    color: #ffffff;
+    border: 1px solid transparent;
     cursor: pointer;
     text-decoration: none;
     text-align: center;
-    transition: background 0.15s, color 0.15s, transform 0.15s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
-.action-btn:hover {
-    background: #818cf8;
-    color: #060a14;
+.action-group .action-btn:first-child {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: #60a5fa;
+}
+.action-group .action-btn:last-child {
+    background: linear-gradient(135deg, #059669, #047857);
+    border-color: #34d399;
+}
+.action-group .action-btn:first-child:hover {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+}
+.action-group .action-btn:last-child:hover {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.38);
+}
+.action-btn:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 3px;
 }
 .action-btn:active {
-    transform: scale(0.99);
+    transform: translateY(1px) scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+    .action-btn { transition: none; }
 }
 
 /* Toast Notification */
@@ -403,6 +424,10 @@ footer a:hover { color: #60a5fa; }
 @media(max-width: 920px) {
     .samples-grid, .related-tools { grid-template-columns: 1fr; }
 }
+@media(max-width: 420px) {
+    .action-group { flex-direction: column; }
+    .action-btn { width: 100%; }
+}
 
 @media(max-width: 750px) {
     .container { margin: 15px; padding: 16px 20px 20px 20px; }
@@ -417,6 +442,7 @@ footer a:hover { color: #60a5fa; }
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 
 <body>
@@ -587,7 +613,7 @@ footer a:hover { color: #60a5fa; }
     <p>&copy; 2026 Online Tool Collection — Fast, secure document tools.</p>
     <p style="margin-top:10px;">
         <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
+        <a href="../../privacy.html">Privacy Policy</a>
     </p>
 </footer>
 

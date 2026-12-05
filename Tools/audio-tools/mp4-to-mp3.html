@@ -319,63 +319,109 @@
             text-align: center;
         }
 
-        .info-card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 2.15rem;
-            margin-bottom: 1.75rem;
+        /* Informational SEO & Card Sections */
+        .info-block {
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 1px solid #1d2940;
         }
 
-        .info-card h2 {
-            font-size: 1.42rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.85rem;
+        .info-block h2 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 14px;
         }
 
-        .info-card h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #f1f5f9;
-            margin: 1.35rem 0 0.45rem;
+        .info-block h3 {
+            font-size: 17px;
+            color: #fff;
+            margin-top: 20px;
+            margin-bottom: 8px;
         }
 
-        .info-card p,
-        .info-card ul {
+        .info-block p {
+            color: #9aabc4;
+            font-size: 14.5px;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .info-block ul {
+            color: #9aabc4;
+            font-size: 14.5px;
+            line-height: 1.65;
+            padding-left: 18px;
+            margin-bottom: 12px;
+        }
+
+        .info-block li {
+            margin-bottom: 6px;
+        }
+
+        .info-block code {
+            background: #0c162b;
+            padding: 2px 6px;
+            border-radius: 5px;
             color: #cbd5e1;
-            font-size: 0.96rem;
-            margin-bottom: 0.85rem;
+            font-family: monospace;
         }
 
-        .info-card ul {
-            padding-left: 1.35rem;
-        }
-
-        .info-card li {
-            margin-bottom: 0.45rem;
-        }
-
-        .related-grid {
+        .related-tools {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-            gap: 1rem;
-            margin-top: 0.75rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
         }
 
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
+        .related-link {
             display: block;
-            transition: border-color 0.2s;
+            padding: 18px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
         }
 
-        .related-item:hover {
-            border-color: #3b82f6;
+        .related-link:hover {
+            border-color: #c084fc !important;
+            background: #18253c !important;
+            transform: translateY(-2px);
+        }
+
+        .related-link strong {
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .related-link span {
+            display: block;
+            font-size: 13.5px;
+            color: #9aabc4;
+            margin-top: 4px;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-item h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+            color: #ffffff;
+            margin-top: 0;
+        }
+
+        .faq-item p {
+            font-size: 14.5px;
+            color: #9aabc4;
+            line-height: 1.6;
+            margin-bottom: 0;
         }
 
         footer {
@@ -403,6 +449,12 @@
             color: #ffffff;
         }
 
+        @media (max-width: 920px) {
+            .related-tools {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 640px) {
             body {
                 padding-top: 62px;
@@ -414,8 +466,7 @@
                 border-radius: 16px;
             }
 
-            .tool-card,
-            .info-card {
+            .tool-card {
                 padding: 1.35rem;
             }
 
@@ -437,6 +488,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 
 <body>
@@ -484,7 +536,7 @@
         </div>
 
         <!-- SEO Content Section (~420 words) -->
-        <section class="info-card">
+        <div class="info-block">
             <h2>Extract High-Quality MP3 Audio from MP4 Videos Locally</h2>
             <p>Whether you want to save a lecture recording, turn a recorded webinar into a podcast episode, or pull a
                 soundtrack from a phone video clip, converting <strong>MP4 to MP3</strong> strips away heavy video
@@ -515,47 +567,47 @@
                 Second, choose your preferred output bitrate from the dropdown menu. Finally, click <strong>Convert All
                     to MP3</strong>—once extraction finishes, listen to your audio preview and click <strong>Download
                     MP3</strong> to save it straight to your device.</p>
-        </section>
+        </div>
 
-        <!-- Related Audio & PDF Tools -->
-        <section class="info-card">
-            <h2>Related Audio &amp; PDF Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/audio-tools/m4a-to-mp3.html" class="related-item">
+        <!-- Related Audio Utilities -->
+        <div class="info-block">
+            <h2>Related Audio Utilities</h2>
+            <div class="related-tools">
+                <a href="/Tools/audio-tools/m4a-to-mp3.html" class="related-link">
                     <strong>M4A to MP3 Converter &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Batch convert Apple M4A and iPhone Voice Memos
-                        into standard MP3 files locally.</p>
+                    <span>Batch convert Apple M4A and iPhone Voice Memos into standard MP3 files locally.</span>
                 </a>
-                <a href="/Tools/audio-tools/ringtone-maker.html" class="related-item">
+                <a href="/Tools/audio-tools/ringtone-maker.html" class="related-link">
                     <strong>MP3 Cutter &amp; Ringtone Maker &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Trim extracted audio clips with waveform controls
-                        and export MP3 or WAV files.</p>
+                    <span>Trim extracted audio clips with waveform controls and export MP3 or WAV files.</span>
                 </a>
-                <a href="/Tools/pdf-tools/merge.html" class="related-item">
+                <a href="/Tools/pdf-tools/merge.html" class="related-link">
                     <strong>Merge PDF &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Combine multiple PDF documents into one unified
-                        file locally in your browser.</p>
+                    <span>Combine multiple PDF documents into one unified file locally in your browser.</span>
                 </a>
-                
             </div>
-        </section>
+        </div>
 
         <!-- FAQ Section -->
-        <section class="info-card">
+        <div class="info-block">
             <h2>Frequently Asked Questions</h2>
-            <h3>How do I convert an MP4 video to MP3 audio for free?</h3>
-            <p>Drag and drop one or multiple MP4, MOV, or WebM video files into the drop zone, choose your desired MP3
-                bitrate (128 to 320 kbps), and click <strong>Convert All to MP3</strong> to extract and download your
-                audio locally.</p>
-
-            <h3>Are my MP4 videos uploaded to a server during conversion?</h3>
-            <p>No. Audio extraction and LAME MP3 encoding happen 100% locally inside your web browser. Your personal
-                videos never leave your phone or computer.</p>
-
-            <h3>What video formats are supported besides MP4?</h3>
-            <p>Alongside standard MP4 files, the converter supports Apple MOV recordings, WebM clips, MKV videos with
-                browser-compatible audio tracks, and M4V files.</p>
-        </section>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>How do I convert an MP4 video to MP3 audio for free?</h3>
+                <p>Drag and drop one or multiple MP4, MOV, or WebM video files into the drop zone, choose your desired MP3
+                    bitrate (128 to 320 kbps), and click <strong>Convert All to MP3</strong> to extract and download your
+                    audio locally.</p>
+            </div>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>Are my MP4 videos uploaded to a server during conversion?</h3>
+                <p>No. Audio extraction and LAME MP3 encoding happen 100% locally inside your web browser. Your personal
+                    videos never leave your phone or computer.</p>
+            </div>
+            <div class="faq-item" style="margin-top: 14px;">
+                <h3>What video formats are supported besides MP4?</h3>
+                <p>Alongside standard MP4 files, the converter supports Apple MOV recordings, WebM clips, MKV videos with
+                    browser-compatible audio tracks, and M4V files.</p>
+            </div>
+        </div>
     </main>
 
     <footer>

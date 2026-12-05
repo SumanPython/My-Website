@@ -11,7 +11,7 @@
 <meta content="Extract Images from PDF Online Free | OnlineToolCollection" property="og:title"/>
 <meta content="Extract original embedded photos and graphics from PDFs directly in your browser with zero uploads." property="og:description"/>
 <meta content="website" property="og:type"/>
-<meta content="https://allinone-utilities.com" property="og:url"/>
+<meta content="https://onlinetoolcollection.com/Tools/pdf-tools/extract-images.html" property="og:url"/>
 <!-- Safe Dynamic Loader for pdf.js & JSZip -->
 <script>
     (function() {
@@ -34,18 +34,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I extract images from a PDF online?",
+      "name": "Does this convert whole pages into images or extract individual photos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Upload your PDF file into the drop zone. The tool scans every page for embedded images, displays a thumbnail gallery with pixel dimensions, and lets you download images individually or all together as a ZIP archive."
+        "text": "It extracts the individual embedded images (photos, logos, charts, and graphics) stored inside the PDF rather than taking full-page screenshots."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the difference between Extract Images from PDF and PDF to JPG?",
+      "name": "Why are tiny icons hidden by default?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "PDF to JPG converts entire pages (including text and backgrounds) into screenshots, whereas Extract Images pulls out the individual embedded photos, logos, and illustrations stored inside the PDF."
+        "text": "Many PDFs contain dozens of tiny 1x1 pixel dividers or bullet icons. Our filter hides images smaller than 32px by default, and you can switch the dropdown to Show All Images anytime."
       }
     },
     {
@@ -53,7 +53,15 @@
       "name": "Are my PDF files uploaded to a server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All image extraction happens 100% locally inside your web browser. Your files never leave your device."
+        "text": "No. All scanning and image decoding happen 100% locally in your web browser with zero server uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I process multiple PDF files at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can select or drop multiple PDF files simultaneously to batch extract all embedded images."
       }
     }
   ]
@@ -62,79 +70,37 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
-    background-color: #080d1b;
-    color: #e6edf7;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #080d1b; }
-::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
-::-webkit-scrollbar-thumb:hover { background: #3978c9; }
-
-/* Ambient Background Glow Layer */
-.ambient-glow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
-        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
-}
-
-.background {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
-    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
-}
-
-@keyframes drift {
-    0%, 100% { transform: translateY(0px) translateX(0px); }
-    50% { transform: translateY(-18px) translateX(6px); }
-}
-
-.star {
-    position: absolute;
-    background: #ffffff;
-    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
-    border-radius: 50%;
-    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-
 /* Header */
 .site-header { 
     border-bottom: 1px solid #1d2940; 
     background: #080d1b; 
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 100;
 }
 .header-inner { 
     max-width: 1150px; 
     margin: auto; 
-    padding: 24px 35px; 
+    padding: 16px 24px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
 }
 .brand { 
-    font-size: 28px; 
+    font-size: 26px; 
     font-weight: bold; 
     color: #fff; 
     text-decoration: none; 
@@ -153,9 +119,9 @@ body {
     background-clip: text;
     color: transparent !important;
 }
-.brand .brand-o { color: #ff8c24 !important; }
-.brand .brand-t { color: #ffffff !important; }
-.brand .brand-c { color: #22c55e !important; }
+.brand .brand-o { color: #ff8c24 !important; background: none !important; -webkit-text-fill-color: #ff8c24; }
+.brand .brand-t { color: #ffffff !important; background: none !important; -webkit-text-fill-color: #ffffff; }
+.brand .brand-c { color: #22c55e !important; background: none !important; -webkit-text-fill-color: #22c55e; }
 .brand .brand-name {
     color: #ffffff !important;
     font-size: clamp(14px, 2vw, 20px);
@@ -167,11 +133,22 @@ body {
     .brand .brand-short { font-size: 27px; }
 }
 
-nav { display: flex; gap: 24px; }
-nav a { color: #e6edf7; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.2s; }
-nav a:hover { color: #66a2ff; }
+.brand-tagline {
+    display: inline-block;
+    color: #a9b7cf;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .1px;
+    margin-left: 5px;
+    white-space: nowrap;
+}
+@media(max-width: 750px) { .brand-tagline { display: none; } }
 
-/* Main Container matching template dimensions */
+nav { display: flex; gap: 24px; }
+nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.2s; }
+nav a:hover { color: #60a5fa; }
+
+/* Main Container */
 .container { 
     max-width: 1150px; 
     width: 100%; 
@@ -182,6 +159,14 @@ nav a:hover { color: #66a2ff; }
     border-radius: 24px; 
     position: relative;
     z-index: 2;
+}
+.tool-card {
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
 }
 
 /* Breadcrumb */
@@ -204,36 +189,35 @@ nav a:hover { color: #66a2ff; }
 }
 
 .privacy-badge {
-    display: flex;
-    width: fit-content;
-    margin: 0 auto 16px auto;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(52, 211, 153, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
+    justify-content: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #e2e8f0;
+    font-size: 0.85rem;
     font-weight: 600;
+    padding: 0.38rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
 }
 
 .tool-header {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 1.75rem;
 }
 .tool-header h1 {
-    font-size: 38px;
-    font-weight: bold;
-    color: #fff;
-    margin: 0 0 15px;
-    letter-spacing: -0.5px;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
 }
 .tool-header p {
-    color: #9aabc4;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 0;
+    color: #cbd5e1;
+    font-size: 1.02rem;
+    max-width: 740px;
+    margin: 0 auto;
 }
 
 .drop-area {
@@ -244,7 +228,6 @@ nav a:hover { color: #66a2ff; }
     cursor: pointer;
     background: #0c162b;
     transition: all 0.2s ease;
-    margin-bottom: 24px;
 }
 .drop-area:hover, .drop-area.dragover {
     border-color: #66a2ff;
@@ -261,7 +244,6 @@ nav a:hover { color: #66a2ff; }
     border: 1px solid #1d2940;
     border-radius: 16px;
     padding: 20px;
-    margin-bottom: 24px;
 }
 .workspace-header {
     display: flex;
@@ -387,12 +369,13 @@ button {
     font-weight: bold;
     min-height: 48px;
     transition: transform .15s, opacity .2s, background .2s;
+    white-space: nowrap;
 }
 button:hover:not(:disabled) { opacity: .92; transform: translateY(-1px); }
 button:active:not(:disabled) { transform: translateY(0); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.btn-primary { background: linear-gradient(100deg, #2864eb, #673de9); }
+.btn-primary { background: linear-gradient(100deg, #2563eb, #673de9); }
 .btn-secondary { background: #18253c; border: 1px solid #304968; color: #cbd5e1; }
 .btn-secondary:hover:not(:disabled) { border-color: #66a2ff; background: #233554; }
 
@@ -409,7 +392,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .status.error { display: block; color: #ff9b9b; background: #261b2b; border: 1px solid #63344b; }
 .status.info { display: block; background: rgba(75, 140, 255, .1); border: 1px solid rgba(75, 140, 255, .4); color: #9fc2ff; }
 
-/* Informational SEO Section matching template */
+/* Informational SEO & Card Sections matching template */
 .info-block {
     margin-top: 35px;
     padding-top: 24px;
@@ -417,8 +400,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 .info-block h2 { font-size: 22px; color: #fff; margin-bottom: 14px; }
 .info-block h3 { font-size: 17px; color: #fff; margin-top: 20px; margin-bottom: 8px; }
-.info-block p, .info-block ul { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
-.info-block ul { padding-left: 18px; }
+.info-block p { color: #9aabc4; font-size: 14.5px; line-height: 1.65; margin-bottom: 12px; }
+.info-block ul, .info-block ol { color: #9aabc4; font-size: 14.5px; line-height: 1.65; padding-left: 18px; margin-bottom: 12px; }
 .info-block li { margin-bottom: 6px; }
 
 .related-tools {
@@ -435,54 +418,57 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
     border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
-    transition: 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #18253c !important; 
+    transform: translateY(-2px); 
+}
 .related-link strong { font-size: 16px; color: #fff; }
 .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
 .faq-item { margin-bottom: 16px; }
 .faq-item:last-child { margin-bottom: 0; }
-.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; }
-.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #ffffff; margin-top: 0; }
+.faq-item p { font-size: 14.5px; color: #9aabc4; line-height: 1.6; margin-bottom: 0; }
 
 /* Footer */
 footer {
-    border-top: 1px solid #1d2940;
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
     text-align: center;
-    padding: 28px 20px;
-    color: #9aabc4;
-    font-size: 13px;
-    background: #080d1b;
-    position: relative;
-    z-index: 2;
-    margin-top: auto;
+    color: #cbd5e1;
+    font-size: 0.9rem;
 }
-footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
 
 @media (max-width: 920px) {
     .related-tools { grid-template-columns: 1fr; }
 }
-@media (max-width: 750px) {
-    .container { margin: 15px; padding: 16px 20px 20px 20px; }
-    .header-inner { padding: 20px; }
-    .tool-header h1 { font-size: 26px; }
+@media (max-width: 640px) {
+    body { padding-top: 62px; }
+    .container { padding: 16px 20px 24px 20px; margin: 16px auto; }
+    .tool-card { padding: 1.35rem; }
+    .tool-header h1 { font-size: 1.65rem; }
 }
-
-.brand-tagline { display: inline-block; color: #a9b7cf; font-size: 12px; font-weight: 500; letter-spacing: .1px; margin-left: 5px; white-space: nowrap; }
-@media(max-width: 750px) { .brand-tagline { display: none; } }
 
 .source-file-label { font-size: 12px; color: #91a7c6; overflow-wrap: anywhere; margin: 4px 0 8px; }
 </style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
-
-<div aria-hidden="true" class="ambient-glow"></div>
-<div aria-hidden="true" class="background" id="background"></div>
 
 <header class="site-header">
     <div class="header-inner">
@@ -506,125 +492,130 @@ footer a:hover { color: #60a5fa; }
         <span>Extract Images from PDF</span>
     </div>
 
-    <div class="privacy-badge">🔒 100% Browser-Based &bull; Zero Server Uploads</div>
-    
-    <div class="tool-header">
-        <h1>Extract Images from PDF</h1>
-        <p>Pull embedded photos, illustrations, and graphics out of PDFs and download them individually or as a ZIP[cite: 15].</p>
-    </div>
-
-    <div class="drop-area" id="dropArea">
-        <div class="file-icon">🖼️</div>
-        <h2>Drag &amp; Drop PDF files here</h2>
-        <p>or click to browse from your device. Select multiple PDFs at once[cite: 15].</p>
-        <input accept=".pdf,application/pdf" id="fileInput" multiple="" type="file"/>
-    </div>
-
-    <div class="workspace-container" id="workspaceContainer">
-        <div class="workspace-header">
-            <div class="file-meta">
-                <strong id="fileNameDisplay">document.pdf</strong>
-                <span id="fileStatsDisplay">Scanning pages...</span>
-            </div>
-            <button class="btn-secondary" id="resetBtn" style="padding: 10px 16px; min-height: 40px; font-size: 13.5px;" type="button">Change File</button>
+    <div class="tool-card">
+        <div style="text-align: center;">
+            <div class="privacy-badge">🔒 100% Private &amp; Secure — Client-Side Processing Only</div>
         </div>
-        <div class="controls-bar">
-            <div class="control-group">
-                <label for="formatSelect">Export Format:</label>
-                <select id="formatSelect">
-                    <option selected="" value="png">PNG (Lossless Quality)</option>
-                    <option value="jpeg">JPG (Smaller File Size)</option>
-                </select>
-            </div>
-            <div class="control-group">
-                <label for="minSizeSelect">Filter Tiny Icons:</label>
-                <select id="minSizeSelect">
-                    <option value="0">Show All Images</option>
-                    <option selected="" value="32">Hide Tiny Icons (&lt; 32px)</option>
-                    <option value="100">Photos &amp; Diagrams Only (&ge; 100px)</option>
-                </select>
-            </div>
+        
+        <div class="tool-header">
+            <h1>Extract Images from PDF</h1>
+            <p>Pull embedded photos, illustrations, and graphics out of PDFs and download them individually or as a ZIP.</p>
         </div>
-        <div class="image-grid" id="imageGrid"></div>
-        <div class="btn-group">
-            <button class="btn-primary" id="downloadZipBtn" type="button">⬇️ Download All Images (ZIP)</button>
-        </div>
-    </div>
 
-    <div aria-live="polite" class="status" id="status" role="status"></div>
+        <div class="drop-area" id="dropArea">
+            <div class="file-icon">🖼️</div>
+            <h2>Drag &amp; Drop PDF files here</h2>
+            <p>or click to browse from your device. Select multiple PDFs at once.</p>
+            <input accept=".pdf,application/pdf" id="fileInput" multiple="" type="file"/>
+        </div>
+
+        <div class="workspace-container" id="workspaceContainer">
+            <div class="workspace-header">
+                <div class="file-meta">
+                    <strong id="fileNameDisplay">document.pdf</strong>
+                    <span id="fileStatsDisplay">Scanning pages...</span>
+                </div>
+                <button class="btn-secondary" id="resetBtn" style="padding: 10px 16px; min-height: 40px; font-size: 13.5px;" type="button">Change File</button>
+            </div>
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label for="formatSelect">Export Format:</label>
+                    <select id="formatSelect">
+                        <option selected="" value="png">PNG (Lossless Quality)</option>
+                        <option value="jpeg">JPG (Smaller File Size)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="minSizeSelect">Filter Tiny Icons:</label>
+                    <select id="minSizeSelect">
+                        <option value="0">Show All Images</option>
+                        <option selected="" value="32">Hide Tiny Icons (&lt; 32px)</option>
+                        <option value="100">Photos &amp; Diagrams Only (&ge; 100px)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="image-grid" id="imageGrid"></div>
+            <div class="btn-group">
+                <button class="btn-primary" id="downloadZipBtn" type="button">⬇️ Download All Images (ZIP)</button>
+            </div>
+        </div>
+
+        <div aria-live="polite" class="status" id="status" role="status"></div>
+    </div>
 
     <!-- Informational SEO Section -->
     <div class="info-block">
         <h2>Extract Embedded Images from PDF Online — Free &amp; Private</h2>
-        <p>Need to pull original photos, charts, logos, or diagrams out of a PDF brochure, eBook, or presentation without taking blurry screenshots? Our <strong>Extract Images from PDF</strong> tool scans the internal object stream of every page in your PDF and extracts each embedded image at its native resolution[cite: 15].</p>
-        <p>Unlike cloud-based PDF tools that require uploading sensitive reports or client files to external servers, this tool runs <strong>100% client-side inside your web browser</strong>. Your documents stay completely private on your device from start to finish[cite: 15].</p>
+        <p>Need to pull original photos, charts, logos, or diagrams out of a PDF brochure, eBook, or presentation without taking blurry screenshots? Our <strong>Extract Images from PDF</strong> tool scans the internal object stream of every page in your PDF and extracts each embedded image at its native resolution.</p>
+        <p>Unlike cloud-based PDF tools that require uploading sensitive reports or client files to external servers, this tool runs <strong>100% client-side inside your web browser</strong>. Your documents stay completely private on your device from start to finish, with zero server uploads.</p>
+
+        <h3>How to Extract Images from a PDF</h3>
+        <ol>
+            <li><strong>Upload PDF File:</strong> Drag and drop your PDF into the upload box above or click to browse from your device.</li>
+            <li><strong>Scan &amp; Filter:</strong> The tool scans every page for embedded assets, letting you filter out tiny icons or view all extracted images.</li>
+            <li><strong>Download Images:</strong> Browse the thumbnail gallery and download images individually or all together as a ZIP archive.</li>
+        </ol>
 
         <h3>Key Features for Quick Image Extraction</h3>
         <ul>
-            <li><strong>True Embedded Asset Extraction:</strong> Pulls individual photos and illustrations directly rather than rendering whole pages[cite: 15].</li>
-            <li><strong>Smart Tiny-Icon Filter:</strong> Automatically hides 1px spacer graphics or tiny bullet icons so you only see meaningful photos and diagrams[cite: 15].</li>
-            <li><strong>PNG or JPG Export:</strong> Choose lossless PNG quality or compact JPG files before downloading individual images or a full batch ZIP archive[cite: 15].</li>
+            <li><strong>True Embedded Asset Extraction:</strong> Pulls individual photos and illustrations directly rather than rendering whole pages.</li>
+            <li><strong>Smart Tiny-Icon Filter:</strong> Automatically hides 1px spacer graphics or tiny bullet icons so you only see meaningful photos and diagrams.</li>
+            <li><strong>PNG or JPG Export:</strong> Choose lossless PNG quality or compact JPG files before downloading individual images or a full batch ZIP archive.</li>
+            <li><strong>Absolute Privacy &amp; Security:</strong> 100% browser-based processing ensures your confidential PDF files never leave your device.</li>
         </ul>
-
-        <h3>How to Extract Images from a PDF</h3>
-        <p>Drag and drop your PDF into the upload box above. Once scanned, browse the extracted thumbnail gallery, click <strong>Download</strong> on any single image, or click <strong>Download All Images (ZIP)</strong> to save everything at once[cite: 15].</p>
     </div>
 
-    <!-- Related Tools -->
+    <!-- Related Tools (3-Column Grid Cards) -->
     <div class="info-block">
-        <h2>Related PDF Utilities</h2>
+        <h2>Related PDF Tools</h2>
         <div class="related-tools">
-            
             <a href="merge.html" class="related-link">
                 <strong>Merge PDF &rarr;</strong>
-                <span>Combine multiple PDF files into a single unified document[cite: 15].</span>
+                <span>Combine multiple PDF files into a single unified document.</span>
             </a>
             <a href="pdf-to-jpg.html" class="related-link">
                 <strong>PDF to JPG &rarr;</strong>
-                <span>Convert PDF pages into image files[cite: 15].</span>
+                <span>Convert PDF pages into image files.</span>
+            </a>
+            <a href="rotate.html" class="related-link">
+                <strong>Rotate PDF &rarr;</strong>
+                <span>Fix sideways or upside-down pages inside any PDF document.</span>
             </a>
         </div>
     </div>
 
-    <!-- FAQ Section -->
+    <!-- SEO & FAQ Content -->
     <div class="info-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-item" style="margin-top: 14px;">
-            <h3>1. Does this convert whole pages into images or extract individual photos?</h3>
-            <p>It extracts the <strong>individual embedded images</strong> (photos, logos, charts, and graphics) stored inside the PDF rather than taking full-page screenshots[cite: 15].</p>
+            <h3>Does this convert whole pages into images or extract individual photos?</h3>
+            <p>It extracts the <strong>individual embedded images</strong> (photos, logos, charts, and graphics) stored inside the PDF rather than taking full-page screenshots.</p>
         </div>
         <div class="faq-item" style="margin-top: 14px;">
-            <h3>2. Why are tiny icons hidden by default?</h3>
-            <p>Many PDFs contain dozens of tiny 1&times;1 pixel dividers or bullet icons. Our filter hides images smaller than 32px by default, and you can switch the dropdown to <strong>Show All Images</strong> anytime[cite: 15].</p>
+            <h3>Why are tiny icons hidden by default?</h3>
+            <p>Many PDFs contain dozens of tiny 1&times;1 pixel dividers or bullet icons. Our filter hides images smaller than 32px by default, and you can switch the dropdown to <strong>Show All Images</strong> anytime.</p>
         </div>
         <div class="faq-item" style="margin-top: 14px;">
-            <h3>3. Are my PDF files uploaded to a server?</h3>
-            <p>No. All scanning and image decoding happen 100% locally in your web browser with zero server uploads[cite: 15].</p>
+            <h3>Are my PDF files uploaded to a server?</h3>
+            <p>No. All scanning and image decoding happen 100% locally in your web browser with zero server uploads.</p>
+        </div>
+        <div class="faq-item" style="margin-top: 14px;">
+            <h3>Can I process multiple PDF files at once?</h3>
+            <p>Yes. You can select or drop multiple PDF files simultaneously to batch extract all embedded images.</p>
         </div>
     </div>
 </main>
 
 <footer>
-    <p>&copy; <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</p>
-    <p style="margin-top:10px;">
+    <div>&copy; <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</div>
+    <div class="footer-links">
         <a href="../../index.html">Home</a>
-        <a href="#">Privacy Policy</a>
-    </p>
+        <a href="../../privacy.html">Privacy Policy</a>
+    </div>
 </footer>
 
 <script>
 "use strict";
-
-const background = document.getElementById("background");
-if (background) {
-    for (let i = 0; i < 70; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        star.style.left = Math.random() * 100 + "%";
-        star.style.top = Math.random() * 100 + "%";
-        background.appendChild(star);
-    }
-}
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -1038,6 +1029,7 @@ resetBtn.addEventListener('click', async () => {
     clearStatus();
 });
 </script>
+
 </body>
 </html>
-```[cite: 14, 15]
+```[cite: 22]

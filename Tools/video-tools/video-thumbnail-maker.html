@@ -249,16 +249,18 @@
         .info-card li { margin-bottom: 0.45rem; }
         .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
         .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
             display: block;
-            transition: border-color 0.2s;
+            padding: 18px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: 0.2s;
         }
-        .related-item:hover { border-color: #3b82f6; }
+        .related-item:hover { border-color: #60a5fa; transform: translateY(-2px); }
+        .related-item strong { font-size: 16px; color: #fff; }
+        .related-item p { display: block; font-size: 13.5px; color: #9aabc4; margin: 4px 0 0; }
         footer {
             border-top: 1px solid #1e293b;
             padding: 2rem 1.5rem;
@@ -289,6 +291,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
     <main class="container">

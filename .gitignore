@@ -6,3 +6,10 @@ node_modules/
 
 # Runtime visitor comments; do not commit live user data.
 data/comments.json
+
+# Local deployment backup - keep out of Git
+deployment-backup/
+
+# Playwright generated test output
+test-results/
+playwright-report/

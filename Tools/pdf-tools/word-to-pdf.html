@@ -57,9 +57,11 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #080d1b;
-    color: #e6edf7;
+    background: #0a0f1c;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.65;
+    padding-top: 78px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -73,60 +75,21 @@ body {
 ::-webkit-scrollbar-thumb { background: #263a5c; border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: #3978c9; }
 
-/* Ambient Background Glow Layer */
-.ambient-glow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% -10%, rgba(102, 162, 255, 0.12), transparent 55%),
-        radial-gradient(circle at 85% 35%, rgba(103, 61, 233, 0.06), transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(45, 212, 191, 0.06), transparent 45%);
-}
-
-.background {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: var(--min-op, 0.22); transform: scale(0.95); }
-    50% { opacity: var(--max-op, 0.9); transform: scale(1.15); }
-}
-
-@keyframes drift {
-    0%, 100% { transform: translateY(0px) translateX(0px); }
-    50% { transform: translateY(-18px) translateX(6px); }
-}
-
-.star {
-    position: absolute;
-    background: #ffffff;
-    box-shadow: 0 0 5px rgba(230, 237, 247, 0.75), 0 0 10px rgba(102, 162, 255, 0.3);
-    border-radius: 50%;
-    animation: twinkle var(--twinkle-dur, 2s) ease-in-out infinite, drift var(--drift-dur, 4s) ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-
 .site-header {
     border-bottom: 1px solid #1d2940;
     background: #080d1b;
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 100;
+    left: 0;
     width: 100%;
+    z-index: 100;
 }
 
 .header-inner {
     max-width: 1150px;
     width: 100%;
     margin: auto;
-    padding: 24px 35px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -155,9 +118,9 @@ body {
     color: transparent;
 }
 
-.brand-o { color: #ff8c24 !important; }
-.brand-t { color: #fff !important; }
-.brand-c { color: #22c55e !important; }
+.brand-o { color: #ff8c24 !important; background: none !important; -webkit-text-fill-color: #ff8c24; }
+.brand-t { color: #fff !important; background: none !important; -webkit-text-fill-color: #fff; }
+.brand-c { color: #22c55e !important; background: none !important; -webkit-text-fill-color: #22c55e; }
 .brand-name {
     font-size: clamp(14px, 2vw, 20px);
     font-weight: 700;
@@ -167,15 +130,16 @@ body {
 .brand-tagline {
     color: #a9b7cf;
     font-size: 12px;
+    font-weight: 500;
     margin-left: 5px;
     white-space: nowrap;
 }
 
 nav { display: flex; gap: 24px; }
-nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 600; }
+nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; }
 nav a:hover, footer a:hover { color: #60a5fa; }
 
-/* Main Container */
+/* Main Container matching template dimensions */
 .container {
     max-width: 1150px;
     width: 100%;
@@ -206,11 +170,12 @@ nav a:hover, footer a:hover { color: #60a5fa; }
 
 /* Tool Card Box */
 .tool-card {
-    background: #18253c;
-    border: 1px solid #304968;
-    border-radius: 18px;
-    padding: 28px;
-    margin-bottom: 24px;
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
     width: 100%;
 }
 .tool-card:last-child { margin-bottom: 0; }
@@ -236,28 +201,28 @@ nav a:hover, footer a:hover { color: #60a5fa; }
     background: rgba(16, 185, 129, 0.12);
     border: 1px solid rgba(52, 211, 153, 0.35);
     color: #34d399;
-    font-size: 13px;
+    font-size: 0.85rem;
     font-weight: 600;
-    padding: 6px 14px;
+    padding: 0.38rem 1rem;
     border-radius: 999px;
-    margin: 0 auto 16px;
+    margin: 0 auto 1rem;
 }
 
-.hero { text-align: center; margin-bottom: 28px; }
+.hero { text-align: center; margin-bottom: 1.75rem; }
 h1 {
     text-align: center;
-    font-size: 38px;
-    margin: 10px 0 15px;
+    font-size: 2.2rem;
+    margin: 10px 0 0.6rem;
     color: #fff;
     letter-spacing: -0.5px;
-    font-weight: bold;
+    font-weight: 800;
 }
 .hero-sub {
     text-align: center;
-    color: #9aabc4;
-    font-size: 16px;
+    color: #cbd5e1;
+    font-size: 1.02rem;
     line-height: 1.6;
-    max-width: 760px;
+    max-width: 740px;
     margin: 0 auto;
 }
 
@@ -314,9 +279,9 @@ h1 {
 }
 .btn:hover:not(:disabled) { opacity: .92; transform: translateY(-1px); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-primary { background: linear-gradient(100deg,#2864eb,#673de9); }
-.btn-secondary { background: #0c162b; border: 1px solid #304968 !important; color: #cbd5e1; }
-.btn-secondary:hover { background: #142342; color: #fff; border-color: #66a2ff !important; }
+.btn-primary { background: linear-gradient(100deg,#2563eb,#673de9); }
+.btn-secondary { background: #18253c; border: 1px solid #304968 !important; color: #cbd5e1; }
+.btn-secondary:hover { background: #233554; color: #fff; border-color: #66a2ff !important; }
 
 .status-msg {
     display: block;
@@ -367,31 +332,42 @@ h1 {
 .related-link {
     display: block;
     padding: 18px;
-    background: #0c162b;
-    border: 1px solid #263a5c;
+    background: #18253c;
+    border: 1px solid #304968;
     border-radius: 14px;
     color: #e6edf7;
     text-decoration: none;
-    transition: 0.2s;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-.related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.related-link:hover { 
+    border-color: #c084fc !important; 
+    background: #18253c !important; 
+    transform: translateY(-2px); 
+}
 .related-link strong { font-size: 16px; color: #fff; }
 .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
 
 footer {
-    border-top: 1px solid #1d2940;
+    border-top: 1px solid #1e293b;
+    padding: 2rem 1.5rem;
     text-align: center;
-    padding: 28px 20px;
-    color: #9aabc4;
-    font-size: 13px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
     background: #080d1b;
     margin-top: auto;
     position: relative;
     z-index: 2;
     width: 100%;
 }
-footer a { color: #9aabc4; text-decoration: none; margin: 0 10px; }
-footer a:hover { color: #60a5fa; }
+.footer-links {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.footer-links a { color: #94a3b8; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; }
 
 @media(max-width: 920px) {
     .related-tools { grid-template-columns: 1fr; }
@@ -399,9 +375,9 @@ footer a:hover { color: #60a5fa; }
 @media(max-width: 750px) {
     .brand-tagline { display: none; }
     .container, .info-section { margin: 15px auto; padding: 20px; width: calc(100% - 30px); }
-    .tool-card { padding: 20px; }
-    .header-inner { padding: 20px; }
-    h1 { font-size: 26px; }
+    .tool-card { padding: 1.35rem; }
+    .header-inner { padding: 16px 20px; }
+    h1 { font-size: 1.65rem; }
 }
 @media(max-width: 480px) {
     .brand-name { display: none; }
@@ -413,10 +389,9 @@ footer a:hover { color: #60a5fa; }
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
-<div aria-hidden="true" class="ambient-glow"></div>
-<div aria-hidden="true" class="background" id="background"></div>
 <header class="site-header">
 <div class="header-inner">
 <a class="brand" href="../../index.html">
@@ -436,8 +411,10 @@ footer a:hover { color: #60a5fa; }
 <span>Word to PDF</span>
 </div>
 <section class="tool-card">
-<div class="hero">
+<div style="text-align: center;">
 <div class="otc-private-pill">🔒 Server-Side Document Rendering</div>
+</div>
+<div class="hero">
 <h1>Word to PDF</h1>
 <p class="hero-sub">Convert Microsoft Word (.docx, .doc) documents into cleanly formatted PDF files while preserving layout, tables, and fonts. Upload your document and download a PDF copy.</p>
 </div>
@@ -481,7 +458,7 @@ footer a:hover { color: #60a5fa; }
 <section class="info-section">
 <h2>Word to PDF Files Online</h2>
 <p>
-    Word documents can display differently across devices, operating systems, and office software versions, causing fonts to substitute and page layouts to shift. Converting your .docx or .doc file to PDF creates a fixed-layout document ready for sharing, printing, or archiving. When the file is processed successfully, your browser displays an instant preview and provides a new PDF to save.
+    Word documents can display differently across devices, operating systems, and office software versions, causing fonts to substitute and page layouts to shift. Converting your .docx or .doc file to PDF creates a fixed-layout document ready for sharing, printing, or archiving. When the file is processed successfully, your browser displays an instant preview and provides a new PDF to save[cite: 20].
 </p>
 <h3>How to convert Word to PDF</h3>
 <ul>
@@ -491,19 +468,19 @@ footer a:hover { color: #60a5fa; }
 </ul>
 <h3>What formatting is preserved?</h3>
 <p>
-    Our server uses a LibreOffice document rendering engine to convert Word files directly into PDF. Headings, paragraphs, tables, embedded diagrams, page margins, headers, and footers are preserved closely to the original document structure.
+    Our server uses a LibreOffice document rendering engine to convert Word files directly into PDF. Headings, paragraphs, tables, embedded diagrams, page margins, headers, and footers are preserved closely to the original document structure[cite: 20].
 </p>
 <h3>Server processing and privacy</h3>
 <p>
-    Word to PDF is a server-side utility, so the selected document is uploaded temporarily for conversion. Avoid uploading confidential, sensitive, or private documents unless you are comfortable using this service. Temporary input and output files are deleted immediately after processing or download completes.
+    Word to PDF is a server-side utility, so the selected document is uploaded temporarily for conversion. Avoid uploading confidential, sensitive, or private documents unless you are comfortable using this service. Temporary input and output files are deleted immediately after processing or download completes[cite: 20].
 </p>
 <h3>Why might conversion fail?</h3>
 <p>
-    The Word file may be corrupted, password-protected, or saved in an unsupported format. Very large documents with high-resolution media may also take longer to process. If a preview does not appear, verify that the file opens normally in Word and is not encrypted. Your original document is never modified.
+    The Word file may be corrupted, password-protected, or saved in an unsupported format. Very large documents with high-resolution media may also take longer to process. If a preview does not appear, verify that the file opens normally in Word and is not encrypted. Your original document is never modified[cite: 20].
 </p>
 <h3>Word to PDF on desktop or mobile</h3>
 <p>
-    The page layout adapts to different screen sizes. You can select a Word document from a desktop, laptop, tablet, or phone browser. For larger files, a stable internet connection helps because the document is sent to the server and returned after conversion.
+    The page layout adapts to different screen sizes. You can select a Word document from a desktop, laptop, tablet, or phone browser. For larger files, a stable internet connection helps because the document is sent to the server and returned after conversion[cite: 20].
 </p>
 <h3>Use documents responsibly</h3>
 <p>
@@ -533,59 +510,33 @@ footer a:hover { color: #60a5fa; }
 <h2>Frequently Asked Questions</h2>
 <div class="faq-item">
 <h3>1. Which Word formats are supported?</h3>
-<p>Both modern Microsoft Word <strong>.docx</strong> files and legacy <strong>.doc</strong> documents are supported.</p>
+<p>Both modern Microsoft Word <strong>.docx</strong> files and legacy <strong>.doc</strong> documents are supported[cite: 20].</p>
 </div>
 <div class="faq-item">
 <h3>2. Can I convert password-protected Word files?</h3>
-<p>No. Encrypted or password-protected Word files must be unlocked before uploading for conversion.</p>
+<p>No. Encrypted or password-protected Word files must be unlocked before uploading for conversion[cite: 20].</p>
 </div>
 <div class="faq-item">
 <h3>3. Are files processed in my browser?</h3>
-<p>No. Conversion uses server-side LibreOffice processing to ensure accurate layout rendering. Temporary files are deleted right after conversion.</p>
+<p>No. Conversion uses server-side LibreOffice processing to ensure accurate layout rendering. Temporary files are deleted right after conversion[cite: 20].</p>
 </div>
 <div class="faq-item">
 <h3>4. Will the converted PDF match my Word layout?</h3>
-<p>The tool preserves margins, tables, images, and pagination closely, and lets you inspect the result in the built-in preview before downloading.</p>
+<p>The tool preserves margins, tables, images, and pagination closely, and lets you inspect the result in the built-in preview before downloading[cite: 20].</p>
 </div>
 </section>
 
 <footer>
-<div>OnlineToolCollection — Fast, secure document tools.</div>
-<p style="margin-top:10px">
+<div>&copy; <span id="year"></span> OnlineToolCollection — Fast, secure document tools.</div>
+<div class="footer-links">
 <a href="../../index.html">Home</a>
 <a href="../../index.html#category-boxes-section">Categories</a>
-</p>
+</div>
 </footer>
 
 <script>
-    // Ambient Star Field Generation
-    const background = document.getElementById("background");
-    const starCount = window.innerWidth < 600 ? 90 : 185;
-    const starFrag = document.createDocumentFragment();
-
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        
-        const size = (Math.random() * 1.8 + 1.2).toFixed(1);
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        
-        const minOp = (0.12 + (size / 3.5) * 0.12).toFixed(2);
-        const maxOp = (0.50 + (size / 3.5) * 0.40).toFixed(2);
-        star.style.setProperty("--min-op", minOp);
-        star.style.setProperty("--max-op", maxOp);
-        
-        star.style.setProperty("--twinkle-dur", (Math.random() * 2.5 + 1.2) + "s");
-        star.style.setProperty("--drift-dur", (Math.random() * 4.0 + 2.5) + "s");
-        star.style.setProperty("--delay", (Math.random() * 3.0) + "s");
-        
-        star.style.left = Math.random() * 100 + "%";
-        star.style.top = Math.random() * 100 + "%";
-        
-        starFrag.appendChild(star);
-    }
-    background.appendChild(starFrag);
+    "use strict";
+    document.getElementById("year").textContent = new Date().getFullYear();
 
     // Word to PDF Logic
     const dropZone = document.getElementById('dropZone');

@@ -178,18 +178,28 @@
         .info-card p, .info-card ul { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 0.85rem; }
         .info-card ul { padding-left: 1.35rem; }
         .info-card li { margin-bottom: 0.45rem; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-        .related-item {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 1.15rem;
-            text-decoration: none;
-            color: #f1f5f9;
-            display: block;
-            transition: border-color 0.2s;
+        
+        /* Jira-Style Related Tools Grid with Individual Card Boundaries */
+        .related-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
         }
-        .related-item:hover { border-color: #3b82f6; }
+        .related-link {
+            display: block;
+            padding: 18px;
+            background: #18253c;
+            border: 1px solid #304968;
+            border-radius: 14px;
+            color: #e6edf7;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .related-link:hover { border-color: #60a5fa; transform: translateY(-2px); }
+        .related-link strong { font-size: 16px; color: #fff; }
+        .related-link span { display: block; font-size: 13.5px; color: #9aabc4; margin-top: 4px; }
+        
         footer {
             border-top: 1px solid #1e293b;
             padding: 2rem 1.5rem;
@@ -206,8 +216,8 @@
         }
         .footer-links a { color: #94a3b8; text-decoration: none; }
         .footer-links a:hover { color: #ffffff; }
-        @media (max-width: 900px) {
-            .samples-grid { grid-template-columns: 1fr; }
+        @media (max-width: 920px) {
+            .samples-grid, .related-tools { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
             body { padding-top: 62px; }
@@ -220,6 +230,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/global-readability.css">
 </head>
 <body>
     <main class="container">
@@ -360,18 +371,18 @@
 
         <section class="info-card">
             <h2>Related Sample Files &amp; Tools</h2>
-            <div class="related-grid">
-                <a href="/Tools/sample-files/sample-mp4.html" class="related-item">
+            <div class="related-tools">
+                <a href="/Tools/sample-files/sample-mp4.html" class="related-link">
                     <strong>Sample MP4 Videos &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download standard MP4 test clips in 360p, 480p, 720p, 1080p, Reels, and 4K.</p>
+                    <span>Download standard MP4 test clips in 360p, 480p, 720p, 1080p, Reels, and 4K.</span>
                 </a>
-                <a href="/Tools/sample-files/sample-webm.html" class="related-item">
+                <a href="/Tools/sample-files/sample-webm.html" class="related-link">
                     <strong>Sample WebM Videos &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Download open WebM test videos for HTML5 web playback checks.</p>
+                    <span>Download open WebM test videos for HTML5 web playback checks.</span>
                 </a>
-                <a href="/Tools/video-tools/mov-to-mp4.html" class="related-item">
+                <a href="/Tools/video-tools/mov-to-mp4.html" class="related-link">
                     <strong>MOV to MP4 Converter &rarr;</strong>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">Convert Apple QuickTime MOV videos to universal MP4 locally in your browser.</p>
+                    <span>Convert Apple QuickTime MOV videos to universal MP4 locally in your browser.</span>
                 </a>
             </div>
         </section>
