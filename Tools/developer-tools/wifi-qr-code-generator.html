@@ -48,6 +48,8 @@ input[type=file]{display:none}
 button,.file-label{font-family:inherit;font-size:14.5px;font-weight:bold;padding:12px 18px;border-radius:12px;border:1px solid #304968;background:#18253c;color:#e2e8f0;cursor:pointer;transition:.2s;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:hover,.file-label:hover{border-color:#66a2ff;background:#233554;color:#fff}
 .primary{background:#2864eb;color:#fff;border-color:#2864eb}.primary:hover{background:#3977ff;border-color:#3977ff}
+.primary:disabled{background:#263449;color:#8492a6;border-color:#34445a;cursor:not-allowed;opacity:1}
+.primary:disabled:hover{background:#263449;border-color:#34445a}
 .button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .options-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13.5px;color:#cbd5e1;font-weight:bold}
@@ -197,6 +199,12 @@ const $ = id => document.getElementById(id);
 let currentCanvas = null;
 function status(type, message) { const el=$("resultStatus"); el.className="status "+type; el.textContent=message; }
 function clearStatus(){ $("resultStatus").className="status"; $("resultStatus").textContent=""; }
+function updateGenerateButton() {
+  const ssid = $("ssid").value.trim();
+  const password = $("wifiPassword").value;
+  const security = $("security").value;
+  $("generateBtn").disabled = !ssid || (security !== "nopass" && !password);
+}
 function escapeWifi(value) { return value.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/:/g,"\\:").replace(/"/g,'\\"'); }
 function makePayload() {
   const ssid=$("ssid").value.trim(), password=$("wifiPassword").value;
@@ -223,6 +231,11 @@ function drawQR(payload, size) {
   return canvas;
 }
 const M_LEVEL = __qrRequire('QRErrorCorrectLevel').M;
+["ssid","wifiPassword","security"].forEach(id => {
+  $(id).addEventListener(id === "security" ? "change" : "input", updateGenerateButton);
+});
+updateGenerateButton();
+
 $("togglePassword").addEventListener("click",()=>{
   const input=$("wifiPassword"), show=input.type==="password";
   input.type=show?"text":"password"; $("togglePassword").textContent=show?"Hide":"Show";
@@ -269,6 +282,7 @@ $("clearBtn").addEventListener("click",()=>{
   $("wifiPassword").type="password"; $("togglePassword").textContent="Show";
   $("previewSection").style.display="none"; $("qrOutput").replaceChildren();
   $("wifiDetails").replaceChildren(); currentCanvas=null; clearStatus();
+  updateGenerateButton();
 });
 })();
 

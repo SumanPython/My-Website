@@ -268,18 +268,22 @@ button:hover {
     color: #fff;
 }
 
-.choose-btn { 
-    background: #2864eb; 
-    color: white; 
-    border: none; 
-    padding: 12px 20px; 
-    border-radius: 12px; 
-    font-size: 14.5px; 
-    font-weight: bold; 
-    cursor: pointer; 
-    transition: 0.2s; 
+.choose-btn {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
 }
-.choose-btn:hover { background: #3977ff; }
+.choose-btn:hover {
+    background: #233554;
+    border-color: #64748b;
+    color: #fff;
+}
 #fileInput { display: none; }
 
 /* JSON Editor Textarea */
@@ -460,7 +464,7 @@ footer a:hover { color: #60a5fa; }
         <div class="btn-group">
             <button class="choose-btn" id="validateBtn" type="button">✓ Validate JSON</button>
             <button id="uploadBtn" type="button">📁 Load .json File</button>
-            <input type="file" id="fileInput" accept=".json,application/json,text/plain">
+            <input type="file" id="fileInput" accept=".json,application/json">
         </div>
         <div class="btn-group">
             <button id="sampleValidBtn" type="button">Sample Valid</button>
@@ -657,16 +661,38 @@ footer a:hover { color: #60a5fa; }
         }
     }
 
+    function clearValidationResult() {
+        resultBox.className = "result-box";
+        resultBox.innerHTML = "";
+    }
+
+    // Editing or loading JSON clears any old result. Validation is manual.
+    jsonInput.addEventListener("input", clearValidationResult);
+
     validateBtn.addEventListener("click", validateJSON);
 
     uploadBtn.addEventListener("click", () => fileInput.click());
     fileInput.addEventListener("change", (e) => {
         const file = e.target.files[0];
         if (!file) return;
+
+        if (!file.name.toLowerCase().endsWith(".json")) {
+            clearValidationResult();
+            resultBox.className = "result-box result-invalid";
+            resultBox.innerHTML = `<div class="result-title">⚠️ Unsupported File</div><div>Please select a .json file.</div>`;
+            fileInput.value = "";
+            return;
+        }
+
         const reader = new FileReader();
         reader.onload = (event) => {
             jsonInput.value = event.target.result;
-            validateJSON();
+            clearValidationResult();
+        };
+        reader.onerror = () => {
+            clearValidationResult();
+            resultBox.className = "result-box result-invalid";
+            resultBox.innerHTML = `<div class="result-title">⚠️ File Read Error</div><div>Could not read this file. Please try again.</div>`;
         };
         reader.readAsText(file);
         fileInput.value = "";
@@ -679,18 +705,21 @@ footer a:hover { color: #60a5fa; }
             categories: ["Audio Converter", "Image Tools", "PDF Tools", "Video Converter", "Developer Tools"],
             clientSideOnly: true
         }, null, 2);
-        validateJSON();
+        clearValidationResult();
     });
 
     sampleErrorBtn.addEventListener("click", () => {
-        jsonInput.value = `{\n  "platform": "Online Tool Collection",\n  "missingComma": true\n  "status": "broken"\n}`;
-        validateJSON();
+        jsonInput.value = `{
+  "platform": "Online Tool Collection",
+  "missingComma": true
+  "status": "broken"
+}`;
+        clearValidationResult();
     });
 
     clearBtn.addEventListener("click", () => {
         jsonInput.value = "";
-        resultBox.className = "result-box";
-        resultBox.innerHTML = "";
+        clearValidationResult();
     });
 </script>
 

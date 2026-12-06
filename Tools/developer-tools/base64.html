@@ -246,23 +246,30 @@ nav { display: flex; gap: 24px; }
 }
 .tab-btn {
     padding: 9px 18px;
-    background: #0c162b;
-    border: 1px solid #304968;
+    background: #18253c;
+    border: 1px solid #3a4961;
     color: #cbd5e1;
     border-radius: 10px;
     font-weight: bold;
     font-size: 14px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: background .2s, border-color .2s, color .2s, box-shadow .2s;
 }
+/* Selected mode stays distinguishable without a blue fill. */
 .tab-btn.active {
-    background: #2864eb;
-    border-color: #3978c9;
-    color: #fff;
+    background: #2a374b;
+    border-color: #8796aa;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(203, 213, 225, 0.12);
 }
 .tab-btn:hover:not(.active) {
     background: #233554;
+    border-color: #64748b;
     color: #fff;
+}
+.tab-btn:focus-visible {
+    outline: 2px solid #94a3b8;
+    outline-offset: 3px;
 }
 
 .toolbar {
@@ -299,16 +306,28 @@ button {
     gap: 6px;
 }
 button:hover {
-    border-color: #66a2ff;
-    background: #233554;
+    border-color: #64748b;
+    background: #2a374b;
     color: #fff;
 }
-.choose-btn { 
-    background: #2864eb; 
-    color: white; 
-    border: none; 
+button:active {
+    background: #111c2e;
+    transform: translateY(1px);
 }
-.choose-btn:hover { background: #3977ff; }
+button:focus-visible {
+    outline: 2px solid #94a3b8;
+    outline-offset: 3px;
+}
+/* Convert is an action button, not a permanently highlighted button. */
+.choose-btn {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #3a4961;
+}
+.choose-btn:hover {
+    background: #2a374b;
+    border-color: #64748b;
+}
 #fileInput { display: none; }
 
 /* Editor Layout Grid */
@@ -512,7 +531,7 @@ footer a:hover { color: #60a5fa; }
         </div>
         <div class="btn-group" style="width: auto; margin: 0;">
             <button id="uploadBtn">📁 Load File</button>
-            <input type="file" id="fileInput">
+            <input type="file" id="fileInput" accept=".json,.txt,.xml,.csv,.html,.htm,.css,.js,.yaml,.yml,.md,.log,.sql,.svg,.env,.ini,.conf,.properties">
             <button id="sampleBtn">Sample</button>
             <button id="clearBtn">Clear</button>
         </div>
@@ -563,7 +582,6 @@ footer a:hover { color: #60a5fa; }
 
     <div class="toolbar" style="margin-top: 18px; margin-bottom: 0;">
         <div class="btn-group">
-            <button class="choose-btn" id="convertBtn">⚡ Convert Now</button>
             <button id="copyBtn">📋 Copy Output</button>
             <button id="downloadBtn">⬇ Download Output</button>
         </div>
@@ -680,7 +698,6 @@ footer a:hover { color: #60a5fa; }
     const outputStats = document.getElementById("outputStats");
     const encodeTabBtn = document.getElementById("encodeTabBtn");
     const decodeTabBtn = document.getElementById("decodeTabBtn");
-    const convertBtn = document.getElementById("convertBtn");
     const uploadBtn = document.getElementById("uploadBtn");
     const fileInput = document.getElementById("fileInput");
     const copyBtn = document.getElementById("copyBtn");
@@ -717,7 +734,6 @@ footer a:hover { color: #60a5fa; }
             outputLabel.innerHTML = "Base64 Output";
             inputData.placeholder = "Type or paste text to encode...";
             outputData.placeholder = "Encoded Base64 result will appear here...";
-            convertBtn.textContent = "🔒 Encode to Base64";
         } else {
             decodeTabBtn.classList.add("active");
             encodeTabBtn.classList.remove("active");
@@ -725,7 +741,6 @@ footer a:hover { color: #60a5fa; }
             outputLabel.innerHTML = "Decoded Plain Text";
             inputData.placeholder = "Type or paste Base64 string to decode...";
             outputData.placeholder = "Decoded plain text will appear here...";
-            convertBtn.textContent = "🔓 Decode from Base64";
         }
 
         if (outputData.value.trim()) {
@@ -771,17 +786,35 @@ footer a:hover { color: #60a5fa; }
 
     encodeTabBtn.addEventListener("click", () => setMode(true));
     decodeTabBtn.addEventListener("click", () => setMode(false));
-    convertBtn.addEventListener("click", runConversion);
     inputData.addEventListener("input", runConversion);
 
     uploadBtn.addEventListener("click", () => fileInput.click());
     fileInput.addEventListener("change", (e) => {
         const file = e.target.files[0];
         if (!file) return;
+
+        // This tool reads text content, so accept supported text-file extensions only.
+        const allowedExtensions = [
+            ".json", ".txt", ".xml", ".csv", ".html", ".htm", ".css", ".js",
+            ".yaml", ".yml", ".md", ".log", ".sql", ".svg", ".env", ".ini",
+            ".conf", ".properties"
+        ];
+        const fileName = file.name.toLowerCase();
+        const isAllowed = allowedExtensions.some(extension => fileName.endsWith(extension));
+
+        if (!isAllowed) {
+            showResult(false, "⚠️ Unsupported File Type", "Please choose a supported text file such as JSON, TXT, XML, CSV, HTML, CSS, JavaScript, YAML or YML.");
+            fileInput.value = "";
+            return;
+        }
+
         const reader = new FileReader();
         reader.onload = (event) => {
             inputData.value = event.target.result;
             runConversion();
+        };
+        reader.onerror = () => {
+            showResult(false, "❌ File Read Failed", "The selected file could not be read. Please try another text file.");
         };
         reader.readAsText(file);
         fileInput.value = "";

@@ -265,12 +265,26 @@ button:hover {
     background: #233554;
     color: #fff;
 }
-.choose-btn { 
-    background: #2864eb; 
-    color: white; 
-    border: none; 
+button.active-action {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
 }
-.choose-btn:hover { background: #3977ff; }
+
+.choose-btn {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
+}
+.choose-btn:hover {
+    border-color: #66a2ff;
+    background: #233554;
+    color: #fff;
+}
+.choose-btn:focus-visible {
+    outline: 2px solid #66a2ff;
+    outline-offset: 2px;
+}
 #fileInput { display: none; }
 
 /* Editor Layout */
@@ -518,7 +532,7 @@ footer a:hover { color: #60a5fa; }
         <div class="btn-group">
             <button class="choose-btn" id="decodeBtn">🔍 Decode Token</button>
             <button id="uploadBtn">📁 Load Token File</button>
-            <input type="file" id="fileInput" accept=".txt,.json">
+            <input type="file" id="fileInput" accept=".txt">
         </div>
         <div class="btn-group">
             <button id="sampleBtn">Sample</button>
@@ -670,8 +684,23 @@ footer a:hover { color: #60a5fa; }
         return JSON.parse(decoded);
     }
 
+    function setActiveToolbarButton(activeId = null) {
+        [decodeBtn, uploadBtn, sampleBtn, clearBtn].forEach((button) => {
+            button.classList.toggle("active-action", button.id === activeId);
+        });
+    }
+
+    function resetDecodedOutput() {
+        headerOutput.textContent = "// Header claims will appear here...";
+        payloadOutput.textContent = "// Payload claims will appear here...";
+        resultBox.className = "result-box";
+        resultBox.innerHTML = "";
+        setActiveToolbarButton(null);
+    }
+
     function decodeJWT() {
         const token = jwtInput.value.trim();
+        setActiveToolbarButton("decodeBtn");
         inputStats.textContent = `${token.length} chars`;
 
         if (!token) {
@@ -722,16 +751,23 @@ footer a:hover { color: #60a5fa; }
     }
 
     decodeBtn.addEventListener("click", decodeJWT);
-    jwtInput.addEventListener("input", decodeJWT);
+    jwtInput.addEventListener("input", () => {
+        inputStats.textContent = `${jwtInput.value.trim().length} chars`;
+        resetDecodedOutput();
+    });
 
-    uploadBtn.addEventListener("click", () => fileInput.click());
+    uploadBtn.addEventListener("click", () => {
+        setActiveToolbarButton(null);
+        fileInput.click();
+    });
     fileInput.addEventListener("change", (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = (event) => {
             jwtInput.value = event.target.result.trim();
-            decodeJWT();
+            inputStats.textContent = `${jwtInput.value.length} chars`;
+            resetDecodedOutput();
         };
         reader.readAsText(file);
         fileInput.value = "";
@@ -739,7 +775,9 @@ footer a:hover { color: #60a5fa; }
 
     sampleBtn.addEventListener("click", () => {
         jwtInput.value = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlN1bWFuIFBhbGlzZXR0eSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoyNTQ2MzkzNjAwfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
-        decodeJWT();
+        inputStats.textContent = `${jwtInput.value.length} chars`;
+        resetDecodedOutput();
+        setActiveToolbarButton("sampleBtn");
     });
 
     clearBtn.addEventListener("click", () => {
@@ -749,6 +787,7 @@ footer a:hover { color: #60a5fa; }
         resultBox.className = "result-box";
         resultBox.innerHTML = "";
         inputStats.textContent = "0 chars";
+        setActiveToolbarButton(null);
     });
 </script>
 

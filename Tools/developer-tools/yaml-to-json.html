@@ -237,12 +237,38 @@ button:hover {
     background: #233554;
     color: #fff;
 }
-.choose-btn { 
-    background: #2563eb; 
-    color: white; 
-    border: none; 
+.choose-btn {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
 }
-.choose-btn:hover { background: #1d4ed8; }
+.choose-btn:hover {
+    border-color: #66a2ff;
+    background: #233554;
+    color: #fff;
+}
+.load-active, .action-active {
+    background: #2563eb !important;
+    color: #fff !important;
+    border-color: #2563eb !important;
+}
+.load-active:hover, .action-active:hover {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+}
+
+button:disabled {
+    background: #18253c !important;
+    color: #64748b !important;
+    border-color: #26364f !important;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+button:disabled:hover {
+    background: #18253c !important;
+    border-color: #26364f !important;
+    color: #64748b !important;
+}
 #fileInput { display: none; }
 
 /* Editor Grid */
@@ -293,8 +319,8 @@ textarea::placeholder { color: #64748b; }
 
 /* Result Box */
 .result-box {
-    margin-top: 18px;
-    margin-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 18px;
     padding: 15px 18px;
     border-radius: 12px;
     font-size: 14.5px;
@@ -429,15 +455,17 @@ footer {
 
         <div class="toolbar">
             <div class="btn-group">
-                <button type="button" class="choose-btn" onclick="document.getElementById('fileInput').click()">📁 Load YAML File</button>
+                <button type="button" id="loadFileBtn" class="choose-btn" onclick="document.getElementById('fileInput').click()">📁 Load YAML File</button>
                 <input type="file" id="fileInput" accept=".yaml,.yml,text/yaml" onchange="loadYamlFile(event)">
-                <button type="button" onclick="loadSampleYaml()">📋 Load Sample</button>
-                <button type="button" onclick="convertYamlToJson()">⚡ Convert to JSON</button>
-                <button type="button" onclick="copyJsonOutput()">📋 Copy JSON</button>
-                <button type="button" onclick="downloadJsonFile()">💾 Download JSON</button>
+                <button type="button" id="loadSample" onclick="loadSampleYaml()">📋 Load Sample</button>
+                <button type="button" id="convertBtn" onclick="convertYamlToJson()">⚡ Convert to JSON</button>
+                <button type="button" id="copyBtn" onclick="copyJsonOutput()" disabled>📋 Copy JSON</button>
+                <button type="button" id="downloadBtn" onclick="downloadJsonFile()" disabled>💾 Download JSON</button>
                 <button type="button" onclick="clearAllEditors()">🗑️ Clear</button>
             </div>
         </div>
+
+        <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
 
         <div class="dual-editor-grid">
             <div class="pane-group">
@@ -445,7 +473,7 @@ footer {
                     Input YAML <span>Paste or load YAML below</span>
                 </div>
                 <div class="editor-wrap">
-                    <textarea id="yamlInput" placeholder="version: '3.8'&#10;services:&#10;  web:&#10;    image: nginx:latest&#10;    ports:&#10;      - &quot;80:80&quot;" oninput="convertYamlToJson()"></textarea>
+                    <textarea id="yamlInput" placeholder="version: '3.8'&#10;services:&#10;  web:&#10;    image: nginx:latest&#10;    ports:&#10;      - &quot;80:80&quot;" oninput="clearPreviousConversion()"></textarea>
                 </div>
             </div>
 
@@ -459,7 +487,7 @@ footer {
             </div>
         </div>
 
-        <div id="resultMessage" class="result-box" role="status" aria-live="polite"></div>
+
     </div>
 
     <!-- Informational SEO Section -->
@@ -539,10 +567,36 @@ footer {
     function showResult(isValid, title, meta) {
         const box = document.getElementById("resultMessage");
         box.className = "result-box " + (isValid ? "result-valid" : "result-invalid");
+        box.style.display = "block";
         box.innerHTML = `
             <div class="result-title">${isValid ? '✅' : '❌'} ${title}</div>
             <div class="result-meta">${meta}</div>
         `;
+    }
+
+    function clearActiveToolbarButton() {
+        document.querySelectorAll(".load-active, .action-active").forEach(button => {
+            button.classList.remove("load-active", "action-active");
+        });
+    }
+
+    function setActiveToolbarButton(buttonId, className = "action-active") {
+        clearActiveToolbarButton();
+        const button = document.getElementById(buttonId);
+        if (button) button.classList.add(className);
+    }
+
+    function updateOutputButtons() {
+        const hasOutput = !!document.getElementById("jsonOutput").value.trim();
+        document.getElementById("copyBtn").disabled = !hasOutput;
+        document.getElementById("downloadBtn").disabled = !hasOutput;
+    }
+
+    function clearPreviousConversion() {
+        document.getElementById("jsonOutput").value = "";
+        document.getElementById("resultMessage").style.display = "none";
+        clearActiveToolbarButton();
+        updateOutputButtons();
     }
 
     function convertYamlToJson() {
@@ -550,9 +604,11 @@ footer {
         const outputField = document.getElementById("jsonOutput");
         const box = document.getElementById("resultMessage");
 
+        clearActiveToolbarButton();
         if (!input.trim()) {
             outputField.value = "";
             box.style.display = "none";
+            updateOutputButtons();
             return;
         }
 
@@ -560,11 +616,14 @@ footer {
             const parsedObj = jsyaml.load(input);
             const jsonString = JSON.stringify(parsedObj, null, 2);
             outputField.value = jsonString;
+            setActiveToolbarButton("convertBtn");
             showResult(true, "YAML Converted Successfully", "Valid YAML structure parsed and formatted to JSON.");
         } catch (err) {
             outputField.value = "";
+            setActiveToolbarButton("convertBtn");
             showResult(false, "YAML Parsing Error", err.message);
         }
+        updateOutputButtons();
     }
 
     function loadSampleYaml() {
@@ -585,7 +644,10 @@ volumes:
   db_data:
     driver: local`;
         document.getElementById("yamlInput").value = sample;
-        convertYamlToJson();
+        document.getElementById("jsonOutput").value = "";
+        document.getElementById("resultMessage").style.display = "none";
+        setActiveToolbarButton("loadSample", "load-active");
+        updateOutputButtons();
     }
 
     function loadYamlFile(event) {
@@ -594,23 +656,69 @@ volumes:
         const reader = new FileReader();
         reader.onload = function(e) {
             document.getElementById("yamlInput").value = e.target.result;
-            convertYamlToJson();
+            document.getElementById("jsonOutput").value = "";
+            document.getElementById("resultMessage").style.display = "none";
+            setActiveToolbarButton("loadFileBtn", "load-active");
+            updateOutputButtons();
+        };
+        reader.onerror = function() {
+            showResult(false, "File Read Error", "The selected YAML file could not be read.");
         };
         reader.readAsText(file);
     }
 
-    function copyJsonOutput() {
+    async function copyJsonOutput() {
         const output = document.getElementById("jsonOutput");
-        if (!output.value.trim()) return;
-        navigator.clipboard.writeText(output.value).then(() => {
-            showResult(true, "Copied to Clipboard!", "Formatted JSON payload copied successfully.");
-        });
+        const textToCopy = output.value;
+
+        if (!textToCopy.trim()) {
+            showResult(false, "Nothing to Copy", "Convert valid YAML to JSON before copying the output.");
+            return;
+        }
+
+        // Try the modern Clipboard API first.
+        let copied = false;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(textToCopy);
+                copied = true;
+            }
+        } catch (clipboardError) {
+            // Continue to the fallback.
+        }
+
+        // Fallback for local files and browsers that block Clipboard API access.
+        if (!copied) {
+            try {
+                output.focus();
+                output.select();
+                output.setSelectionRange(0, output.value.length);
+                copied = document.execCommand("copy");
+            } catch (fallbackError) {
+                copied = false;
+            }
+        }
+
+        if (copied) {
+            setActiveToolbarButton("copyBtn");
+            showResult(true, "Copied to Clipboard!", "Your JSON output has been copied. You can now paste it wherever you need.");
+        } else {
+            output.focus();
+            output.select();
+            output.setSelectionRange(0, output.value.length);
+            showResult(false, "Automatic Copy Was Blocked", "The browser blocked clipboard access. The JSON is selected now — press Ctrl+C (or Cmd+C on Mac) to copy it.");
+        }
     }
 
     function downloadJsonFile() {
         const output = document.getElementById("jsonOutput");
-        if (!output.value.trim()) return;
-        const blob = new Blob([output.value], { type: "application/json" });
+        const textToDownload = output.value;
+        if (!textToDownload.trim()) {
+            showResult(false, "Nothing to Download", "Convert valid YAML to JSON before downloading.");
+            return;
+        }
+
+        const blob = new Blob([textToDownload], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -619,6 +727,9 @@ volumes:
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+
+        setActiveToolbarButton("downloadBtn");
+        showResult(true, "Downloaded Successfully!", "Converted JSON file downloaded to your device.");
     }
 
     function clearAllEditors() {
@@ -626,9 +737,13 @@ volumes:
         document.getElementById("jsonOutput").value = "";
         document.getElementById("resultMessage").style.display = "none";
         document.getElementById("fileInput").value = "";
+        clearActiveToolbarButton();
+        updateOutputButtons();
     }
+
+    // Keep export actions disabled until a conversion produces JSON.
+    updateOutputButtons();
 </script>
 
 </body>
 </html>
-```[cite: 20]

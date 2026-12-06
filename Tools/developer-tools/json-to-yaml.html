@@ -265,12 +265,16 @@ button:hover {
     background: #233554;
     color: #fff;
 }
-.choose-btn { 
-    background: #2864eb; 
-    color: white; 
-    border: none; 
+.choose-btn {
+    background: #18253c;
+    color: #e2e8f0;
+    border: 1px solid #304968;
 }
-.choose-btn:hover { background: #3977ff; }
+.choose-btn:hover {
+    background: #233554;
+    border-color: #64748b;
+    color: #fff;
+}
 #fileInput { display: none; }
 
 /* Editor Grid */
@@ -731,12 +735,11 @@ footer a:hover { color: #60a5fa; }
 
     convertBtn.addEventListener("click", convertJSON);
     jsonInput.addEventListener("input", () => {
+        // Editing the source JSON invalidates any previous YAML result.
+        yamlOutput.value = "";
+        resultBox.className = "result-box";
+        resultBox.innerHTML = "";
         updateStats();
-        if (!jsonInput.value.trim()) {
-            yamlOutput.value = "";
-            resultBox.className = "result-box";
-            resultBox.innerHTML = "";
-        }
     });
 
     uploadBtn.addEventListener("click", () => fileInput.click());
@@ -746,7 +749,10 @@ footer a:hover { color: #60a5fa; }
         const reader = new FileReader();
         reader.onload = (event) => {
             jsonInput.value = event.target.result;
-            convertJSON();
+            yamlOutput.value = "";
+            resultBox.className = "result-box";
+            resultBox.innerHTML = "";
+            updateStats();
         };
         reader.readAsText(file);
         fileInput.value = "";
@@ -788,7 +794,10 @@ footer a:hover { color: #60a5fa; }
 
     sampleBtn.addEventListener("click", () => {
         jsonInput.value = '{\n  "apiVersion": "apps/v1",\n  "kind": "Deployment",\n  "metadata": {\n    "name": "allinone-app",\n    "labels": {\n      "app": "utilities"\n    }\n  },\n  "spec": {\n    "replicas": 3,\n    "selector": {\n      "matchLabels": {\n        "app": "utilities"\n      }\n    }\n  }\n}';
-        convertJSON();
+        yamlOutput.value = "";
+        resultBox.className = "result-box";
+        resultBox.innerHTML = "";
+        updateStats();
     });
 
     clearBtn.addEventListener("click", () => {
